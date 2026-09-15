@@ -116,7 +116,6 @@
   cta = document.createElement("a");
   cta.className = "lw-cta";
   cta.href = href;
-  cta.style.setProperty("--cta-acc", w.acc);
   cta.innerHTML =
     '<span class="lw-ctamotif">' + w.motif + '</span>' +
     '<span class="lw-ctabody">' +
@@ -133,16 +132,13 @@
     var a = document.createElement("a");
     a.className = "lw-stop" + (got ? " earned" : "");
     a.href = "worlds/" + k + ".html";
-    a.style.setProperty("--stop-acc", w.acc);
     a.innerHTML =
       '<span class="lw-stopmotif">' + w.motif + '</span>' +
       '<span class="lw-stopbody">' +
         '<span class="lw-stopname">' + esc(w.name) + '</span>' +
-        '<span class="lw-stoparch">' + esc(w.archetype) + '</span>' +
         '<span class="lw-stopline">' + esc(w.flavor) + '</span>' +
       '</span>' +
-      (got ? '<span class="lw-stopstamp">\u2713 Stamped</span>'
-           : '<span class="lw-stopnum">Stop ' + (i + 1) + '</span>');
+      (got ? '<span class="lw-stopstamp">\u2713</span>' : '');
     trail.appendChild(a);
   });
 })();

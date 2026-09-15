@@ -13,29 +13,34 @@ html{font-size:112.5%}
   /* ink scale — four steps, purple-black base */
   --ink:#241a22;--ink2:#4c3f49;--ink3:#796973;--ink4:#a0949c;
 
-  /* surface scale */
-  --rule:#d9cdb5;--paper:#faf6ec;--paper2:#f2ead9;--page:#ece4d3;
+  /* surface scale: lifted from parchment to layered neutrals */
+  --rule:#e4e0da;--paper:#ffffff;--paper2:#f5f3f0;--page:#f0eeeb;
 
   /* brand */
-  --site-acc:#5b2a54;--site-acc-deep:#3f2247;--site-acc-soft:#ece0ea;
-  --gold:#c99a2e;--gold-deep:#8a6a1c;--gold-soft:#f7ecd0;
+  --site-acc:#5b2a54;--site-acc-deep:#3f2247;--site-acc-soft:#f3ecf2;
+  --gold:#c99a2e;--gold-deep:#8a6a1c;--gold-soft:#faf3e2;
 
   /* per-world overrides (set by game pages via inline style) */
   --acc:var(--w-acc,var(--site-acc));--acc-deep:var(--w-acc-deep,var(--site-acc-deep));--acc-soft:var(--w-acc-soft,var(--site-acc-soft));
-  --found:var(--w-found,#ece0c4);--found-ink:var(--w-found-ink,#4c3a12);
+  --found:var(--w-found,#f3ecf2);--found-ink:var(--w-found-ink,#4c3a12);
+
+  /* elevation */
+  --shadow-sm:0 1px 3px rgba(0,0,0,.05), 0 1px 2px rgba(0,0,0,.03);
+  --shadow-md:0 2px 8px rgba(0,0,0,.06), 0 1px 3px rgba(0,0,0,.04);
+  --shadow-lg:0 4px 16px rgba(0,0,0,.08), 0 2px 4px rgba(0,0,0,.04);
 
   /* ── structural tokens ── */
-  --radius-sm:8px;   /* buttons, pills, nav links, small controls */
-  --radius-md:14px;  /* cards, containers, sheets, modals */
+  --radius-sm:10px;  /* buttons, pills, nav links, small controls */
+  --radius-md:16px;  /* cards, containers, sheets, modals */
 }
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
 /* visually hidden but present for screen readers & crawlers */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 body{font-family:var(--body);background:var(--page);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased;line-height:1.55;font-size:1.05rem}
-a{text-underline-offset:2px}
+a{text-underline-offset:2px;color:var(--site-acc)}
 
-/* keyboard focus — always obvious */
+/* keyboard focus */
 a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--site-acc);outline-offset:2px;border-radius:var(--radius-sm)}
 
 /* ── top bar ───────────────────────────────────────────────────────── */
@@ -58,11 +63,12 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .card{
   display:flex;align-items:center;gap:14px;
   width:100%;padding:16px 18px;
-  background:#fff;border:1px solid var(--rule);border-radius:var(--radius-md);
+  background:#fff;border:none;border-radius:var(--radius-md);
+  box-shadow:var(--shadow-sm);
   text-decoration:none;color:var(--ink);cursor:pointer;
-  transition:border-color .15s,background .15s;
+  transition:box-shadow .2s,transform .2s;
 }
-.card:hover{border-color:var(--site-acc);background:rgba(236,224,234,.12)}
+.card:hover{box-shadow:var(--shadow-md);transform:translateY(-1px)}
 .card-icon{width:42px;height:42px;flex-shrink:0;font-size:1.8rem;display:flex;align-items:center;justify-content:center}
 .card-body{flex:1;min-width:0}
 .card-name{display:block;font-family:var(--display);font-size:1.12rem;font-weight:600;line-height:1.25}
@@ -75,7 +81,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 @media(min-width:560px){.card-grid{grid-template-columns:1fr 1fr}}
 
 /* card earned state (passport) */
-.card.earned{border-color:var(--gold)}
+.card.earned{box-shadow:0 0 0 2px var(--gold), var(--shadow-sm)}
 .card.earned .card-cta{color:var(--gold-deep)}
 .card.locked{opacity:.88}
 
@@ -85,11 +91,12 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 @media(min-width:560px){.worlds{grid-template-columns:1fr 1fr}}
 .wc{
   display:flex;align-items:center;gap:14px;
-  background:#fff;border:1px solid var(--rule);border-radius:var(--radius-md);
+  background:#fff;border:none;border-radius:var(--radius-md);
+  box-shadow:var(--shadow-sm);
   padding:16px 18px;cursor:pointer;text-decoration:none;color:var(--ink);
-  transition:border-color .15s,background .15s;
+  transition:box-shadow .2s,transform .2s;
 }
-.wc:hover{border-color:var(--site-acc);background:rgba(236,224,234,.12)}
+.wc:hover{box-shadow:var(--shadow-md);transform:translateY(-1px)}
 .wc-sil{width:42px;height:42px;flex-shrink:0;font-size:1.8rem;display:flex;align-items:center;justify-content:center}
 .wc-text{flex:1;min-width:0}
 .wc-name{display:block;font-family:var(--display);font-size:1.12rem;font-weight:600;line-height:1.25}
@@ -100,17 +107,17 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 
 /* ── segmented controls + tool buttons ─────────────────────────── */
 .seg{display:flex;gap:6px;flex-wrap:wrap}
-.sb{background:#fff;border:1px solid var(--rule);color:var(--ink2);padding:9px 16px;border-radius:var(--radius-sm);font-weight:700;font-size:.92rem;cursor:pointer;min-height:46px;font-family:var(--body);transition:border-color .15s,background .15s,color .15s}
-.sb:hover{border-color:var(--acc)}.sb.active{background:var(--acc);border-color:var(--acc);color:#fff}
-.tool-btn{font-family:var(--body);font-weight:700;font-size:.92rem;background:#fff;border:1px solid var(--rule);color:var(--ink2);padding:10px 18px;border-radius:var(--radius-sm);cursor:pointer;min-height:46px;transition:border-color .15s,color .15s}
-.tool-btn:hover{border-color:var(--acc);color:var(--acc-deep)}
-.tool-btn.primary{background:var(--acc);border-color:var(--acc);color:#fff;transition:background .15s}.tool-btn.primary:hover{background:var(--acc-deep)}
+.sb{background:var(--paper2);border:none;color:var(--ink2);padding:9px 16px;border-radius:var(--radius-sm);font-weight:700;font-size:.92rem;cursor:pointer;min-height:46px;font-family:var(--body);transition:background .15s,color .15s}
+.sb:hover{background:var(--rule);color:var(--ink)}.sb.active{background:var(--acc);color:#fff}
+.tool-btn{font-family:var(--body);font-weight:700;font-size:.92rem;background:var(--paper2);border:none;color:var(--ink2);padding:10px 18px;border-radius:var(--radius-sm);cursor:pointer;min-height:46px;transition:background .15s,color .15s}
+.tool-btn:hover{background:var(--rule);color:var(--ink)}
+.tool-btn.primary{background:var(--acc);color:#fff;transition:background .15s}.tool-btn.primary:hover{background:var(--acc-deep)}
 
 /* ── game label — quiet, like Gerah's .promo-eyebrow ───────────── */
 .pa-badge{font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--site-acc)}
 
 /* ── completion banner ─────────────────────────────────────────── */
-.done{display:none;margin:18px 0;text-align:center;padding:22px 18px;border-radius:var(--radius-md);background:var(--paper2);border:1px solid var(--rule)}
+.done{display:none;margin:18px 0;text-align:center;padding:22px 18px;border-radius:var(--radius-md);background:#fff;border:none;box-shadow:var(--shadow-md)}
 .done.show{display:block;animation:fade .5s ease}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 .done .eyebrow{font-size:.82rem;font-weight:700;color:var(--acc-deep);margin-bottom:6px}
