@@ -61,16 +61,50 @@
 .parts-section{padding:32px 0 0;border-top:1px solid var(--rule);margin-top:28px}
 .ws-title{font-size:1.15rem;font-weight:700;margin-bottom:4px}
 .ws-sub{font-size:.9rem;color:var(--ink2);margin-bottom:14px}
-.part-grid{display:grid;gap:10px}
-@media(min-width:560px){.part-grid{grid-template-columns:1fr 1fr}}
-.pc{background:#fff;border:1px solid var(--rule);border-radius:var(--radius-md);display:flex;align-items:center;gap:12px;padding:14px;cursor:pointer;text-decoration:none;color:var(--ink)}
-.pc:hover{border-color:var(--site-acc)}
-.pc.on{border-color:var(--site-acc);background:var(--site-acc-soft)}
-.pc-icon{width:38px;height:38px;flex-shrink:0;font-size:1.6rem;display:flex;align-items:center;justify-content:center}
+/* ── RETURN BAR — on a phone the six part cards push the exercise itself
+   off screen. This slides up once the exercise scrolls out of view so a
+   thumb can get back without scrolling past everything. ── */
+.ret-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(250,246,236,.97);backdrop-filter:blur(8px);border-top:1px solid var(--rule);
+  transform:translateY(110%);transition:transform .22s ease;pointer-events:none}
+.ret-bar.show{transform:translateY(0);pointer-events:auto}
+.ret-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;max-width:660px;margin:0 auto;
+  min-height:50px;padding:12px 18px;background:var(--site-acc);color:#fff;border:none;border-radius:var(--radius-sm);
+  font-family:var(--body);font-weight:700;font-size:1rem;cursor:pointer;text-decoration:none}
+.ret-btn:hover{background:var(--site-acc-deep)}
+.ret-btn svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ret-btn .rb-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(min-width:900px){.ret-bar{display:none}}
+@media(prefers-reduced-motion:reduce){.ret-bar{transition:none}}
+.part-grid{display:grid;gap:11px}
+@media(min-width:600px){.part-grid{grid-template-columns:1fr 1fr}}
+.pc{position:relative;background:#fff;border:2px solid var(--rule);border-radius:14px;display:flex;align-items:center;gap:14px;
+  padding:15px 16px;cursor:pointer;text-decoration:none;color:var(--ink);
+  transition:border-color .15s,background .15s,transform .12s}
+.pc:hover{border-color:var(--site-acc);transform:translateY(-2px)}
+.pc:active{transform:translateY(0)}
+.pc.on{border-color:var(--site-acc);background:var(--site-acc-soft);box-shadow:inset 6px 0 0 var(--site-acc)}
+.pc.on .pc-badge{background:var(--site-acc)}
+.pc.on .pc-badge .pc-glyph{stroke:#fff}
+.pc.on .pc-chev{stroke:var(--site-acc);opacity:1}
+.pc.done{border-color:var(--gold)}
+.pc-badge{position:relative;width:52px;height:52px;flex:none;border-radius:13px;background:var(--site-acc-soft);
+  display:flex;align-items:center;justify-content:center;transition:background .15s}
+.pc-glyph{width:27px;height:27px;stroke:var(--site-acc);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pc-ring{position:absolute;inset:-5px;width:62px;height:62px;transform:rotate(-90deg)}
+.pc-ring circle{fill:none;stroke-width:3.5;stroke-linecap:round}
+.pc-ring .rbg{stroke:var(--rule);opacity:.5}
+.pc-ring .rfg{stroke:var(--gold);transition:stroke-dashoffset .5s ease}
 .pc-text{flex:1;min-width:0}
-.pc-name{font-family:var(--display);font-size:1.02rem;font-weight:600}
-.pc-count{font-size:.82rem;color:var(--ink2)}
-.pc-done{font-size:.78rem;font-weight:700;color:var(--gold-deep)}
+.pc-name{display:block;font-family:var(--display);font-size:1.06rem;font-weight:600;line-height:1.25;margin-bottom:4px}
+.pc-count{display:block;font-size:.82rem;font-weight:700;color:var(--ink3);letter-spacing:.01em}
+.pc-done{display:block;font-size:.82rem;font-weight:700;color:var(--gold-deep)}
+.pc-chev{flex:none;width:22px;height:22px;stroke:var(--ink3);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;
+  opacity:.5;transition:transform .15s,opacity .15s}
+.pc:hover .pc-chev{opacity:1;transform:translateX(3px)}
+.pc-check{flex:none;width:24px;height:24px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center}
+.pc-check svg{width:13px;height:13px;stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+@media(prefers-reduced-motion:reduce){.pc,.pc-chev,.pc-ring .rfg{transition:none}.pc:hover{transform:none}}
 
 @media(max-width:560px){.match-cols{grid-template-columns:1fr 1fr}}
 
@@ -221,6 +255,13 @@
     <div class="part-grid" id="partGrid"></div>
   </section>
 
+  <div class="ret-bar" id="retBar">
+    <button class="ret-btn" id="retBtn" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+      <span class="rb-name" id="retName">Back to the exercise</span>
+    </button>
+  </div>
+
   <footer class="foot">
     <p class="fline">Free forever. No sign-ups. No ads.</p>
     <p>A <a href="about.html">Hope for Americans</a> project.</p>
@@ -236,7 +277,7 @@
    not a quotation of any single copyrighted modern translation.
    ============================================================ */
 var PARTS = [
- {key:"commandments", name:"The Ten Commandments", icon:"\u{1F4DC}", sub:"Match each commandment to what it asks of us.", leftLabel:"The commandment",
+ {key:"commandments", name:"The Ten Commandments", icon:"tablet", sub:"Match each commandment to what it asks of us.", leftLabel:"The commandment",
   pairs:[
    ["You shall have no other gods.","Fear, love, and trust God above everything else."],
    ["You shall not misuse God's name.","Call on God's name in prayer, praise, and thanks, never to curse, lie, or deceive."],
@@ -249,13 +290,13 @@ var PARTS = [
    ["You shall not covet your neighbor's house.","Help your neighbor keep what is rightfully theirs."],
    ["You shall not covet your neighbor's spouse or workers.","Encourage those who serve your neighbor to stay and do their duty."]
   ]},
- {key:"creed", name:"The Apostles' Creed", icon:"\u271D\uFE0F", sub:"Match each article of the Creed to what it teaches.", leftLabel:"The article",
+ {key:"creed", name:"The Apostles' Creed", icon:"cross", sub:"Match each article of the Creed to what it teaches.", leftLabel:"The article",
   pairs:[
    ["The First Article, Creation","God made me and everything that exists, and still keeps me safe."],
    ["The Second Article, Redemption","Jesus Christ, true God and true man, is my Lord, who has freed me from sin and death."],
    ["The Third Article, Sanctification","The Holy Spirit calls, gathers, and keeps the whole church in the true faith."]
   ]},
- {key:"lordsprayer", name:"The Lord's Prayer", icon:"\u{1F64F}", sub:"Match each line of the prayer to Luther's explanation.", leftLabel:"The line",
+ {key:"lordsprayer", name:"The Lord's Prayer", icon:"hands", sub:"Match each line of the prayer to Luther's explanation.", leftLabel:"The line",
   pairs:[
    ["Our Father in heaven","God invites us to believe he is truly our Father, and we are truly his children."],
    ["Hallowed be thy name","God's name is holy already; we pray that we keep it holy in how we live."],
@@ -267,19 +308,19 @@ var PARTS = [
    ["Deliver us from evil","We ask our Father to rescue us from every evil of body, soul, and reputation."],
    ["For thine is the kingdom, the power, and the glory","This is certainly true, because God himself taught us to pray this way, and has promised to hear us."]
   ]},
- {key:"baptism", name:"Holy Baptism", icon:"\u{1F4A7}", sub:"Match each question about Baptism to its answer.", leftLabel:"The question",
+ {key:"baptism", name:"Holy Baptism", icon:"drop", sub:"Match each question about Baptism to its answer.", leftLabel:"The question",
   pairs:[
    ["What is Baptism?","Not just plain water, but water used according to God's command and joined with his word."],
    ["What benefits does Baptism give?","Forgiveness of sins, rescue from death and the devil, and eternal salvation to all who believe it."],
    ["How can water do such great things?","It isn't the water that does it, but God's word with the water, and our faith that trusts this word."],
    ["What does baptizing with water mean?","That our old self should be drowned by daily sorrow for sin, and a new self should rise to live before God."]
   ]},
- {key:"confession", name:"Confession", icon:"\u{1F91D}", sub:"Match each question about Confession to its answer.", leftLabel:"The question",
+ {key:"confession", name:"Confession", icon:"home", sub:"Match each question about Confession to its answer.", leftLabel:"The question",
   pairs:[
    ["What is Confession?","Admitting our sins before God, and receiving forgiveness from the pastor as if from God himself."],
    ["Which sins should we confess?","Before God, all of them, even the ones we don't know. Before the pastor, only the ones that trouble us."]
   ]},
- {key:"supper", name:"The Lord's Supper", icon:"\u{1F37D}\uFE0F", sub:"Match each question about the Sacrament to its answer.", leftLabel:"The question",
+ {key:"supper", name:"The Lord's Supper", icon:"chalice", sub:"Match each question about the Sacrament to its answer.", leftLabel:"The question",
   pairs:[
    ["What is the Sacrament of the Altar?","The true body and blood of Christ, under the bread and wine, given for us to eat and drink."],
    ["What is the benefit of this eating and drinking?","Forgiveness of sins, life, and salvation, through Christ's own words 'given and shed for you.'"],
@@ -287,6 +328,29 @@ var PARTS = [
    ["Who receives this sacrament worthily?","Anyone who trusts these words: 'given and shed for you for the forgiveness of sins.'"]
   ]}
 ];
+
+/* ── ICON GLYPHS — hand-drawn line set, one stroke weight, one visual
+   language. Replaces emoji, which render differently on every OS and
+   read as placeholder. Concrete shapes chosen so a child can name them. ── */
+var GLYPHS = {
+  tablet:'<path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M9 8h6M9 12h6M9 16h4"/>',
+  cross:'<path d="M12 4v16M7.5 9h9"/><path d="M5.5 13a6.5 6.5 0 0 0 13 0"/>',
+  hands:'<path d="M9 20V9.5a1.6 1.6 0 0 1 3.2 0V13"/><path d="M12.2 12.2V8a1.6 1.6 0 0 1 3.2 0v5"/><path d="M15.4 11.5a1.6 1.6 0 0 1 3.2 0V15a5.5 5.5 0 0 1-5.5 5.5H11a4 4 0 0 1-4-4v-2"/><path d="M9 14.5 7.2 13a1.5 1.5 0 0 0-2.1 2.1L7 17"/>',
+  drop:'<path d="M12 3.5s6.5 7 6.5 11a6.5 6.5 0 0 1-13 0c0-4 6.5-11 6.5-11z"/><path d="M9 14.5a3 3 0 0 0 3 3"/>',
+  home:'<path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10.5V19a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-8.5"/><path d="M10 20v-4.5a2 2 0 0 1 4 0V20"/>',
+  chalice:'<path d="M7.5 4h9l-.8 6.2a3.8 3.8 0 0 1-7.4 0z"/><path d="M12 14.2V19M8.5 19.5h7"/>'
+};
+function glyphSvg(name){return '<svg class="pc-glyph" viewBox="0 0 24 24" aria-hidden="true">'+(GLYPHS[name]||GLYPHS.tablet)+'</svg>';}
+
+/* ── PARTIAL PROGRESS — the mastered store is binary (done / not done).
+   Cards need to show "3 of 10" mid-study, so best-ever match count per
+   part is persisted separately. Never decreases. ── */
+function loadProg(){try{return JSON.parse(localStorage.getItem("fp_catechism_prog")||"{}")}catch(e){return{}}}
+function saveProg(p){try{localStorage.setItem("fp_catechism_prog",JSON.stringify(p))}catch(e){}}
+var progress = loadProg();
+function recordProg(key,n){
+  if(!progress[key]||n>progress[key]){progress[key]=n;saveProg(progress);}
+}
 
 function safeReplaceState(url){try{history.replaceState(null,"",url)}catch(e){}}
 function loadMastered(){try{return JSON.parse(localStorage.getItem("fp_catechism")||"{}")}catch(e){return{}}}
@@ -313,16 +377,55 @@ function updateTracker(){
   document.getElementById("trackerCount").textContent=n+" of "+PARTS.length;
 }
 
+/* ── RETURN BAR behaviour — IntersectionObserver on the exercise area.
+   Bar appears only when the exercise is fully out of view, and only on
+   viewports where the part grid actually pushes it off screen. ── */
+function initReturnBar(){
+  var bar=document.getElementById("retBar"), btn=document.getElementById("retBtn"),
+      nameEl=document.getElementById("retName"), target=document.querySelector(".puzzle-area");
+  if(!bar||!btn||!target)return;
+  btn.addEventListener("click",function(){
+    target.scrollIntoView({behavior:reducedMotion()?"auto":"smooth",block:"start"});
+  });
+  if(!("IntersectionObserver" in window))return;
+  new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      bar.classList.toggle("show", !en.isIntersecting && bar.dataset.enabled!=="0");
+    });
+  },{threshold:0, rootMargin:"-70px 0px 0px 0px"}).observe(target);
+}
+function updateReturnName(){
+  var nameEl=document.getElementById("retName");
+  if(nameEl&&PARTS[currentIdx])nameEl.textContent="Back to "+PARTS[currentIdx].name;
+}
+
 function buildPartGrid(){
   var el=document.getElementById("partGrid");el.innerHTML="";
+  var CIRC=176; /* 2*pi*28, matches r=28 in the ring svg */
   PARTS.forEach(function(p,i){
     var a=document.createElement("a");
-    a.className="pc"+(i===currentIdx?" on":"");
-    a.href="study.html?part="+p.key;
     var got=!!mastered[p.key];
-    a.innerHTML='<div class="pc-icon">'+p.icon+'</div><div class="pc-text"><div class="pc-name">'+p.name+'</div>'+
-      '<div class="pc-count">'+p.pairs.length+' to match</div></div>'+
-      (got?'<div class="pc-done">\u2713 Learned</div>':'');
+    var tot=p.pairs.length;
+    var made=got?tot:(progress[p.key]||0);
+    a.className="pc"+(i===currentIdx?" on":"")+(got?" done":"");
+    a.href="study.html?part="+p.key;
+
+    var offset=CIRC-(tot?made/tot:0)*CIRC;
+    var ring='<svg class="pc-ring" viewBox="0 0 62 62" aria-hidden="true">'+
+      '<circle class="rbg" cx="31" cy="31" r="28"/>'+
+      '<circle class="rfg" cx="31" cy="31" r="28" stroke-dasharray="'+CIRC+'" stroke-dashoffset="'+offset+'"/></svg>';
+
+    var label=got?('<span class="pc-done">All '+tot+' learned</span>')
+      :(made>0?('<span class="pc-count">'+made+' of '+tot+' matched</span>')
+              :('<span class="pc-count">'+tot+' to match</span>'));
+
+    var tail=got
+      ?'<span class="pc-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg></span>'
+      :'<svg class="pc-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+
+    a.innerHTML='<span class="pc-badge">'+ring+glyphSvg(p.icon)+'</span>'+
+      '<span class="pc-text"><span class="pc-name">'+p.name+'</span>'+label+'</span>'+tail;
+
     a.addEventListener("click",function(e){e.preventDefault();currentIdx=i;safeReplaceState("study.html?part="+p.key);loadPart()});
     el.appendChild(a);
   });
@@ -342,6 +445,7 @@ function loadPart(){
   drawColumns();
   updateProg();
   buildPartGrid();
+  updateReturnName();
 }
 
 function drawColumns(){
@@ -393,6 +497,8 @@ function tryMatch(){
     matchedCount++;
     say(matchedCount===total?"All matched!":"That's right. "+(total-matchedCount)+" to go.");
     updateProg();
+    recordProg(PARTS[currentIdx].key, matchedCount);
+    buildPartGrid();
     selLeft=null;selRight=null;
     if(matchedCount===total)finishPart();
   }else{
@@ -572,6 +678,10 @@ function showExercise(name){
   document.title=EXLABEL[name][0]+" | Luther's World";
   if(name==="order"&&orderCurrent.length===0)shuffleOrder();
   if(name==="lawgospel"&&lgSet.length===0)startLawGospel();
+  /* the return bar only earns its place under the match exercise, where the
+     six part cards push the exercise off a phone screen */
+  var rb=document.getElementById("retBar");
+  if(rb){rb.dataset.enabled=(name==="match")?"1":"0";if(name!=="match")rb.classList.remove("show");}
 }
 document.querySelectorAll(".ex-tab").forEach(function(t){
   t.addEventListener("click",function(){
@@ -584,6 +694,7 @@ document.querySelectorAll(".ex-tab").forEach(function(t){
 
 updateTracker();
 loadPart();
+initReturnBar();
 var startEx=params.get("exercise");
 if(!startEx||!EXLABEL[startEx])startEx="match";
 showExercise(startEx);
