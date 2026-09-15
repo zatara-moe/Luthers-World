@@ -30,6 +30,40 @@ function ParticleField(canvas){
   };
 }
 
+/* ============================================================
+   SOUND — a few short, plain tones for finding a word and
+   finishing a puzzle. No sound files, just a couple of oscillator
+   beeps, so the site stays a single set of small text files.
+   Off by default is not the goal here; a mute toggle is, since
+   some players are in a quiet room, a car, or a library.
+   ============================================================ */
+function fpSoundOn(){try{return localStorage.getItem("fp_sound")!=="off"}catch(e){return true}}
+function fpSoundToggle(){var on=fpSoundOn();try{localStorage.setItem("fp_sound",on?"off":"on")}catch(e){}return!on}
+var _fpAudioCtx=null;
+function _fpAudio(){
+  if(!fpSoundOn())return null;
+  if(!_fpAudioCtx){var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;_fpAudioCtx=new AC()}
+  if(_fpAudioCtx.state==="suspended")_fpAudioCtx.resume();
+  return _fpAudioCtx;
+}
+function _fpTone(freq,startAt,dur,gainPeak){
+  var ctx=_fpAudio();if(!ctx)return;
+  var osc=ctx.createOscillator(),g=ctx.createGain();
+  osc.type="sine";osc.frequency.value=freq;
+  var t0=ctx.currentTime+startAt;
+  g.gain.setValueAtTime(0,t0);
+  g.gain.linearRampToValueAtTime(gainPeak,t0+0.02);
+  g.gain.exponentialRampToValueAtTime(0.001,t0+dur);
+  osc.connect(g);g.connect(ctx.destination);
+  osc.start(t0);osc.stop(t0+dur+0.02);
+}
+/* a short rising note for finding a word or filling a clue correctly */
+function fpSoundFound(){_fpTone(660,0,0.14,0.09)}
+/* a small two-note phrase for finishing a whole puzzle */
+function fpSoundDone(){_fpTone(523,0,0.16,0.09);_fpTone(784,0.13,0.22,0.1)}
+/* a low, brief note for a wrong guess, kept gentle rather than buzzy */
+function fpSoundOops(){_fpTone(220,0,0.12,0.06)}
+
 /* daily helpers */
 function dailyNumber(){return Math.floor(Date.now()/86400000)}
 function todayLabel(){var d=new Date(),m=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return m[d.getMonth()]+" "+d.getDate()+", "+d.getFullYear()}

@@ -109,7 +109,8 @@
 @media(max-width:560px){.match-cols{grid-template-columns:1fr 1fr}}
 
 /* exercise picker tabs */
-.ex-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 6px}
+.ex-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 2px}
+.ex-age{font-size:.84rem;color:var(--ink3);margin:0 0 12px}
 .ex-tab{font-family:var(--body);font-weight:700;font-size:.92rem;background:#fff;border:1px solid var(--rule);color:var(--ink2);
   padding:10px 16px;border-radius:var(--radius-sm);cursor:pointer;min-height:46px}
 .ex-tab:hover{border-color:var(--site-acc)}
@@ -175,6 +176,7 @@
       <button class="ex-tab" data-ex="order">Order the events</button>
       <button class="ex-tab" data-ex="lawgospel">Law or Gospel</button>
     </div>
+    <p class="ex-age" id="exAge"></p>
 
     <!-- ============ MATCH MEANINGS ============ -->
     <div id="view-match">
@@ -667,6 +669,7 @@ document.getElementById("lgAgainBtn").addEventListener("click",function(){startL
    EXERCISE ROUTER
    ============================================================ */
 var EXLABEL={match:["What Does This Mean?","The Small Catechism, six parts"],order:["Order the Events","Luther's life, in sequence"],lawgospel:["Law or Gospel?","The core Lutheran distinction"]};
+var EXAGE={match:"Good for all ages. Kids can match the simple words, and grown-ups can read the fuller meanings.",order:"Good for all ages. Younger kids may want a helper nearby for a few of the harder dates.",lawgospel:"Best for confirmation students, teens, and adults. It asks for some background in the topic."};
 function showExercise(name){
   ["match","order","lawgospel"].forEach(function(ex){
     document.getElementById("view-"+ex).style.display=(ex===name)?"":"none";
@@ -675,6 +678,7 @@ function showExercise(name){
   document.querySelectorAll(".ex-tab").forEach(function(t){t.classList.toggle("on",t.dataset.ex===name)});
   document.getElementById("pageBadge").textContent=EXLABEL[name][0];
   document.getElementById("paMeta").textContent=EXLABEL[name][1];
+  var ageEl=document.getElementById("exAge");if(ageEl)ageEl.textContent=EXAGE[name]||"";
   document.title=EXLABEL[name][0]+" | Luther's World";
   if(name==="order"&&orderCurrent.length===0)shuffleOrder();
   if(name==="lawgospel"&&lgSet.length===0)startLawGospel();

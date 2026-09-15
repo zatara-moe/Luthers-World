@@ -30,8 +30,9 @@
 .pa-sil{width:34px;height:34px;flex-shrink:0;font-size:1.7rem;display:flex;align-items:center;justify-content:center}
 .pa-name{font-family:var(--display);font-size:1.4rem;font-weight:600}
 .pa-flavor{font-family:var(--body);font-size:.96rem;color:var(--acc-deep);margin-bottom:10px}
-.diff-row{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.diff-row{display:flex;align-items:center;gap:8px;margin-bottom:2px;flex-wrap:wrap}
 .diff-row .dl{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.diff-age{font-size:.84rem;color:var(--ink3);margin:0 0 12px}
 .bank{border-bottom:1px solid var(--rule);padding:0 0 8px;margin-bottom:8px}
 .bank-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px}
 .bank-head .bk-label{font-size:.82rem;font-weight:700;color:var(--ink3)}
@@ -64,6 +65,9 @@
 .sb.s1{font-size:.76rem}.sb.s2{font-size:.9rem}.sb.s3{font-size:1.04rem}
 .new-btn{font-family:var(--body);font-weight:700;font-size:.82rem;background:var(--acc);color:#fff;border:none;padding:7px 16px;border-radius:var(--radius-sm);cursor:pointer;min-height:34px}
 .new-btn:hover{background:var(--acc-deep)}
+.sound-btn{font-family:var(--body);font-weight:700;font-size:.82rem;background:#fff;color:var(--ink2);border:1px solid var(--rule);padding:7px 14px;border-radius:var(--radius-sm);cursor:pointer;min-height:34px}
+.sound-btn:hover{border-color:var(--acc);color:var(--acc-deep)}
+.sound-btn.off{color:var(--ink3)}
 .worlds-section{padding:30px 0 0;border-top:1px solid var(--rule);margin-top:28px}
 .ws-title{font-size:1.15rem;font-weight:700;margin-bottom:4px}
 .ws-sub{font-size:.9rem;color:var(--ink2);margin-bottom:14px}
@@ -96,16 +100,19 @@
       <span class="dl">Difficulty</span>
       <div class="seg" id="diffSeg"><button class="sb" data-diff="gentle">Gentle</button><button class="sb" data-diff="classic">Classic</button><button class="sb" data-diff="challenge">Challenge</button></div>
     </div>
+    <p class="diff-age" id="diffAge"></p>
     <div class="bank" id="bankWrap">
       <div class="bank-head"><span class="bk-label" id="bkLabel">Words to find</span><button class="hint-btn" id="hintBtn">Hint</button></div>
       <div class="words" id="words"></div>
     </div>
     <p class="inst">Tap the first letter, then the last. Words go in straight lines. Or drag.</p>
-    <div class="wrap"><div class="grid" id="grid"></div><canvas id="fx"></canvas><div class="word-flash" id="wordFlash"></div></div>
+    <div class="wrap"><div class="grid" id="grid" role="grid" aria-label="Word search grid"></div><canvas id="fx"></canvas><div class="word-flash" id="wordFlash"></div></div>
+    <div class="sr-only" aria-live="polite" id="wsLive"></div>
     <div class="prog"><div class="track"><div class="fill" id="fill"></div></div><span class="pt" id="ptext">0 of 0</span></div>
     <div class="bot-row">
       <span class="sl">Text</span>
       <div class="seg" id="sizeSeg"><button class="sb s1" data-size="0.46">A</button><button class="sb s2" data-size="0.54">A</button><button class="sb s3" data-size="0.64">A</button></div>
+      <button class="sound-btn" id="soundBtn" type="button" aria-label="Turn sound on or off">&#128266; Sound</button>
       <button class="new-btn" id="newBtn">New puzzle</button>
     </div>
     <div class="done" id="done"><p class="eyebrow">Puzzle complete</p><p class="dline" id="dline"></p><button class="next-btn" id="nextBtn">Next puzzle</button></div>
@@ -167,18 +174,18 @@ function onMove(r,c){if(!down||!pending)return;var cells=lineCells(pending,{row:
 function onUp(){if(!down)return;down=false;if(dragged){finalize();pending=null}}
 function finalize(){if(sel.length>=3)tryFind(sel);gridEl.querySelectorAll(".cell.sel").forEach(function(c){c.classList.remove("sel")});sel=[]}
 function matchWord(cells){if(cells.length<3)return null;var ch=[];for(var i=0;i<cells.length;i++)ch.push(puzzle.grid[cells[i].row][cells[i].col]);var f=ch.join(""),rv=ch.slice().reverse().join("");for(var j=0;j<puzzle.words.length;j++)if(f===puzzle.words[j]||rv===puzzle.words[j])return puzzle.words[j];return null}
-function tryFind(cells){var w=matchWord(cells);if(w&&!found.has(w)){found.add(w);seal(w);mark(w);flash(w);prog();save();checkDone();return true}return false}
-function flash(w){flashEl.textContent=w;flashEl.classList.remove("show");void flashEl.offsetWidth;flashEl.classList.add("show")}
+function tryFind(cells){var w=matchWord(cells);if(w&&!found.has(w)){found.add(w);seal(w);mark(w);flash(w);if(typeof fpSoundFound==="function")fpSoundFound();prog();save();checkDone();return true}return false}
+function flash(w){flashEl.textContent=w;flashEl.classList.remove("show");void flashEl.offsetWidth;flashEl.classList.add("show");var live=document.getElementById("wsLive");if(live)live.textContent="Found "+w;}
 function seal(w){var cells=puzzle.placements[w];if(!cells)return;for(var i=0;i<cells.length;i++){(function(c,idx){var el=cellEl(c);if(!el)return;el.classList.remove("sel");el.style.animationDelay=(idx*40)+"ms";el.classList.add("sealing");setTimeout(function(){el.classList.add("found");el.classList.remove("sealing");el.style.animationDelay=""},480+idx*40)})(cells[i],i)}var mid=cells[Math.floor(cells.length/2)],el=cellEl(mid);if(el){var wr=document.querySelector(".wrap").getBoundingClientRect(),er=el.getBoundingClientRect();field.sparkle(er.left-wr.left+er.width/2,er.top-wr.top+er.height/2,[WORLDS[world].acc,"#c99a2e","#f5efe0"])}}
 function persist(){found.forEach(function(w){var cells=puzzle.placements[w];if(!cells)return;for(var i=0;i<cells.length;i++){var el=cellEl(cells[i]);if(el)el.classList.add("found")}})}
 function mark(w){var els=wordsEl.children;for(var i=0;i<els.length;i++)if(els[i].dataset.word===w)els[i].classList.add("found")}
 function prog(){var n=found.size,t=puzzle.words.length;fillEl.style.width=(t?n/t*100:0)+"%";ptEl.textContent=n===t&&t>0?"All found":n+" of "+t}
-function render(){gridEl.innerHTML="";gridEl.style.setProperty("--cols",puzzle.cols);gridEl.style.gridTemplateColumns="repeat("+puzzle.cols+",1fr)";for(var i=0;i<puzzle.rows;i++)for(var j=0;j<puzzle.cols;j++){var el=document.createElement("div");el.className="cell"+(i%2===1?" alt":"");el.textContent=puzzle.grid[i][j];el.dataset.row=i;el.dataset.col=j;(function(r,c){el.addEventListener("pointerdown",function(e){e.preventDefault();onDown(r,c)})})(i,j);gridEl.appendChild(el)}persist()}
+function render(){gridEl.innerHTML="";gridEl.style.setProperty("--cols",puzzle.cols);gridEl.style.gridTemplateColumns="repeat("+puzzle.cols+",1fr)";for(var i=0;i<puzzle.rows;i++)for(var j=0;j<puzzle.cols;j++){var el=document.createElement("div");el.className="cell"+(i%2===1?" alt":"");el.textContent=puzzle.grid[i][j];el.dataset.row=i;el.dataset.col=j;el.setAttribute("role","gridcell");el.setAttribute("aria-label","Row "+(i+1)+", column "+(j+1)+", letter "+puzzle.grid[i][j]);(function(r,c){el.addEventListener("pointerdown",function(e){e.preventDefault();onDown(r,c)})})(i,j);gridEl.appendChild(el)}persist()}
 document.addEventListener("pointermove",function(e){if(!down)return;var el=document.elementFromPoint(e.clientX,e.clientY);if(el&&el.classList.contains("cell"))onMove(+el.dataset.row,+el.dataset.col)});
 document.addEventListener("pointerup",onUp);
 function buildWords(){var s=puzzle.words.slice().sort();wordsEl.innerHTML="";for(var i=0;i<s.length;i++){var w=s[i],e=document.createElement("span");e.className="w"+(found.has(w)?" found":"");e.dataset.word=w;e.innerHTML='<span class="wl">'+w+'</span><span class="wc2">'+w.length+'</span>';wordsEl.appendChild(e)}}
 function hint(){var u=puzzle.words.filter(function(w){return!found.has(w)});if(!u.length)return;var c=puzzle.placements[u[0]];if(!c||!c.length)return;var el=cellEl(c[0]);if(!el)return;el.style.transition="background .15s";el.style.background=WORLDS[world].acc;setTimeout(function(){el.style.background="";setTimeout(function(){el.style.transition=""},200)},800)}
-function checkDone(){if(puzzle.words.length>0&&found.size===puzzle.words.length){if(typeof fpStamp==="function")fpStamp(world,"word-search");setTimeout(function(){dlineEl.textContent=WORLDS[world].lines[Math.floor(Math.random()*WORLDS[world].lines.length)];doneEl.classList.add("show");field.confetti([WORLDS[world].acc,"#c99a2e","#f5efe0","#e9c46a"]);setTimeout(function(){field.confetti([WORLDS[world].acc,WORLDS[world].accSoft,"#f5efe0"])},650)},500)}}
+function checkDone(){if(puzzle.words.length>0&&found.size===puzzle.words.length){if(typeof fpStamp==="function")fpStamp(world,"word-search");if(typeof fpSoundDone==="function")fpSoundDone();var live=document.getElementById("wsLive");if(live)live.textContent="Puzzle complete. All words found.";setTimeout(function(){dlineEl.textContent=WORLDS[world].lines[Math.floor(Math.random()*WORLDS[world].lines.length)];doneEl.classList.add("show");field.confetti([WORLDS[world].acc,"#c99a2e","#f5efe0","#e9c46a"]);setTimeout(function(){field.confetti([WORLDS[world].acc,WORLDS[world].accSoft,"#f5efe0"])},650)},500)}}
 function build(){
   counters[world]=counters[world]||1;
   puzzle=generate(world,diff,counters[world]);
@@ -201,6 +208,8 @@ function build(){
   if(window.innerWidth<=600)document.getElementById("bankWrap").classList.add("sticky")
 }
 function setActive(id,attr,val){var b=document.querySelectorAll("#"+id+" .sb");for(var i=0;i<b.length;i++)b[i].classList.toggle("active",b[i].dataset[attr]===String(val))}
+var DIFF_AGE={gentle:"A good fit for younger kids, around ages 5 to 8.",classic:"A good fit for ages 9 to 12, or anyone who wants a bit more of a puzzle.",challenge:"For confident solvers, teens and adults, or anyone ready for a harder grid."};
+function showDiffAge(){var el=document.getElementById("diffAge");if(el)el.textContent=DIFF_AGE[diff]||""}
 
 /* ---- calm "tap again to confirm" guard for actions that would discard
    in-progress work — no jarring native popups, matches the site's tone ---- */
@@ -220,13 +229,19 @@ function guarded(el,action){
   confirmTimer=setTimeout(function(){confirmArmed=false;el.textContent=el.dataset.origText;},2500);
 }
 
-document.getElementById("diffSeg").addEventListener("click",function(e){var b=e.target.closest(".sb");if(!b)return;guarded(b,function(){diff=b.dataset.diff;setActive("diffSeg","diff",diff);build()})});
+document.getElementById("diffSeg").addEventListener("click",function(e){var b=e.target.closest(".sb");if(!b)return;guarded(b,function(){diff=b.dataset.diff;setActive("diffSeg","diff",diff);showDiffAge();build()})});
 document.getElementById("sizeSeg").addEventListener("click",function(e){var b=e.target.closest(".sb");if(!b)return;fm=parseFloat(b.dataset.size);setActive("sizeSeg","size",b.dataset.size);gridEl.style.setProperty("--fm",fm);save()});
 document.getElementById("newBtn").addEventListener("click",function(){guarded(this,function(){counters[world]++;build()})});
 document.getElementById("nextBtn").addEventListener("click",function(){counters[world]++;build();window.scrollTo({top:0,behavior:"smooth"})});
 document.getElementById("hintBtn").addEventListener("click",hint);
+(function(){
+  var sb=document.getElementById("soundBtn");
+  function paint(){var on=typeof fpSoundOn==="function"?fpSoundOn():true;sb.classList.toggle("off",!on);sb.innerHTML=(on?"\uD83D\uDD08":"\uD83D\uDD07")+" Sound";}
+  sb.addEventListener("click",function(){if(typeof fpSoundToggle==="function")fpSoundToggle();paint()});
+  paint();
+})();
 function buildWorldCards(){var el=document.getElementById("worldGrid");el.innerHTML="";WKEYS.forEach(function(key){var w=WORLDS[key];var a=document.createElement("a");a.className="wc";a.href="word-search.html?world="+key;a.style.setProperty("--wc-accent",w.accent);a.innerHTML='<div class="wc-sil">'+w.motif+'</div><div class="wc-text"><div class="wc-name">'+w.name+'</div><div class="wc-tag">'+w.tag+'</div><div class="wc-flavor">'+w.flavor+'</div></div><span class="wc-arrow">\u203A</span>';a.addEventListener("click",function(e){e.preventDefault();guarded(a,function(){world=key;counters[key]=counters[key]||1;skin();build();safeReplaceState("word-search.html?world="+key);window.scrollTo({top:0,behavior:"smooth"})})});el.appendChild(a)})}
-setActive("diffSeg","diff",diff);setActive("sizeSeg","size",fm.toFixed(2));
+setActive("diffSeg","diff",diff);setActive("sizeSeg","size",fm.toFixed(2));showDiffAge();
 skin();buildWorldCards();build();
 </script>
 </body>

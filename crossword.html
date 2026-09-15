@@ -146,12 +146,13 @@
         <div class="xw" id="xw"></div>
         <input id="hiddenInput" type="text" autocomplete="off" autocapitalize="characters" inputmode="text" maxlength="1">
       </div>
+      <div class="sr-only" aria-live="polite" id="xwLive"></div>
     </div>
 
     <div class="clue-bar" id="clueBar">
       <button class="cb-nav" id="prevClue">‹</button>
       <span class="cb-dir" id="cbDir">Across</span>
-      <span class="cb-text" id="cbText">—</span>
+      <span class="cb-text" id="cbText" aria-live="polite">Loading clue…</span>
       <button class="cb-nav" id="nextClue">›</button>
     </div>
 
@@ -161,9 +162,10 @@
         <button class="sb" data-size="34">Medium</button>
         <button class="sb" data-size="42">Large</button>
       </div>
-      <div style="display:flex;gap:8px">
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="tool-btn" id="checkBtn">Check</button>
         <button class="tool-btn" id="revealBtn">Reveal</button>
+        <button class="tool-btn" id="soundBtn" type="button" aria-label="Turn sound on or off">&#128266; Sound</button>
         <button class="tool-btn primary" id="newBtn">New</button>
       </div>
     </div>
@@ -335,13 +337,17 @@ function cellAt(r,c){return xwEl.querySelector('.xc[data-r="'+r+'"][data-c="'+c+
 
 function render(){
   xwEl.innerHTML="";
+  xwEl.setAttribute("role","grid");
+  xwEl.setAttribute("aria-label","Crossword grid");
   xwEl.style.gridTemplateColumns="repeat("+xword.cols+",var(--cell))";
   xwEl.style.setProperty("--cell",cellSize+"px");
   for(var r=0;r<xword.rows;r++)for(var c=0;c<xword.cols;c++){
     var d=document.createElement("div");
     var letter=xword.grid[r][c];
-    if(!letter){d.className="xc block";xwEl.appendChild(d);continue}
+    if(!letter){d.className="xc block";d.setAttribute("role","presentation");d.setAttribute("aria-hidden","true");xwEl.appendChild(d);continue}
     d.className="xc";d.dataset.r=r;d.dataset.c=c;
+    d.setAttribute("role","gridcell");
+    d.setAttribute("aria-label","Row "+(r+1)+", column "+(c+1));
     var n=xword.numAt[r+","+c];
     var inner=(n?'<span class="num">'+n+'</span>':'')+'<span class="lt"></span>';
     d.innerHTML=inner;
@@ -355,7 +361,9 @@ function paintUser(){
     if(!xword.grid[r][c])continue;
     var el=cellAt(r,c);if(!el)continue;
     var lt=el.querySelector(".lt");
-    lt.textContent=userGrid[r][c]||"";
+    var val=userGrid[r][c]||"";
+    lt.textContent=val;
+    el.setAttribute("aria-label","Row "+(r+1)+", column "+(c+1)+(val?", letter "+val:", empty"));
   }
 }
 
@@ -480,8 +488,12 @@ function markSolvedClues(){
     var cells=cellsFor(entry),ok=true;
     for(var i=0;i<cells.length;i++)if(userGrid[cells[i].r][cells[i].c]!==entry.word[i]){ok=false;break}
     var li=document.querySelector('.clue-item[data-dir="'+entry.dir+'"][data-num="'+entry.num+'"]');
+    var wasSolved=li&&li.classList.contains("solved");
     if(li)li.classList.toggle("solved",ok);
-    if(ok)cells.forEach(function(cell){var el=cellAt(cell.r,cell.c);if(el)el.classList.add("done")});
+    if(ok){
+      cells.forEach(function(cell){var el=cellAt(cell.r,cell.c);if(el)el.classList.add("done")});
+      if(!wasSolved&&typeof fpSoundFound==="function")fpSoundFound();
+    }
   }
   xword.across.forEach(check);xword.down.forEach(check);
 }
@@ -509,6 +521,8 @@ function checkSolved(){
   }
   if(complete){
     if(typeof fpStamp==="function")fpStamp(world,"crossword");
+    if(typeof fpSoundDone==="function")fpSoundDone();
+    var live=document.getElementById("xwLive");if(live)live.textContent="Crossword complete. Every answer is filled in.";
     var w=WORLDS[world];
     document.getElementById("dline").textContent=w.lines[Math.floor(Math.random()*w.lines.length)];
     document.getElementById("done").classList.add("show");
@@ -517,13 +531,15 @@ function checkSolved(){
 
 /* tools */
 document.getElementById("checkBtn").addEventListener("click",function(){
+  var anyWrong=false;
   for(var r=0;r<xword.rows;r++)for(var c=0;c<xword.cols;c++){
     if(!xword.grid[r][c])continue;
     var el=cellAt(r,c);if(!el)continue;
     el.classList.remove("correct","wrong");
     var v=userGrid[r][c];
-    if(v){el.classList.add(v===xword.grid[r][c]?"correct":"wrong")}
+    if(v){var ok=v===xword.grid[r][c];el.classList.add(ok?"correct":"wrong");if(!ok)anyWrong=true;}
   }
+  if(anyWrong&&typeof fpSoundOops==="function")fpSoundOops();
   setTimeout(function(){xwEl.querySelectorAll(".correct,.wrong").forEach(function(x){x.classList.remove("correct","wrong")})},1500);
 });
 document.getElementById("revealBtn").addEventListener("click",function(){
@@ -533,6 +549,12 @@ document.getElementById("revealBtn").addEventListener("click",function(){
 });
 document.getElementById("newBtn").addEventListener("click",function(){guarded(this,function(){counters[world]=(counters[world]||1)+1;build();window.scrollTo({top:0,behavior:"smooth"})})});
 document.getElementById("nextBtn").addEventListener("click",function(){counters[world]=(counters[world]||1)+1;build();window.scrollTo({top:0,behavior:"smooth"})});
+(function(){
+  var sb=document.getElementById("soundBtn");
+  function paint(){var on=typeof fpSoundOn==="function"?fpSoundOn():true;sb.style.color=on?"":"var(--ink3)";sb.innerHTML=(on?"\uD83D\uDD08":"\uD83D\uDD07")+" Sound";}
+  sb.addEventListener("click",function(){if(typeof fpSoundToggle==="function")fpSoundToggle();paint()});
+  paint();
+})();
 
 document.getElementById("sizeSeg").addEventListener("click",function(e){
   var b=e.target.closest(".sb");if(!b)return;cellSize=parseInt(b.dataset.size);

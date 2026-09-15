@@ -47,6 +47,14 @@
 
 .pp-note{text-align:center;font-size:.98rem;color:var(--ink2);margin:24px auto 0;max-width:50ch;line-height:1.6}
 
+/* save & backup */
+.pp-backup{margin:26px 0 0;background:#fff;border:1px solid var(--rule);border-radius:var(--radius-md);padding:18px 20px;text-align:center}
+.pp-backup h2{font-size:1.02rem;font-weight:700;margin-bottom:6px}
+.pp-backup p{font-size:.92rem;color:var(--ink2);line-height:1.55;max-width:48ch;margin:0 auto 14px}
+.pp-backup-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.pp-backup-row .tool-btn{min-height:44px}
+.pp-backup-msg{font-size:.86rem;color:var(--ink2);margin-top:10px;min-height:1.2em}
+
 /* explore strip */
 .pp-explore{padding:34px 0 0}
 .pp-explore .ws-title{font-size:1.3rem;font-weight:700;text-align:center;margin-bottom:4px}
@@ -91,6 +99,17 @@
   <section class="pp-book">
     <div class="pp-grid" id="ppGrid"></div>
     <p class="pp-note" id="ppNote"></p>
+  </section>
+
+  <section class="pp-backup">
+    <h2>Your progress lives on this device</h2>
+    <p>There is no sign-up, so nothing is saved anywhere else. If you clear your browser or switch to a new phone or tablet, this passport will start over unless you save a copy first.</p>
+    <div class="pp-backup-row">
+      <button class="tool-btn" id="exportBtn" type="button">Save a copy</button>
+      <button class="tool-btn" id="importBtn" type="button">Load a saved copy</button>
+      <input type="file" id="importFile" accept="application/json" style="display:none">
+    </div>
+    <p class="pp-backup-msg" id="backupMsg"></p>
   </section>
 
   <section class="pp-explore">
@@ -174,6 +193,37 @@
       '<span class="wc-tag">'+w.tag+'</span></span>'+
       '<span class="wc-arrow">&rsaquo;</span>';
     ex.appendChild(c);
+  });
+
+  /* ---------- save a copy / load a saved copy ----------
+     Everything lives in localStorage on this one device. These two
+     buttons let a family move progress to a new phone or tablet, or
+     keep a copy before clearing the browser. */
+  var msg=document.getElementById("backupMsg");
+  function showMsg(t){msg.textContent=t;clearTimeout(showMsg._t);showMsg._t=setTimeout(function(){msg.textContent=""},4000)}
+  document.getElementById("exportBtn").addEventListener("click",function(){
+    var data={riders:localStorage.getItem("fp_riders")||"null",passport:localStorage.getItem("fp_passport")||"{}",savedAt:new Date().toISOString()};
+    var blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement("a");a.href=url;a.download="luthers-world-progress.json";document.body.appendChild(a);a.click();document.body.removeChild(a);
+    setTimeout(function(){URL.revokeObjectURL(url)},1000);
+    showMsg("Saved. Look for luthers-world-progress.json in your downloads.");
+  });
+  document.getElementById("importBtn").addEventListener("click",function(){document.getElementById("importFile").click()});
+  document.getElementById("importFile").addEventListener("change",function(e){
+    var file=e.target.files&&e.target.files[0];if(!file)return;
+    var reader=new FileReader();
+    reader.onload=function(){
+      try{
+        var data=JSON.parse(reader.result);
+        if(data.riders)localStorage.setItem("fp_riders",data.riders);
+        if(data.passport)localStorage.setItem("fp_passport",data.passport);
+        showMsg("Loaded. Reloading this page now.");
+        setTimeout(function(){location.reload()},900);
+      }catch(err){showMsg("That file didn't look right. Please pick the file you saved from this passport page.")}
+    };
+    reader.readAsText(file);
+    e.target.value="";
   });
 })();
 </script>

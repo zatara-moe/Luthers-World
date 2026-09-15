@@ -36,13 +36,19 @@
 .riders-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;gap:10px;flex-wrap:wrap}
 .riders-head h2{font-size:1.2rem;font-weight:700}
 .riders-head .rh-sub{font-size:.88rem;color:var(--ink2)}
+.rh-manage{font-size:.88rem;color:var(--ink2);background:transparent;border:none;padding:2px 0;cursor:pointer;font-family:var(--body);text-decoration:underline;text-underline-offset:2px}
+.rh-manage.on{color:var(--site-acc);font-weight:700}
 .rider-row{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
 .rider{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:80px;padding:12px 12px 10px;
   background:#fff;border:1px solid var(--rule);border-radius:var(--radius-md);cursor:pointer;font-family:var(--body);min-height:80px}
 .rider.on{border-color:var(--r-c,var(--site-acc));background:var(--site-acc-soft)}
 .rider .av{font-size:1.9rem;line-height:1}
-.rider .rn{font-weight:700;font-size:.9rem}
+.rider .rn{font-weight:700;font-size:.9rem;background:none;border:none;font-family:var(--body);color:var(--ink);text-align:center;width:100%}
+.rider .rn[data-editing="1"]{border-bottom:1px solid var(--site-acc);outline:none}
 .rider .rc{font-size:.74rem;font-weight:700;color:var(--ink2)}
+.rider .rx{position:absolute;top:-8px;right:-8px;width:26px;height:26px;border-radius:50%;background:#fff;border:1px solid var(--rule);color:var(--ink2);font-size:.78rem;line-height:1;cursor:pointer;display:none;align-items:center;justify-content:center}
+.rider.managing .rx{display:flex}
+.rider.managing{cursor:default}
 .rider-add{justify-content:center;border-style:dashed;color:var(--ink2);background:transparent}
 .rider-add .av{font-size:1.6rem;font-weight:400}
 .av-pick{display:flex;gap:8px;align-items:center;padding:10px 12px;background:#fff;border:1px solid var(--rule);border-radius:var(--radius-md);flex-wrap:wrap}
@@ -147,7 +153,7 @@
   <section class="riders">
     <div class="riders-head">
       <h2>Who's playing today?</h2>
-      <span class="rh-sub">Tap a name to switch</span>
+      <button class="rh-manage" id="manageBtn" type="button">Tap a name to switch</button>
     </div>
     <div class="rider-row" id="riderRow"></div>
   </section>
@@ -243,20 +249,62 @@
   var riders=loadRiders();
   function activeRider(){return riders.list[riders.active]||riders.list[0]}
 
-  var adding=false;
+  var adding=false,managing=false,removeArmed=-1,editingIdx=-1;
+
+  /* Removing a rider also removes that rider's saved passport stamps, and
+     shifts everyone after them down one slot so nobody's progress gets
+     mixed up with someone else's. */
+  function removeRider(i){
+    var p;try{p=JSON.parse(localStorage.getItem("fp_passport")||"{}")}catch(e){p={}}
+    for(var j=i;j<riders.list.length-1;j++){p["r"+j]=p["r"+(j+1)]}
+    delete p["r"+(riders.list.length-1)];
+    try{localStorage.setItem("fp_passport",JSON.stringify(p))}catch(e){}
+    riders.list.splice(i,1);
+    if(riders.list.length===0)riders.list.push({name:"Player 1",av:0});
+    if(riders.active>=riders.list.length)riders.active=riders.list.length-1;
+    else if(riders.active>i)riders.active--;
+    saveRiders(riders);removeArmed=-1;renderAll();
+  }
+  function renameRider(i,name){name=(name||"").trim();if(name)riders.list[i].name=name.slice(0,18);editingIdx=-1;saveRiders(riders);renderRiders()}
   function renderRiders(){
     var row=document.getElementById("riderRow");row.innerHTML="";
+    var mBtn=document.getElementById("manageBtn");
+    if(mBtn){mBtn.textContent=managing?"Done":"Tap a name to switch";mBtn.classList.toggle("on",managing)}
     riders.list.forEach(function(p,i){
       var a=AVATARS[p.av],on=i===riders.active;
-      var b=document.createElement("button");
-      b.className="rider"+(on?" on":"");
+      var b=document.createElement("div");
+      b.className="rider"+(on?" on":"")+(managing?" managing":"");
       b.style.setProperty("--r-c",a.c);
       var earned=keys.filter(function(k){return riderEarned(i,k)}).length;
-      b.innerHTML='<span class="av">'+a.e+'</span><span class="rn">'+esc(p.name)+'</span><span class="rc">'+earned+' of '+keys.length+'</span>';
-      b.onclick=function(){riders.active=i;saveRiders(riders);renderAll()};
+      var isEditing=editingIdx===i;
+      var nameHtml=isEditing
+        ? '<input class="rn" data-editing="1" maxlength="18" value="'+esc(p.name)+'">'
+        : '<button type="button" class="rn">'+esc(p.name)+'</button>';
+      b.innerHTML='<span class="av">'+a.e+'</span>'+nameHtml+'<span class="rc">'+earned+' of '+keys.length+'</span>'
+        +(managing&&riders.list.length>1?'<button type="button" class="rx" aria-label="Remove '+esc(p.name)+'">'+(removeArmed===i?"Sure?":"\u2715")+'</button>':'');
+      if(!managing){
+        b.setAttribute("role","button");b.tabIndex=0;
+        b.onclick=function(){riders.active=i;saveRiders(riders);renderAll()};
+        b.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();b.click()}};
+      }
       row.appendChild(b);
+      if(managing){
+        var nameEl=b.querySelector(".rn");
+        if(isEditing){
+          nameEl.focus();nameEl.select();
+          nameEl.addEventListener("keydown",function(e){if(e.key==="Enter")renameRider(i,nameEl.value);if(e.key==="Escape"){editingIdx=-1;renderRiders()}});
+          nameEl.addEventListener("blur",function(){renameRider(i,nameEl.value)});
+        }else{
+          nameEl.onclick=function(){editingIdx=i;renderRiders()};
+        }
+        var rx=b.querySelector(".rx");
+        if(rx)rx.onclick=function(){
+          if(removeArmed===i){removeRider(i);}
+          else{removeArmed=i;renderRiders();setTimeout(function(){if(removeArmed===i){removeArmed=-1;renderRiders()}},2500)}
+        };
+      }
     });
-    if(!adding && riders.list.length<6){
+    if(!adding && !managing && riders.list.length<6){
       var add=document.createElement("button");add.className="rider rider-add";
       add.innerHTML='<span class="av">+</span><span class="rn">Add rider</span>';
       add.onclick=function(){adding=true;renderRiders()};
@@ -294,13 +342,18 @@
   })();
 
   /* ---------- FEATURED daily ---------- */
-  (function(){
-    var dailyN=Math.floor(Date.now()/86400000);
+  /* Picked fresh each day. Mixed in with the active rider's slot so two
+     people sharing this device on the same day don't land on the exact
+     same pick, without needing a server to keep track of anyone. */
+  function renderFeatured(){
+    var dailyN=Math.floor(Date.now()/86400000)+riders.active;
     var fk=keys[dailyN%keys.length],w=WORLDS[fk];
     document.getElementById("fMotif").textContent=w.motif;document.getElementById("fName").textContent=w.name;
     document.getElementById("fTag").textContent=w.tag;document.getElementById("fFlavor").textContent=w.flavor;
     document.getElementById("featured").href="word-search.html?world="+fk;
-  })();
+    var badge=document.querySelector(".featured-badge");
+    if(badge)badge.textContent="Today's pick for "+activeRider().name;
+  }
 
   /* ---------- PASSPORT STRIP ---------- */
   function renderPassportStrip(){
@@ -338,7 +391,10 @@
 
   function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
 
-  function renderAll(){renderRiders();renderPassportStrip();renderWorlds();}
+  var manageBtnEl=document.getElementById("manageBtn");
+  if(manageBtnEl)manageBtnEl.onclick=function(){managing=!managing;adding=false;editingIdx=-1;removeArmed=-1;renderRiders()};
+
+  function renderAll(){renderRiders();renderFeatured();renderPassportStrip();renderWorlds();}
   renderAll();
 })();
 </script>
