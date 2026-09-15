@@ -6,9 +6,14 @@
 <title>Study — Match, Order, and Law or Gospel | Luther's World</title>
 <meta name="description" content="Three confirmation study exercises: match each part of the Small Catechism to its meaning, put Luther's life in order, and sort statements as Law or Gospel. Given freely, for confirmation classes and anyone studying on their own.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#5b2a54">
 <meta property="og:title" content="Study | Luther's World">
 <meta property="og:description" content="Match the catechism, order the events of Luther's life, and sort Law from Gospel. Free confirmation study exercises.">
+<meta property="og:url" content="https://luthersworld.com/study.html">
 <meta property="og:image" content="https://luthersworld.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://luthersworld.com/study.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -110,6 +115,8 @@
 
 /* exercise picker tabs */
 .study-intro{font-size:.92rem;color:var(--ink3);margin:2px 0 4px;font-style:italic}
+.study-more{font-size:.9rem;color:var(--ink3);margin-top:16px;text-align:center}
+.study-more a{color:var(--site-acc);font-weight:700}
 .ex-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 2px}
 .ex-age{font-size:.84rem;color:var(--ink3);margin:0 0 12px}
 .ex-tab{font-family:var(--body);font-weight:700;font-size:.92rem;background:#fff;border:1px solid var(--rule);color:var(--ink2);
@@ -257,6 +264,7 @@
     <div class="ws-title">The Six Chief Parts</div>
     <div class="ws-sub">Pick any part to study. Order doesn't matter.</div>
     <div class="part-grid" id="partGrid"></div>
+    <p class="study-more">Want the full text, not just the matching exercise? <a href="https://www.digitallutheranchurch.com/library/small-catechism" target="_blank" rel="noopener">Read the Small Catechism</a> at Digital Lutheran Church.</p>
   </section>
 
   <div class="ret-bar" id="retBar">
