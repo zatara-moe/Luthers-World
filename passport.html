@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>My Passport — Collect a Stamp for Every Stop | Luther's World</title>
+<meta name="description" content="Your Luther's World passport. Finish a word search or crossword to earn that stop's stamp. Free, no sign-up — your progress is saved on your own device.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="My Luther's World Passport">
+<meta property="og:description" content="Collect a stamp for every stop on the Luther trail you complete. Free, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://luthersworld.com/passport.html">
+<meta property="og:image" content="https://luthersworld.com/og-image.png">
+<link rel="canonical" href="https://luthersworld.com/passport.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"My Luther's World Passport","url":"https://luthersworld.com/passport.html","description":"Collect a stamp for every stop on the Luther trail you complete. Free, no sign-up — your progress is saved on your own device.","isPartOf":{"@type":"WebSite","name":"Luther's World","url":"https://luthersworld.com/"}}
+</script>
+<style>
+.pp-hero{text-align:center;padding:38px 0 6px}
+.pp-hero .motif{font-size:2.5rem;margin-bottom:8px}
+.pp-hero h1{font-size:1.9rem;font-weight:700;letter-spacing:-.01em;margin-bottom:10px}
+.pp-hero .sub{font-size:1.12rem;color:var(--ink2);max-width:42ch;margin:0 auto 4px}
+.pp-count{display:inline-block;margin-top:14px;font-size:.95rem;font-weight:700;color:var(--ink);background:var(--paper2);border:1px solid var(--rule);padding:9px 18px;border-radius:20px}
+
+/* the passport book */
+.pp-book{margin:24px 0 0}
+.pp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:520px){.pp-grid{grid-template-columns:repeat(3,1fr)}}
+
+.pp-stamp{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;
+  background:#fff;border:1px solid var(--rule);border-radius:var(--radius-md);padding:20px 12px 16px;text-decoration:none;color:var(--ink)}
+.pp-stamp.got{border-color:var(--gold)}
+.pp-stamp:hover{border-color:var(--s-acc,var(--site-acc))}
+.pp-disc{position:relative;width:68px;height:68px;display:flex;align-items:center;justify-content:center;border-radius:var(--radius-md);font-size:2rem}
+.pp-stamp.got .pp-disc{background:var(--gold-soft);border:1px solid var(--gold)}
+.pp-stamp.locked .pp-disc{border:2px dashed var(--rule);color:var(--ink3);opacity:.7;font-size:1.4rem}
+.pp-stamp.locked{opacity:.9}
+.pp-arch{font-size:.98rem;font-weight:700;line-height:1.2;color:var(--ink)}
+.pp-stamp.locked .pp-arch{color:var(--ink2);font-weight:400}
+.pp-char{font-size:.78rem;font-weight:700;color:var(--ink2)}
+.pp-cta{font-size:.82rem;font-weight:700;color:var(--s-acc,var(--site-acc-deep));margin-top:2px}
+.pp-stamp.locked .pp-cta{color:var(--ink2)}
+
+.pp-note{text-align:center;font-size:.98rem;color:var(--ink2);margin:24px auto 0;max-width:50ch;line-height:1.6}
+
+/* explore strip */
+.pp-explore{padding:34px 0 0}
+.pp-explore .ws-title{font-size:1.3rem;font-weight:700;text-align:center;margin-bottom:4px}
+.pp-explore .ws-sub{font-size:1rem;color:var(--ink2);text-align:center;margin-bottom:18px}
+
+/* win banner */
+.pp-win{display:none;text-align:center;background:var(--paper2);border:1px solid var(--rule);border-radius:var(--radius-md);padding:22px 18px;margin:22px 0 0}
+.pp-win.show{display:block;animation:fade .5s ease}
+.pp-win .we{font-size:.86rem;font-weight:700;color:var(--ink2);margin-bottom:8px}
+.pp-win .wl{font-size:1.3rem;color:var(--ink);max-width:34ch;margin:0 auto;line-height:1.45}
+@media(prefers-reduced-motion:reduce){.pp-win.show{animation:none}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="tb-brand" href="index.html"><svg width="38" height="38" viewBox="0 0 280 280" aria-label="Luther's World mark" role="img" style="flex:none"><title>Luther's World</title><defs><radialGradient id="navhg" cx="40%" cy="28%" r="66%"><stop offset="0%" stop-color="#8a4082"/><stop offset="100%" stop-color="#341a32"/></radialGradient></defs><circle cx="140" cy="140" r="111" fill="#faf6ec"/><circle cx="140" cy="140" r="111" fill="none" stroke="#c99a2e" stroke-width="3.5"/><path d="M140,114 C112,96,98,72,101,56 C104,45,124,42,140,42 C156,42,176,45,179,56 C182,72,168,96,140,114Z" fill="#fff" stroke="#c99a2e" stroke-width="2" stroke-linejoin="round"/><path d="M140,114 C112,96,98,72,101,56 C104,45,124,42,140,42 C156,42,176,45,179,56 C182,72,168,96,140,114Z" fill="#fff" stroke="#c99a2e" stroke-width="2" stroke-linejoin="round" transform="rotate(72,140,140)"/><path d="M140,114 C112,96,98,72,101,56 C104,45,124,42,140,42 C156,42,176,45,179,56 C182,72,168,96,140,114Z" fill="#fff" stroke="#c99a2e" stroke-width="2" stroke-linejoin="round" transform="rotate(144,140,140)"/><path d="M140,114 C112,96,98,72,101,56 C104,45,124,42,140,42 C156,42,176,45,179,56 C182,72,168,96,140,114Z" fill="#fff" stroke="#c99a2e" stroke-width="2" stroke-linejoin="round" transform="rotate(216,140,140)"/><path d="M140,114 C112,96,98,72,101,56 C104,45,124,42,140,42 C156,42,176,45,179,56 C182,72,168,96,140,114Z" fill="#fff" stroke="#c99a2e" stroke-width="2" stroke-linejoin="round" transform="rotate(288,140,140)"/><path d="M140,64 C147,68,147,76,140,80 C133,76,133,68,140,64Z" fill="#c99a2e" transform="rotate(36,140,140)"/><path d="M140,64 C147,68,147,76,140,80 C133,76,133,68,140,64Z" fill="#c99a2e" transform="rotate(108,140,140)"/><path d="M140,64 C147,68,147,76,140,80 C133,76,133,68,140,64Z" fill="#c99a2e" transform="rotate(180,140,140)"/><path d="M140,64 C147,68,147,76,140,80 C133,76,133,68,140,64Z" fill="#c99a2e" transform="rotate(252,140,140)"/><path d="M140,64 C147,68,147,76,140,80 C133,76,133,68,140,64Z" fill="#c99a2e" transform="rotate(324,140,140)"/><path d="M140,110 C140,98,121,93,110,107 C99,121,103,142,124,160 C129,165,140,175,140,180 C140,175,151,165,156,160 C177,142,181,121,170,107 C159,93,140,98,140,110Z" fill="url(#navhg)"/></svg><span>Luther's World</span></a>
+    <nav class="tb-nav">
+      <a class="tb-link" href="index.html">Home</a>
+      <a class="tb-link" href="word-search.html">Word Search</a>
+      <a class="tb-link" href="crossword.html">Crossword</a>
+      <a class="tb-link" href="study.html">Study</a>
+      <a class="tb-link active" href="passport.html">Passport</a>
+      <a class="tb-link" href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main class="col">
+  <section class="pp-hero">
+    <div class="motif">&#128218;</div>
+    <h1>My Passport</h1>
+    <p class="sub">Finish a stop and collect its stamp. Eleven worlds, eleven stamps to gather.</p>
+    <div class="pp-count" id="ppCount">0 of 11 stamps collected</div>
+  </section>
+
+  <div class="pp-win" id="ppWin">
+    <p class="we">Passport complete</p>
+    <p class="wl">Every stop collected. You've made the whole journey.</p>
+  </div>
+
+  <section class="pp-book">
+    <div class="pp-grid" id="ppGrid"></div>
+    <p class="pp-note" id="ppNote"></p>
+  </section>
+
+  <section class="pp-explore">
+    <div class="ws-title">Keep collecting</div>
+    <div class="ws-sub">Pick a stop you haven't finished yet. Every puzzle is free.</div>
+    <div class="worlds" id="exploreGrid"></div>
+  </section>
+
+  <footer class="foot">
+    <p class="fline">Free forever. No sign-ups. No ads.</p>
+    <p>Your passport is saved on this device only.<br>A <a href="about.html">Hope for Americans</a> project.</p>
+  </footer>
+</main>
+
+<script src="worlds.js"></script>
+<script src="engine.js"></script>
+<script>
+(function(){
+  if(typeof WORLDS==="undefined"){console.error("worlds.js did not load");return;}
+  var keys=Object.keys(WORLDS);
+
+  /* riders — shared with the homepage (fp_riders); falls back to a solo player */
+  var AVATARS=["\uD83E\uDD8A","\uD83D\uDC22","\uD83E\uDD89","\uD83D\uDC1D","\uD83D\uDC30","\uD83E\uDD94"];
+  function loadRiders(){try{var r=JSON.parse(localStorage.getItem("fp_riders")||"null");if(r&&r.list&&r.list.length)return r}catch(e){}return{list:[{name:"Player 1",av:0}],active:0}}
+  var riders=loadRiders();
+  var active=riders.list[riders.active]||riders.list[0];
+
+  function passportData(){try{return JSON.parse(localStorage.getItem("fp_passport")||"{}")}catch(e){return{}}}
+  function earnedBy(idx,worldKey){
+    var p=passportData();
+    if(idx===0 && p[worldKey] && (p[worldKey]["word-search"]||p[worldKey]["crossword"]))return true;
+    var rk="r"+idx;
+    return !!(p[rk] && p[rk][worldKey] && (p[rk][worldKey]["word-search"]||p[rk][worldKey]["crossword"]));
+  }
+
+  document.querySelector(".pp-hero .motif").textContent=AVATARS[active.av]||"\uD83D\uDCD6";
+  document.querySelector(".pp-hero h1").textContent=active.name+"'s Passport";
+
+  var grid=document.getElementById("ppGrid");
+  var earned=0;
+
+  keys.forEach(function(key){
+    var w=WORLDS[key];
+    var got=earnedBy(riders.active,key);
+    if(got)earned++;
+    var a=document.createElement("a");
+    a.className="pp-stamp "+(got?"got":"locked");
+    a.href="worlds/"+key+".html";
+    a.style.setProperty("--s-acc",w.acc);
+    a.style.setProperty("--s-soft",w.accSoft);
+    a.innerHTML=
+      '<div class="pp-disc">'+(got?w.motif:"&#10022;")+'</div>'+
+      '<div class="pp-arch">'+(got?w.archetype:"Not yet earned")+'</div>'+
+      '<div class="pp-char">'+(got?w.char:w.name)+'</div>'+
+      '<div class="pp-cta">'+(got?"Play again":"Start &rsaquo;")+'</div>';
+    grid.appendChild(a);
+  });
+
+  document.getElementById("ppCount").textContent=earned+" of "+keys.length+" stamps collected";
+
+  var note=document.getElementById("ppNote");
+  if(earned===0){
+    note.innerHTML="This passport is empty for now. Finish any word search or crossword and its stamp appears here, like stamps in a travel passport, one for every stop you visit.";
+  }else if(earned<keys.length){
+    note.innerHTML="A stamp is earned the moment you complete a stop's word search or crossword. "+(keys.length-earned)+" "+((keys.length-earned)===1?"stop":"stops")+" still to collect.";
+  }else{
+    note.style.display="none";
+    document.getElementById("ppWin").classList.add("show");
+  }
+
+  /* explore strip — link into each world's landing page */
+  var ex=document.getElementById("exploreGrid");
+  keys.forEach(function(key){
+    var w=WORLDS[key];
+    var c=document.createElement("a");
+    c.className="wc";
+    c.href="worlds/"+key+".html";
+    c.style.setProperty("--wc-accent",w.acc);
+    c.innerHTML='<span class="wc-sil">'+w.motif+'</span>'+
+      '<span class="wc-text"><span class="wc-name">'+w.name+'</span>'+
+      '<span class="wc-tag">'+w.tag+'</span></span>'+
+      '<span class="wc-arrow">&rsaquo;</span>';
+    ex.appendChild(c);
+  });
+})();
+</script>
+</body>
+</html>

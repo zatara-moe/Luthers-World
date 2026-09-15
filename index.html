@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>Luther's World — Free Word Search &amp; Crossword Puzzles About Martin Luther</title>
+<meta name="description" content="Free word search and crossword puzzles that follow Martin Luther's life, from Eisleben to the Augsburg Confession, plus the Small Catechism, the church year, and Bible stories. A new daily puzzle, a passport of stamps to collect, no sign-ups, no ads. Easy to read, built for every age.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Luther's World — Free Puzzles on the Life of Martin Luther">
+<meta property="og:description" content="Word search and crossword puzzles that follow the reformer's life, plus the catechism and the church year. Collect a stamp for every stop. A new puzzle every day.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://luthersworld.com/">
+<meta property="og:image" content="https://luthersworld.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://luthersworld.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Luther's World","url":"https://luthersworld.com/","applicationCategory":"GameApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free word search and crossword puzzles that follow Martin Luther's life and the Lutheran tradition. A new daily puzzle, a passport of stamps to collect, designed for accessibility.","about":{"@type":"Person","name":"Martin Luther"},"publisher":{"@type":"Organization","name":"Hope for Americans","url":"https://luthersworld.com/about.html"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ItemList","name":"Luther's World puzzle worlds","numberOfItems":11,"itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"CreativeWork","name":"Eisleben","alternateName":"The Miner's Son","description":"Born to a miner's family. Sixty-two years later, home for one last quarrel.","url":"https://luthersworld.com/worlds/eisleben.html"}},{"@type":"ListItem","position":2,"item":{"@type":"CreativeWork","name":"Erfurt","alternateName":"The Anxious Monk","description":"A law student promises his life away in one terrified moment on the road.","url":"https://luthersworld.com/worlds/erfurt.html"}},{"@type":"ListItem","position":3,"item":{"@type":"CreativeWork","name":"Wittenberg","alternateName":"The Reluctant Rebel","description":"A university town gets an argument it never asked for.","url":"https://luthersworld.com/worlds/wittenberg.html"}},{"@type":"ListItem","position":4,"item":{"@type":"CreativeWork","name":"Worms","alternateName":"The Unshaken","description":"Told to recant, he asks for one night to think it over.","url":"https://luthersworld.com/worlds/worms.html"}},{"@type":"ListItem","position":5,"item":{"@type":"CreativeWork","name":"Wartburg","alternateName":"The Hidden Translator","description":"Eleven weeks in a stone room, turning Greek into German a farmer could read.","url":"https://luthersworld.com/worlds/wartburg.html"}},{"@type":"ListItem","position":6,"item":{"@type":"CreativeWork","name":"Katharina's House","alternateName":"The Household's Keeper","description":"Escaped in a fish barrel, then ran the household, the garden, and half the arguments.","url":"https://luthersworld.com/worlds/katharina.html"}},{"@type":"ListItem","position":7,"item":{"@type":"CreativeWork","name":"Coburg","alternateName":"The Singing Reformer","description":"Psalm 46 becomes a hymn the whole congregation can sing, not just the choir.","url":"https://luthersworld.com/worlds/coburg.html"}},{"@type":"ListItem","position":8,"item":{"@type":"CreativeWork","name":"Augsburg","alternateName":"The Careful Scribe","description":"A quiet professor reads a summary of belief aloud to an emperor.","url":"https://luthersworld.com/worlds/augsburg.html"}},{"@type":"ListItem","position":9,"item":{"@type":"CreativeWork","name":"The Catechism","alternateName":"The Plain Teacher","description":"Commandments, creed, prayer, and sacraments, explained so plainly a farmhand could teach them to his own children.","url":"https://luthersworld.com/worlds/catechism.html"}},{"@type":"ListItem","position":10,"item":{"@type":"CreativeWork","name":"The Church Year","alternateName":"The Keeper of Time","description":"Purple, then white, then green. The church tells its whole story every single year.","url":"https://luthersworld.com/worlds/churchyear.html"}},{"@type":"ListItem","position":11,"item":{"@type":"CreativeWork","name":"Bible Stories","alternateName":"The Faithful","description":"Old stories, gently told. Can you find them all?","url":"https://luthersworld.com/worlds/scripture.html"}}]}
+</script>
+<style>
+/* ---- HERO ---- */
+.hero{text-align:center;padding:36px 0 6px}
+.hero-brand{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:8px}
+.hero-brand .name{font-size:2.1rem;font-weight:700;letter-spacing:-.01em}
+.hero-tag{font-size:1.2rem;color:var(--ink2);margin-bottom:16px;max-width:36ch;margin-left:auto;margin-right:auto}
+.hero-note{font-size:.98rem;color:var(--ink2)}
+
+/* ---- RIDERS (who's playing) ---- */
+.riders{margin:26px 0 0}
+.riders-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;gap:10px;flex-wrap:wrap}
+.riders-head h2{font-size:1.2rem;font-weight:700}
+.riders-head .rh-sub{font-size:.88rem;color:var(--ink2)}
+.rider-row{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+.rider{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:80px;padding:12px 12px 10px;
+  background:#fff;border:1px solid var(--rule);border-radius:var(--radius-md);cursor:pointer;font-family:var(--body);min-height:80px}
+.rider.on{border-color:var(--r-c,var(--site-acc));background:var(--site-acc-soft)}
+.rider .av{font-size:1.9rem;line-height:1}
+.rider .rn{font-weight:700;font-size:.9rem}
+.rider .rc{font-size:.74rem;font-weight:700;color:var(--ink2)}
+.rider-add{justify-content:center;border-style:dashed;color:var(--ink2);background:transparent}
+.rider-add .av{font-size:1.6rem;font-weight:400}
+.av-pick{display:flex;gap:8px;align-items:center;padding:10px 12px;background:#fff;border:1px solid var(--rule);border-radius:var(--radius-md);flex-wrap:wrap}
+.av-opt{width:46px;height:46px;font-size:1.5rem;border:1px solid var(--rule);border-radius:var(--radius-sm);background:var(--paper2);cursor:pointer}
+.av-opt:hover{border-color:var(--site-acc)}
+.av-x{width:38px;height:38px;border:1px solid var(--rule);border-radius:50%;background:#fff;color:var(--ink2);cursor:pointer;font-size:.9rem}
+
+/* ---- RESUME bookmark ---- */
+.resume{display:none;background:#fff;border:1px solid var(--rule);border-left:6px solid var(--r-acc,var(--site-acc));border-radius:0 12px 12px 0;padding:15px 18px;margin:20px 0 0;align-items:center;gap:14px;text-decoration:none;color:var(--ink)}
+.resume.show{display:flex}
+.resume .r-motif{font-size:1.8rem;flex-shrink:0}
+.resume .r-text{flex:1;min-width:0}
+.resume .r-label{display:block;font-size:.82rem;font-weight:700;color:var(--ink2)}
+.resume .r-name{font-size:1.08rem;font-weight:700}
+.resume .r-arrow{font-size:1.4rem;color:var(--ink2)}
+
+/* ---- FEATURED daily ---- */
+.featured{display:block;margin:22px 0 0;border-radius:var(--radius-md);overflow:hidden;position:relative;border:1px solid var(--rule);text-decoration:none}
+.featured-top{padding:24px 22px 20px;background:var(--site-acc-soft)}
+.featured-badge{display:inline-block;font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--site-acc);margin-bottom:14px}
+.featured-motif{font-size:3rem;line-height:1;margin-bottom:8px}
+.featured-name{font-family:var(--display);font-size:1.8rem;font-weight:600;line-height:1.15;margin-bottom:4px;color:#241a22}
+.featured-tag{font-size:.98rem;margin-bottom:10px;color:#3a332b}
+.featured-flavor{font-size:1.1rem;line-height:1.45;max-width:34ch;color:#2d2620}
+.featured-cta{display:block;background:#fff;padding:16px 22px;text-align:center;font-weight:700;font-size:1.05rem;color:var(--site-acc-deep);border-top:1px solid rgba(0,0,0,.08)}
+.featured-cta:hover{background:var(--paper)}
+
+/* ---- PASSPORT strip (mini, on home) ---- */
+.pp-strip{margin:32px 0 0;background:#fff;border:1px solid var(--rule);border-radius:var(--radius-md);padding:20px 18px 18px}
+.pp-strip-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px;gap:10px;flex-wrap:wrap}
+.pp-strip-head h2{font-size:1.15rem;font-weight:700;display:flex;align-items:center;gap:8px}
+.pp-strip-head .av{font-size:1.25rem}
+.pp-strip-head a{font-size:.92rem;font-weight:700;color:var(--ink);text-decoration:underline}
+.pp-mini{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+@media(max-width:460px){.pp-mini{grid-template-columns:repeat(3,1fr)}}
+.pp-m{display:flex;flex-direction:column;align-items:center;gap:5px;text-decoration:none}
+.pp-m .disc{width:48px;height:48px;display:flex;align-items:center;justify-content:center;border-radius:var(--radius-sm);font-size:1.45rem}
+.pp-m.got .disc{background:var(--gold-soft);border:1px solid var(--gold)}
+.pp-m.locked .disc{border:2px dashed var(--rule);color:var(--ink3);opacity:.7;font-size:1rem}
+.pp-m .ml{font-size:.82rem;font-weight:700;color:var(--ink2);text-align:center;line-height:1.25}
+
+/* ---- WORLDS (flat cards — no tilt, no glare) ---- */
+.cast-section{padding:36px 0 0}
+.cast-head{text-align:center;margin-bottom:18px}
+.cast-title{font-size:1.4rem;font-weight:700;margin-bottom:5px}
+.cast-sub{font-size:1rem;color:var(--ink2)}
+.cast-grid{display:grid;gap:14px}
+@media(min-width:560px){.cast-grid{grid-template-columns:1fr 1fr}}
+.cc{background:#fff;border:1px solid var(--rule);border-radius:var(--radius-md);padding:18px;text-decoration:none;color:var(--ink);
+  display:flex;flex-direction:column;min-height:150px}
+.cc:hover{border-color:var(--t-acc,var(--site-acc))}
+.cc-motif{font-size:2.2rem;line-height:1;margin-bottom:9px}
+.cc-name{font-family:var(--display);font-size:1.28rem;font-weight:600;line-height:1.2}
+.cc-tag{font-size:.9rem;color:var(--ink2);margin-bottom:7px}
+.cc-flavor{font-size:.98rem;color:var(--ink2);line-height:1.4;margin-top:auto}
+.cc-foot{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:11px;border-top:1px solid var(--rule)}
+.cc-stamp{font-size:.82rem;font-weight:700}
+.cc-stamp.earned{color:var(--gold-deep)}
+.cc-stamp.unearned{color:var(--ink3)}
+.cc-go{font-size:.92rem;font-weight:700;color:var(--t-acc,var(--site-acc))}
+
+/* ---- two games ---- */
+.games{padding:34px 0 0;text-align:center}
+.games-title{font-size:1.2rem;font-weight:700;margin-bottom:5px}
+.games-sub{font-size:.98rem;color:var(--ink2);margin-bottom:16px}
+.games-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:480px;margin:0 auto}
+.game-card{background:#fff;border:1px solid var(--rule);border-radius:var(--radius-md);padding:20px 14px;text-decoration:none;color:var(--ink)}
+.game-card:hover{border-color:var(--site-acc)}
+.game-card .gc-icon{font-size:1.7rem;margin-bottom:7px}
+.game-card .gc-name{font-size:1.08rem;font-weight:700}
+.game-card .gc-desc{font-size:.9rem;color:var(--ink2);margin-top:3px;line-height:1.4}
+
+@media(max-width:560px){.hero{padding:26px 0 6px}.hero-brand .name{font-size:1.7rem}.featured-name{font-size:1.5rem}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="tb-brand" href="index.html"><svg width="38" height="38" viewBox="0 0 280 280" aria-label="Luther's World mark" role="img" style="flex:none"><title>Luther's World</title><defs><radialGradient id="navhg" cx="40%" cy="28%" r="66%"><stop offset="0%" stop-color="#8a4082"/><stop offset="100%" stop-color="#341a32"/></radialGradient></defs><circle cx="140" cy="140" r="111" fill="#faf6ec"/><circle cx="140" cy="140" r="111" fill="none" stroke="#c99a2e" stroke-width="3.5"/><path d="M140,114 C112,96,98,72,101,56 C104,45,124,42,140,42 C156,42,176,45,179,56 C182,72,168,96,140,114Z" fill="#fff" stroke="#c99a2e" stroke-width="2" stroke-linejoin="round"/><path d="M140,114 C112,96,98,72,101,56 C104,45,124,42,140,42 C156,42,176,45,179,56 C182,72,168,96,140,114Z" fill="#fff" stroke="#c99a2e" stroke-width="2" stroke-linejoin="round" transform="rotate(72,140,140)"/><path d="M140,114 C112,96,98,72,101,56 C104,45,124,42,140,42 C156,42,176,45,179,56 C182,72,168,96,140,114Z" fill="#fff" stroke="#c99a2e" stroke-width="2" stroke-linejoin="round" transform="rotate(144,140,140)"/><path d="M140,114 C112,96,98,72,101,56 C104,45,124,42,140,42 C156,42,176,45,179,56 C182,72,168,96,140,114Z" fill="#fff" stroke="#c99a2e" stroke-width="2" stroke-linejoin="round" transform="rotate(216,140,140)"/><path d="M140,114 C112,96,98,72,101,56 C104,45,124,42,140,42 C156,42,176,45,179,56 C182,72,168,96,140,114Z" fill="#fff" stroke="#c99a2e" stroke-width="2" stroke-linejoin="round" transform="rotate(288,140,140)"/><path d="M140,64 C147,68,147,76,140,80 C133,76,133,68,140,64Z" fill="#c99a2e" transform="rotate(36,140,140)"/><path d="M140,64 C147,68,147,76,140,80 C133,76,133,68,140,64Z" fill="#c99a2e" transform="rotate(108,140,140)"/><path d="M140,64 C147,68,147,76,140,80 C133,76,133,68,140,64Z" fill="#c99a2e" transform="rotate(180,140,140)"/><path d="M140,64 C147,68,147,76,140,80 C133,76,133,68,140,64Z" fill="#c99a2e" transform="rotate(252,140,140)"/><path d="M140,64 C147,68,147,76,140,80 C133,76,133,68,140,64Z" fill="#c99a2e" transform="rotate(324,140,140)"/><path d="M140,110 C140,98,121,93,110,107 C99,121,103,142,124,160 C129,165,140,175,140,180 C140,175,151,165,156,160 C177,142,181,121,170,107 C159,93,140,98,140,110Z" fill="url(#navhg)"/></svg><span>Luther's World</span></a>
+    <nav class="tb-nav">
+      <a class="tb-link active" href="index.html">Home</a>
+      <a class="tb-link" href="word-search.html">Word Search</a>
+      <a class="tb-link" href="crossword.html">Crossword</a>
+      <a class="tb-link" href="study.html">Study</a>
+      <a class="tb-link" href="passport.html">Passport</a>
+      <a class="tb-link" href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main class="col">
+  <section class="hero">
+    <div class="hero-brand">
+      <svg width="64" height="64" viewBox="0 0 280 280" aria-label="Luther's World animated mark" role="img" style="flex:none"><title>Luther's World</title><defs><radialGradient id="herohg" cx="40%" cy="28%" r="66%"><stop offset="0%" stop-color="#8a4082"/><stop offset="100%" stop-color="#341a32"/></radialGradient><style>@keyframes hrRotate{to{transform:rotate(360deg)}}@keyframes hrBeat{0%,64%,100%{transform:scale(1)}22%{transform:scale(1.08)}44%{transform:scale(1.03)}}.hr-rg{transform-box:view-box;transform-origin:140px 140px;animation:hrRotate 32s linear infinite}.hr-hg{transform-box:fill-box;transform-origin:center;animation:hrBeat 3s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.hr-rg,.hr-hg{animation:none}}</style></defs><circle cx="140" cy="140" r="111" fill="#faf6ec"/><circle cx="140" cy="140" r="111" fill="none" stroke="#c99a2e" stroke-width="3.5"/><g class="hr-rg"><path d="M140,114 C112,96,98,72,101,56 C104,45,124,42,140,42 C156,42,176,45,179,56 C182,72,168,96,140,114Z" fill="#fff" stroke="#c99a2e" stroke-width="2" stroke-linejoin="round"/><path d="M140,114 C112,96,98,72,101,56 C104,45,124,42,140,42 C156,42,176,45,179,56 C182,72,168,96,140,114Z" fill="#fff" stroke="#c99a2e" stroke-width="2" stroke-linejoin="round" transform="rotate(72,140,140)"/><path d="M140,114 C112,96,98,72,101,56 C104,45,124,42,140,42 C156,42,176,45,179,56 C182,72,168,96,140,114Z" fill="#fff" stroke="#c99a2e" stroke-width="2" stroke-linejoin="round" transform="rotate(144,140,140)"/><path d="M140,114 C112,96,98,72,101,56 C104,45,124,42,140,42 C156,42,176,45,179,56 C182,72,168,96,140,114Z" fill="#fff" stroke="#c99a2e" stroke-width="2" stroke-linejoin="round" transform="rotate(216,140,140)"/><path d="M140,114 C112,96,98,72,101,56 C104,45,124,42,140,42 C156,42,176,45,179,56 C182,72,168,96,140,114Z" fill="#fff" stroke="#c99a2e" stroke-width="2" stroke-linejoin="round" transform="rotate(288,140,140)"/><path d="M140,64 C147,68,147,76,140,80 C133,76,133,68,140,64Z" fill="#c99a2e" transform="rotate(36,140,140)"/><path d="M140,64 C147,68,147,76,140,80 C133,76,133,68,140,64Z" fill="#c99a2e" transform="rotate(108,140,140)"/><path d="M140,64 C147,68,147,76,140,80 C133,76,133,68,140,64Z" fill="#c99a2e" transform="rotate(180,140,140)"/><path d="M140,64 C147,68,147,76,140,80 C133,76,133,68,140,64Z" fill="#c99a2e" transform="rotate(252,140,140)"/><path d="M140,64 C147,68,147,76,140,80 C133,76,133,68,140,64Z" fill="#c99a2e" transform="rotate(324,140,140)"/></g><g class="hr-hg"><path d="M140,110 C140,98,121,93,110,107 C99,121,103,142,124,160 C129,165,140,175,140,180 C140,175,151,165,156,160 C177,142,181,121,170,107 C159,93,140,98,140,110Z" fill="url(#herohg)"/></g></svg>
+      <span class="name">Luther's World</span>
+    </div>
+    <h1 class="hero-tag">Free word search and crossword puzzles about Martin Luther's life and faith.</h1>
+    <p class="hero-note">No sign-ups. No ads. Works in the car with no signal.</p>
+  </section>
+
+  <!-- WHO'S PLAYING -->
+  <section class="riders">
+    <div class="riders-head">
+      <h2>Who's playing today?</h2>
+      <span class="rh-sub">Tap a name to switch</span>
+    </div>
+    <div class="rider-row" id="riderRow"></div>
+  </section>
+
+  <!-- RESUME -->
+  <a class="resume" id="resume" href="word-search.html">
+    <span class="r-motif" id="rMotif"></span>
+    <span class="r-text"><span class="r-label">Pick up where you left off</span><span class="r-name" id="rName"></span></span>
+    <span class="r-arrow">&rsaquo;</span>
+  </a>
+
+  <!-- FEATURED DAILY -->
+  <a class="featured" id="featured" href="#">
+    <div class="featured-top" id="featuredTop">
+      <span class="featured-badge">Today's puzzle</span>
+      <div class="featured-motif" id="fMotif"></div>
+      <div class="featured-name" id="fName"></div>
+      <div class="featured-tag" id="fTag"></div>
+      <div class="featured-flavor" id="fFlavor"></div>
+    </div>
+    <span class="featured-cta" id="fCta">Play today's puzzle &rarr;</span>
+  </a>
+
+  <!-- PASSPORT STRIP -->
+  <section class="pp-strip">
+    <div class="pp-strip-head">
+      <h2><span class="av" id="ppAv"></span> <span id="ppTitle">Your passport</span></h2>
+      <a href="passport.html">View passport &rsaquo;</a>
+    </div>
+    <div class="pp-mini" id="ppMini"></div>
+  </section>
+
+  <!-- WORLDS (flat cards) -->
+  <section class="cast-section">
+    <div class="cast-head">
+      <div class="cast-title">Step into a world</div>
+      <div class="cast-sub">Pick a stop on the trail. Each one is a whole set of puzzles.</div>
+    </div>
+    <div class="cast-grid" id="castGrid"></div>
+    <noscript>
+    <div class="worlds">
+    <a class="wc" href="worlds/eisleben.html"><span class="wc-sil">⛏️</span><span class="wc-text"><span class="wc-name">Eisleben</span><span class="wc-tag">Where the story begins and ends</span><span class="wc-flavor">Born to a miner's family. Sixty-two years later, home for one last quarrel.</span></span><span class="wc-arrow">&rsaquo;</span></a>
+    <a class="wc" href="worlds/erfurt.html"><span class="wc-sil">⛈️</span><span class="wc-text"><span class="wc-name">Erfurt</span><span class="wc-tag">The storm, the vow, the cloister</span><span class="wc-flavor">A law student promises his life away in one terrified moment on the road.</span></span><span class="wc-arrow">&rsaquo;</span></a>
+    <a class="wc" href="worlds/wittenberg.html"><span class="wc-sil">🚪</span><span class="wc-text"><span class="wc-name">Wittenberg</span><span class="wc-tag">Ninety-five things worth arguing about</span><span class="wc-flavor">A university town gets an argument it never asked for.</span></span><span class="wc-arrow">&rsaquo;</span></a>
+    <a class="wc" href="worlds/worms.html"><span class="wc-sil">⚖️</span><span class="wc-text"><span class="wc-name">Worms</span><span class="wc-tag">Asked to take it back</span><span class="wc-flavor">Told to recant, he asks for one night to think it over.</span></span><span class="wc-arrow">&rsaquo;</span></a>
+    <a class="wc" href="worlds/wartburg.html"><span class="wc-sil">🏰</span><span class="wc-text"><span class="wc-name">Wartburg</span><span class="wc-tag">Hidden in a castle, writing</span><span class="wc-flavor">Eleven weeks in a stone room, turning Greek into German a farmer could read.</span></span><span class="wc-arrow">&rsaquo;</span></a>
+    <a class="wc" href="worlds/katharina.html"><span class="wc-sil">🌿</span><span class="wc-text"><span class="wc-name">Katharina's House</span><span class="wc-tag">A runaway nun and the man she argued with</span><span class="wc-flavor">Escaped in a fish barrel, then ran the household, the garden, and half the arguments.</span></span><span class="wc-arrow">&rsaquo;</span></a>
+    <a class="wc" href="worlds/coburg.html"><span class="wc-sil">🎼</span><span class="wc-text"><span class="wc-name">Coburg</span><span class="wc-tag">A mighty fortress</span><span class="wc-flavor">Psalm 46 becomes a hymn the whole congregation can sing, not just the choir.</span></span><span class="wc-arrow">&rsaquo;</span></a>
+    <a class="wc" href="worlds/augsburg.html"><span class="wc-sil">📜</span><span class="wc-text"><span class="wc-name">Augsburg</span><span class="wc-tag">Putting it in writing</span><span class="wc-flavor">A quiet professor reads a summary of belief aloud to an emperor.</span></span><span class="wc-arrow">&rsaquo;</span></a>
+    <a class="wc" href="worlds/catechism.html"><span class="wc-sil">📖</span><span class="wc-text"><span class="wc-name">The Catechism</span><span class="wc-tag">Faith explained at the kitchen table</span><span class="wc-flavor">Commandments, creed, prayer, and sacraments, explained so plainly a farmhand could teach them to his own children.</span></span><span class="wc-arrow">&rsaquo;</span></a>
+    <a class="wc" href="worlds/churchyear.html"><span class="wc-sil">🕯️</span><span class="wc-text"><span class="wc-name">The Church Year</span><span class="wc-tag">A year shaped like a story</span><span class="wc-flavor">Purple, then white, then green. The church tells its whole story every single year.</span></span><span class="wc-arrow">&rsaquo;</span></a>
+    <a class="wc" href="worlds/scripture.html"><span class="wc-sil">🕊️</span><span class="wc-text"><span class="wc-name">Bible Stories</span><span class="wc-tag">Stories every generation retells</span><span class="wc-flavor">Old stories, gently told. Can you find them all?</span></span><span class="wc-arrow">&rsaquo;</span></a>
+    </div>
+    </noscript>
+  </section>
+
+  <!-- TWO GAMES -->
+  <section class="games">
+    <div class="games-title">Two ways to play</div>
+    <div class="games-sub">Every world works with both.</div>
+    <div class="games-row">
+      <a class="game-card" href="word-search.html"><div class="gc-icon">&#128270;</div><div class="gc-name">Word Search</div><div class="gc-desc">Find the hidden words</div></a>
+      <a class="game-card" href="crossword.html"><div class="gc-icon">&#9999;&#65039;</div><div class="gc-name">Crossword</div><div class="gc-desc">Solve clues that teach the story</div></a>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p class="fline">Free forever. No sign-ups. No ads.</p>
+    <p>A <a href="about.html">Hope for Americans</a> project. Made with care in Flagstaff, Arizona.</p>
+  </footer>
+</main>
+
+<script src="worlds.js"></script>
+<script src="engine.js"></script>
+<script>
+/* ============================================================
+   HOMEPAGE — riders + passport + featured + worlds
+   All data from worlds.js; progress from the shared fp_passport
+   store (same one the games write via fpStamp). No build step.
+   ============================================================ */
+(function(){
+  if(typeof WORLDS==="undefined"){console.error("worlds.js did not load");return;}
+  var keys=Object.keys(WORLDS);
+
+  /* ---------- RIDERS (local, device-only) ---------- */
+  var AVATARS=[
+    {e:"\uD83E\uDD8A",c:"#7A1E24"},{e:"\uD83D\uDC22",c:"#3E6B3F"},{e:"\uD83E\uDD89",c:"#6E4D9E"},
+    {e:"\uD83D\uDC1D",c:"#C79A3A"},{e:"\uD83D\uDC30",c:"#2E4C74"},{e:"\uD83E\uDD94",c:"#2E7D6E"}
+  ];
+  var NAMES=["Player 1","Player 2","Player 3","Player 4","Player 5","Player 6"];
+  function loadRiders(){try{var r=JSON.parse(localStorage.getItem("fp_riders")||"null");if(r&&r.list&&r.list.length)return r}catch(e){}return{list:[{name:"Player 1",av:0}],active:0}}
+  function saveRiders(r){try{localStorage.setItem("fp_riders",JSON.stringify(r))}catch(e){}}
+  var riders=loadRiders();
+  function activeRider(){return riders.list[riders.active]||riders.list[0]}
+
+  var adding=false;
+  function renderRiders(){
+    var row=document.getElementById("riderRow");row.innerHTML="";
+    riders.list.forEach(function(p,i){
+      var a=AVATARS[p.av],on=i===riders.active;
+      var b=document.createElement("button");
+      b.className="rider"+(on?" on":"");
+      b.style.setProperty("--r-c",a.c);
+      var earned=keys.filter(function(k){return riderEarned(i,k)}).length;
+      b.innerHTML='<span class="av">'+a.e+'</span><span class="rn">'+esc(p.name)+'</span><span class="rc">'+earned+' of '+keys.length+'</span>';
+      b.onclick=function(){riders.active=i;saveRiders(riders);renderAll()};
+      row.appendChild(b);
+    });
+    if(!adding && riders.list.length<6){
+      var add=document.createElement("button");add.className="rider rider-add";
+      add.innerHTML='<span class="av">+</span><span class="rn">Add rider</span>';
+      add.onclick=function(){adding=true;renderRiders()};
+      row.appendChild(add);
+    }
+    if(adding){
+      var pick=document.createElement("div");pick.className="av-pick";
+      AVATARS.forEach(function(a,idx){
+        if(riders.list.some(function(p){return p.av===idx}))return;
+        var o=document.createElement("button");o.className="av-opt";o.textContent=a.e;
+        o.onclick=function(){riders.list.push({name:NAMES[riders.list.length]||("Player "+(riders.list.length+1)),av:idx});riders.active=riders.list.length-1;adding=false;saveRiders(riders);renderAll()};
+        pick.appendChild(o);
+      });
+      var x=document.createElement("button");x.className="av-x";x.textContent="\u2715";x.onclick=function(){adding=false;renderRiders()};
+      pick.appendChild(x);
+      row.appendChild(pick);
+    }
+  }
+
+  /* per-rider passport: namespaced in fp_passport under rider index.
+     Falls back to the global stamps written by the games for rider 0,
+     so a solo player's existing progress shows up immediately. */
+  function passportData(){try{return JSON.parse(localStorage.getItem("fp_passport")||"{}")}catch(e){return{}}}
+  function riderEarned(idx, worldKey){
+    var p=passportData();
+    if(idx===0 && p[worldKey] && (p[worldKey]["word-search"]||p[worldKey]["crossword"]))return true;
+    var rk="r"+idx;
+    return !!(p[rk] && p[rk][worldKey] && (p[rk][worldKey]["word-search"]||p[rk][worldKey]["crossword"]));
+  }
+
+  /* ---------- RESUME ---------- */
+  (function(){
+    var last=null;try{var sv=JSON.parse(localStorage.getItem("fp_ws")||"{}");if(sv.w&&WORLDS[sv.w])last=sv.w}catch(e){}
+    if(last){var w=WORLDS[last];var r=document.getElementById("resume");r.classList.add("show");r.style.setProperty("--r-acc",w.acc);r.href="word-search.html?world="+last;document.getElementById("rMotif").textContent=w.motif;document.getElementById("rName").textContent=w.name;}
+  })();
+
+  /* ---------- FEATURED daily ---------- */
+  (function(){
+    var dailyN=Math.floor(Date.now()/86400000);
+    var fk=keys[dailyN%keys.length],w=WORLDS[fk];
+    document.getElementById("fMotif").textContent=w.motif;document.getElementById("fName").textContent=w.name;
+    document.getElementById("fTag").textContent=w.tag;document.getElementById("fFlavor").textContent=w.flavor;
+    document.getElementById("featured").href="word-search.html?world="+fk;
+  })();
+
+  /* ---------- PASSPORT STRIP ---------- */
+  function renderPassportStrip(){
+    var a=AVATARS[activeRider().av];
+    document.getElementById("ppAv").textContent=a.e;
+    document.getElementById("ppTitle").textContent=activeRider().name+"'s passport";
+    var mini=document.getElementById("ppMini");mini.innerHTML="";
+    keys.forEach(function(k){
+      var w=WORLDS[k],got=riderEarned(riders.active,k);
+      var el=document.createElement(got?"a":"span");
+      el.className="pp-m "+(got?"got":"locked");
+      if(got){el.href="word-search.html?world="+k;el.style.setProperty("--m-acc",w.acc);el.style.setProperty("--m-soft",w.accSoft);}
+      el.innerHTML='<span class="disc">'+(got?w.motif:"\u2726")+'</span><span class="ml">'+(got?esc(w.archetype):"Locked")+'</span>';
+      mini.appendChild(el);
+    });
+  }
+
+  /* ---------- WORLDS (flat cards, no tilt) ---------- */
+  function renderWorlds(){
+    var grid=document.getElementById("castGrid");grid.innerHTML="";
+    keys.forEach(function(k){
+      var w=WORLDS[k],got=riderEarned(riders.active,k);
+      var a=document.createElement("a");a.className="cc";
+      a.href="worlds/"+k+".html";
+      a.style.setProperty("--t-acc",w.acc);
+      a.innerHTML=
+        '<div class="cc-motif">'+w.motif+'</div>'+
+        '<div class="cc-name">'+esc(w.name)+'</div>'+
+        '<div class="cc-tag">'+esc(w.tag)+'</div>'+
+        '<div class="cc-flavor">'+esc(w.flavor)+'</div>'+
+        '<div class="cc-foot"><span class="cc-stamp '+(got?"earned":"unearned")+'">'+(got?"\u2713 "+esc(w.archetype):"Not yet earned")+'</span><span class="cc-go">Play &rarr;</span></div>';
+      grid.appendChild(a);
+    });
+  }
+
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+
+  function renderAll(){renderRiders();renderPassportStrip();renderWorlds();}
+  renderAll();
+})();
+</script>
+</body>
+</html>
