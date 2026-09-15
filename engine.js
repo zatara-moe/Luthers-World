@@ -37,8 +37,8 @@ function ParticleField(canvas){
    Off by default is not the goal here; a mute toggle is, since
    some players are in a quiet room, a car, or a library.
    ============================================================ */
-function fpSoundOn(){try{return localStorage.getItem("fp_sound")!=="off"}catch(e){return true}}
-function fpSoundToggle(){var on=fpSoundOn();try{localStorage.setItem("fp_sound",on?"off":"on")}catch(e){}return!on}
+function fpSoundOn(){if(typeof LW==="undefined")return true;return !!LW.get("sound")}
+function fpSoundToggle(){if(typeof LW==="undefined")return true;var on=!LW.get("sound");LW.set("sound",on);return on}
 var _fpAudioCtx=null;
 function _fpAudio(){
   if(!fpSoundOn())return null;
@@ -69,40 +69,24 @@ function dailyNumber(){return Math.floor(Date.now()/86400000)}
 function todayLabel(){var d=new Date(),m=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return m[d.getMonth()]+" "+d.getDate()+", "+d.getFullYear()}
 
 /* ============================================================
-   PASSPORT — shared progress store (added for the passport hub)
-   Records which [world × game] combos a player has completed.
-   Games call fpStamp(world, game) on completion; passport.html
-   reads fpPassport(). One localStorage key: "fp_passport".
+   PASSPORT + SOUND — now thin wrappers over the state core
+   These names are kept because the game pages still call them.
+   All they do is forward to LW, so there is exactly one store
+   and one place progress is written.
    ============================================================ */
-function fpPassport(){
-  try{return JSON.parse(localStorage.getItem("fp_passport")||"{}")}catch(e){return{}}
+function fpStamp(world, game) {
+  if (typeof LW === "undefined") return;
+  LW.stamp(world, game);
 }
-function fpActiveRider(){
-  try{var r=JSON.parse(localStorage.getItem("fp_riders")||"null");if(r&&typeof r.active==="number")return r.active}catch(e){}
-  return 0;
+function fpEarned(world) {
+  if (typeof LW === "undefined") return false;
+  return LW.earned(world);
 }
-function fpStamp(world,game){
-  if(!world||!game)return;
-  var p=fpPassport();
-  var idx=fpActiveRider(),rk="r"+idx;
-  var changed=false;
-  /* per-rider record (read by the homepage + passport page) */
-  p[rk]=p[rk]||{};
-  p[rk][world]=p[rk][world]||{};
-  if(!p[rk][world][game]){p[rk][world][game]=Date.now();changed=true;}
-  /* legacy global record ONLY for rider 0, so a solo player's older saves stay
-     consistent without leaking progress between different riders */
-  if(idx===0){
-    p[world]=p[world]||{};
-    if(!p[world][game]){p[world][game]=Date.now();changed=true;}
-  }
-  if(changed){try{localStorage.setItem("fp_passport",JSON.stringify(p))}catch(e){}}
+function fpPassport() {
+  if (typeof LW === "undefined") return {};
+  return LW.raw().progress[LW.activeId()] || {};
 }
-/* a world's stamp is "earned" once either game in it is completed (active rider).
-   The legacy global record only counts for rider 0, so riders stay isolated. */
-function fpEarned(world){
-  var p=fpPassport(),idx=fpActiveRider(),rk="r"+idx;
-  if(p[rk]&&p[rk][world]&&(p[rk][world]["word-search"]||p[rk][world]["crossword"]))return true;
-  if(idx===0&&p[world]&&(p[world]["word-search"]||p[world]["crossword"]))return true;
-  return false;
+function fpActiveRider() {
+  if (typeof LW === "undefined") return 0;
+  return LW.activeId();
 }
