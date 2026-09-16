@@ -34,6 +34,7 @@
     <p class="lw-eyebrow" id="welcome">Welcome</p>
     <h1 class="lw-title">Walk through Martin Luther's life, one stop at a time.</h1>
     <p class="lw-sub">Eleven stops. Each one has puzzles to play and a stamp to collect. Open it up and start right away, even in the car with no signal.</p>
+    <p class="lw-trust"><span>&#10003; Completely free</span><span>&#10003; No sign-up</span><span>&#10003; No ads, ever</span></p>
   </section>
 
   <div id="ctaSlot"></div>
@@ -73,7 +74,6 @@
 <script src="worlds.js"></script>
 <script src="state.js"></script>
 <script src="engine.js"></script>
-<script src="review.js"></script>
 <script src="shell.js"></script>
 <script>
 /* ============================================================
@@ -90,8 +90,10 @@
 
   var player = LW.active();
   var earned = LW.earnedCount();
+  var isDefaultName = /^Player \d+$/.test(player.name);
+  var greetName = isDefaultName ? "" : ", " + player.name;
   document.getElementById("welcome").textContent =
-    earned === 0 ? "Welcome, " + player.name : "Welcome back, " + player.name;
+    (earned === 0 ? "Welcome" : "Welcome back") + greetName + "!";
   document.getElementById("trailSub").textContent =
     earned === 0 ? "Pick any stop. They do not have to be in order."
                  : earned + " of " + keys.length + " stops collected so far.";
@@ -101,32 +103,6 @@
      exists. Otherwise the daily pick, seeded per player so two people
      on one tablet are not handed the identical stop. */
   var slot = document.getElementById("ctaSlot");
-
-  /* If anything is due for review, that comes first. Remembering
-     something you already learned beats starting something new. */
-  if (typeof LWReview !== "undefined") {
-    var due = LWReview.dueCount();
-    if (due > 0) {
-      /* Two kinds of review live behind two pages. Send the player to
-         whichever has more waiting, and let the other page's own
-         banner catch the rest. */
-      var duePassage = LWReview.dueCount("passage");
-      var dueCat = LWReview.dueCount("catechism");
-      var rv = document.createElement("a");
-      rv.className = "lw-cta";
-      rv.href = (dueCat > duePassage) ? "study.html" : "verse-fade.html";
-      rv.style.background = "var(--gold-soft)";
-      rv.innerHTML =
-        '<span class="lw-ctamotif">\u{1F4D6}</span>' +
-        '<span class="lw-ctabody">' +
-          '<span class="lw-ctakicker">Ready to review</span>' +
-          '<span class="lw-ctaname">' + (due === 1 ? "One passage" : due + " passages") + '</span>' +
-          '<span class="lw-ctaline">Come back to what you learned, before it fades.</span>' +
-        '</span><span class="lw-ctago">\u203a</span>';
-      slot.appendChild(rv);
-    }
-  }
-
   var last = LW.lastPlayed();
   var cta, w, kicker, line, href;
 
@@ -139,7 +115,7 @@
     var seed = Math.floor(Date.now() / 86400000) + parseInt(String(player.id).replace(/\D/g, ""), 10);
     var k = keys[seed % keys.length];
     w = WORLDS[k];
-    kicker = "Today's stop for " + player.name;
+    kicker = isDefaultName ? "Today's stop" : "Today's stop for " + player.name;
     line = w.flavor;
     href = "worlds/" + k + ".html";
   }

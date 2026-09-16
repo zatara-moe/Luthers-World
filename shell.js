@@ -12,7 +12,6 @@ var LWShell = (function () {
     { id: "wordsearch", href: "word-search.html", label: "Word Search" },
     { id: "crossword", href: "crossword.html", label: "Crossword" },
     { id: "study", href: "study.html", label: "Study" },
-    { id: "memorize", href: "verse-fade.html", label: "Memorize" },
     { id: "passport", href: "passport.html", label: "Passport" },
     { id: "about", href: "about.html", label: "About" }
   ];

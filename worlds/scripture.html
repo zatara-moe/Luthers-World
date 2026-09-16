@@ -40,6 +40,7 @@
 .prose ul{margin:0 0 14px 0;padding-left:22px}
 .prose li{font-size:1.02rem;line-height:1.6;color:var(--ink);margin-bottom:7px}
 .cta-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0 6px}
+.earned-note{text-align:center;color:var(--gold-deep,#8a6a1c);font-weight:600;font-family:var(--body-btn,var(--body));font-size:.88rem;margin:0 0 10px}
 .cta-row .tool-btn{min-height:48px;padding:12px 22px;font-size:1rem}
 .explore-others{padding:32px 0 0}
 .explore-others h2{font-size:1.15rem;font-weight:700;text-align:center;margin-bottom:14px}
@@ -55,7 +56,6 @@
       <a class="tb-link" href="../word-search.html">Word Search</a>
       <a class="tb-link" href="../crossword.html">Crossword</a>
       <a class="tb-link" href="../study.html">Study</a>
-      <a class="tb-link" href="../verse-fade.html">Memorize</a>
       <a class="tb-link" href="../passport.html">Passport</a>
       <a class="tb-link" href="../about.html">About</a>
     </nav>
@@ -70,7 +70,8 @@
   </section>
   <article class="prose">
     <p class="lead">Old stories, gently told. Can you find them all?</p>
-    <p style="text-align:center">Play a free word search or crossword built around this stop on Martin Luther's life &mdash; people and places from the stories.</p>
+    <p style="text-align:center">Play a free word search or crossword built around this stop on Martin Luther's life &mdash; people and places from the stories. Either one earns this stop's stamp &mdash; no need to play both.</p>
+    <p class="earned-note" id="earnedNote" style="display:none">&#10003; Already stamped in your passport</p>
     <div class="cta-row">
       <a class="tool-btn primary" href="../word-search.html?world=scripture">Play the word search</a>
       <a class="tool-btn" href="../crossword.html?world=scripture">Play the crossword</a>
@@ -108,5 +109,6 @@
 
 <script src="../state.js"></script>
 <script src="../engine.js"></script>
+<script>if(typeof LW!=="undefined"&&LW.earned("scripture")){var n=document.getElementById("earnedNote");if(n)n.style.display="block";}</script>
 </body>
 </html>

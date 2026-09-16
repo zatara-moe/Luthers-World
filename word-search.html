@@ -96,7 +96,6 @@
       <a class="tb-link active" href="word-search.html">Word Search</a>
       <a class="tb-link" href="crossword.html">Crossword</a>
       <a class="tb-link" href="study.html">Study</a>
-      <a class="tb-link" href="verse-fade.html">Memorize</a>
       <a class="tb-link" href="passport.html">Passport</a>
       <a class="tb-link" href="about.html">About</a>
     </nav>
@@ -127,7 +126,7 @@
       <button class="sound-btn" id="soundBtn" type="button" aria-label="Turn sound on or off">&#128266; Sound</button>
       <button class="new-btn" id="newBtn">New puzzle</button>
     </div>
-    <div class="done" id="done"><p class="eyebrow">Puzzle complete</p><p class="dline" id="dline"></p><button class="next-btn" id="nextBtn">Next puzzle</button></div>
+    <div class="done" id="done"><p class="eyebrow" id="doneEyebrow">Puzzle complete</p><p class="dline" id="dline"></p><button class="next-btn" id="nextBtn">Next puzzle</button></div>
   </div>
 
   <section class="worlds-section">
@@ -198,7 +197,7 @@ document.addEventListener("pointermove",function(e){if(!down)return;var el=docum
 document.addEventListener("pointerup",onUp);
 function buildWords(){var s=puzzle.words.slice().sort();wordsEl.innerHTML="";for(var i=0;i<s.length;i++){var w=s[i],e=document.createElement("span");e.className="w"+(found.has(w)?" found":"");e.dataset.word=w;e.innerHTML='<span class="wl">'+w+'</span><span class="wc2">'+w.length+'</span>';wordsEl.appendChild(e)}}
 function hint(){var u=puzzle.words.filter(function(w){return!found.has(w)});if(!u.length)return;var c=puzzle.placements[u[0]];if(!c||!c.length)return;var el=cellEl(c[0]);if(!el)return;el.style.transition="background .15s";el.style.background=WORLDS[world].acc;setTimeout(function(){el.style.background="";setTimeout(function(){el.style.transition=""},200)},800)}
-function checkDone(){if(puzzle.words.length>0&&found.size===puzzle.words.length){if(typeof fpStamp==="function")fpStamp(world,"word-search");if(typeof fpSoundDone==="function")fpSoundDone();var live=document.getElementById("wsLive");if(live)live.textContent="Puzzle complete. All words found.";setTimeout(function(){dlineEl.textContent=WORLDS[world].lines[Math.floor(Math.random()*WORLDS[world].lines.length)];doneEl.classList.add("show");field.confetti([WORLDS[world].acc,"#c99a2e","#f5efe0","#e9c46a"]);setTimeout(function(){field.confetti([WORLDS[world].acc,WORLDS[world].accSoft,"#f5efe0"])},650)},500)}}
+function checkDone(){if(puzzle.words.length>0&&found.size===puzzle.words.length){var justStamped=typeof fpStamp==="function"?fpStamp(world,"word-search"):false;if(typeof fpSoundDone==="function")fpSoundDone();var live=document.getElementById("wsLive");if(live)live.textContent="Puzzle complete. All words found.";setTimeout(function(){var eyebrowEl=document.getElementById("doneEyebrow");if(eyebrowEl)eyebrowEl.textContent=justStamped?"Puzzle complete \u2014 stamp earned!":"Puzzle complete";var flavor=WORLDS[world].lines[Math.floor(Math.random()*WORLDS[world].lines.length)];dlineEl.textContent=(justStamped?WORLDS[world].name+" is now stamped in your passport. ":"")+flavor;doneEl.classList.add("show");field.confetti([WORLDS[world].acc,"#c99a2e","#f5efe0","#e9c46a"]);setTimeout(function(){field.confetti([WORLDS[world].acc,WORLDS[world].accSoft,"#f5efe0"])},650)},500)}}
 function build(){
   counters[world]=counters[world]||1;
   puzzle=generate(world,diff,counters[world]);

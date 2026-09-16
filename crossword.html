@@ -133,7 +133,6 @@
       <a class="tb-link" href="word-search.html">Word Search</a>
       <a class="tb-link active" href="crossword.html">Crossword</a>
       <a class="tb-link" href="study.html">Study</a>
-      <a class="tb-link" href="verse-fade.html">Memorize</a>
       <a class="tb-link" href="passport.html">Passport</a>
       <a class="tb-link" href="about.html">About</a>
     </nav>
@@ -189,7 +188,7 @@
     </div>
 
     <div class="done" id="done">
-      <p class="eyebrow">Crossword complete</p>
+      <p class="eyebrow" id="doneEyebrow">Crossword complete</p>
       <p class="dline" id="dline"></p>
       <button class="next-btn" id="nextBtn">Next puzzle</button>
     </div>
@@ -539,11 +538,12 @@ function checkSolved(){
     if(!complete)break;
   }
   if(complete){
-    if(typeof fpStamp==="function")fpStamp(world,"crossword");
+    var justStamped=typeof fpStamp==="function"?fpStamp(world,"crossword"):false;
     if(typeof fpSoundDone==="function")fpSoundDone();
     var live=document.getElementById("xwLive");if(live)live.textContent="Crossword complete. Every answer is filled in.";
     var w=WORLDS[world];
-    document.getElementById("dline").textContent=w.lines[Math.floor(Math.random()*w.lines.length)];
+    var eyebrowEl=document.getElementById("doneEyebrow");if(eyebrowEl)eyebrowEl.textContent=justStamped?"Crossword complete \u2014 stamp earned!":"Crossword complete";
+    document.getElementById("dline").textContent=(justStamped?w.name+" is now stamped in your passport. ":"")+w.lines[Math.floor(Math.random()*w.lines.length)];
     document.getElementById("done").classList.add("show");
   }
 }
