@@ -28,7 +28,7 @@
 .pa-badge{font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--site-acc)}
 .pa-meta{font-size:.82rem;color:var(--ink3)}
 
-.tracker{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--rule);border-radius:var(--radius-md);padding:12px 16px;margin:14px 0 18px;flex-wrap:wrap}
+.tracker{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:none;border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:12px 16px;margin:14px 0 18px;flex-wrap:wrap}
 .tracker .tl{font-size:.92rem;font-weight:700;color:var(--ink2)}
 .tracker .tc{font-size:.92rem;font-weight:700;color:var(--gold-deep);background:var(--gold-soft);padding:5px 12px;border-radius:20px}
 
@@ -44,7 +44,10 @@
 @media(max-width:520px){.match-cols{gap:8px}}
 .mcol h3{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px}
 .mcard{display:block;width:100%;text-align:left;font-family:var(--body);font-size:.95rem;line-height:1.35;
-  background:#fff;border:1px solid var(--rule);border-radius:var(--radius-sm);padding:12px 13px;margin-bottom:8px;cursor:pointer;color:var(--ink)}
+  background:#fff;border:none;box-shadow:var(--shadow-btn);border-radius:var(--radius-sm);padding:12px 13px;margin-bottom:8px;cursor:pointer;color:var(--ink);
+  transition:box-shadow .15s ease,transform .1s ease}
+.match-opt:hover{box-shadow:var(--shadow-btn-hover);transform:translateY(-1px)}
+.match-opt:active{box-shadow:var(--shadow-btn-press);transform:translateY(0)}
 .mcard.term{font-weight:700}
 .mcard.sel{border-color:var(--site-acc);background:var(--site-acc-soft)}
 .mcard.matched{border-color:var(--gold);background:var(--gold-soft);color:var(--ink2);cursor:default}
@@ -139,7 +142,7 @@
 
 /* order-the-events exercise */
 .order-list{display:flex;flex-direction:column;gap:8px;margin:16px 0}
-.order-item{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--rule);border-radius:var(--radius-md);padding:12px 14px}
+.order-item{display:flex;align-items:center;gap:12px;background:#fff;border:none;box-shadow:var(--shadow-btn);border-radius:var(--radius-md);padding:12px 14px;transition:box-shadow .15s ease}
 .order-item.correct{border-color:var(--gold);background:var(--gold-soft)}
 .order-item.incorrect{border-color:#b5454b}
 .order-item .oi-motif{font-size:1.4rem;flex-shrink:0}
@@ -157,7 +160,7 @@
 
 /* law or gospel exercise */
 .lg-progress{font-size:.9rem;color:var(--ink2);margin-bottom:10px}
-.lg-card{background:#fff;border:1px solid var(--rule);border-radius:var(--radius-md);padding:26px 22px;text-align:center;margin-bottom:16px}
+.lg-card{background:#fff;border:none;box-shadow:var(--shadow-sm);border-radius:var(--radius-md);padding:26px 22px;text-align:center;margin-bottom:16px}
 .lg-statement{font-family:var(--display);font-size:1.3rem;line-height:1.5;color:var(--ink)}
 .lg-choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:420px;margin:0 auto}
 .lg-btn{font-family:var(--body-btn);font-weight:600;font-size:1.05rem;padding:16px;border-radius:var(--radius-md);border:none;

@@ -36,7 +36,7 @@
 .pa-flavor{font-family:var(--body);font-size:.96rem;color:var(--acc-deep);margin-bottom:12px}
 
 /* the puzzle "sheet" - an activity book page */
-.sheet{background:#fffdf8;border:1px solid var(--rule);border-radius:var(--radius-md);
+.sheet{background:#fffdf8;border:none;box-shadow:var(--shadow-sm);border-radius:var(--radius-md);
   
   padding:22px 20px 24px;margin-bottom:14px}
 .sheet-head{text-align:center;margin-bottom:16px}
@@ -103,7 +103,7 @@
 .clue-item.solved .ci-text{text-decoration:line-through}
 .clue-item .ci-num{font-weight:700;color:var(--acc-deep);flex-shrink:0;min-width:18px}
 
-.done{display:none;margin:16px 0;text-align:center;padding:1var(--radius-md) 16px;border-radius:var(--radius-md);background:var(--paper2);border:1px solid var(--rule)}
+.done{display:none;margin:16px 0;text-align:center;padding:var(--radius-md) 16px;border-radius:var(--radius-md);background:#fff;border:none;box-shadow:var(--shadow-sm)}
 .done.show{display:block;animation:fade .5s ease}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 .done .eyebrow{font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--acc-deep);opacity:.8;margin-bottom:5px}

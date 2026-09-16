@@ -55,7 +55,11 @@ html{scroll-behavior:smooth}
 /* visually hidden but present for screen readers & crawlers */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 body{font-family:var(--body);background:var(--page);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased;line-height:1.55;font-size:1.05rem}
-a{text-underline-offset:2px;color:var(--site-acc)}
+a{text-decoration:none;color:var(--site-acc)}
+a:hover{text-decoration:none;opacity:.8}
+/* prose links only — contextual underline on hover, never by default */
+p a,li a,.note-box a,.sources a,.faq-a a{color:var(--site-acc);border-bottom:1px solid color-mix(in srgb,var(--site-acc) 35%,transparent);transition:border-color .15s,color .15s}
+p a:hover,li a:hover,.note-box a:hover,.sources a:hover,.faq-a a:hover{border-color:var(--site-acc);opacity:1}
 
 /* keyboard focus */
 a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--site-acc);outline-offset:2px;border-radius:var(--radius-sm)}
@@ -162,7 +166,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 /* ── footer ────────────────────────────────────────────────────── */
 .foot{text-align:center;padding:30px 0 44px;font-size:.92rem;color:var(--ink2);line-height:1.7}
 .foot .fline{font-size:1.05rem;color:var(--ink);font-weight:700;margin-bottom:6px}
-.foot a{color:var(--ink);font-weight:700}
+.foot a{color:var(--ink2);font-weight:600;border-bottom:none;opacity:.8}
+.foot a:hover{color:var(--ink);opacity:1}
 
 /* ── section headers (Gerah-style: heading + one-line sub) ─────── */
 .sec-head{margin-bottom:16px}

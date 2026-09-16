@@ -28,7 +28,7 @@
 .pp-hero .motif{font-size:2.5rem;margin-bottom:8px}
 .pp-hero h1{font-size:1.9rem;font-weight:700;letter-spacing:-.01em;margin-bottom:10px}
 .pp-hero .sub{font-size:1.12rem;color:var(--ink2);max-width:42ch;margin:0 auto 4px}
-.pp-count{display:inline-block;margin-top:14px;font-size:.95rem;font-weight:700;color:var(--ink);background:var(--paper2);border:1px solid var(--rule);padding:9px 18px;border-radius:20px}
+.pp-count{display:inline-block;margin-top:14px;font-size:.95rem;font-weight:700;color:var(--ink);background:#fff;border:none;box-shadow:var(--shadow-btn);padding:9px 18px;border-radius:20px}
 
 /* the passport book */
 .pp-book{margin:24px 0 0}
@@ -36,9 +36,12 @@
 @media(min-width:520px){.pp-grid{grid-template-columns:repeat(3,1fr)}}
 
 .pp-stamp{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;
-  background:#fff;border:1px solid var(--rule);border-radius:var(--radius-md);padding:20px 12px 16px;text-decoration:none;color:var(--ink)}
-.pp-stamp.got{border-color:var(--gold)}
-.pp-stamp:hover{border-color:var(--s-acc,var(--site-acc))}
+  background:#fff;border:none;box-shadow:var(--shadow-btn);border-radius:var(--radius-md);padding:20px 12px 16px;text-decoration:none;color:var(--ink);
+  transition:box-shadow .18s ease,transform .18s ease}
+.pp-stamp.got{box-shadow:0 0 0 1.5px var(--gold),var(--shadow-sm)}
+.pp-stamp:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px)}
+.pp-stamp.got:hover{box-shadow:0 0 0 1.5px var(--gold),var(--shadow-lg);transform:translateY(-2px)}
+.pp-stamp:active{transform:translateY(0);box-shadow:var(--shadow-sm)}
 .pp-disc{position:relative;width:68px;height:68px;display:flex;align-items:center;justify-content:center;border-radius:var(--radius-md);font-size:2rem}
 .pp-stamp.got .pp-disc{background:var(--gold-soft);border:1px solid var(--gold)}
 .pp-stamp.locked .pp-disc{border:2px dashed var(--rule);color:var(--ink3);opacity:.7;font-size:1.4rem}
@@ -52,7 +55,7 @@
 .pp-note{text-align:center;font-size:.98rem;color:var(--ink2);margin:24px auto 0;max-width:50ch;line-height:1.6}
 
 /* save & backup */
-.pp-backup{margin:26px 0 0;background:#fff;border:1px solid var(--rule);border-radius:var(--radius-md);padding:18px 20px;text-align:center}
+.pp-backup{margin:26px 0 0;background:#fff;border:none;box-shadow:var(--shadow-sm);border-radius:var(--radius-md);padding:18px 20px;text-align:center}
 .pp-backup h2{font-size:1.02rem;font-weight:700;margin-bottom:6px}
 .pp-backup p{font-size:.92rem;color:var(--ink2);line-height:1.55;max-width:48ch;margin:0 auto 14px}
 .pp-backup-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
@@ -65,7 +68,7 @@
 .pp-explore .ws-sub{font-size:1rem;color:var(--ink2);text-align:center;margin-bottom:18px}
 
 /* win banner */
-.pp-win{display:none;text-align:center;background:var(--paper2);border:1px solid var(--rule);border-radius:var(--radius-md);padding:22px 18px;margin:22px 0 0}
+.pp-win{display:none;text-align:center;background:var(--gold-soft);border:none;box-shadow:0 0 0 1.5px var(--gold),var(--shadow-sm);border-radius:var(--radius-md);padding:22px 18px;margin:22px 0 0}
 .pp-win.show{display:block;animation:fade .5s ease}
 .pp-win .we{font-size:.86rem;font-weight:700;color:var(--ink2);margin-bottom:8px}
 .pp-win .wl{font-size:1.3rem;color:var(--ink);max-width:34ch;margin:0 auto;line-height:1.45}
