@@ -117,6 +117,36 @@
 @media(max-width:560px){.match-cols{grid-template-columns:1fr 1fr}}
 
 /* exercise picker tabs */
+/* ── review ── */
+#catDueBanner{margin:14px 0 2px}
+.due-card{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 18px;background:var(--gold-soft);
+  border-radius:var(--radius-md);box-shadow:var(--shadow-sm)}
+.due-body{flex:1;min-width:180px}
+.due-kicker{display:block;font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--gold-deep)}
+.due-line{display:block;font-size:.98rem;font-weight:700;color:var(--ink);margin-top:3px;line-height:1.4}
+.due-btn{font-family:var(--body-btn);font-weight:600;font-size:.95rem;background:var(--grad-acc);color:#fff;border:none;
+  padding:12px 20px;border-radius:var(--radius-sm);cursor:pointer;min-height:48px;box-shadow:var(--shadow-btn-acc);
+  transition:box-shadow .15s ease,transform .1s ease,background .15s}
+.due-btn:hover{background:var(--grad-acc-hover);box-shadow:var(--shadow-btn-acc-hover);transform:translateY(-1px)}
+.due-btn:active{box-shadow:var(--shadow-btn-acc-press);transform:translateY(0)}
+
+.rev-wrap{margin:16px 0}
+.rev-count{font-size:.86rem;color:var(--ink3);margin-bottom:10px}
+.rev-card{background:#fff;border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:26px 22px;text-align:center}
+.rev-part{font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--site-acc);margin-bottom:10px}
+.rev-q{font-size:1.2rem;font-weight:700;line-height:1.45;color:var(--ink);max-width:40ch;margin:0 auto}
+.rev-a{font-size:1.05rem;line-height:1.65;color:var(--ink2);max-width:46ch;margin:18px auto 0;display:none;
+  padding-top:18px;border-top:1px solid var(--rule)}
+.rev-a.show{display:block;animation:fade .3s ease}
+.rev-controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.rev-btn{font-family:var(--body-btn);font-weight:600;font-size:.95rem;background:#fff;border:none;color:var(--ink2);
+  padding:12px 22px;border-radius:var(--radius-sm);cursor:pointer;min-height:48px;box-shadow:var(--shadow-btn);
+  transition:box-shadow .15s ease,transform .1s ease,background .15s,color .15s}
+.rev-btn:hover{background:var(--paper2);color:var(--ink);box-shadow:var(--shadow-btn-hover);transform:translateY(-1px)}
+.rev-btn:active{box-shadow:var(--shadow-btn-press);transform:translateY(0)}
+.rev-btn.primary{background:var(--grad-acc);color:#fff;box-shadow:var(--shadow-btn-acc)}
+.rev-btn.primary:hover{background:var(--grad-acc-hover);box-shadow:var(--shadow-btn-acc-hover)}
+.rev-next{font-size:.84rem;color:var(--ink3);margin-top:12px;min-height:1.2em}
 .study-intro{font-size:.92rem;color:var(--ink3);margin:2px 0 4px;font-style:italic}
 .study-more{font-size:.9rem;color:var(--ink3);margin-top:16px;text-align:center}
 .study-more a{color:var(--site-acc);font-weight:700}
@@ -187,6 +217,7 @@
       <a class="tb-link" href="word-search.html">Word Search</a>
       <a class="tb-link" href="crossword.html">Crossword</a>
       <a class="tb-link active" href="study.html">Study</a>
+      <a class="tb-link" href="verse-fade.html">Memorize</a>
       <a class="tb-link" href="passport.html">Passport</a>
       <a class="tb-link" href="about.html">About</a>
     </nav>
@@ -197,6 +228,21 @@
   <div class="puzzle-area">
     <div class="pa-head"><span class="pa-badge" id="pageBadge">Study</span><span class="pa-meta" id="paMeta"></span></div>
     <p class="study-intro">Study given freely, the same as everything else here. Take your time with it.</p>
+    <div id="catDueBanner"></div>
+
+    <div class="rev-wrap" id="revView" style="display:none">
+      <p class="rev-count" id="revCount"></p>
+      <div class="rev-card">
+        <p class="rev-part" id="revPart"></p>
+        <p class="rev-q" id="revQ"></p>
+        <p class="rev-a" id="revA"></p>
+        <div class="rev-controls" id="revControls"></div>
+        <p class="rev-next" id="revNext"></p>
+      </div>
+      <div style="text-align:center;margin-top:14px">
+        <button class="rev-btn" id="revExit" type="button">Stop reviewing</button>
+      </div>
+    </div>
 
     <div class="ex-tabs" id="exTabs">
       <button class="ex-tab" data-ex="match">Match meanings</button>
@@ -313,6 +359,7 @@
 <script src="worlds.js"></script>
 <script src="state.js"></script>
 <script src="engine.js"></script>
+<script src="review.js"></script>
 <script>
 /* ============================================================
    THE SIX CHIEF PARTS — Luther's Small Catechism, in his own
@@ -572,6 +619,23 @@ function finishPart(){
   var p=PARTS[currentIdx];
   mastered[p.key]=Date.now();
   saveMastered(mastered);
+  /* Study earns passport credit the same as any puzzle. The catechism
+     parts belong to the catechism world; Daily Prayers sits there too. */
+  if(typeof fpStamp==="function") fpStamp("catechism","study");
+  /* Every pair in this part enters the review schedule on its own, so
+     a single hard line comes back more often than the nine easy ones
+     around it. */
+  if(typeof LWReview!=="undefined"){
+    p.pairs.forEach(function(pair,i){
+      LWReview.start("cat:"+p.key+":"+i,{
+        kind:"catechism",
+        name:pair[0],
+        answer:pair[1],
+        part:p.name
+      });
+    });
+  }
+  if(typeof fpSoundDone==="function") fpSoundDone();
   updateTracker();
   buildPartGrid();
   setTimeout(function(){
@@ -648,6 +712,10 @@ function checkOrder(){
     document.getElementById("orderStatus").textContent="\u00a0";
     document.getElementById("orderDline").textContent="Eisleben to Eisleben, every stop in between in the right order. That's the whole shape of the story.";
     document.getElementById("orderDone").classList.add("show");
+    /* the timeline covers Luther's whole life, so it stamps Eisleben,
+       the world that both opens and closes the story */
+    if(typeof fpStamp==="function") fpStamp("eisleben","study");
+    if(typeof fpSoundDone==="function") fpSoundDone();
   }else{
     document.getElementById("orderStatus").textContent="Not quite yet \u2014 the years are showing now. Move the ones that are out of place and check again.";
   }
@@ -723,6 +791,12 @@ document.getElementById("lgNextBtn").addEventListener("click",function(){
   if(lgIdx>=lgSet.length){
     document.getElementById("lgDline").textContent="You sorted "+lgCorrectCount+" of "+lgSet.length+" correctly. Law shows us what we owe; Gospel shows us what we're given.";
     document.getElementById("lgDone").classList.add("show");
+    /* a stamp for getting most of them right, so the reward means
+       something, but the bar stays kind: two thirds, not perfection */
+    if(lgCorrectCount>=Math.ceil(lgSet.length*0.67)){
+      if(typeof fpStamp==="function") fpStamp("catechism","study");
+    }
+    if(typeof fpSoundDone==="function") fpSoundDone();
   }else{
     showLgCard();
   }
@@ -759,6 +833,110 @@ document.querySelectorAll(".ex-tab").forEach(function(t){
     window.scrollTo({top:0,behavior:"smooth"});
   });
 });
+
+
+/* ============================================================
+   CATECHISM REVIEW
+   The Q&A pairs you have already mastered, brought back on the
+   schedule in review.js. Question first, answer on request, then
+   two buttons. Same gentle grading as Memorize: seeing the answer
+   counts as "not yet", and nothing is ever scolded.
+   ============================================================ */
+var revQueue=[],revItem=null,revRevealed=false;
+
+function renderCatDueBanner(){
+  var host=document.getElementById("catDueBanner");
+  if(!host) return;
+  if(typeof LWReview==="undefined"){host.innerHTML="";return;}
+  var due=LWReview.dueList("catechism");
+  if(!due.length){host.innerHTML="";host.style.display="none";return;}
+  host.style.display="";
+  host.innerHTML='<div class="due-card">'+
+    '<div class="due-body">'+
+      '<span class="due-kicker">Ready to review</span>'+
+      '<span class="due-line">'+(due.length===1?"One catechism line is ready to come back to.":due.length+" catechism lines are ready to come back to.")+'</span>'+
+    '</div>'+
+    '<button class="due-btn" id="catStartReview" type="button">Review now</button>'+
+  '</div>';
+  document.getElementById("catStartReview").onclick=startCatReview;
+}
+
+function startCatReview(){
+  revQueue=LWReview.dueList("catechism").slice();
+  if(!revQueue.length) return;
+  document.getElementById("matchPartsSection").style.display="none";
+  ["match","order","lawgospel"].forEach(function(ex){
+    var v=document.getElementById("view-"+ex); if(v) v.style.display="none";
+  });
+  document.getElementById("exTabs").style.display="none";
+  document.getElementById("catDueBanner").style.display="none";
+  document.getElementById("revView").style.display="";
+  document.getElementById("pageBadge").textContent="Review";
+  document.getElementById("paMeta").textContent="What you have already learned";
+  nextCatCard();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function exitCatReview(){
+  document.getElementById("revView").style.display="none";
+  document.getElementById("exTabs").style.display="";
+  document.getElementById("pageBadge").textContent=EXLABEL["match"][0];
+  renderCatDueBanner();
+  showExercise("match");
+}
+
+function nextCatCard(){
+  if(!revQueue.length){
+    document.getElementById("revPart").textContent="";
+    document.getElementById("revQ").textContent="That's everything due today.";
+    document.getElementById("revA").className="rev-a";
+    document.getElementById("revA").textContent="";
+    document.getElementById("revCount").textContent="";
+    document.getElementById("revNext").textContent="";
+    var c=document.getElementById("revControls");
+    c.innerHTML='<button class="rev-btn primary" id="revDone" type="button">Back to study</button>';
+    document.getElementById("revDone").onclick=exitCatReview;
+    if(typeof fpSoundDone==="function") fpSoundDone();
+    return;
+  }
+  revItem=revQueue.shift();
+  revRevealed=false;
+  document.getElementById("revCount").textContent=(revQueue.length+1)+" to review";
+  document.getElementById("revPart").textContent=revItem.part||"";
+  document.getElementById("revQ").textContent=revItem.name;
+  var a=document.getElementById("revA");
+  a.textContent=revItem.answer||"";
+  a.className="rev-a";
+  document.getElementById("revNext").textContent="";
+  var c=document.getElementById("revControls");
+  c.innerHTML='<button class="rev-btn primary" id="revShow" type="button">Show the answer</button>';
+  document.getElementById("revShow").onclick=revealCatCard;
+}
+
+function revealCatCard(){
+  revRevealed=true;
+  document.getElementById("revA").className="rev-a show";
+  var c=document.getElementById("revControls");
+  c.innerHTML=
+    '<button class="rev-btn primary" id="revKnew" type="button">I knew it</button>'+
+    '<button class="rev-btn" id="revNot" type="button">Not yet</button>';
+  document.getElementById("revKnew").onclick=function(){gradeCat(true)};
+  document.getElementById("revNot").onclick=function(){gradeCat(false)};
+}
+
+function gradeCat(good){
+  if(revItem){
+    LWReview.grade(revItem.id,good);
+    document.getElementById("revNext").textContent=good
+      ? LWReview.nextLabel(revItem.id)+"."
+      : "No trouble. This one comes back tomorrow.";
+  }
+  if(good&&typeof fpSoundFound==="function") fpSoundFound();
+  setTimeout(nextCatCard,650);
+}
+
+document.getElementById("revExit").addEventListener("click",exitCatReview);
+renderCatDueBanner();
 
 updateTracker();
 loadPart();
