@@ -60,16 +60,20 @@ a{text-underline-offset:2px;color:var(--site-acc)}
 /* keyboard focus */
 a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--site-acc);outline-offset:2px;border-radius:var(--radius-sm)}
 
-/* ── top bar ───────────────────────────────────────────────────────── */
-.topbar{position:sticky;top:0;z-index:50;background:rgba(250,246,236,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule);padding:12px 20px}
-.topbar-in{max-width:700px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.tb-brand{display:flex;align-items:center;gap:10px;font-size:1.2rem;font-weight:700;color:var(--ink);text-decoration:none;line-height:1.2}
-.px-grid{display:grid;grid-template-columns:repeat(3,7px);gap:2px}
-.px-grid span{width:7px;height:7px;border-radius:2px;background:var(--site-acc);opacity:.85}
-.tb-nav{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
-.tb-link{font-size:.92rem;font-weight:700;color:var(--ink2);text-decoration:none;padding:10px 13px;border-radius:var(--radius-sm);min-height:44px;display:flex;align-items:center;transition:background .15s,color .15s}
-.tb-link:hover{background:var(--paper2);color:var(--ink)}
-.tb-link.active{background:var(--site-acc);color:#fff}
+/* ── top bar — masthead + underline nav (shared by every page,
+   including the Daily/home shell — see shell.js) ─────────────── */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);box-shadow:0 1px 2px rgba(36,26,34,.04),0 4px 14px rgba(36,26,34,.05)}
+.tb-top{max-width:700px;margin:0 auto;padding:14px 20px 10px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.tb-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.tb-name{display:flex;flex-direction:column;line-height:1.25}
+.tb-nm{font-family:var(--display);font-size:1.2rem;font-weight:600;color:var(--ink)}
+.tb-tag{font-size:.7rem;color:var(--ink3);letter-spacing:.04em;text-transform:uppercase;margin-top:1px}
+.tb-side{display:flex;align-items:center;gap:8px;flex-shrink:0;position:relative}
+.tb-nav{max-width:700px;margin:0 auto;padding:0 20px;display:flex;gap:20px;border-top:1px solid var(--rule);overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tb-nav::-webkit-scrollbar{display:none}
+.tb-link{font-family:var(--body-btn);font-size:.88rem;font-weight:600;color:var(--ink3);text-decoration:none;padding:11px 1px;min-height:44px;display:flex;align-items:center;white-space:nowrap;border-bottom:2.5px solid transparent;margin-bottom:-1px;transition:color .15s,border-color .15s}
+.tb-link:hover{color:var(--ink)}
+.tb-link.active{color:var(--site-acc-deep);border-color:var(--site-acc)}
 
 .col{max-width:700px;margin:0 auto;padding:0 20px}
 
@@ -165,7 +169,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .sec-head h2{font-family:var(--display);font-size:1.4rem;font-weight:600;margin-bottom:3px}
 .sec-head p,.sec-head .hint{font-size:.95rem;color:var(--ink2)}
 
-@media(max-width:560px){.col{padding:0 14px}}
+@media(max-width:560px){.col{padding:0 14px}.tb-top{padding:12px 14px 8px}.tb-nav{padding:0 14px;gap:16px}}
+@media(max-width:400px){.tb-tag{display:none}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .done.show{animation:none}

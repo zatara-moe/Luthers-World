@@ -1,44 +1,16 @@
 /* ============================================================
    LUTHER'S WORLD — SHELL + COMPONENT LAYER
-   Apple-native surface model: white rail, light gray content
-   area, shadow-lifted cards, no visible borders on containers.
+   The Daily page uses the same shared .topbar masthead as every
+   other page (built by shell.js so the player pill and settings
+   button can live in it) — no separate rail or bottom bar.
    ============================================================ */
 
 /* ── app frame ─────────────────────────────────────────────── */
 body.lw-shelled { background: var(--page); }
-.lw-app { display: block; }
-.lw-content { min-width: 0; background: var(--page); }
-.lw-main { max-width: 820px; margin: 0 auto; padding: 0 24px 96px; }
+.lw-main { max-width: 700px; margin: 0 auto; padding: 0 20px 60px; }
+@media(max-width:560px){ .lw-main { padding: 0 14px 60px; } }
 
-/* ── rail (desktop and tablet) ─────────────────────────────── */
-.lw-rail { display: none; }
-.lw-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); padding: 6px 8px 22px; }
-.lw-mark { width: 32px; height: 32px; flex: none; display: block; }
-.lw-mark svg { width: 100%; height: 100%; display: block; }
-.lw-bname { font-size: 1.02rem; font-weight: 700; line-height: 1.2; }
-.lw-nav { display: flex; flex-direction: column; gap: 2px; }
-.lw-navsep { font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink4); padding: 20px 8px 6px; }
-.lw-link { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: var(--radius-sm); text-decoration: none; color: var(--ink2); font-weight: 700; font-size: .92rem; min-height: 42px; transition: background .15s, color .15s; }
-.lw-link:hover { background: rgba(0,0,0,.04); color: var(--ink); }
-.lw-link.on { background: rgba(91, 42, 84, .08); color: var(--site-acc); }
-.lw-ico { font-size: 1rem; line-height: 1; width: 1.4em; text-align: center; flex: none; }
-
-.lw-railfoot { margin-top: auto; padding-top: 18px; position: relative; }
-.lw-pill { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; background: #fff; border: none; border-radius: var(--radius-md); cursor: pointer; font-family: var(--body); text-align: left; min-height: 54px; box-shadow: var(--shadow-btn); transition: box-shadow .15s ease, transform .1s ease, background .15s; }
-.lw-pill:hover { background: var(--page); box-shadow: var(--shadow-btn-hover); transform: translateY(-1px); }
-.lw-pill:active { box-shadow: var(--shadow-btn-press); transform: translateY(0); }
-.lw-pill .av { font-size: 1.4rem; line-height: 1; flex: none; }
-.lw-pill .pt { display: flex; flex-direction: column; min-width: 0; }
-.lw-pill .nm { font-weight: 700; font-size: .88rem; color: var(--ink); }
-.lw-pill .ct { font-size: .74rem; font-weight: 700; color: var(--ink3); }
-.lw-setbtn { display: flex; align-items: center; gap: 8px; width: 100%; margin-top: 4px; padding: 10px 12px; background: transparent; border: none; border-radius: var(--radius-sm); color: var(--ink3); font-family: var(--body-btn); font-weight: 600; font-size: .85rem; cursor: pointer; min-height: 42px; transition: background .15s, color .15s; }
-.lw-setbtn:hover { background: rgba(0,0,0,.04); color: var(--ink); }
-
-/* ── mobile top strip ──────────────────────────────────────── */
-.lw-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 16px; background: rgba(255,255,255,.88); border-bottom: 1px solid rgba(0,0,0,.06); position: sticky; top: 0; z-index: 40; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
-.lw-topbrand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--ink); font-weight: 700; font-size: .95rem; }
-.lw-topbrand .lw-mark { width: 26px; height: 26px; }
-.lw-topright { display: flex; align-items: center; gap: 6px; position: relative; }
+/* ── header utility buttons (player switcher + settings, sit in .tb-side) ── */
 .lw-toppill { display: flex; align-items: center; gap: 6px; padding: 6px 12px; background: #fff; border: none; border-radius: 999px; font-family: var(--body-btn); font-weight: 600; font-size: .82rem; color: var(--ink); cursor: pointer; min-height: 36px; box-shadow: var(--shadow-btn); transition: box-shadow .15s ease, transform .1s ease, background .15s; }
 .lw-toppill:hover { background: var(--page); box-shadow: var(--shadow-btn-hover); transform: translateY(-1px); }
 .lw-toppill:active { box-shadow: var(--shadow-btn-press); transform: translateY(0); }
@@ -46,15 +18,10 @@ body.lw-shelled { background: var(--page); }
 .lw-topset { width: 36px; height: 36px; border-radius: 50%; background: #fff; border: none; cursor: pointer; font-size: .9rem; box-shadow: var(--shadow-btn); transition: box-shadow .15s ease, transform .1s ease, background .15s; }
 .lw-topset:hover { background: var(--page); box-shadow: var(--shadow-btn-hover); transform: translateY(-1px); }
 .lw-topset:active { box-shadow: var(--shadow-btn-press); transform: translateY(0); }
+@media(max-width:400px){.lw-toppill span:last-child{display:none}.lw-toppill{padding:6px 10px}}
 
-/* ── mobile bottom bar ─────────────────────────────────────── */
-.lw-bar { display: flex; position: fixed; bottom: 0; left: 0; right: 0; z-index: 45; background: rgba(255,255,255,.92); border-top: 1px solid rgba(0,0,0,.06); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); padding-bottom: env(safe-area-inset-bottom); }
-.lw-barlink { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 8px 4px; text-decoration: none; color: var(--ink3); font-size: .65rem; font-weight: 700; min-height: 52px; text-align: center; line-height: 1.2; transition: color .15s; }
-.lw-barlink .lw-ico { font-size: 1.1rem; }
-.lw-barlink.on { color: var(--site-acc); }
-
-/* ── panels (players, settings) ────────────────────────────── */
-.lw-panel { position: absolute; bottom: calc(100% + 8px); left: 0; right: 0; min-width: 260px; background: #fff; border: none; border-radius: var(--radius-md); padding: 16px; z-index: 60; box-shadow: var(--shadow-lg); }
+/* ── panels (players, settings) — drop down from the header ── */
+.lw-panel { position: absolute; top: calc(100% + 8px); right: 0; left: auto; bottom: auto; width: 300px; max-width: calc(100vw - 28px); background: #fff; border: none; border-radius: var(--radius-md); padding: 16px; z-index: 60; box-shadow: var(--shadow-lg); }
 .lw-panel-head { display: flex; align-items: center; justify-content: space-between; font-weight: 700; font-size: .92rem; margin-bottom: 12px; }
 .lw-panel-x { width: 28px; height: 28px; border-radius: 50%; border: none; background: var(--page); cursor: pointer; color: var(--ink2); font-size: .78rem; transition: background .15s; }
 .lw-panel-x:hover { background: var(--rule); }
@@ -154,19 +121,7 @@ body.lw-shelled { background: var(--page); }
 /* game board surface */
 .lw-board { background: #fff; border: none; border-radius: var(--radius-md); box-shadow: var(--shadow-sm); padding: 20px; }
 
-/* ── desktop layout ────────────────────────────────────────── */
-@media (min-width: 900px) {
-  .lw-app { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 0; align-items: start; }
-  .lw-rail { display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; padding: 20px 12px; background: #fff; border-right: 1px solid rgba(0,0,0,.06); }
-  .lw-top { display: none; }
-  .lw-bar { display: none; }
-  .lw-main { padding-bottom: 60px; }
-  .lw-panel { left: 0; right: 0; }
-}
-@media (max-width: 899px) {
-  .lw-panel { left: auto; right: 0; top: calc(100% + 8px); bottom: auto; width: 300px; }
-  .lw-main { padding: 0 16px 96px; }
-}
+/* ── reduced motion ────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   .lw-stop, .lw-cta, .lw-tile, .card, .wc { transition: none; }
   .lw-stop:hover, .lw-cta:hover, .lw-tile:hover, .card:hover, .wc:hover { transform: none; }

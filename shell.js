@@ -1,24 +1,22 @@
 /* ============================================================
    LUTHER'S WORLD — APP SHELL
-   The frame that never changes. Every page calls LWShell.mount()
-   and gets the same rail, the same player pill, the same settings.
-   Pages supply only their content column.
-
-   On wide screens the rail sits on the left and stays put. On a
-   phone it becomes a bottom bar, because thumbs live down there.
+   The Daily page calls LWShell.mount() and gets the same shared
+   masthead header every other page uses (see styles.css .topbar),
+   with the player pill and settings button tucked into its right
+   side. Pages supply only their <main> content.
    ============================================================ */
 var LWShell = (function () {
 
   var NAV = [
-    { id: "home", href: "index.html", label: "The Trail", icon: "\uD83D\uDDFA\uFE0F", primary: true },
-    { id: "passport", href: "passport.html", label: "Passport", icon: "\uD83D\uDCD6", primary: true },
-    { id: "wordsearch", href: "word-search.html", label: "Word Search", icon: "\uD83D\uDD0D" },
-    { id: "crossword", href: "crossword.html", label: "Crossword", icon: "\u270F\uFE0F" },
-    { id: "study", href: "study.html", label: "Study", icon: "\uD83D\uDCDA" },
-    { id: "about", href: "about.html", label: "About", icon: "\u2139\uFE0F" }
+    { id: "home", href: "index.html", label: "Daily" },
+    { id: "wordsearch", href: "word-search.html", label: "Word Search" },
+    { id: "crossword", href: "crossword.html", label: "Crossword" },
+    { id: "study", href: "study.html", label: "Study" },
+    { id: "passport", href: "passport.html", label: "Passport" },
+    { id: "about", href: "about.html", label: "About" }
   ];
 
-  var MARK = '<svg viewBox="0 0 280 280" aria-hidden="true" focusable="false"><circle cx="140" cy="140" r="111" fill="#faf6ec"/><circle cx="140" cy="140" r="111" fill="none" stroke="#c99a2e" stroke-width="3.5"/><path d="M140,114 C112,96,98,72,101,56 C104,45,124,42,140,42 C156,42,176,45,179,56 C182,72,168,96,140,114Z" fill="#fff" stroke="#c99a2e" stroke-width="2" stroke-linejoin="round"/><path d="M140,114 C112,96,98,72,101,56 C104,45,124,42,140,42 C156,42,176,45,179,56 C182,72,168,96,140,114Z" fill="#fff" stroke="#c99a2e" stroke-width="2" stroke-linejoin="round" transform="rotate(72,140,140)"/><path d="M140,114 C112,96,98,72,101,56 C104,45,124,42,140,42 C156,42,176,45,179,56 C182,72,168,96,140,114Z" fill="#fff" stroke="#c99a2e" stroke-width="2" stroke-linejoin="round" transform="rotate(144,140,140)"/><path d="M140,114 C112,96,98,72,101,56 C104,45,124,42,140,42 C156,42,176,45,179,56 C182,72,168,96,140,114Z" fill="#fff" stroke="#c99a2e" stroke-width="2" stroke-linejoin="round" transform="rotate(216,140,140)"/><path d="M140,114 C112,96,98,72,101,56 C104,45,124,42,140,42 C156,42,176,45,179,56 C182,72,168,96,140,114Z" fill="#fff" stroke="#c99a2e" stroke-width="2" stroke-linejoin="round" transform="rotate(288,140,140)"/><path d="M140,110 C140,98,121,93,110,107 C99,121,103,142,124,160 C129,165,140,175,140,180 C140,175,151,165,156,160 C177,142,181,121,170,107 C159,93,140,98,140,110Z" fill="#5b2a54"/></svg>';
+  var MARK = '<svg width="38" height="38" viewBox="0 0 280 280" aria-label="Luther\'s World mark" role="img" style="flex:none"><title>Luther\'s World</title><defs><radialGradient id="navhg-shell" cx="40%" cy="28%" r="66%"><stop offset="0%" stop-color="#8a4082"/><stop offset="100%" stop-color="#341a32"/></radialGradient></defs><circle cx="140" cy="140" r="111" fill="#faf6ec"/><circle cx="140" cy="140" r="111" fill="none" stroke="#c99a2e" stroke-width="3.5"/><path d="M140,114 C112,96,98,72,101,56 C104,45,124,42,140,42 C156,42,176,45,179,56 C182,72,168,96,140,114Z" fill="#fff" stroke="#c99a2e" stroke-width="2" stroke-linejoin="round"/><path d="M140,114 C112,96,98,72,101,56 C104,45,124,42,140,42 C156,42,176,45,179,56 C182,72,168,96,140,114Z" fill="#fff" stroke="#c99a2e" stroke-width="2" stroke-linejoin="round" transform="rotate(72,140,140)"/><path d="M140,114 C112,96,98,72,101,56 C104,45,124,42,140,42 C156,42,176,45,179,56 C182,72,168,96,140,114Z" fill="#fff" stroke="#c99a2e" stroke-width="2" stroke-linejoin="round" transform="rotate(144,140,140)"/><path d="M140,114 C112,96,98,72,101,56 C104,45,124,42,140,42 C156,42,176,45,179,56 C182,72,168,96,140,114Z" fill="#fff" stroke="#c99a2e" stroke-width="2" stroke-linejoin="round" transform="rotate(216,140,140)"/><path d="M140,114 C112,96,98,72,101,56 C104,45,124,42,140,42 C156,42,176,45,179,56 C182,72,168,96,140,114Z" fill="#fff" stroke="#c99a2e" stroke-width="2" stroke-linejoin="round" transform="rotate(288,140,140)"/><path d="M140,64 C147,68,147,76,140,80 C133,76,133,68,140,64Z" fill="#c99a2e" transform="rotate(36,140,140)"/><path d="M140,64 C147,68,147,76,140,80 C133,76,133,68,140,64Z" fill="#c99a2e" transform="rotate(108,140,140)"/><path d="M140,64 C147,68,147,76,140,80 C133,76,133,68,140,64Z" fill="#c99a2e" transform="rotate(180,140,140)"/><path d="M140,64 C147,68,147,76,140,80 C133,76,133,68,140,64Z" fill="#c99a2e" transform="rotate(252,140,140)"/><path d="M140,64 C147,68,147,76,140,80 C133,76,133,68,140,64Z" fill="#c99a2e" transform="rotate(324,140,140)"/><path d="M140,110 C140,98,121,93,110,107 C99,121,103,142,124,160 C129,165,140,175,140,180 C140,175,151,165,156,160 C177,142,181,121,170,107 C159,93,140,98,140,110Z" fill="url(#navhg-shell)"/></svg>';
 
   var base = "", cur = "", panel = null;
 
@@ -160,78 +158,42 @@ var LWShell = (function () {
     document.addEventListener("keydown", onEsc);
   }
 
-  /* ---------- rail ---------- */
-  function buildRail() {
-    var rail = el("aside", "lw-rail");
-    rail.setAttribute("aria-label", "Main navigation");
+  /* ---------- shared masthead header (same markup every page uses) ---------- */
+  function buildHeader() {
+    var header = el("header", "topbar");
 
-    var brand = el("a", "lw-brand");
+    var top = el("div", "tb-top");
+    var brand = el("a", "tb-brand");
     brand.href = href("index.html");
-    brand.innerHTML = '<span class="lw-mark">' + MARK + '</span><span class="lw-bname">Luther\'s World</span>';
-    rail.appendChild(brand);
-
-    var nav = el("nav", "lw-nav");
-    NAV.forEach(function (item, i) {
-      if (i === 2) nav.appendChild(el("div", "lw-navsep", "Ways to play"));
-      var a = el("a", "lw-link" + (item.id === cur ? " on" : ""));
-      a.href = href(item.href);
-      a.innerHTML = '<span class="lw-ico" aria-hidden="true">' + item.icon + '</span><span>' + item.label + '</span>';
-      if (item.id === cur) a.setAttribute("aria-current", "page");
-      nav.appendChild(a);
-    });
-    rail.appendChild(nav);
-
-    var foot = el("div", "lw-railfoot");
-    var p = LW.active();
-    var pill = el("button", "lw-pill",
-      '<span class="av">' + LW.AVATARS[p.avatar].e + '</span>' +
-      '<span class="pt"><span class="nm">' + esc(p.name) + '</span>' +
-      '<span class="ct">' + LW.earnedCount() + ' of 11 stamps</span></span>');
-    pill.onclick = function (e) { e.stopPropagation(); openPlayerPanel(pill); };
-    foot.appendChild(pill);
-
-    var set = el("button", "lw-setbtn", '<span aria-hidden="true">\u2699\uFE0F</span> Settings');
-    set.onclick = function (e) { e.stopPropagation(); openSettingsPanel(set); };
-    foot.appendChild(set);
-    rail.appendChild(foot);
-
-    return rail;
-  }
-
-  /* ---------- mobile bottom bar ---------- */
-  function buildBar() {
-    var bar = el("nav", "lw-bar");
-    bar.setAttribute("aria-label", "Main navigation");
-    NAV.filter(function (n) { return n.id !== "about"; }).slice(0, 5).forEach(function (item) {
-      var a = el("a", "lw-barlink" + (item.id === cur ? " on" : ""));
-      a.href = href(item.href);
-      a.innerHTML = '<span class="lw-ico" aria-hidden="true">' + item.icon + '</span><span>' + item.label + '</span>';
-      if (item.id === cur) a.setAttribute("aria-current", "page");
-      bar.appendChild(a);
-    });
-    return bar;
-  }
-
-  /* ---------- mobile top strip: brand + player ---------- */
-  function buildTop() {
-    var top = el("header", "lw-top");
-    var brand = el("a", "lw-topbrand");
-    brand.href = href("index.html");
-    brand.innerHTML = '<span class="lw-mark">' + MARK + '</span><span>Luther\'s World</span>';
+    brand.innerHTML = MARK + '<span class="tb-name"><span class="tb-nm">Luther\'s World</span><span class="tb-tag">Free Lutheran puzzles &amp; study</span></span>';
     top.appendChild(brand);
 
-    var wrap = el("div", "lw-topright");
+    var side = el("div", "tb-side");
     var p = LW.active();
     var pill = el("button", "lw-toppill",
       '<span class="av">' + LW.AVATARS[p.avatar].e + '</span><span>' + esc(p.name) + '</span>');
     pill.onclick = function (e) { e.stopPropagation(); openPlayerPanel(pill); };
-    wrap.appendChild(pill);
+    side.appendChild(pill);
     var set = el("button", "lw-topset", "\u2699\uFE0F");
     set.setAttribute("aria-label", "Settings");
     set.onclick = function (e) { e.stopPropagation(); openSettingsPanel(set); };
-    wrap.appendChild(set);
-    top.appendChild(wrap);
-    return top;
+    side.appendChild(set);
+    top.appendChild(side);
+
+    header.appendChild(top);
+
+    var nav = el("nav", "tb-nav");
+    nav.setAttribute("aria-label", "Main navigation");
+    NAV.forEach(function (item) {
+      var a = el("a", "tb-link" + (item.id === cur ? " active" : ""));
+      a.href = href(item.href);
+      a.textContent = item.label;
+      if (item.id === cur) a.setAttribute("aria-current", "page");
+      nav.appendChild(a);
+    });
+    header.appendChild(nav);
+
+    return header;
   }
 
   return {
@@ -244,15 +206,7 @@ var LWShell = (function () {
       var main = document.querySelector("main");
       if (!main) return;
       main.classList.add("lw-main");
-
-      var app = el("div", "lw-app");
-      var content = el("div", "lw-content");
-      main.parentNode.insertBefore(app, main);
-      content.appendChild(buildTop());
-      content.appendChild(main);
-      app.appendChild(buildRail());
-      app.appendChild(content);
-      document.body.appendChild(buildBar());
+      main.parentNode.insertBefore(buildHeader(), main);
       document.body.classList.add("lw-shelled");
 
       document.addEventListener("click", function (e) {
