@@ -117,6 +117,13 @@
 .study-intro{font-size:.92rem;color:var(--ink3);margin:2px 0 4px;font-style:italic}
 .study-more{font-size:.9rem;color:var(--ink3);margin-top:16px;text-align:center}
 .study-more a{color:var(--site-acc);font-weight:700}
+.sources{padding:28px 0 0;border-top:1px solid var(--rule);margin-top:28px}
+.sources h2{font-size:1.02rem;font-weight:700;margin-bottom:8px}
+.sources p{font-size:.9rem;color:var(--ink2);line-height:1.6;margin-bottom:10px;max-width:64ch}
+.sources ul{margin:0 0 14px;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.sources li{font-size:.88rem;color:var(--ink2);line-height:1.55;max-width:64ch}
+.sources a{color:var(--site-acc);font-weight:700}
+.sources-note{font-size:.84rem;color:var(--ink3);font-style:italic}
 .ex-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 2px}
 .ex-age{font-size:.84rem;color:var(--ink3);margin:0 0 12px}
 .ex-tab{font-family:var(--body);font-weight:700;font-size:.92rem;background:#fff;border:1px solid var(--rule);color:var(--ink2);
@@ -261,7 +268,7 @@
   </div>
 
   <section class="parts-section" id="matchPartsSection">
-    <div class="ws-title">The Six Chief Parts</div>
+    <div class="ws-title">The Six Chief Parts, and Daily Prayers</div>
     <div class="ws-sub">Pick any part to study. Order doesn't matter.</div>
     <div class="part-grid" id="partGrid"></div>
     <p class="study-more">Want the full text, not just the matching exercise? <a href="https://www.digitallutheranchurch.com/library/small-catechism" target="_blank" rel="noopener">Read the Small Catechism</a> at Digital Lutheran Church.</p>
@@ -273,6 +280,18 @@
       <span class="rb-name" id="retName">Back to the exercise</span>
     </button>
   </div>
+
+  <section class="sources">
+    <h2>Sources</h2>
+    <p>The wording in these exercises is an original plain-English paraphrase, written for this site and not a quotation of any single copyrighted modern translation. For the historic texts themselves and further reading:</p>
+    <ul>
+      <li>The Six Chief Parts and Daily Prayers follow the structure of Martin Luther's <em>Small Catechism</em> (1529). Read the full text at <a href="https://www.digitallutheranchurch.com/library/small-catechism" target="_blank" rel="noopener">Digital Lutheran Church</a>.</li>
+      <li>The Augsburg Confession, the Small and Large Catechisms, and the rest of the Lutheran confessional writings are collected in <em>The Book of Concord</em> (1580), available in full at <a href="https://bookofconcord.org" target="_blank" rel="noopener">bookofconcord.org</a>.</li>
+      <li>Luther's own writings, letters, and hymns, in English translation, are archived by <a href="https://www.projectwittenberg.org" target="_blank" rel="noopener">Project Wittenberg</a> and the <a href="https://www.ccel.org" target="_blank" rel="noopener">Christian Classics Ethereal Library</a>.</li>
+      <li>Dates and events in the Order the Events exercise follow standard Reformation-era scholarship, consistent with widely used biographies such as Roland Bainton's <em>Here I Stand</em>.</li>
+    </ul>
+    <p class="sources-note">Something here look off? We'd genuinely like to know. Confirmation content should hold up to a real teacher's second look.</p>
+  </section>
 
   <footer class="foot">
     <p class="fline">A gift, freely given — the way grace always is.</p>
@@ -339,6 +358,13 @@ var PARTS = [
    ["What is the benefit of this eating and drinking?","Forgiveness of sins, life, and salvation, through Christ's own words 'given and shed for you.'"],
    ["How can eating and drinking do such great things?","It isn't the eating and drinking that does it, but the words 'given and shed for you for the forgiveness of sins.'"],
    ["Who receives this sacrament worthily?","Anyone who trusts these words: 'given and shed for you for the forgiveness of sins.'"]
+  ]},
+ {key:"dailyprayers", name:"Daily Prayers", icon:"sun", sub:"Luther added these for everyday life. Match the occasion to what it's for.", leftLabel:"The occasion",
+  pairs:[
+   ["Morning Blessing","Said on waking: thanks God for keeping you safe through the night, and asks for his protection through the coming day."],
+   ["Evening Blessing","Said before sleep: thanks God for the day just finished, asks forgiveness for the wrong done in it, and asks for a safe night."],
+   ["Grace Before Meals","Said before eating: gives thanks to God, who provides for every living thing, and asks his blessing on the food."],
+   ["Grace After Meals","Said after eating: thanks God for his goodness, which doesn't run out, and asks that it never will."]
   ]}
 ];
 
@@ -351,7 +377,8 @@ var GLYPHS = {
   hands:'<path d="M9 20V9.5a1.6 1.6 0 0 1 3.2 0V13"/><path d="M12.2 12.2V8a1.6 1.6 0 0 1 3.2 0v5"/><path d="M15.4 11.5a1.6 1.6 0 0 1 3.2 0V15a5.5 5.5 0 0 1-5.5 5.5H11a4 4 0 0 1-4-4v-2"/><path d="M9 14.5 7.2 13a1.5 1.5 0 0 0-2.1 2.1L7 17"/>',
   drop:'<path d="M12 3.5s6.5 7 6.5 11a6.5 6.5 0 0 1-13 0c0-4 6.5-11 6.5-11z"/><path d="M9 14.5a3 3 0 0 0 3 3"/>',
   home:'<path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10.5V19a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-8.5"/><path d="M10 20v-4.5a2 2 0 0 1 4 0V20"/>',
-  chalice:'<path d="M7.5 4h9l-.8 6.2a3.8 3.8 0 0 1-7.4 0z"/><path d="M12 14.2V19M8.5 19.5h7"/>'
+  chalice:'<path d="M7.5 4h9l-.8 6.2a3.8 3.8 0 0 1-7.4 0z"/><path d="M12 14.2V19M8.5 19.5h7"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2.2M12 18.8V21M4.2 12H6M18 12h1.8M6.2 6.2l1.3 1.3M16.5 16.5l1.3 1.3M6.2 17.8l1.3-1.3M16.5 7.5l1.3-1.3"/>'
 };
 function glyphSvg(name){return '<svg class="pc-glyph" viewBox="0 0 24 24" aria-hidden="true">'+(GLYPHS[name]||GLYPHS.tablet)+'</svg>';}
 
@@ -560,9 +587,12 @@ var ORDER_EVENTS=[
  {key:"wittenberg",year:1517,name:"Wittenberg",tag:"The Ninety-Five Theses",motif:"\uD83D\uDEAA"},
  {key:"worms",year:1521,name:"Worms",tag:"Asked to take it back",motif:"\u2696\uFE0F"},
  {key:"wartburg",year:1521,name:"Wartburg",tag:"Hidden, translating the New Testament",motif:"\uD83C\uDFF0"},
+ {key:"peasantswar",year:1525,name:"The Peasants' War",tag:"Luther takes a side, and pays for it",motif:"\u2694\uFE0F"},
  {key:"katharina",year:1525,name:"Katharina's House",tag:"Marries Katharina von Bora",motif:"\uD83C\uDF3F"},
- {key:"coburg",year:1529,name:"Coburg",tag:"Writes \u201cA Mighty Fortress\u201d",motif:"\uD83C\uDFBC"},
- {key:"augsburg",year:1530,name:"Augsburg",tag:"The Confession is read aloud",motif:"\uD83D\uDCDC"}
+ {key:"speyer",year:1529,name:"Diet of Speyer",tag:"Princes protest, and \u201cProtestant\u201d is born",motif:"\u270B"},
+ {key:"coburg",year:1530,name:"Coburg",tag:"Writes \u201cA Mighty Fortress,\u201d waiting out the Diet of Augsburg",motif:"\uD83C\uDFBC"},
+ {key:"augsburg",year:1530,name:"Augsburg",tag:"The Confession is read aloud",motif:"\uD83D\uDCDC"},
+ {key:"eisleben-death",year:1546,name:"Eisleben",tag:"Home once more, for the last time",motif:"\uD83D\uDD6F\uFE0F"}
 ];
 var orderCurrent=[];
 function shuffleOrder(){
@@ -605,7 +635,7 @@ function checkOrder(){
   });
   if(allCorrect){
     document.getElementById("orderStatus").textContent="\u00a0";
-    document.getElementById("orderDline").textContent="Eisleben to Augsburg, every stop in the right order. That's the whole shape of the story.";
+    document.getElementById("orderDline").textContent="Eisleben to Eisleben, every stop in between in the right order. That's the whole shape of the story.";
     document.getElementById("orderDone").classList.add("show");
   }else{
     document.getElementById("orderStatus").textContent="Not quite yet \u2014 the years are showing now. Move the ones that are out of place and check again.";
@@ -635,7 +665,19 @@ var LAW_GOSPEL=[
  {text:"You are saved by grace, through faith, not by anything you've done.",answer:"gospel",explain:"Explicitly rules out earning it \u2014 the definition of Gospel."},
  {text:"I am with you always, to the end of the age.",answer:"gospel",explain:"A promise of presence, not a command to obey."},
  {text:"There is no condemnation for those who belong to Christ Jesus.",answer:"gospel",explain:"The opposite of a verdict against us \u2014 Gospel removes the condemnation Law reveals."},
- {text:"Given and shed for you, for the forgiveness of sins.",answer:"gospel",explain:"The words of the Lord's Supper \u2014 a gift given, not a task assigned."}
+ {text:"Given and shed for you, for the forgiveness of sins.",answer:"gospel",explain:"The words of the Lord's Supper \u2014 a gift given, not a task assigned."},
+ {text:"Be holy, because the Lord your God is holy.",answer:"law",explain:"A command to imitate God's own holiness. High, and inescapable on our own."},
+ {text:"Do to others what you would want them to do to you.",answer:"law",explain:"The Golden Rule is still a command to keep, not a promise handed to you."},
+ {text:"Whoever keeps the whole law but stumbles at just one point is guilty of breaking all of it.",answer:"law",explain:"Law's demand is all-or-nothing, which is part of why it can't save anyone."},
+ {text:"All have sinned, and fall short of the glory of God.",answer:"law",explain:"A verdict, not a gift. Law's job is to show us exactly where we stand."},
+ {text:"Be kind and tenderhearted, forgiving one another.",answer:"law",explain:"This one sounds warm, but it's still an instruction about how to act. Law can be gentle-sounding and still be Law."},
+ {text:"Confess your sins to one another, and pray for each other.",answer:"law",explain:"An instruction to follow, even a good and healthy one. That still makes it Law."},
+ {text:"Believe in the Lord Jesus, and you will be saved.",answer:"gospel",explain:"This sounds like an instruction, but trusting a promise isn't the same as earning one. The saving part is what's promised, not what's demanded."},
+ {text:"By grace you have been saved, through faith \u2014 and this is not your own doing, it is God's gift.",answer:"gospel",explain:"It directly rules out earning it, twice. About as clearly Gospel as a sentence gets."},
+ {text:"Once you were far away; now you have been brought near through the blood of Christ.",answer:"gospel",explain:"Something done for you, already finished, not something left for you to do."},
+ {text:"Come to me, all who are weary, and I will give you rest.",answer:"gospel",explain:"An invitation and a promise, not a performance to complete first."},
+ {text:"Nothing in all creation can separate us from the love of God in Christ Jesus.",answer:"gospel",explain:"A promise about what can't undo God's love. Pure Gospel."},
+ {text:"Christ became a curse for us, to set us free from the law's curse.",answer:"gospel",explain:"Christ takes on what Law demanded, so the promise left for us is freedom."}
 ];
 var lgSet=[],lgIdx=0,lgCorrectCount=0;
 function startLawGospel(){
@@ -679,7 +721,7 @@ document.getElementById("lgAgainBtn").addEventListener("click",function(){startL
 /* ============================================================
    EXERCISE ROUTER
    ============================================================ */
-var EXLABEL={match:["What Does This Mean?","The Small Catechism, six parts"],order:["Order the Events","Luther's life, in sequence"],lawgospel:["Law or Gospel?","The core Lutheran distinction"]};
+var EXLABEL={match:["What Does This Mean?","The Small Catechism, in full"],order:["Order the Events","Luther's life, in sequence"],lawgospel:["Law or Gospel?","The core Lutheran distinction"]};
 var EXAGE={match:"Good for all ages. Kids can match the simple words, and grown-ups can read the fuller meanings.",order:"Good for all ages. Younger kids may want a helper nearby for a few of the harder dates.",lawgospel:"Best for confirmation students, teens, and adults. It asks for some background in the topic."};
 function showExercise(name){
   ["match","order","lawgospel"].forEach(function(ex){
