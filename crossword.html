@@ -120,6 +120,18 @@
 
 @media(max-width:560px){.col{padding:0 12px}.clue-bar{padding:9px 11px;gap:8px}.clue-bar .cb-text{font-size:.92rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body{transition:none}.done.show{animation:none}}
+
+/* ── tablet split view (≥900px): grid pinned left, full clue list
+   always visible right, instead of the clue-bar being the only way
+   to see a clue without scrolling away from the grid. Scoped to
+   this page only — the shared .col stays 700px everywhere else. */
+@media(min-width:900px){
+  .col{max-width:1120px}
+  .xw-split{display:flex;align-items:flex-start;gap:28px}
+  .xw-left{flex:0 0 480px;position:sticky;top:92px}
+  .clues-cols{flex:1;min-width:0;background:#fff;border-radius:var(--radius-md);box-shadow:var(--shadow-sm);
+    padding:22px 24px;margin-top:0;border-top:none;align-self:flex-start}
+}
 </style>
 </head>
 <body>
@@ -146,6 +158,8 @@
       <span class="pa-meta" id="paMeta"></span>
     </div>
 
+    <div class="xw-split">
+    <div class="xw-left">
     <div class="sheet">
       <div class="sheet-head">
         <div class="pa-world" style="justify-content:center">
@@ -192,6 +206,7 @@
       <p class="dline" id="dline"></p>
       <button class="next-btn" id="nextBtn">Next puzzle</button>
     </div>
+    </div>
 
     <div class="clues-cols">
       <div class="clue-group">
@@ -202,6 +217,7 @@
         <h3>Down</h3>
         <div id="downList"></div>
       </div>
+    </div>
     </div>
   </div>
 
@@ -235,6 +251,7 @@
 <script src="worlds.js"></script>
 <script src="state.js"></script>
 <script src="engine.js"></script>
+<script src="celebrate.js"></script>
 <script>
 
 /* ===== CROSSWORD GENERATOR =====
@@ -545,6 +562,7 @@ function checkSolved(){
     var eyebrowEl=document.getElementById("doneEyebrow");if(eyebrowEl)eyebrowEl.textContent=justStamped?"Crossword complete \u2014 stamp earned!":"Crossword complete";
     document.getElementById("dline").textContent=(justStamped?w.name+" is now stamped in your passport. ":"")+w.lines[Math.floor(Math.random()*w.lines.length)];
     document.getElementById("done").classList.add("show");
+    if(justStamped && typeof LWCelebrate!=="undefined")LWCelebrate.show(world);
   }
 }
 
@@ -649,5 +667,6 @@ skinWorld();
 buildWorldCards();
 build();
 </script>
+<script src="bottom-nav.js"></script>
 </body>
 </html>

@@ -182,3 +182,42 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   .card:hover,.wc:hover{background:#fff}
   .card:hover .card-cta,.wc:hover .wc-arrow{transform:none}
 }
+
+/* ── stop-earned celebration — see celebrate.js ─────────────────── */
+body.lw-cel-lock{overflow:hidden}
+.lw-cel{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;
+  padding:20px;background:rgba(36,26,34,.6);backdrop-filter:blur(2px)}
+.lw-cel.show{display:flex;animation:lwCelIn .25s ease}
+@keyframes lwCelIn{from{opacity:0}to{opacity:1}}
+.lw-cel-card{width:100%;max-width:340px;background:#fff;border-radius:var(--radius-md);
+  padding:34px 26px 26px;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.3)}
+.lw-cel-eyebrow{font-size:.76rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--site-acc-deep);margin-bottom:18px}
+.lw-cel-rose{width:150px;height:150px;margin:0 auto 18px;display:block}
+.lw-cel-name{font-family:var(--display);font-size:1.5rem;font-weight:600;color:var(--ink);margin-bottom:6px}
+.lw-cel-sub{font-size:.94rem;color:var(--ink2);margin-bottom:22px}
+.lw-cel-btn{font-family:var(--body-btn);font-weight:600;font-size:1rem;width:100%;
+  background:var(--grad-acc);color:#fff;border:none;padding:13px 20px;border-radius:var(--radius-sm);
+  cursor:pointer;box-shadow:var(--shadow-btn-acc);min-height:48px}
+.lw-cel-btn:hover{background:var(--grad-acc-hover)}
+.lw-cel-btn:active{transform:translateY(1px)}
+@media(prefers-reduced-motion:reduce){.lw-cel.show{animation:none}}
+
+/* ── bottom tab bar (phone) vs top nav (tablet+) ──────────────────
+   Below 900px the top .tb-nav row hides and the bottom tab bar
+   (injected by bottom-nav.js) takes over; at 900px+ the reverse. */
+@media(max-width:899px){
+  .tb-nav{display:none}
+  body.lw-has-tabbar{padding-bottom:76px}
+}
+@media(min-width:900px){
+  .lw-tabbar{display:none}
+}
+.lw-tabbar{position:fixed;left:0;right:0;bottom:0;z-index:100;display:flex;
+  background:rgba(255,255,255,.98);backdrop-filter:blur(8px);
+  border-top:1px solid var(--rule);padding:6px 4px calc(8px + env(safe-area-inset-bottom))}
+.lw-tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:6px 2px;color:var(--ink3);text-decoration:none;min-height:48px;justify-content:center}
+.lw-tab svg{width:22px;height:22px}
+.lw-tab span{font-size:.64rem;font-weight:700;font-family:var(--body-btn)}
+.lw-tab.on{color:var(--site-acc-deep)}
