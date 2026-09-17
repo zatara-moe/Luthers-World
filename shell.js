@@ -182,6 +182,19 @@ var LWShell = (function () {
     side.appendChild(set);
     top.appendChild(side);
 
+    var moreBtn = el("button", "tb-more-btn",
+      '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>');
+    moreBtn.id = "tbMoreBtn"; moreBtn.type = "button";
+    moreBtn.setAttribute("aria-label", "More");
+    moreBtn.setAttribute("aria-haspopup", "true");
+    moreBtn.setAttribute("aria-expanded", "false");
+    top.appendChild(moreBtn);
+
+    var moreMenu = el("div", "tb-more-menu",
+      '<a href="' + href("leader.html") + '">For Leaders</a><a href="' + href("about.html") + '">About</a>');
+    moreMenu.id = "tbMoreMenu";
+    top.appendChild(moreMenu);
+
     header.appendChild(top);
 
     var nav = el("nav", "tb-nav");

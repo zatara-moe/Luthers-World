@@ -1,8 +1,17 @@
 /* ============================================================
-   BOTTOM TAB BAR — phone only (hidden ≥900px via CSS in styles.css,
-   where the existing top .tb-nav takes back over). Injected on
-   every page that includes this script, so no page markup needs
-   to change. Mirrors the same 5 destinations as shell.js's NAV.
+   BOTTOM TAB BAR + TOP "MORE" MENU — mobile only (hidden ≥900px,
+   see styles.css, where the top .tb-nav takes back over).
+   Injected on every page that includes this script, so no page
+   markup needs to change for the bar itself. The "More" menu
+   markup (#tbMoreBtn / #tbMoreMenu) is static per page; this
+   script only wires its open/close behavior, since it now runs
+   everywhere the menu appears.
+
+   Five tabs cover eight destinations: Study and Memorize share
+   one "Learn" tab, since both are catechesis rather than a
+   distinct repeated action the way each puzzle type is. For
+   Leaders and About move to the top bar's "More" menu -- places a
+   pastor bookmarks once, not places anyone browses to mid-session.
    ============================================================ */
 (function () {
   var ICONS = {
@@ -17,7 +26,7 @@
     { id: "home", href: "index.html", label: "Home", icon: "home" },
     { id: "wordsearch", href: "word-search.html", label: "Words", icon: "search" },
     { id: "crossword", href: "crossword.html", label: "Cross", icon: "grid" },
-    { id: "study", href: "study.html", label: "Study", icon: "book" },
+    { id: "learn", href: "study.html", label: "Learn", icon: "book" },
     { id: "passport", href: "passport.html", label: "Passport", icon: "ribbon" }
   ];
 
@@ -25,13 +34,13 @@
     var p = location.pathname;
     if (/word-search\.html/.test(p)) return "wordsearch";
     if (/crossword\.html/.test(p)) return "crossword";
-    if (/study\.html/.test(p) || /verse-fade\.html/.test(p)) return "study";
+    if (/study\.html/.test(p) || /verse-fade\.html/.test(p)) return "learn";
     if (/passport\.html/.test(p)) return "passport";
     if (/index\.html/.test(p) || /\/$/.test(p)) return "home";
     return "";
   }
 
-  function inject() {
+  function injectTabbar() {
     var base = /\/worlds\//.test(location.pathname) ? "../" : "";
     var cur = currentId();
     var bar = document.createElement("nav");
@@ -49,9 +58,39 @@
     document.body.classList.add("lw-has-tabbar");
   }
 
+  /* The menu markup itself is static per page (see the shared
+     topbar snippet); this just wires the toggle. */
+  function wireMoreMenu() {
+    var btn = document.getElementById("tbMoreBtn"), menu = document.getElementById("tbMoreMenu");
+    if (!btn || !menu) return;
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = menu.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    document.addEventListener("click", function (e) {
+      if (menu.classList.contains("open") && !menu.contains(e.target) && e.target !== btn) {
+        menu.classList.remove("open");
+        btn.setAttribute("aria-expanded", "false");
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && menu.classList.contains("open")) {
+        menu.classList.remove("open");
+        btn.setAttribute("aria-expanded", "false");
+        btn.focus();
+      }
+    });
+  }
+
+  function init() {
+    injectTabbar();
+    wireMoreMenu();
+  }
+
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", inject);
+    document.addEventListener("DOMContentLoaded", init);
   } else {
-    inject();
+    init();
   }
 })();
