@@ -895,6 +895,7 @@ document.getElementById("lgAgainBtn").addEventListener("click",function(){startL
    No second copy of the content to keep in step, and Study stops
    being three exercises that are the same for every stop.
    ============================================================ */
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
 var TM_KEYS = (typeof WORLDS !== "undefined") ? Object.keys(WORLDS) : [];
 var tmWorld = TM_KEYS[0] || null;
 var tmPairs = [], tmMatched = {}, tmSelLeft = null, tmSelRight = null, tmLock = false;
