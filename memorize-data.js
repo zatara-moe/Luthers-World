@@ -18,7 +18,8 @@ var MEM_SETS = [
   { key: "commandments", name: "The Ten Commandments", blurb: "Luther's short explanation of each one. Every explanation begins the same way, which makes them easier to learn together than apart." },
   { key: "prayers",      name: "Daily Prayers",        blurb: "The blessings and table graces Luther wrote for ordinary days. The shortest texts here, and the most used." },
   { key: "creed",        name: "The Creed",            blurb: "What Christians confess about the Father, the Son, and the Holy Spirit." },
-  { key: "lordsprayer",  name: "The Lord's Prayer",    blurb: "The prayer Jesus taught, petition by petition." }
+  { key: "lordsprayer",  name: "The Lord's Prayer",    blurb: "The prayer Jesus taught, petition by petition." },
+  { key: "life",         name: "Luther's Life",        blurb: "One line from each stop on the trail. Some are his own documented words; some are the idea the stop is best known for. The lead line under each one says which." }
 ];
 
 var MEM_PASSAGES = [
@@ -108,5 +109,52 @@ var MEM_PASSAGES = [
   { key:"lp3", set:"lordsprayer", world:"catechism",
     name:"Forgiveness",
     lead:"Forgive us our sins, as we forgive those who sin against us. What does this mean?",
-    text:"We pray that our Father would not look at our sins, or refuse us because of them. We do not deserve what we ask, but we pray that he would give it all to us by grace." }
+    text:"We pray that our Father would not look at our sins, or refuse us because of them. We do not deserve what we ask, but we pray that he would give it all to us by grace." },
+
+  /* ── Luther's Life: one line per stop on the trail ──
+     Five of these render documented things Luther is recorded as
+     having said or written, put into plain English rather than
+     quoted from any one copyrighted translation. The other five
+     are the idea a stop is best known for, written for this site.
+     The lead line under each one says which kind it is. */
+  { key:"life-eisleben", set:"life", world:"eisleben",
+    name:"Eisleben: His Last Written Words",
+    lead:"Found on a scrap of paper after he died. Among the last things he is recorded as writing.",
+    text:"We are beggars. This is true." },
+  { key:"life-erfurt", set:"life", world:"erfurt",
+    name:"Erfurt: The Vow in the Storm",
+    lead:"Caught in a thunderstorm on the road, he is recorded as crying out this vow.",
+    text:"Saint Anne, help me. I will become a monk." },
+  { key:"life-wittenberg", set:"life", world:"wittenberg",
+    name:"Wittenberg: The First Thesis",
+    lead:"The opening line of the Ninety-Five Theses, posted on the Wittenberg church door.",
+    text:"When our Lord and Master Jesus Christ said, Repent, he meant that the whole life of believers should be one of repentance." },
+  { key:"life-worms", set:"life", world:"worms",
+    name:"Worms: His Answer to the Emperor",
+    lead:"Traditionally remembered as his answer when asked to take back what he had written.",
+    text:"Unless I am convinced by scripture or plain reason, I cannot and will not recant. Here I stand. I can do no other." },
+  { key:"life-wartburg", set:"life", world:"wartburg",
+    name:"Wartburg: How to Translate",
+    lead:"His own advice on translating scripture into everyday German, written from hiding.",
+    text:"Do not ask the Latin how to speak German. Ask the mother at home, the children in the street, and the common man in the market, and translate the way they speak." },
+  { key:"life-katharina", set:"life", world:"katharina",
+    name:"Katharina's House: A Holy Calling",
+    lead:"The idea behind Luther's teaching on marriage and everyday work, written for this site.",
+    text:"In God's sight, the work of a housewife and the work of a priest are not different at all. Both are callings, and both can be holy." },
+  { key:"life-coburg", set:"life", world:"coburg",
+    name:"Coburg: A Mighty Fortress",
+    lead:"Written the year of the Diet of Augsburg, the idea behind the hymn he is best known for.",
+    text:"God himself takes up the fight for us. He is a fortress that does not fail, a shield against every foe." },
+  { key:"life-augsburg", set:"life", world:"augsburg",
+    name:"Augsburg: The Heart of the Confession",
+    lead:"The core claim of the confession read aloud before the emperor at Augsburg.",
+    text:"We are counted righteous before God by grace, for Christ's sake, through faith, and not by our own merit or works." },
+  { key:"life-churchyear", set:"life", world:"churchyear",
+    name:"The Church Year: A Story Told Again",
+    lead:"What the church calendar is for, written for this site.",
+    text:"Every year, the church tells the whole story again: Christ's coming, his life, his death, his rising, and the promise that he will come again." },
+  { key:"life-scripture", set:"life", world:"scripture",
+    name:"Bible Stories: Told to Be Kept",
+    lead:"Why the old stories are told and retold, written for this site.",
+    text:"Scripture was written so that ordinary people could hear it, hold onto it, and pass it on to the next generation." }
 ];

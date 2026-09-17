@@ -132,13 +132,13 @@ h2.lg-h{font-size:1.18rem;font-weight:700;margin:34px 0 6px}
     <div class="shape-step">
       <div class="shape-min">10 min</div>
       <div class="shape-name">Learn</div>
-      <div class="shape-txt">For the Catechism unit, start the memory passage and send the handout home to finish during the week. For other units, the printed handout itself is the take-home.</div>
+      <div class="shape-txt">Start the memory passage for that stop and send the handout home so they finish it during the week.</div>
     </div>
   </div>
 
   <div class="note">
     <h3>About the memory work</h3>
-    <p>The <a href="verse-fade.html">Memorize</a> page currently holds passages from the Small Catechism: the Commandments, the Creed, the Lord's Prayer, and the Daily Prayers. It pairs naturally with the Catechism unit. The other ten units do not yet have a matching passage of their own, so for those weeks the printed handout is the take-home.</p>
+    <p>The <a href="verse-fade.html">Memorize</a> page holds a passage for every stop, plus the Catechism itself: the Commandments, the Creed, the Lord's Prayer, and the Daily Prayers. Each unit's own passage is either a documented thing Luther said or wrote, put into plain English, or the idea that stop is best known for. The lead line above each one says which kind it is, so you always know what you are handing a student.</p>
   </div>
 
   <h2 class="lg-h">Scope and sequence</h2>
@@ -166,7 +166,7 @@ h2.lg-h{font-size:1.18rem;font-weight:700;margin:34px 0 6px}
     <li><strong>One screen at the front?</strong> Run the crossword as a group. Students call out answers and one person types.</li>
     <li><strong>A tablet per table?</strong> Have each table add its own player name so progress stays separate.</li>
     <li><strong>Mixed ages?</strong> The word search has three difficulty levels on the same word list, so a younger sibling can play the same unit.</li>
-    <li><strong>Sending work home?</strong> The printed handout is the take-home for every unit. On Catechism week, send the memory passage along with it.</li>
+    <li><strong>Sending work home?</strong> The printed handout and that stop's memory passage are the take-home for every unit.</li>
   </ul>
 
   <div class="note">
@@ -182,6 +182,7 @@ h2.lg-h{font-size:1.18rem;font-weight:700;margin:34px 0 6px}
 </main>
 
 <script src="worlds.js"></script>
+<script src="memorize-data.js"></script>
 <script>
 /* ============================================================
    LEADER'S GUIDE
@@ -213,6 +214,13 @@ h2.lg-h{font-size:1.18rem;font-weight:700;margin:34px 0 6px}
   var keys=Object.keys(WORLDS);
   var host=document.getElementById("units");
   function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+  /* the Catechism unit has twenty passages across four sets, so its card
+     links to the Memorize page itself rather than picking one for you */
+  function memorizeLink(worldKey){
+    if(typeof MEM_PASSAGES==="undefined") return "verse-fade.html";
+    var hit=MEM_PASSAGES.filter(function(p){return p.world===worldKey && p.set==="life";})[0];
+    return hit ? "verse-fade.html?p="+hit.key : "verse-fade.html";
+  }
 
   keys.forEach(function(k,i){
     var w=WORLDS[k], core=!!CORE[k];
@@ -231,6 +239,7 @@ h2.lg-h{font-size:1.18rem;font-weight:700;margin:34px 0 6px}
         '<a class="unit-link" href="worlds/'+k+'.html">Unit page</a>'+
         '<a class="unit-link" href="word-search.html?world='+k+'">Words</a>'+
         '<a class="unit-link" href="crossword.html?world='+k+'">Crossword</a>'+
+        '<a class="unit-link" href="'+memorizeLink(k)+'">Memorize</a>'+
       '</div>';
     host.appendChild(d);
   });
