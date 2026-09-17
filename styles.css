@@ -123,7 +123,7 @@ body.lw-has-tabbar{padding-bottom:76px}
 .tb-link:hover{color:var(--ink)}
 .tb-link.active{color:var(--site-acc-deep);border-color:var(--site-acc)}
 
-.col{max-width:760px;margin:0 auto;padding:0 20px}
+.col{max-width:860px;margin:0 auto;padding:0 20px}
 
 /* ── THE CARD — one component, used for every "tap to go" element ── */
 /* Adapted from Gerah's .path-row: white bg, 1px border, consistent
