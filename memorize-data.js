@@ -90,7 +90,7 @@ var MEM_PASSAGES = [
   { key:"p4", set:"prayers", world:"catechism",
     name:"Grace After Meals",
     lead:"After eating.",
-    text:"We thank Thee, Lord God, Father, through Jesus Christ, our Lord, for all Thy benefits, who livest and reignest forever and ever." },
+    text:"We thank Thee, Lord God, Father, through Jesus Christ, our Lord, for all Thy benefits, who livest and reignest forever and ever. Amen." },
 
   /* ── The Creed ──
      Same 1921 translation. */
@@ -105,7 +105,7 @@ var MEM_PASSAGES = [
   { key:"cr3", set:"creed", world:"catechism",
     name:"The Third Article: Being Made Holy",
     lead:"I believe in the Holy Spirit.",
-    text:"I believe that I cannot by my own reason or strength believe in Jesus Christ, my Lord, or come to Him; but the Holy Ghost has called me by the Gospel, enlightened me with His gifts, sanctified and kept me in the true faith." },
+    text:"I believe that I cannot by my own reason or strength believe in Jesus Christ, my Lord, or come to Him; but the Holy Ghost has called me by the Gospel, enlightened me with His gifts, sanctified and kept me in the true faith; in the same way He calls, gathers, enlightens, and sanctifies the whole Christian Church on earth, and keeps it with Jesus Christ in the one true faith; in which Christian Church He forgives daily and richly all sins to me and all believers, and at the last day will raise up me and all the dead, and will give to me and to all believers in Christ everlasting life. This is most certainly true." },
 
   /* ── The Lord's Prayer ──
      Same 1921 translation. */

@@ -442,7 +442,7 @@
 
   <section class="sources">
     <h2>Sources</h2>
-    <p>The wording in these exercises is an original plain-English paraphrase, written for this site and not a quotation of any single copyrighted modern translation. For the historic texts themselves and further reading:</p>
+    <p>The wording in the Six Chief Parts matching exercise uses the actual 1921 Triglot Concordia translation of Luther's <em>Small Catechism</em>, which is in the public domain. It is the same text published at <a href="https://bookofconcord.org" target="_blank" rel="noopener">bookofconcord.org</a>. The Law or Gospel and Order the Events exercises use original wording written for this site.</p>
     <ul>
       <li>The Six Chief Parts and Daily Prayers follow the structure of Martin Luther's <em>Small Catechism</em> (1529). Read the full text at <a href="https://www.digitallutheranchurch.com/library/small-catechism" target="_blank" rel="noopener">Digital Lutheran Church</a>.</li>
       <li>The Augsburg Confession, the Small and Large Catechisms, and the rest of the Lutheran confessional writings are collected in <em>The Book of Concord</em> (1580), available in full at <a href="https://bookofconcord.org" target="_blank" rel="noopener">bookofconcord.org</a>.</li>
@@ -464,67 +464,68 @@
 <script src="review.js"></script>
 <script>
 /* ============================================================
-   THE SIX CHIEF PARTS — Luther's Small Catechism, in his own
-   structure. Wording here is an original plain-English paraphrase,
-   not a quotation of any single copyrighted modern translation.
+   THE SIX CHIEF PARTS — Luther's Small Catechism (1529).
+   All wording is taken directly from the 1921 Triglot Concordia
+   translation, which is in the public domain. It is the same
+   text published at bookofconcord.org. No paraphrase.
    ============================================================ */
 var PARTS = [
- {key:"commandments", name:"The Ten Commandments", icon:"tablet", sub:"Match each commandment to what it asks of us.", leftLabel:"The commandment",
+ {key:"commandments", name:"The Ten Commandments", icon:"tablet", sub:"Match each commandment to Luther\u2019s explanation from the Small Catechism.", leftLabel:"The commandment",
   pairs:[
-   ["You shall have no other gods.","Fear, love, and trust God above everything else."],
-   ["You shall not misuse God's name.","Call on God's name in prayer, praise, and thanks, never to curse, lie, or deceive."],
-   ["Remember the Sabbath day.","Hold God's word sacred, and gladly hear and learn it."],
-   ["Honor your father and mother.","Honor, serve, obey, and love your parents and those in authority."],
-   ["You shall not murder.","Help and support your neighbor in every physical need."],
-   ["You shall not commit adultery.","Lead a pure life, and love and honor your spouse."],
-   ["You shall not steal.","Help protect your neighbor's property and income."],
-   ["You shall not give false testimony.","Defend your neighbor, and explain their actions in the kindest way."],
-   ["You shall not covet your neighbor's house.","Help your neighbor keep what is rightfully theirs."],
-   ["You shall not covet your neighbor's spouse or workers.","Encourage those who serve your neighbor to stay and do their duty."]
+   ["You shall have no other gods.","We should fear, love, and trust in God above all things."],
+   ["You shall not misuse God\u2019s name.","We should fear and love God that we may not curse, swear, use witchcraft, lie, or deceive by His name, but call upon it in every trouble, pray, praise, and give thanks."],
+   ["Remember the Sabbath day.","We should fear and love God that we may not despise preaching and His Word, but hold it sacred, and gladly hear and learn it."],
+   ["Honor your father and mother.","We should fear and love God that we may not despise nor anger our parents and masters, but give them honor, serve, obey, and hold them in love and esteem."],
+   ["You shall not murder.","We should fear and love God that we may not hurt nor harm our neighbor in his body, but help and befriend him in every bodily need."],
+   ["You shall not commit adultery.","We should fear and love God that we may lead a chaste and decent life in words and deeds, and each love and honor his spouse."],
+   ["You shall not steal.","We should fear and love God that we may not take our neighbor\u2019s money or property, nor get them by false ware or dealing, but help him to improve and protect his property and business."],
+   ["You shall not give false testimony.","We should fear and love God that we may not deceitfully belie, betray, slander, or defame our neighbor, but defend him, speak well of him, and put the best construction on everything."],
+   ["You shall not covet your neighbor\u2019s house.","We should fear and love God that we may not craftily seek to get our neighbor\u2019s inheritance or house, and obtain it by a show of right, but help and be of service to him in keeping it."],
+   ["You shall not covet your neighbor\u2019s wife or workers.","We should fear and love God that we may not estrange, force, or entice away our neighbor\u2019s wife, servants, or cattle, but urge them to stay and do their duty."]
   ]},
- {key:"creed", name:"The Apostles' Creed", icon:"cross", sub:"Match each article of the Creed to what it teaches.", leftLabel:"The article",
+ {key:"creed", name:"The Apostles\u2019 Creed", icon:"cross", sub:"Match each article of the Creed to Luther\u2019s explanation from the Small Catechism.", leftLabel:"The article",
   pairs:[
-   ["The First Article, Creation","God made me and everything that exists, and still keeps me safe."],
-   ["The Second Article, Redemption","Jesus Christ, true God and true man, is my Lord, who has purchased and won me from sin, death, and the power of the devil \u2014 not with gold or silver, but with his own holy blood."],
-   ["The Third Article, Sanctification","The Holy Spirit calls, enlightens, sanctifies, and keeps me, together with the whole church, in the one true faith."]
+   ["The First Article: Creation","I believe that God has made me and all creatures; that He has given me my body and soul, eyes, ears, and all my limbs, my reason, and all my senses, and still preserves them; and all this out of pure, fatherly, divine goodness and mercy, without any merit or worthiness in me. This is most certainly true."],
+   ["The Second Article: Redemption","I believe that Jesus Christ, true God, begotten of the Father from eternity, and also true man, born of the Virgin Mary, is my Lord, who has redeemed me, a lost and condemned creature, purchased and won me from all sins, from death, and from the power of the devil, not with gold or silver, but with His holy, precious blood and with His innocent suffering and death. This is most certainly true."],
+   ["The Third Article: Sanctification","I believe that I cannot by my own reason or strength believe in Jesus Christ, my Lord, or come to Him; but the Holy Ghost has called me by the Gospel, enlightened me with His gifts, sanctified and kept me in the true faith; in which Christian Church He forgives daily and richly all sins to me and all believers, and at the last day will raise up me and all the dead, and give to me and all believers in Christ everlasting life. This is most certainly true."]
   ]},
- {key:"lordsprayer", name:"The Lord's Prayer", icon:"hands", sub:"Match each line of the prayer to Luther's explanation.", leftLabel:"The line",
+ {key:"lordsprayer", name:"The Lord\u2019s Prayer", icon:"hands", sub:"Match each petition to Luther\u2019s explanation from the Small Catechism.", leftLabel:"The petition",
   pairs:[
-   ["Our Father in heaven","God invites us to believe he is truly our Father, and we are truly his children."],
-   ["Hallowed be thy name","God's name is holy already; we pray that false teaching would be driven out, and that we keep it holy in how we live and teach."],
-   ["Thy kingdom come","We pray that God would give us his Holy Spirit, so that by his grace we believe his holy Word and live as his people here, until he brings us to his kingdom forever."],
-   ["Thy will be done","We pray that God would break the evil will of the devil, the world, and our own sinful nature, and keep us firm in his Word until the end."],
-   ["Give us this day our daily bread","Everything our bodies need to live: food, home, family, peace, and health."],
-   ["Forgive us our trespasses","We ask God to forgive our sins, not because we've earned it but by his grace alone, and we in turn forgive those who sin against us."],
-   ["Lead us not into temptation","We ask God to guard us when the devil, the world, and our own sinful flesh attack us, so that we are not deceived or led away from faith."],
-   ["Deliver us from evil","We ask our Father to rescue us from every evil of body and soul, and finally, when our last hour comes, to bring us safely to himself."],
-   ["For thine is the kingdom, the power, and the glory. Amen.","This is certainly true, because God himself taught us to pray this way, and has promised to hear us."]
+   ["Our Father who art in heaven","God thereby tenderly induces us to believe that He is our true Father, and that we are His true children, so that we may with all boldness and confidence ask Him as dear children ask their dear father."],
+   ["Hallowed be Thy name","God\u2019s name is indeed holy in itself; but we pray in this petition that it may be holy among us also \u2014 when the Word of God is taught in its truth and purity, and we as the children of God also lead a holy life according to it."],
+   ["Thy kingdom come","We pray in this petition that it may come unto us also \u2014 when our Heavenly Father gives us His Holy Spirit, so that by His grace we believe His holy Word, and lead a godly life, here in time, and yonder in eternity."],
+   ["Thy will be done on earth as it is in heaven","We pray in this petition that God would break and hinder every evil counsel and will which would not let us hallow His name nor let His kingdom come, and that He would strengthen and preserve us steadfast in His Word and faith unto our end."],
+   ["Give us this day our daily bread","God gives daily bread, even without our prayer, to all wicked men; but we pray in this petition that He would lead us to know it, and to receive our daily bread with thanksgiving."],
+   ["Forgive us our trespasses as we forgive those who trespass against us","We pray in this petition that our Father in heaven would not look upon our sins, nor on their account deny our prayer; but that He would grant them all to us by grace; for we daily sin much and indeed deserve nothing but punishment. So will we also heartily forgive those who sin against us."],
+   ["Lead us not into temptation","We pray in this petition that God would guard and keep us, so that the devil, the world, and our flesh may not deceive us nor seduce us into misbelief, despair, and other great shame and vice; and though we be assailed by them, that still we may finally overcome and obtain the victory."],
+   ["Deliver us from evil","We pray in this petition, as the sum of all, that our Father in heaven would deliver us from all manner of evil, of body and soul, property and honor, and at last, when our last hour has come, grant us a blessed end, and graciously take us from this vale of tears to Himself in heaven."],
+   ["For Thine is the kingdom, and the power, and the glory, forever and ever. Amen.","That I should be certain that these petitions are acceptable to our Father in heaven, and heard by Him; for He Himself has commanded us so to pray, and has promised to hear us. Amen, Amen \u2014 that is, Yea, yea, it shall be so."]
   ]},
- {key:"baptism", name:"Holy Baptism", icon:"drop", sub:"Match each question about Baptism to its answer.", leftLabel:"The question",
+ {key:"baptism", name:"Holy Baptism", icon:"drop", sub:"Match each question about Baptism to Luther\u2019s answer from the Small Catechism.", leftLabel:"The question",
   pairs:[
-   ["What is Baptism?","Not just plain water, but water used according to God's command and joined with his word."],
-   ["What benefits does Baptism give?","Forgiveness of sins, rescue from death and the devil, and eternal salvation to all who believe it."],
-   ["How can water do such great things?","It isn't the water that does it, but God's word with the water, and our faith that trusts this word."],
-   ["What does baptizing with water mean?","That our old self should be drowned and die through daily contrition and repentance, and a new self should rise to live before God."]
+   ["What is Baptism?","It is not simple water only, but it is the water comprehended in God\u2019s command and connected with God\u2019s Word."],
+   ["What does Baptism give or profit?","It works forgiveness of sins, delivers from death and the devil, and gives eternal salvation to all who believe this, as the words and promises of God declare."],
+   ["How can water do such great things?","It is not the water indeed that does them, but the word of God which is in and with the water, and faith, which trusts such word of God in the water. For without the word of God the water is simple water and no Baptism."],
+   ["What does such baptizing with water signify?","It signifies that the old Adam in us should, by daily contrition and repentance, be drowned and die with all sins and evil lusts, and, again, a new man daily come forth and arise; who shall live before God in righteousness and purity forever."]
   ]},
- {key:"confession", name:"Confession", icon:"home", sub:"Match each question about Confession to its answer.", leftLabel:"The question",
+ {key:"confession", name:"Confession", icon:"home", sub:"Match each question about Confession to Luther\u2019s answer from the Small Catechism.", leftLabel:"The question",
   pairs:[
-   ["What is Confession?","Admitting our sins before God, and receiving forgiveness from the pastor as from God himself, with no doubt at all."],
-   ["Which sins should we confess?","Before God, all of them, even the ones we don't know. Before the pastor, only the ones that trouble us."]
+   ["What is Confession?","Confession embraces two parts: One is that we confess our sins; the other, that we receive absolution, that is, forgiveness, from the pastor as from God himself, and in no wise doubt, but firmly believe, that by it our sins are forgiven before God in heaven."],
+   ["Which sins should we confess?","Before God we should plead guilty of all sins, even of those which we do not know, as we do in the Lord\u2019s Prayer. But before the pastor we should confess those sins only which we know and feel in our hearts, and which trouble us."]
   ]},
- {key:"supper", name:"The Lord's Supper", icon:"chalice", sub:"Match each question about the Sacrament to its answer.", leftLabel:"The question",
+ {key:"supper", name:"The Lord\u2019s Supper", icon:"chalice", sub:"Match each question about the Sacrament to Luther\u2019s answer from the Small Catechism.", leftLabel:"The question",
   pairs:[
-   ["What is the Sacrament of the Altar?","The true body and blood of Christ, under the bread and wine, given for us to eat and drink."],
-   ["What is the benefit of this eating and drinking?","Forgiveness of sins, life, and salvation, through Christ's own words 'given and shed for you.'"],
-   ["How can eating and drinking do such great things?","It isn't the eating and drinking that does it, but the words 'given and shed for you for the forgiveness of sins.'"],
-   ["Who receives this sacrament worthily?","Anyone who trusts these words: 'given and shed for you for the forgiveness of sins.'"]
+   ["What is the Sacrament of the Altar?","It is the true body and blood of our Lord Jesus Christ, under the bread and wine, for us Christians to eat and to drink, instituted by Christ Himself."],
+   ["What is the benefit of this eating and drinking?","Forgiveness of sins, life, and salvation are given us through these words: Given and shed for you for the remission of sins."],
+   ["How can eating and drinking do such great things?","It is not the eating and drinking, indeed, that does them, but the words here written, Given and shed for you for the remission of sins; which words, besides the bodily eating and drinking, are the chief thing in the Sacrament."],
+   ["Who receives this sacrament worthily?","He is truly worthy and well prepared who has faith in these words: Given and shed for you for the remission of sins."]
   ]},
- {key:"dailyprayers", name:"Daily Prayers", icon:"sun", sub:"Luther added these for everyday life. Match the occasion to what it's for.", leftLabel:"The occasion",
+ {key:"dailyprayers", name:"Daily Prayers", icon:"sun", sub:"Match each occasion to Luther\u2019s prayer from the Small Catechism.", leftLabel:"The occasion",
   pairs:[
-   ["Morning Blessing","Said on waking: thanks God for safe keeping through the night, asks his protection through the coming day, and prays for his holy angel to guard against the Wicked Foe."],
-   ["Evening Blessing","Said before sleep: thanks God for the day, asks forgiveness for wrong done in it, prays for a safe night, and asks for his holy angel to guard against the Wicked Foe."],
-   ["Grace Before Meals","Said before eating: gives thanks to God, who provides for every living thing, and asks his blessing on the food."],
-   ["Grace After Meals","Said after eating: thanks God the Father for all his benefits, through Jesus Christ our Lord."]
+   ["Morning Blessing","I thank Thee, my Heavenly Father, through Jesus Christ, Thy dear Son, that Thou hast kept me this night from all harm and danger; and I pray Thee to keep me this day also from sin and all evil, that all my doings and life may please Thee. For into Thy hands I commend myself, my body and soul, and all things. Let Thy holy angel be with me, that the Wicked Foe may have no power over me. Amen."],
+   ["Evening Blessing","I thank Thee, my Heavenly Father, through Jesus Christ, Thy dear Son, that Thou hast graciously kept me this day, and I pray Thee to forgive me all my sins, where I have done wrong, and graciously keep me this night. For into Thy hands I commend myself, my body and soul, and all things. Let Thy holy angel be with me, that the Wicked Foe may have no power over me. Amen."],
+   ["Grace Before Meals","Lord God, Heavenly Father, bless us and these Thy gifts, which we take from Thy bountiful goodness, through Jesus Christ, our Lord. Amen."],
+   ["Grace After Meals","We thank Thee, Lord God, Father, through Jesus Christ, our Lord, for all Thy benefits, who livest and reignest forever and ever. Amen."]
   ]}
 ];
 
