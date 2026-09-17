@@ -93,9 +93,19 @@ body.lw-shelled { background: var(--page); }
 .lw-stop.earned { box-shadow: 0 0 0 1.5px var(--gold), var(--shadow-sm); }
 .lw-stop.earned:hover { box-shadow: 0 0 0 1.5px var(--gold), var(--shadow-lg); transform: translateY(-2px); }
 
+/* tinted variant — the world's own accent fills the card instead of
+   staying confined to the icon tile, so the 11-world color system
+   carries real visual weight on the trail, not just a small swatch. */
+.lw-stop.tinted { background: var(--w-tint, var(--paper2)); }
+.lw-stop.tinted .lw-stopmotif { background: var(--acc, var(--site-acc)); }
+.lw-stop.tinted .lw-stoparch { color: var(--acc-deep, var(--ink3)); }
+.lw-stop.tinted .lw-stopname { color: var(--found-ink, var(--ink)); }
+.lw-stop.tinted .lw-stopline { color: color-mix(in srgb, var(--found-ink, var(--ink2)) 78%, transparent); }
+
 /* icon tile + archetype row */
 .lw-stoptop { display: flex; align-items: center; gap: 9px; margin-bottom: 9px; }
 .lw-stopmotif { width: 36px; height: 36px; border-radius: 9px; flex: none; background: var(--s-ico, var(--paper2)); display: flex; align-items: center; justify-content: center; font-size: 19px; line-height: 1; }
+.lw-stopmotif svg { width: 19px; height: 19px; stroke-width: 2; }
 .lw-stoparch { font-size: .7rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--ink3); line-height: 1.2; }
 
 /* content */

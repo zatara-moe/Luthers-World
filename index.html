@@ -141,7 +141,7 @@
     a.style.setProperty("--s-ico", w.accSoft || "");
     a.innerHTML =
       '<div class="lw-stoptop">' +
-        '<span class="lw-stopmotif">' + w.motif + '</span>' +
+        '<span class="lw-stopmotif">' + (w.icon || w.motif) + '</span>' +
         '<span class="lw-stoparch">' + esc(w.archetype || "") + '</span>' +
       '</div>' +
       '<span class="lw-stopname">' + esc(w.name) + '</span>' +

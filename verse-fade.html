@@ -92,9 +92,10 @@
   box-shadow:var(--shadow-btn);transition:box-shadow .15s ease,transform .1s ease,background .15s,color .15s}
 .vf-btn:hover{background:var(--paper2);color:var(--ink);box-shadow:var(--shadow-btn-hover);transform:translateY(-1px)}
 .vf-btn:active{box-shadow:var(--shadow-btn-press);transform:translateY(0)}
-.vf-btn.primary{background:var(--grad-acc);color:#fff;box-shadow:var(--shadow-btn-acc)}
-.vf-btn.primary:hover{background:var(--grad-acc-hover);box-shadow:var(--shadow-btn-acc-hover)}
-.vf-btn.primary:active{box-shadow:var(--shadow-btn-acc-press)}
+.vf-btn.primary{position:relative;overflow:hidden;background:var(--grad-glass);color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.2);border-radius:999px;box-shadow:var(--shadow-glass)}
+.vf-btn.primary::before{content:"";position:absolute;top:1px;left:8%;right:8%;height:38%;background:linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,0));border-radius:999px 999px 40% 40%;pointer-events:none}
+.vf-btn.primary:hover{transform:translateY(-1px)}
+.vf-btn.primary:active{box-shadow:var(--shadow-glass-press);transform:translateY(2px) scale(.99)}
 
 /* ── done ── */
 .vf-done{display:none;margin:18px 0;text-align:center;padding:26px 20px;border-radius:var(--radius-md);
@@ -129,8 +130,6 @@
   <nav class="tb-nav">
       <a class="tb-link" href="index.html">Daily</a>
       <a class="tb-link" href="word-search.html">Word Search</a>
-      <a class="tb-link" href="crossword.html">Crossword</a>
-      <a class="tb-link" href="study.html">Study</a>
       <a class="tb-link active" href="verse-fade.html">Memorize</a>
       <a class="tb-link" href="passport.html">Passport</a>
       <a class="tb-link" href="leader.html">For Leaders</a>

@@ -46,6 +46,15 @@ html{font-size:112.5%}
   --grad-acc:linear-gradient(180deg, color-mix(in srgb, var(--acc) 82%, white 18%), var(--acc));
   --grad-acc-hover:linear-gradient(180deg, color-mix(in srgb, var(--acc) 88%, white 12%), var(--acc-deep));
 
+  /* primary button "glass" material — one dimensional treatment,
+     reused everywhere a primary action appears. Gradient stays dark
+     enough at the base that white text holds full contrast; the
+     highlight lives in the top half only, so it signals "press me"
+     without ever competing with the label. */
+  --grad-glass:linear-gradient(180deg, color-mix(in srgb, var(--acc) 74%, white 26%) 0%, var(--acc) 55%, var(--acc-deep) 100%);
+  --shadow-glass:0 1px 0 rgba(255,255,255,.25) inset, 0 2px 3px color-mix(in srgb, var(--acc-deep) 45%, transparent), 0 4px 9px color-mix(in srgb, var(--acc-deep) 32%, transparent);
+  --shadow-glass-press:0 1px 0 rgba(255,255,255,.12) inset, 0 1px 1px color-mix(in srgb, var(--acc-deep) 45%, transparent);
+
   /* ── structural tokens ── */
   --radius-sm:10px;  /* buttons, pills, nav links, small controls */
   --radius-md:16px;  /* cards, containers, sheets, modals */
@@ -90,7 +99,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   .tb-more-btn{display:flex}
 }
 .tb-side{display:flex;align-items:center;gap:8px;flex-shrink:0;position:relative}
-.tb-nav{max-width:860px;margin:0 auto;padding:0 20px;display:flex;gap:14px;border-top:1px solid var(--rule);overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tb-nav{max-width:860px;margin:0 auto;padding:0 20px;display:flex;gap:20px;border-top:1px solid var(--rule);overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .tb-nav::-webkit-scrollbar{display:none}
 .tb-link{font-family:var(--body-btn);font-size:.88rem;font-weight:600;color:var(--ink3);text-decoration:none;padding:11px 1px;min-height:44px;display:flex;align-items:center;white-space:nowrap;border-bottom:2.5px solid transparent;margin-bottom:-1px;transition:color .15s,border-color .15s}
 
@@ -167,22 +176,44 @@ body.lw-has-tabbar{padding-bottom:76px}
 .wc-arrow{font-size:.88rem;font-weight:700;color:var(--site-acc);flex-shrink:0;transition:transform .15s}
 .wc:hover .wc-arrow{transform:translateX(3px)}
 
+/* ── button system — two roles, used everywhere ──────────────────
+   .btn-secondary: the existing flat white pill (Hint, Sound, segment
+   options, Rename). Quiet by design — it should never compete with
+   the one primary action on screen.
+   .btn-primary: the "glass" material (New puzzle, Next puzzle, Start,
+   completion CTA). One gradient + one highlight + one press physics,
+   reused everywhere so the whole app reads as one tactile system
+   instead of a different button per page. ────────────────────────── */
+.btn-secondary{font-family:var(--body-btn);font-weight:600;font-size:.92rem;background:#fff;border:none;color:var(--ink2);padding:10px 18px;border-radius:var(--radius-sm);cursor:pointer;min-height:46px;
+  box-shadow:var(--shadow-btn);transition:box-shadow .15s ease,transform .1s ease,background .15s,color .15s}
+.btn-secondary:hover{background:var(--paper2);color:var(--ink);box-shadow:var(--shadow-btn-hover);transform:translateY(-1px)}
+.btn-secondary:active{box-shadow:var(--shadow-btn-press);transform:translateY(0)}
+
+.btn-primary{position:relative;overflow:hidden;font-family:var(--body-btn);font-weight:700;font-size:.95rem;letter-spacing:.01em;
+  background:var(--grad-glass);color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.2);border:none;padding:11px 22px;border-radius:999px;cursor:pointer;min-height:46px;
+  box-shadow:var(--shadow-glass);transition:box-shadow .1s ease,transform .1s ease}
+.btn-primary::before{content:"";position:absolute;top:1px;left:8%;right:8%;height:38%;
+  background:linear-gradient(180deg, rgba(255,255,255,.32), rgba(255,255,255,0));border-radius:999px 999px 40% 40%;pointer-events:none}
+.btn-primary:hover{transform:translateY(-1px)}
+.btn-primary:active{box-shadow:var(--shadow-glass-press);transform:translateY(2px) scale(.99)}
+
 /* ── segmented controls + tool buttons ─────────────────────────── */
 .seg{display:flex;gap:6px;flex-wrap:wrap}
 .sb{background:#fff;border:none;color:var(--ink2);padding:9px 16px;border-radius:var(--radius-sm);font-weight:600;font-size:.92rem;cursor:pointer;min-height:46px;font-family:var(--body-btn);
   box-shadow:var(--shadow-btn);transition:box-shadow .15s ease,transform .1s ease,background .15s,color .15s}
 .sb:hover{background:var(--paper2);color:var(--ink);box-shadow:var(--shadow-btn-hover);transform:translateY(-1px)}
 .sb:active{box-shadow:var(--shadow-btn-press);transform:translateY(0)}
-.sb.active{background:var(--grad-acc);color:#fff;box-shadow:var(--shadow-btn-acc)}
-.sb.active:hover{background:var(--grad-acc-hover);box-shadow:var(--shadow-btn-acc-hover)}
-.sb.active:active{box-shadow:var(--shadow-btn-acc-press)}
+.sb.active{background:var(--grad-glass);color:#fff;box-shadow:var(--shadow-glass)}
+.sb.active:hover{transform:translateY(-1px)}
+.sb.active:active{box-shadow:var(--shadow-glass-press);transform:translateY(1px)}
 .tool-btn{font-family:var(--body-btn);font-weight:600;font-size:.92rem;background:#fff;border:none;color:var(--ink2);padding:10px 18px;border-radius:var(--radius-sm);cursor:pointer;min-height:46px;
   box-shadow:var(--shadow-btn);transition:box-shadow .15s ease,transform .1s ease,background .15s,color .15s}
 .tool-btn:hover{background:var(--paper2);color:var(--ink);box-shadow:var(--shadow-btn-hover);transform:translateY(-1px)}
 .tool-btn:active{box-shadow:var(--shadow-btn-press);transform:translateY(0)}
-.tool-btn.primary{background:var(--grad-acc);color:#fff;box-shadow:var(--shadow-btn-acc)}
-.tool-btn.primary:hover{background:var(--grad-acc-hover);box-shadow:var(--shadow-btn-acc-hover);color:#fff}
-.tool-btn.primary:active{box-shadow:var(--shadow-btn-acc-press)}
+.tool-btn.primary{position:relative;overflow:hidden;background:var(--grad-glass);color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.2);border-radius:999px;box-shadow:var(--shadow-glass)}
+.tool-btn.primary::before{content:"";position:absolute;top:1px;left:8%;right:8%;height:38%;background:linear-gradient(180deg, rgba(255,255,255,.32), rgba(255,255,255,0));border-radius:999px 999px 40% 40%;pointer-events:none}
+.tool-btn.primary:hover{transform:translateY(-1px)}
+.tool-btn.primary:active{box-shadow:var(--shadow-glass-press);transform:translateY(2px) scale(.99)}
 
 /* ── game label — quiet, like Gerah's .promo-eyebrow ───────────── */
 .pa-badge{font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--site-acc)}
@@ -193,10 +224,11 @@ body.lw-has-tabbar{padding-bottom:76px}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 .done .eyebrow{font-size:.82rem;font-weight:700;color:var(--acc-deep);margin-bottom:6px}
 .done .dline{font-family:var(--display);font-size:1.35rem;color:var(--ink);max-width:32ch;line-height:1.45;margin:0 auto 14px}
-.done .next-btn{font-family:var(--body-btn);font-weight:600;font-size:1rem;background:var(--grad-acc);color:#fff;border:none;padding:12px 24px;border-radius:var(--radius-sm);cursor:pointer;min-height:48px;
-  box-shadow:var(--shadow-btn-acc);transition:box-shadow .15s ease,transform .1s ease,background .15s}
-.done .next-btn:hover{background:var(--grad-acc-hover);box-shadow:var(--shadow-btn-acc-hover);transform:translateY(-1px)}
-.done .next-btn:active{box-shadow:var(--shadow-btn-acc-press);transform:translateY(0)}
+.done .next-btn{position:relative;overflow:hidden;font-family:var(--body-btn);font-weight:700;font-size:1rem;letter-spacing:.01em;background:var(--grad-glass);color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.2);border:none;padding:12px 26px;border-radius:999px;cursor:pointer;min-height:48px;
+  box-shadow:var(--shadow-glass);transition:box-shadow .1s ease,transform .1s ease}
+.done .next-btn::before{content:"";position:absolute;top:1px;left:8%;right:8%;height:38%;background:linear-gradient(180deg, rgba(255,255,255,.32), rgba(255,255,255,0));border-radius:999px 999px 40% 40%;pointer-events:none}
+.done .next-btn:hover{transform:translateY(-1px)}
+.done .next-btn:active{box-shadow:var(--shadow-glass-press);transform:translateY(2px) scale(.99)}
 
 /* ── footer ────────────────────────────────────────────────────── */
 .foot{text-align:center;padding:30px 0 44px;font-size:.92rem;color:var(--ink2);line-height:1.7}

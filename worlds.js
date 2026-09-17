@@ -7,6 +7,7 @@
    ============================================================ */
 var WORLDS = {
   eisleben:{name:"Eisleben",char:"Martin",archetype:"The Miner's Son",tag:"Where the story begins and ends",motif:"\u26CF\uFE0F",
+    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="#7A4712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3l-4 8h5l-3 10"/><path d="M5.5 21h13"/><path d="M6 21l3-7"/><path d="M18 21l-3-7"/></svg>',
     flavor:"Born to a miner's family. Sixty-two years later, home for one last quarrel.",bankLabel:"People and things from his hometown",
     accent:"#B76E22",acc:"#B76E22",accDeep:"#7A4712",accSoft:"#F5DFC0",
     paper:"#FFFBF3",paper2:"#FBF1E0",found:"#F0DFC0",foundInk:"#5C3A10",
@@ -15,6 +16,7 @@ var WORLDS = {
     lines:["Every name from Eisleben is found. A life that started and ended in the same small town.","The miner's son is fully accounted for.","From cradle to deathbed, Eisleben is complete."]},
 
   erfurt:{name:"Erfurt",char:"Brother Martin",archetype:"The Anxious Monk",tag:"The storm, the vow, the cloister",motif:"\u26C8\uFE0F",
+    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="#3C4854" stroke-linecap="round" stroke-linejoin="round"><path d="M6.657 18H18a4 4 0 0 0 .284-7.984 4 4 0 1 0-4.257-5.494A4 4 0 0 0 6.5 8.5a4 4 0 0 0-1.86 7.5"/><path d="M12 13l-1.5 3h2L11 19"/></svg>',
     flavor:"A law student promises his life away in one terrified moment on the road.",bankLabel:"Faces and fears from the cloister",
     accent:"#5C6B7A",acc:"#5C6B7A",accDeep:"#3C4854",accSoft:"#DCE3E8",
     paper:"#F7F9FA",paper2:"#EEF2F4",found:"#D8E1E6",foundInk:"#2C3640",
@@ -23,7 +25,7 @@ var WORLDS = {
     lines:["Every trace of the storm and the vow, found. Erfurt is complete.","The frightened monk's cell has given up all its words.","From lightning to cloister, the whole story is here."]},
 
   wittenberg:{name:"Wittenberg",char:"Professor Luther",archetype:"The Reluctant Rebel",tag:"Ninety-five things worth arguing about",motif:"\uD83D\uDEAA",
-    flavor:"A university town gets an argument it never asked for.",bankLabel:"Words from the door and the debate",
+    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="#7E141C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="1"/><line x1="12" y1="6" x2="12" y2="14"/><circle cx="12" cy="17" r="1" fill="#7E141C" stroke="none"/></svg>',    flavor:"A university town gets an argument it never asked for.",bankLabel:"Words from the door and the debate",
     accent:"#B3202B",acc:"#B3202B",accDeep:"#7E141C",accSoft:"#F5D9D9",
     paper:"#FFF9F6",paper2:"#FBEEEC",found:"#F0D6D2",foundInk:"#5C1218",
     pool:["THESES","DOOR","CASTLE","CHURCH","INDULGENCE","PARDON","PRINTER","PRESS","PROFESSOR","DEBATE","TETZEL","PENANCE","PURGATORY","SCHOLAR","NAILS","LATIN","GRACE","FAITH","SALVATION","GOSPEL"],
@@ -31,7 +33,7 @@ var WORLDS = {
     lines:["All ninety-five arguments accounted for, more or less.","The door has nothing left to nail. Wittenberg is complete.","Every word of the debate, found."]},
 
   worms:{name:"Worms",char:"Luther on Trial",archetype:"The Unshaken",tag:"Asked to take it back",motif:"\u2696\uFE0F",
-    flavor:"Told to recant, he asks for one night to think it over.",bankLabel:"Words from the imperial trial",
+    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="#243C52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7l7-4 7 4"/><path d="M5 17l7 4 7-4"/></svg>',    flavor:"Told to recant, he asks for one night to think it over.",bankLabel:"Words from the imperial trial",
     accent:"#3A5A78",acc:"#3A5A78",accDeep:"#243C52",accSoft:"#DCE6EE",
     paper:"#F6F9FB",paper2:"#EBF1F6",found:"#D4E0E9",foundInk:"#1C2E40",
     pool:["DIET","EMPEROR","CHARLES","CONSCIENCE","RECANT","SUMMONS","HERETIC","TRIAL","WITNESS","EDICT","ESCORT","BOOKS","CROWD","STAND","REASON","SCRIPTURE","COURAGE","BAN","JOURNEY","SILENCE"],
@@ -39,7 +41,7 @@ var WORLDS = {
     lines:["Every word from the trial, found. He would not take it back.","The whole diet, argued and settled. Worms is complete.","His stand still holds; every word of it is found."]},
 
   wartburg:{name:"Wartburg",char:"Junker Georg",archetype:"The Hidden Translator",tag:"Hidden in a castle, writing",motif:"\uD83C\uDFF0",
-    flavor:"Nearly ten months in hiding. He translated the entire New Testament from Greek in eleven weeks of that — fast enough to shock everyone who read it.",bankLabel:"Words from the hiding and the writing",
+    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="#274A28" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><rect x="5" y="11" width="14" height="10"/><path d="M5 11l7-8 7 8"/><rect x="10" y="15" width="4" height="6"/><rect x="7" y="13" width="3" height="3"/><rect x="14" y="13" width="3" height="3"/></svg>',    flavor:"Nearly ten months in hiding. He translated the entire New Testament from Greek in eleven weeks of that — fast enough to shock everyone who read it.",bankLabel:"Words from the hiding and the writing",
     accent:"#3E6B3F",acc:"#3E6B3F",accDeep:"#274A28",accSoft:"#DCEEDC",
     paper:"#F6FBF4",paper2:"#EAF4E8",found:"#D2E8D0",foundInk:"#1A3018",
     pool:["CASTLE","KNIGHT","DISGUISE","HIDING","TRANSLATE","GERMAN","GREEK","INKWELL","QUILL","MANUSCRIPT","BEARD","FOREST","TOWER","SECRET","KIDNAP","SCRIPTURE","PRINTING","LANGUAGE","DEVIL","STUDY"],
@@ -47,7 +49,7 @@ var WORLDS = {
     lines:["Every word of the hidden translation, found.","The knight's disguise holds no more secrets. Wartburg is complete.","Eleven weeks of work, fully uncovered."]},
 
   katharina:{name:"Katharina's House",char:"Katharina",archetype:"The Household's Keeper",tag:"A runaway nun and the man she argued with",motif:"\uD83C\uDF3F",
-    flavor:"Escaped in a fish barrel, then ran the household, the garden, and half the arguments.",bankLabel:"People and places from the parsonage",
+    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="#7C3F1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20l-2-2a2 2 0 0 1 0-3l8-8a2 2 0 0 1 3 0l2 2"/><path d="M15 4l3 3"/><path d="M6 12c-2 2-3 4-3 6"/><path d="M12 6c2-2 4-3 6-3"/></svg>',    flavor:"Escaped in a fish barrel, then ran the household, the garden, and half the arguments.",bankLabel:"People and places from the parsonage",
     accent:"#B0602E",acc:"#B0602E",accDeep:"#7C3F1B",accSoft:"#F3DFCC",
     paper:"#FFFAF3",paper2:"#FBEFE0",found:"#EEDCC2",foundInk:"#502F12",
     pool:["KATHARINA","BARREL","CONVENT","ESCAPE","MARRIAGE","HOUSEHOLD","GARDEN","BREWERY","FARM","CHILDREN","KITCHEN","LIVESTOCK","BOARDERS","LEDGER","HERBS","ORCHARD","WEDDING","PARSONAGE","DEBT","LETTERS"],
@@ -55,7 +57,7 @@ var WORLDS = {
     lines:["Every corner of the household, found. Katharina ran a tight one.","The ledger balances. Every word here is accounted for.","From the barrel to the parsonage, complete."]},
 
   coburg:{name:"Coburg",char:"Luther",archetype:"The Singing Reformer",tag:"A mighty fortress",motif:"\uD83C\uDFBC",
-    flavor:"Psalm 46 becomes a hymn the whole congregation can sing, not just the choir.",bankLabel:"Words from the hymn and the psalm",
+    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="#4C3170" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',    flavor:"Psalm 46 becomes a hymn the whole congregation can sing, not just the choir.",bankLabel:"Words from the hymn and the psalm",
     accent:"#6E4D9E",acc:"#6E4D9E",accDeep:"#4C3170",accSoft:"#E6DCF3",
     paper:"#FAF8FD",paper2:"#F1EBFA",found:"#E0D2F0",foundInk:"#33204E",
     pool:["FORTRESS","PSALM","HYMN","CONGREGATION","CHOIR","VERSE","MELODY","LUTE","VOICE","WORSHIP","REFUGE","TRUMPET","ORGAN","STANZA","SCRIPTURE","MUSIC","TUNE","SINGING","HERESY","WATCHTOWER"],
@@ -63,7 +65,7 @@ var WORLDS = {
     lines:["Every verse found. The whole congregation can sing now.","The fortress hymn is complete, word for word.","All found, a mighty tune, fully sung."]},
 
   augsburg:{name:"Augsburg",char:"Melanchthon",archetype:"The Careful Scribe",tag:"Putting it in writing",motif:"\uD83D\uDCDC",
-    flavor:"Philip Melanchthon writes a summary of what Lutherans believe. Luther, banned from the Diet, follows from Coburg by letter. The Saxon chancellor reads the confession aloud. An emperor listens.",bankLabel:"Words from the confession",
+    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="#243C52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg>',    flavor:"Philip Melanchthon writes a summary of what Lutherans believe. Luther, banned from the Diet, follows from Coburg by letter. The Saxon chancellor reads the confession aloud. An emperor listens.",bankLabel:"Words from the confession",
     accent:"#2E4C74",acc:"#2E4C74",accDeep:"#1C3252",accSoft:"#DCE4F0",
     paper:"#F7F9FC",paper2:"#ECF0F8",found:"#D6DEEE",foundInk:"#16233A",
     pool:["CONFESSION","MELANCHTHON","ARTICLE","CREED","DOCTRINE","EMPEROR","PRINCES","ASSEMBLY","SIGNATURE","THEOLOGY","UNITY","DEFENSE","STATEMENT","COUNCIL","ALLIANCE","TEACHING","CHURCH","FAITH","READING","SUMMARY"],
@@ -71,7 +73,7 @@ var WORLDS = {
     lines:["Every article, read and found. Augsburg is complete.","The confession stands, word for word, fully found.","All signed, all found."]},
 
   catechism:{name:"The Catechism",char:"The Catechist",archetype:"The Plain Teacher",tag:"Faith explained at the kitchen table",motif:"\uD83D\uDCD6",
-    flavor:"Commandments, creed, prayer, and sacraments, explained so plainly a farmhand could teach them to his own children.",bankLabel:"Words from the Small Catechism",
+    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="#0F6E56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7a3 3 0 0 1 3 3v13a3 3 0 0 0-3-3H4z"/><path d="M20 4h-7a3 3 0 0 0-3 3v13a3 3 0 0 1 3-3h7z"/></svg>',    flavor:"Commandments, creed, prayer, and sacraments, explained so plainly a farmhand could teach them to his own children.",bankLabel:"Words from the Small Catechism",
     accent:"#2E7D6E",acc:"#2E7D6E",accDeep:"#1C554A",accSoft:"#DCF0EA",
     paper:"#F6FBF9",paper2:"#E9F5F1",found:"#CDE9E1",foundInk:"#123A30",
     pool:["CATECHISM","COMMANDMENT","PRAYER","CREED","BAPTISM","COMMUNION","SACRAMENT","CONFESSION","ALTAR","WINE","TABLE","HOUSEHOLD","DUTY","NEIGHBOR","HONOR","TRUST","DAILY","BREAD","FORGIVE","TEMPTATION","KINGDOM","HALLOWED","AMEN","FAITH","EXPLAIN"],
@@ -79,7 +81,7 @@ var WORLDS = {
     lines:["Every explanation, found, plain as Luther meant it.","The whole catechism, table-taught and complete.","All found. Faith explained, one plain word at a time."]},
 
   churchyear:{name:"The Church Year",char:"The Sacristan",archetype:"The Keeper of Time",tag:"A year shaped like a story",motif:"\uD83D\uDD6F\uFE0F",
-    flavor:"Purple, then white, then green. The church tells its whole story every single year.",bankLabel:"Words from the seasons and feasts",
+    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="#6E4D9E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="6"/><path d="M12 6a2 2 0 0 0-2 2v8"/><path d="M12 6a2 2 0 0 1 2 2v8"/><path d="M8 16c0 2 2 4 4 4s4-2 4-4"/><path d="M10 4c-.5-.5-1.5-1-2-1"/><path d="M14 4c.5-.5 1.5-1 2-1"/></svg>',    flavor:"Purple, then white, then green. The church tells its whole story every single year.",bankLabel:"Words from the seasons and feasts",
     accent:"#6A3E7A",acc:"#6A3E7A",accDeep:"#492654",accSoft:"#EADCF0",
     paper:"#FAF7FB",paper2:"#F1E7F5",found:"#E2D0EA",foundInk:"#3A1E44",
     pool:["ADVENT","CHRISTMAS","EPIPHANY","LENT","ASHES","PALMS","FRIDAY","EASTER","PENTECOST","TRINITY","WREATH","CANDLE","FASTING","VIGIL","HARVEST","REFORMATION","SEASON","PURPLE","PARAMENT","LITURGY"],
@@ -87,7 +89,7 @@ var WORLDS = {
     lines:["Every season found. The whole year, told again.","From Advent to Reformation Day, complete.","All found. The calendar keeps its shape."]},
 
   scripture:{name:"Bible Stories",char:"David",archetype:"The Faithful",tag:"Stories every generation retells",motif:"\uD83D\uDD4A\uFE0F",
-    flavor:"Old stories, gently told. Can you find them all?",bankLabel:"People and places from the stories",
+    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="#8A6A1C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-1.8-2-4.2-3-7-3v14c2.8 0 5.2 1 7 3 1.8-2 4.2-3 7-3V3c-2.8 0-5.2 1-7 3z"/></svg>',    flavor:"Old stories, gently told. Can you find them all?",bankLabel:"People and places from the stories",
     accent:"#C79A3A",acc:"#C79A3A",accDeep:"#8A6A1E",accSoft:"#F6ECD2",
     paper:"#FFFCF4",paper2:"#FBF4E4",found:"#F0E4C6",foundInk:"#5C461A",
     pool:["DANIEL","JONAH","NOAH","MOSES","DAVID","JOSEPH","RUTH","ESTHER","WHALE","LIONS","ARK","FLOOD","GARDEN","SHEPHERD","DOVE","RAINBOW","MANNA","GOLIATH","BASKET","LAMP"],

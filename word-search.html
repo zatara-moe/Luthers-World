@@ -41,10 +41,7 @@
 .bank{border-bottom:1px solid var(--rule);padding:0 0 8px;margin-bottom:8px}
 .bank-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px}
 .bank-head .bk-label{font-size:.82rem;font-weight:700;color:var(--ink3)}
-.hint-btn{font-size:.74rem;font-weight:600;font-family:var(--body-btn);background:#fff;border:none;color:var(--ink3);padding:5px 11px;border-radius:var(--radius-sm);cursor:pointer;
-  box-shadow:var(--shadow-btn);transition:box-shadow .15s ease,transform .1s ease,background .15s,color .15s}
-.hint-btn:hover{background:var(--paper2);color:var(--acc-deep);box-shadow:var(--shadow-btn-hover);transform:translateY(-1px)}
-.hint-btn:active{box-shadow:var(--shadow-btn-press);transform:translateY(0)}
+.hint-btn{font-size:.74rem;padding:5px 11px;min-height:auto}
 .words{display:flex;flex-wrap:wrap;gap:2px 8px}
 .w{font-size:.88rem;font-weight:700;color:var(--ink);padding:1px 0;white-space:nowrap;transition:color .2s,opacity .2s}
 .w .wc2{font-weight:400;color:var(--ink3);font-size:.7rem;vertical-align:sub}
@@ -67,17 +64,13 @@
 .prog .track{flex:1;height:6px;background:#ece3d2;border-radius:6px;overflow:hidden}
 .prog .fill{height:100%;width:0;background:var(--acc);border-radius:6px;transition:width .5s cubic-bezier(.3,.7,.4,1)}
 .prog .pt{font-size:.86rem;font-weight:700;color:var(--acc-deep);white-space:nowrap}
-.bot-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;justify-content:space-between}
-.bot-row .sl{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.bot-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.bot-left{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+.bot-left .sl{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.bot-right{display:flex;align-items:center;gap:8px;margin-left:auto}
 .sb.s1{font-size:.76rem}.sb.s2{font-size:.9rem}.sb.s3{font-size:1.04rem}
-.new-btn{font-family:var(--body-btn);font-weight:600;font-size:.82rem;background:var(--grad-acc);color:#fff;border:none;padding:7px 16px;border-radius:var(--radius-sm);cursor:pointer;min-height:34px;
-  box-shadow:var(--shadow-btn-acc);transition:box-shadow .15s ease,transform .1s ease,background .15s}
-.new-btn:hover{background:var(--grad-acc-hover);box-shadow:var(--shadow-btn-acc-hover);transform:translateY(-1px)}
-.new-btn:active{box-shadow:var(--shadow-btn-acc-press);transform:translateY(0)}
-.sound-btn{font-family:var(--body-btn);font-weight:600;font-size:.82rem;background:#fff;color:var(--ink2);border:none;padding:7px 14px;border-radius:var(--radius-sm);cursor:pointer;min-height:34px;
-  box-shadow:var(--shadow-btn);transition:box-shadow .15s ease,transform .1s ease,background .15s,color .15s}
-.sound-btn:hover{background:var(--paper2);color:var(--acc-deep);box-shadow:var(--shadow-btn-hover);transform:translateY(-1px)}
-.sound-btn:active{box-shadow:var(--shadow-btn-press);transform:translateY(0)}
+.new-btn{font-size:.82rem;padding:9px 18px;min-height:38px}
+.sound-btn{font-size:.82rem;padding:7px 14px;min-height:34px}
 .sound-btn.off{color:var(--ink3)}
 .worlds-section{padding:30px 0 0;border-top:1px solid var(--rule);margin-top:28px}
 .ws-title{font-size:1.15rem;font-weight:700;margin-bottom:4px}
@@ -96,8 +89,6 @@
   <nav class="tb-nav">
       <a class="tb-link" href="index.html">Daily</a>
       <a class="tb-link active" href="word-search.html">Word Search</a>
-      <a class="tb-link" href="crossword.html">Crossword</a>
-      <a class="tb-link" href="study.html">Study</a>
       <a class="tb-link" href="verse-fade.html">Memorize</a>
       <a class="tb-link" href="passport.html">Passport</a>
       <a class="tb-link" href="leader.html">For Leaders</a>
@@ -117,7 +108,7 @@
     </div>
     <p class="diff-age" id="diffAge"></p>
     <div class="bank" id="bankWrap">
-      <div class="bank-head"><span class="bk-label" id="bkLabel">Words to find</span><button class="hint-btn" id="hintBtn">Hint</button></div>
+      <div class="bank-head"><span class="bk-label" id="bkLabel">Words to find</span><button class="hint-btn btn-secondary" id="hintBtn">Hint</button></div>
       <div class="words" id="words"></div>
     </div>
     <p class="inst">Tap the first letter, then the last. Words go in straight lines. Or drag.</p>
@@ -125,17 +116,21 @@
     <div class="sr-only" aria-live="polite" id="wsLive"></div>
     <div class="prog"><div class="track"><div class="fill" id="fill"></div></div><span class="pt" id="ptext">0 of 0</span></div>
     <div class="bot-row">
-      <span class="sl">Text</span>
-      <div class="seg" id="sizeSeg"><button class="sb s1" data-size="0.46">A</button><button class="sb s2" data-size="0.54">A</button><button class="sb s3" data-size="0.64">A</button></div>
-      <button class="sound-btn" id="soundBtn" type="button" aria-label="Turn sound on or off">&#128266; Sound</button>
-      <button class="new-btn" id="newBtn">New puzzle</button>
+      <div class="bot-left">
+        <span class="sl">Text</span>
+        <div class="seg" id="sizeSeg"><button class="sb s1" data-size="0.46">A</button><button class="sb s2" data-size="0.54">A</button><button class="sb s3" data-size="0.64">A</button></div>
+      </div>
+      <div class="bot-right">
+        <button class="sound-btn btn-secondary" id="soundBtn" type="button" aria-label="Turn sound on or off">&#128266; Sound</button>
+        <button class="new-btn btn-primary" id="newBtn">New puzzle</button>
+      </div>
     </div>
     <div class="done" id="done"><p class="eyebrow" id="doneEyebrow">Puzzle complete</p><p class="dline" id="dline"></p><button class="next-btn" id="nextBtn">Next puzzle</button></div>
   </div>
 
   <section class="worlds-section">
     <div class="ws-title">Pick a world</div>
-    <div class="ws-sub">Same game, different stories. <a href="crossword.html" style="color:var(--acc-deep)">Try the crossword &rarr;</a></div>
+    <div class="ws-sub">Same game, different stories. Crossword puzzles coming soon.</div>
     <div class="worlds" id="worldGrid"></div>
     <noscript>
     <div class="worlds">
@@ -181,7 +176,7 @@ function safeReplaceState(url){try{history.replaceState(null,"",url)}catch(e){}}
 var puzzle=null,found=new Set(),pending=null,down=false,dragged=false,sel=[];
 var gridEl=document.getElementById("grid"),wordsEl=document.getElementById("words"),fillEl=document.getElementById("fill"),ptEl=document.getElementById("ptext"),doneEl=document.getElementById("done"),dlineEl=document.getElementById("dline"),flashEl=document.getElementById("wordFlash");
 
-function skin(){var w=WORLDS[world],s=document.documentElement.style;s.setProperty("--w-acc",w.acc);s.setProperty("--w-acc-deep",w.accDeep);s.setProperty("--w-acc-soft",w.accSoft);s.setProperty("--w-paper",w.paper);s.setProperty("--w-paper2",w.paper2);s.setProperty("--w-found",w.found);s.setProperty("--w-found-ink",w.foundInk);document.getElementById("paName").textContent=w.name;document.getElementById("paFlavor").textContent=w.flavor;document.getElementById("bkLabel").textContent=w.bankLabel;document.getElementById("paSil").textContent=w.motif;document.body.style.background=w.paper}
+function skin(){var w=WORLDS[world],s=document.documentElement.style;s.setProperty("--w-acc",w.acc);s.setProperty("--w-acc-deep",w.accDeep);s.setProperty("--w-acc-soft",w.accSoft);s.setProperty("--w-paper",w.paper);s.setProperty("--w-paper2",w.paper2);s.setProperty("--w-found",w.found);s.setProperty("--w-found-ink",w.foundInk);document.getElementById("paName").textContent=w.name;document.getElementById("paFlavor").textContent=w.flavor;document.getElementById("bkLabel").textContent=w.bankLabel;document.getElementById("paSil").innerHTML=w.icon||w.motif;document.body.style.background=w.paper}
 function cellEl(c){return gridEl.querySelector('.cell[data-row="'+c.row+'"][data-col="'+c.col+'"]')}
 function lineCells(a,b){var dr=Math.sign(b.row-a.row),dc=Math.sign(b.col-a.col);if(dr===0&&dc===0)return[a];if(dr!==0&&dc!==0&&Math.abs(b.row-a.row)!==Math.abs(b.col-a.col))return null;var steps=Math.max(Math.abs(b.row-a.row),Math.abs(b.col-a.col)),out=[];for(var i=0;i<=steps;i++)out.push({row:a.row+i*dr,col:a.col+i*dc});return out}
 function paint(cells){gridEl.querySelectorAll(".cell.sel").forEach(function(c){c.classList.remove("sel")});for(var i=0;i<cells.length;i++){var el=cellEl(cells[i]);if(el)el.classList.add("sel")}}
@@ -256,7 +251,7 @@ document.getElementById("hintBtn").addEventListener("click",hint);
   sb.addEventListener("click",function(){if(typeof fpSoundToggle==="function")fpSoundToggle();paint()});
   paint();
 })();
-function buildWorldCards(){var el=document.getElementById("worldGrid");el.innerHTML="";WKEYS.forEach(function(key){var w=WORLDS[key];var a=document.createElement("a");a.className="wc";a.href="word-search.html?world="+key;a.style.setProperty("--wc-accent",w.accent);a.innerHTML='<div class="wc-sil">'+w.motif+'</div><div class="wc-text"><div class="wc-name">'+w.name+'</div><div class="wc-tag">'+w.tag+'</div><div class="wc-flavor">'+w.flavor+'</div></div><span class="wc-arrow">\u203A</span>';a.addEventListener("click",function(e){e.preventDefault();guarded(a,function(){world=key;counters[key]=counters[key]||1;skin();build();safeReplaceState("word-search.html?world="+key);window.scrollTo({top:0,behavior:"smooth"})})});el.appendChild(a)})}
+function buildWorldCards(){var el=document.getElementById("worldGrid");el.innerHTML="";WKEYS.forEach(function(key){var w=WORLDS[key];var a=document.createElement("a");a.className="wc";a.href="word-search.html?world="+key;a.style.setProperty("--wc-accent",w.accent);a.innerHTML='<div class="wc-sil">'+(w.icon||w.motif)+'</div><div class="wc-text"><div class="wc-name">'+w.name+'</div><div class="wc-tag">'+w.tag+'</div><div class="wc-flavor">'+w.flavor+'</div></div><span class="wc-arrow">\u203A</span>';a.addEventListener("click",function(e){e.preventDefault();guarded(a,function(){world=key;counters[key]=counters[key]||1;skin();build();safeReplaceState("word-search.html?world="+key);window.scrollTo({top:0,behavior:"smooth"})})});el.appendChild(a)})}
 setActive("diffSeg","diff",diff);setActive("sizeSeg","size",fm.toFixed(2));showDiffAge();
 skin();buildWorldCards();build();
 </script>
