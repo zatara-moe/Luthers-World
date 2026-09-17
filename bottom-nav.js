@@ -25,6 +25,7 @@
   var TABS = [
     { id: "home", href: "index.html", label: "Home", icon: "home" },
     { id: "wordsearch", href: "word-search.html", label: "Words", icon: "search" },
+    { id: "crossword", href: "crossword.html", label: "Cross", icon: "grid" },
     { id: "learn", href: "verse-fade.html", label: "Learn", icon: "book" },
     { id: "passport", href: "passport.html", label: "Passport", icon: "ribbon" }
   ];

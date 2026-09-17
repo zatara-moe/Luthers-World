@@ -141,6 +141,6 @@ body.lw-shelled { background: var(--page); }
 
 /* ── reduced motion ────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
-  .lw-stop, .lw-cta, .lw-tile, .card, .wc { transition: none; }
-  .lw-stop:hover, .lw-cta:hover, .lw-tile:hover, .card:hover, .wc:hover { transform: none; }
+  .lw-stop, .lw-cta, .lw-tile, .card { transition: none; }
+  .lw-stop:hover, .lw-cta:hover, .lw-tile:hover, .card:hover { transform: none; }
 }
