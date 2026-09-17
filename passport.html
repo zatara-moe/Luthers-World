@@ -34,7 +34,6 @@
 .pp-book{margin:24px 0 0}
 .pp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 @media(min-width:520px){.pp-grid{grid-template-columns:repeat(3,1fr)}}
-@media(min-width:1100px){.pp-grid{grid-template-columns:repeat(4,1fr)}.col-wide{max-width:1120px}}
 
 .pp-stamp{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;
   background:#fff;border:none;box-shadow:var(--shadow-btn);border-radius:var(--radius-md);padding:20px 12px 16px;text-decoration:none;color:var(--ink);
@@ -43,11 +42,9 @@
 .pp-stamp:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px)}
 .pp-stamp.got:hover{box-shadow:0 0 0 1.5px var(--gold),var(--shadow-lg);transform:translateY(-2px)}
 .pp-stamp:active{transform:translateY(0);box-shadow:var(--shadow-sm)}
-.pp-disc{position:relative;width:68px;height:68px;display:flex;align-items:center;justify-content:center;border-radius:50%;overflow:hidden}
-.pp-stamp.got .pp-disc{background:var(--gold-soft);box-shadow:0 0 0 2px var(--gold)}
-.pp-stamp.locked .pp-disc{background:var(--paper2);box-shadow:0 0 0 2px var(--rule)}
-.pp-rose{width:100%;height:100%;object-fit:contain;padding:6px;box-sizing:border-box}
-.pp-rose.locked{filter:grayscale(1);opacity:.32}
+.pp-disc{position:relative;width:68px;height:68px;display:flex;align-items:center;justify-content:center;border-radius:var(--radius-md);font-size:2rem}
+.pp-stamp.got .pp-disc{background:var(--gold-soft);border:1px solid var(--gold)}
+.pp-stamp.locked .pp-disc{border:2px dashed var(--rule);color:var(--ink3);opacity:.7;font-size:1.4rem}
 .pp-stamp.locked{opacity:.9}
 .pp-arch{font-size:.98rem;font-weight:700;line-height:1.2;color:var(--ink)}
 .pp-stamp.locked .pp-arch{color:var(--ink2);font-weight:400}
@@ -93,7 +90,7 @@
     </nav>
 </header>
 
-<main class="col col-wide">
+<main class="col">
   <section class="pp-hero">
     <div class="motif">&#128218;</div>
     <h1>My Passport</h1>
@@ -172,7 +169,7 @@
     a.style.setProperty("--s-acc",w.acc);
     a.style.setProperty("--s-soft",w.accSoft);
     a.innerHTML=
-      '<div class="pp-disc"><img class="pp-rose'+(got?"":" locked")+'" src="luther-rose-160.png" alt="'+(got?"Stamped":"Not yet earned")+'"></div>'+
+      '<div class="pp-disc">'+(got?w.motif:"&#10022;")+'</div>'+
       '<div class="pp-arch">'+(got?w.archetype:"Not yet earned")+'</div>'+
       '<div class="pp-char">'+(got?w.char:w.name)+'</div>'+
       '<div class="pp-cta">'+(got?"Play again":"Start &rsaquo;")+'</div>';
@@ -238,6 +235,5 @@
   });
 })();
 </script>
-<script src="bottom-nav.js"></script>
 </body>
 </html>

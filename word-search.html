@@ -159,7 +159,6 @@
 <script src="worlds.js"></script>
 <script src="state.js"></script>
 <script src="engine.js"></script>
-<script src="celebrate.js"></script>
 <script>
 var DIFF={gentle:{size:9,count:6,dirs:[[1,0],[0,1]],fill:"uniform",maxLen:7},classic:{size:12,count:10,dirs:[[1,0],[0,1],[1,1],[1,-1]],fill:"smart",maxLen:9},challenge:{size:15,count:16,dirs:[[1,0],[0,1],[1,1],[1,-1],[-1,0],[0,-1],[-1,-1],[-1,1]],fill:"smart",maxLen:99}};
 function canPlace(g,w,r,c,dx,dy,R,C){for(var i=0;i<w.length;i++){if(r+dx*i<0||r+dx*i>=R||c+dy*i<0||c+dy*i>=C)return false;if(g[r+dx*i][c+dy*i]!==""&&g[r+dx*i][c+dy*i]!==w[i])return false}return true}
@@ -198,7 +197,7 @@ document.addEventListener("pointermove",function(e){if(!down)return;var el=docum
 document.addEventListener("pointerup",onUp);
 function buildWords(){var s=puzzle.words.slice().sort();wordsEl.innerHTML="";for(var i=0;i<s.length;i++){var w=s[i],e=document.createElement("span");e.className="w"+(found.has(w)?" found":"");e.dataset.word=w;e.innerHTML='<span class="wl">'+w+'</span><span class="wc2">'+w.length+'</span>';wordsEl.appendChild(e)}}
 function hint(){var u=puzzle.words.filter(function(w){return!found.has(w)});if(!u.length)return;var c=puzzle.placements[u[0]];if(!c||!c.length)return;var el=cellEl(c[0]);if(!el)return;el.style.transition="background .15s";el.style.background=WORLDS[world].acc;setTimeout(function(){el.style.background="";setTimeout(function(){el.style.transition=""},200)},800)}
-function checkDone(){if(puzzle.words.length>0&&found.size===puzzle.words.length){var justStamped=typeof fpStamp==="function"?fpStamp(world,"word-search"):false;if(typeof fpSoundDone==="function")fpSoundDone();var live=document.getElementById("wsLive");if(live)live.textContent="Puzzle complete. All words found.";setTimeout(function(){var eyebrowEl=document.getElementById("doneEyebrow");if(eyebrowEl)eyebrowEl.textContent=justStamped?"Puzzle complete \u2014 stamp earned!":"Puzzle complete";var flavor=WORLDS[world].lines[Math.floor(Math.random()*WORLDS[world].lines.length)];dlineEl.textContent=(justStamped?WORLDS[world].name+" is now stamped in your passport. ":"")+flavor;doneEl.classList.add("show");if(justStamped&&typeof LWCelebrate!=="undefined")LWCelebrate.show(world);field.confetti([WORLDS[world].acc,"#c99a2e","#f5efe0","#e9c46a"]);setTimeout(function(){field.confetti([WORLDS[world].acc,WORLDS[world].accSoft,"#f5efe0"])},650)},500)}}
+function checkDone(){if(puzzle.words.length>0&&found.size===puzzle.words.length){var justStamped=typeof fpStamp==="function"?fpStamp(world,"word-search"):false;if(typeof fpSoundDone==="function")fpSoundDone();var live=document.getElementById("wsLive");if(live)live.textContent="Puzzle complete. All words found.";setTimeout(function(){var eyebrowEl=document.getElementById("doneEyebrow");if(eyebrowEl)eyebrowEl.textContent=justStamped?"Puzzle complete \u2014 stamp earned!":"Puzzle complete";var flavor=WORLDS[world].lines[Math.floor(Math.random()*WORLDS[world].lines.length)];dlineEl.textContent=(justStamped?WORLDS[world].name+" is now stamped in your passport. ":"")+flavor;doneEl.classList.add("show");field.confetti([WORLDS[world].acc,"#c99a2e","#f5efe0","#e9c46a"]);setTimeout(function(){field.confetti([WORLDS[world].acc,WORLDS[world].accSoft,"#f5efe0"])},650)},500)}}
 function build(){
   counters[world]=counters[world]||1;
   puzzle=generate(world,diff,counters[world]);
@@ -257,6 +256,5 @@ function buildWorldCards(){var el=document.getElementById("worldGrid");el.innerH
 setActive("diffSeg","diff",diff);setActive("sizeSeg","size",fm.toFixed(2));showDiffAge();
 skin();buildWorldCards();build();
 </script>
-<script src="bottom-nav.js"></script>
 </body>
 </html>

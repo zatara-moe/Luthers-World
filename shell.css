@@ -7,7 +7,7 @@
 
 /* ── app frame ─────────────────────────────────────────────── */
 body.lw-shelled { background: var(--page); }
-.lw-main { max-width: 700px; margin: 0 auto; padding: 0 20px 60px; }
+.lw-main { max-width: 860px; margin: 0 auto; padding: 0 20px 60px; }
 @media(max-width:560px){ .lw-main { padding: 0 14px 60px; } }
 
 /* ── header utility buttons (player switcher + settings, sit in .tb-side) ── */
@@ -62,8 +62,6 @@ body.lw-shelled { background: var(--page); }
 .lw-eyebrow { font-size: .74rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--site-acc); margin-bottom: 8px; }
 .lw-title { font-family: var(--body); font-size: 1.75rem; font-weight: 700; line-height: 1.22; letter-spacing: -.02em; }
 .lw-sub { font-size: .98rem; color: var(--ink2); line-height: 1.6; margin-top: 8px; max-width: 52ch; }
-.lw-trust { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .84rem; font-weight: 600; color: var(--ink3); margin-top: 12px; }
-.lw-trust span { display: flex; align-items: center; gap: 5px; }
 
 /* section header */
 .lw-sec { margin: 30px 0 14px; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }

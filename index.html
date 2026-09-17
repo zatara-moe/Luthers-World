@@ -21,13 +21,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="shell.css">
-<style>
-/* .lw-main only ever appears on this page (added by shell.js's mount()),
-   so widening it here is safe and doesn't touch any other page's
-   700px reading column. The 3-column .lw-trail rule already exists
-   in shell.css at 1100px — it just never had room to fire before. */
-@media(min-width:1100px){.lw-main{max-width:1120px}}
-</style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Luther's World","url":"https://luthersworld.com/","applicationCategory":"GameApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free word search and crossword puzzles that follow Martin Luther's life and the Lutheran tradition. A new daily puzzle, a passport of stamps to collect, designed for accessibility.","about":{"@type":"Person","name":"Martin Luther"},"publisher":{"@type":"Organization","name":"Hope for Americans","url":"https://luthersworld.com/about.html"}}
 </script>
@@ -41,7 +34,6 @@
     <p class="lw-eyebrow" id="welcome">Welcome</p>
     <h1 class="lw-title">Walk through Martin Luther's life, one stop at a time.</h1>
     <p class="lw-sub">Eleven stops. Each one has puzzles to play and a stamp to collect. Open it up and start right away, even in the car with no signal.</p>
-    <p class="lw-trust"><span>&#10003; Completely free</span><span>&#10003; No sign-up</span><span>&#10003; No ads, ever</span></p>
   </section>
 
   <div id="ctaSlot"></div>
@@ -161,6 +153,5 @@
   });
 })();
 </script>
-<script src="bottom-nav.js"></script>
 </body>
 </html>
