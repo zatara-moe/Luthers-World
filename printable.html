@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Printable Unit Sheet | Luther's World</title>
+<meta name="description" content="Print a one-page unit handout for any stop on the Luther trail: word search, key terms, and a memory passage, with an answer key for the leader.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+/* ── screen chrome, hidden when printing ── */
+.pr-bar{background:#fff;border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:18px 20px;margin:20px 0}
+.pr-bar h1{font-size:1.15rem;font-weight:700;margin-bottom:4px}
+.pr-bar p{font-size:.9rem;color:var(--ink2);line-height:1.55;margin-bottom:14px;max-width:62ch}
+.pr-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pr-sel{font-family:var(--body);font-size:.95rem;padding:11px 14px;border:1px solid var(--rule);
+  border-radius:var(--radius-sm);min-height:46px;background:#fff;color:var(--ink);min-width:220px}
+.pr-btn{font-family:var(--body-btn,var(--body));font-weight:600;font-size:.95rem;background:var(--grad-acc,var(--site-acc));
+  color:#fff;border:none;padding:12px 22px;border-radius:var(--radius-sm);cursor:pointer;min-height:48px;
+  box-shadow:var(--shadow-btn-acc,none)}
+.pr-btn.sec{background:#fff;color:var(--ink2);box-shadow:var(--shadow-btn,none);border:1px solid var(--rule)}
+.pr-check{display:flex;align-items:center;gap:8px;font-size:.9rem;color:var(--ink2);cursor:pointer}
+
+/* ── the sheet ── */
+.sheet{background:#fff;border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:34px 36px;margin:20px 0}
+.sh-head{border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:18px;
+  display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.sh-unit{font-size:.74rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3)}
+.sh-name{font-family:var(--display);font-size:1.8rem;font-weight:600;line-height:1.15}
+.sh-arch{font-size:.92rem;color:var(--ink2);margin-top:2px}
+.sh-brand{font-size:.78rem;color:var(--ink3);text-align:right;line-height:1.4}
+.sh-flavor{font-size:1rem;line-height:1.6;color:var(--ink2);margin-bottom:20px;font-style:italic}
+.sh-namebar{display:flex;gap:26px;margin-bottom:22px;font-size:.86rem;color:var(--ink3)}
+.sh-namebar span{flex:1;border-bottom:1px solid var(--ink4);padding-bottom:3px}
+
+.sh-sec{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink);border-bottom:1px solid var(--rule);padding-bottom:5px;margin:22px 0 12px}
+.sh-hint{font-size:.85rem;color:var(--ink3);margin-bottom:10px}
+
+/* word search grid */
+.ws-grid{display:grid;gap:0;margin:0 auto 14px;width:max-content;
+  border:1.5px solid var(--ink);}
+.ws-cell{width:26px;height:26px;display:flex;align-items:center;justify-content:center;
+  font-family:var(--body);font-size:.92rem;font-weight:700;color:var(--ink);
+  border-right:.5px solid #d8d4cd;border-bottom:.5px solid #d8d4cd}
+.ws-bank{columns:3;column-gap:22px;font-size:.88rem;line-height:1.85;font-weight:700;letter-spacing:.04em}
+@media(max-width:560px){.ws-bank{columns:2}}
+
+/* key terms */
+.kt-list{counter-reset:kt;font-size:.92rem}
+.kt-item{display:flex;gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px dotted var(--rule)}
+.kt-n{flex:none;width:1.6em;font-weight:700;color:var(--ink3);font-size:.85rem}
+.kt-q{flex:1;line-height:1.5}
+.kt-blank{flex:none;width:34%;border-bottom:1px solid var(--ink4);min-height:1.2em}
+
+/* memorize */
+.mem-box{border:1px solid var(--rule);border-radius:8px;padding:16px 18px;background:#fbfaf8}
+.mem-lead{font-size:.82rem;font-weight:700;color:var(--ink2);margin-bottom:7px}
+.mem-text{font-size:1.02rem;line-height:1.9;color:var(--ink)}
+
+/* answer key */
+.key-page{margin-top:26px}
+.key-note{font-size:.82rem;color:var(--ink3);margin-bottom:12px;font-style:italic}
+.key-grid{display:grid;gap:0;margin:0 auto 14px;width:max-content;border:1.5px solid var(--ink)}
+.key-cell{width:26px;height:26px;display:flex;align-items:center;justify-content:center;
+  font-family:var(--body);font-size:.92rem;color:#b4aea6;
+  border-right:.5px solid #e6e2db;border-bottom:.5px solid #e6e2db}
+.key-cell.on{color:var(--ink);font-weight:700;background:#f0ece4}
+.key-answers{columns:2;column-gap:26px;font-size:.88rem;line-height:1.7}
+.key-answers div{break-inside:avoid;padding:3px 0}
+.key-answers b{font-weight:700}
+
+.sh-foot{margin-top:24px;padding-top:12px;border-top:1px solid var(--rule);
+  font-size:.76rem;color:var(--ink3);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* ══ PRINT ══ */
+@media print{
+  @page{size:letter portrait;margin:0.55in}
+  html,body{background:#fff !important;font-size:11pt}
+  .noprint,.topbar,.tb-nav,.foot,.lw-bar,.lw-top,.pr-bar{display:none !important}
+  .col,main{max-width:none !important;padding:0 !important;margin:0 !important}
+  .sheet{box-shadow:none !important;border-radius:0 !important;padding:0 !important;margin:0 !important;background:#fff !important}
+  .page-break{break-before:page;page-break-before:always}
+  .sh-sec,.ws-grid,.mem-box,.key-grid{break-inside:avoid;page-break-inside:avoid}
+  .kt-item{break-inside:avoid}
+  a{text-decoration:none;color:#000}
+}
+</style>
+</head>
+<body>
+<main class="col">
+  <div class="pr-bar noprint">
+    <h1>Printable unit sheet</h1>
+    <p>Pick a stop and print it. Each sheet has a word search, a key-terms quiz, and a passage to memorize, with a leader's answer key on the second page. Works on a copier, needs no signal, and costs nothing to hand out.</p>
+    <div class="pr-row">
+      <select class="pr-sel" id="worldSel" aria-label="Choose a unit"></select>
+      <label class="pr-check"><input type="checkbox" id="keyToggle" checked> Include answer key</label>
+      <button class="pr-btn" id="printBtn" type="button">Print this sheet</button>
+      <button class="pr-btn sec" id="allBtn" type="button">Open the leader's guide</button>
+    </div>
+  </div>
+
+  <div id="sheetHost"></div>
+
+  <footer class="foot noprint">
+    <p class="fline">A gift, freely given, the way grace always is.</p>
+    <p>A <a href="about.html">Hope for Americans</a> project.</p>
+  </footer>
+</main>
+
+<script src="worlds.js"></script>
+<script src="memorize-data.js"></script>
+<script>
+/* ============================================================
+   PRINTABLE UNIT SHEET
+   Self-contained. The on-screen games build their grids inside
+   their own pages, so this page grows its own so that a sheet
+   can be printed without opening a game first.
+
+   The puzzle is seeded from the world key, which means the same
+   unit prints the same grid every time. A class handed the same
+   sheet twice gets the same puzzle, and the answer key always
+   matches what is on the page.
+   ============================================================ */
+(function () {
+  if (typeof WORLDS === "undefined") { console.error("worlds.js missing"); return; }
+
+  var KEYS = Object.keys(WORLDS);
+  var SIZE = 15;
+  var DIRS = [[0,1],[1,0],[1,1],[-1,1],[0,-1],[-1,0],[-1,-1],[1,-1]];
+  var ALPHA = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+  /* deterministic RNG, so a unit always prints the same puzzle */
+  function rng(seed){
+    var h=1779033703^seed.length;
+    for(var i=0;i<seed.length;i++){h=Math.imul(h^seed.charCodeAt(i),3432918353);h=h<<13|h>>>19;}
+    return function(){h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);
+      return ((h^=h>>>16)>>>0)/4294967296;};
+  }
+
+  function generate(world){
+    var w=WORLDS[world], r=rng("lw-print-"+world);
+    var pool=(w.pool||[]).filter(function(x){return x.length<=SIZE;});
+    /* longest first packs the grid better */
+    pool=pool.slice().sort(function(a,b){return b.length-a.length;}).slice(0,14);
+    var grid=[],placed=[],i,j;
+    for(i=0;i<SIZE;i++){grid[i]=[];for(j=0;j<SIZE;j++)grid[i][j]="";}
+
+    function fits(word,r0,c0,d){
+      for(var k=0;k<word.length;k++){
+        var rr=r0+d[0]*k, cc=c0+d[1]*k;
+        if(rr<0||cc<0||rr>=SIZE||cc>=SIZE) return false;
+        var cur=grid[rr][cc];
+        if(cur && cur!==word[k]) return false;
+      }
+      return true;
+    }
+    function put(word,r0,c0,d){
+      var cells=[];
+      for(var k=0;k<word.length;k++){
+        var rr=r0+d[0]*k, cc=c0+d[1]*k;
+        grid[rr][cc]=word[k];
+        cells.push([rr,cc]);
+      }
+      placed.push({word:word,cells:cells});
+    }
+    pool.forEach(function(word){
+      for(var attempt=0;attempt<420;attempt++){
+        var d=DIRS[Math.floor(r()*DIRS.length)];
+        var r0=Math.floor(r()*SIZE), c0=Math.floor(r()*SIZE);
+        if(fits(word,r0,c0,d)){ put(word,r0,c0,d); return; }
+      }
+    });
+    /* fill the gaps */
+    for(i=0;i<SIZE;i++)for(j=0;j<SIZE;j++)
+      if(!grid[i][j]) grid[i][j]=ALPHA[Math.floor(r()*26)];
+    return {grid:grid,placed:placed};
+  }
+
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+
+  function memFor(world){
+    if(typeof MEM_PASSAGES==="undefined") return null;
+    var hits=MEM_PASSAGES.filter(function(p){return p.world===world;});
+    if(!hits.length) return null;
+    /* stable pick so the sheet does not change between prints */
+    return hits[0];
+  }
+
+  function render(world, withKey){
+    var w=WORLDS[world];
+    var puz=generate(world);
+    var unitNo=KEYS.indexOf(world)+1;
+    var clues=w.clues||{};
+    /* only quiz on terms that actually made it into the grid */
+    var placedWords=puz.placed.map(function(p){return p.word;});
+    var terms=Object.keys(clues).filter(function(t){return placedWords.indexOf(t)>-1;});
+    if(terms.length<6) terms=Object.keys(clues);
+    terms=terms.slice(0,10);
+    var mem=memFor(world);
+
+    var html='<div class="sheet">';
+    html+='<div class="sh-head"><div>'+
+      '<div class="sh-unit">Unit '+unitNo+' of '+KEYS.length+'</div>'+
+      '<div class="sh-name">'+esc(w.name)+'</div>'+
+      '<div class="sh-arch">'+esc(w.archetype||"")+'</div></div>'+
+      '<div class="sh-brand">Luther\'s World<br>luthersworld.com</div></div>';
+    html+='<p class="sh-flavor">'+esc(w.flavor||"")+'</p>';
+    html+='<div class="sh-namebar"><span>Name</span><span>Date</span></div>';
+
+    /* word search */
+    html+='<div class="sh-sec">Find the words</div>';
+    html+='<p class="sh-hint">Words run in any direction, including backwards and on the diagonal.</p>';
+    html+='<div class="ws-grid" style="grid-template-columns:repeat('+SIZE+',26px)">';
+    for(var i=0;i<SIZE;i++)for(var j=0;j<SIZE;j++)
+      html+='<div class="ws-cell">'+puz.grid[i][j]+'</div>';
+    html+='</div>';
+    html+='<div class="ws-bank">';
+    placedWords.slice().sort().forEach(function(t){html+='<div>'+esc(t)+'</div>';});
+    html+='</div>';
+
+    /* key terms */
+    if(terms.length){
+      html+='<div class="sh-sec">Who or what is it?</div>';
+      html+='<p class="sh-hint">Write the word from the puzzle that each clue describes.</p>';
+      html+='<div class="kt-list">';
+      terms.forEach(function(t,n){
+        html+='<div class="kt-item"><span class="kt-n">'+(n+1)+'.</span>'+
+          '<span class="kt-q">'+esc(clues[t])+'</span><span class="kt-blank"></span></div>';
+      });
+      html+='</div>';
+    }
+
+    /* memorize */
+    if(mem){
+      html+='<div class="sh-sec">Learn by heart</div>';
+      html+='<div class="mem-box"><div class="mem-lead">'+esc(mem.name)+' &mdash; '+esc(mem.lead)+'</div>'+
+        '<div class="mem-text">'+esc(mem.text)+'</div></div>';
+    }
+
+    html+='<div class="sh-foot"><span>Luther\'s World &middot; free to copy and hand out</span>'+
+      '<span>'+esc(w.name)+' &middot; Unit '+unitNo+'</span></div>';
+
+    /* ── answer key, second page ── */
+    if(withKey){
+      var on={};
+      puz.placed.forEach(function(p){p.cells.forEach(function(c){on[c[0]+","+c[1]]=1;});});
+      html+='<div class="key-page page-break">';
+      html+='<div class="sh-head"><div><div class="sh-unit">Leader\'s answer key</div>'+
+        '<div class="sh-name">'+esc(w.name)+'</div></div>'+
+        '<div class="sh-brand">Unit '+unitNo+' of '+KEYS.length+'</div></div>';
+      html+='<p class="key-note">Keep this page. It is not meant to go home with the sheet.</p>';
+      html+='<div class="sh-sec">Word search solution</div>';
+      html+='<div class="key-grid" style="grid-template-columns:repeat('+SIZE+',26px)">';
+      for(var a=0;a<SIZE;a++)for(var b=0;b<SIZE;b++)
+        html+='<div class="key-cell'+(on[a+","+b]?" on":"")+'">'+puz.grid[a][b]+'</div>';
+      html+='</div>';
+      if(terms.length){
+        html+='<div class="sh-sec">Who or what is it?</div><div class="key-answers">';
+        terms.forEach(function(t,n){
+          html+='<div>'+(n+1)+'. <b>'+esc(t)+'</b> &mdash; '+esc(clues[t])+'</div>';
+        });
+        html+='</div>';
+      }
+      html+='<div class="sh-foot"><span>Luther\'s World &middot; leader\'s copy</span>'+
+        '<span>'+esc(w.name)+'</span></div></div>';
+    }
+
+    html+='</div>';
+    document.getElementById("sheetHost").innerHTML=html;
+  }
+
+  /* ---------- wiring ---------- */
+  var sel=document.getElementById("worldSel");
+  KEYS.forEach(function(k,i){
+    var o=document.createElement("option");
+    o.value=k; o.textContent="Unit "+(i+1)+" \u00b7 "+WORLDS[k].name;
+    sel.appendChild(o);
+  });
+
+  var params=new URLSearchParams(location.search);
+  var start=params.get("world");
+  if(!start||!WORLDS[start]) start=KEYS[0];
+  sel.value=start;
+
+  function draw(){
+    render(sel.value, document.getElementById("keyToggle").checked);
+    history.replaceState(null,"","printable.html?world="+sel.value);
+  }
+  sel.addEventListener("change",draw);
+  document.getElementById("keyToggle").addEventListener("change",draw);
+  document.getElementById("printBtn").addEventListener("click",function(){window.print();});
+  document.getElementById("allBtn").addEventListener("click",function(){location.href="leader.html";});
+  draw();
+})();
+</script>
+<script src="bottom-nav.js"></script>
+</body>
+</html>

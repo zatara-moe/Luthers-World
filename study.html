@@ -123,6 +123,16 @@
 .study-intro{font-size:.92rem;color:var(--ink3);margin:2px 0 4px;font-style:italic}
 .study-more{font-size:.9rem;color:var(--ink3);margin-top:16px;text-align:center}
 .study-more a{color:var(--site-acc);font-weight:700}
+.mem-invite{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:#fff;border-radius:var(--radius-md);
+  box-shadow:var(--shadow-sm);padding:20px 22px;margin:30px 0 0}
+.mi-body{flex:1;min-width:220px}
+.mi-kicker{display:block;font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--site-acc)}
+.mi-title{display:block;font-weight:700;font-size:1.06rem;margin:3px 0 5px}
+.mi-text{display:block;font-size:.9rem;color:var(--ink2);line-height:1.55;max-width:54ch}
+.mi-btn{flex:none;font-family:var(--body-btn);font-weight:600;font-size:.95rem;background:var(--grad-acc);color:#fff;
+  text-decoration:none;padding:13px 22px;border-radius:var(--radius-sm);min-height:48px;
+  display:inline-flex;align-items:center;box-shadow:var(--shadow-btn-acc)}
+.mi-btn:hover{background:var(--grad-acc-hover);box-shadow:var(--shadow-btn-acc-hover)}
 .sources{padding:28px 0 0;border-top:1px solid var(--rule);margin-top:28px}
 .sources h2{font-size:1.02rem;font-weight:700;margin-bottom:8px}
 .sources p{font-size:.9rem;color:var(--ink2);line-height:1.6;margin-bottom:10px;max-width:64ch}
@@ -130,6 +140,58 @@
 .sources li{font-size:.88rem;color:var(--ink2);line-height:1.55;max-width:64ch}
 .sources a{color:var(--site-acc);font-weight:700}
 .sources-note{font-size:.84rem;color:var(--ink3);font-style:italic}
+/* ── review ── */
+#catDueBanner{margin:14px 0 2px}
+.due-card{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 18px;background:var(--gold-soft);
+  border-radius:var(--radius-md);box-shadow:var(--shadow-sm)}
+.due-body{flex:1;min-width:180px}
+.due-kicker{display:block;font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--gold-deep)}
+.due-line{display:block;font-size:.98rem;font-weight:700;color:var(--ink);margin-top:3px;line-height:1.4}
+.due-btn{font-family:var(--body-btn);font-weight:600;font-size:.95rem;background:var(--grad-acc);color:#fff;border:none;
+  padding:12px 20px;border-radius:var(--radius-sm);cursor:pointer;min-height:48px;box-shadow:var(--shadow-btn-acc)}
+.due-btn:hover{background:var(--grad-acc-hover);box-shadow:var(--shadow-btn-acc-hover)}
+.rev-wrap{margin:16px 0}
+.rev-count{font-size:.86rem;color:var(--ink3);margin-bottom:10px}
+.rev-card{background:#fff;border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:26px 22px;text-align:center}
+.rev-part{font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--site-acc);margin-bottom:10px}
+.rev-q{font-size:1.2rem;font-weight:700;line-height:1.45;color:var(--ink);max-width:40ch;margin:0 auto}
+.rev-a{font-size:1.05rem;line-height:1.65;color:var(--ink2);max-width:46ch;margin:18px auto 0;display:none;
+  padding-top:18px;border-top:1px solid var(--rule)}
+.rev-a.show{display:block;animation:fade .3s ease}
+.rev-controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.rev-btn{font-family:var(--body-btn);font-weight:600;font-size:.95rem;background:#fff;border:none;color:var(--ink2);
+  padding:12px 22px;border-radius:var(--radius-sm);cursor:pointer;min-height:48px;box-shadow:var(--shadow-btn);
+  text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.rev-btn:hover{background:var(--paper2);color:var(--ink);box-shadow:var(--shadow-btn-hover)}
+.rev-btn.primary{background:var(--grad-acc);color:#fff;box-shadow:var(--shadow-btn-acc)}
+.rev-btn.primary:hover{background:var(--grad-acc-hover)}
+.rev-next{font-size:.84rem;color:var(--ink3);margin-top:12px;min-height:1.2em}
+
+/* ── key terms by stop ── */
+.tm-picker{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0 8px}
+.tm-w{font-family:var(--body-btn);font-weight:600;font-size:.84rem;background:#fff;border:none;color:var(--ink2);
+  padding:9px 13px;border-radius:var(--radius-sm);cursor:pointer;min-height:42px;box-shadow:var(--shadow-btn);
+  display:inline-flex;align-items:center;gap:6px}
+.tm-w:hover{background:var(--paper2);color:var(--ink);box-shadow:var(--shadow-btn-hover)}
+.tm-w.on{background:var(--grad-acc);color:#fff;box-shadow:var(--shadow-btn-acc)}
+.tm-w .dot{font-size:.7rem;color:var(--gold-deep)}
+.tm-w.on .dot{color:#fff}
+.tm-blurb{font-size:.88rem;color:var(--ink3);line-height:1.5;margin:0 0 12px;max-width:60ch}
+.tm-progress{font-size:.84rem;font-weight:700;color:var(--ink2);margin-bottom:12px}
+.tm-cols{display:grid;gap:12px}
+@media(min-width:620px){.tm-cols{grid-template-columns:1fr 1fr}}
+.tm-label{font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px}
+.tm-item{background:#fff;border:none;border-radius:var(--radius-md);box-shadow:var(--shadow-btn);
+  padding:13px 15px;margin-bottom:8px;cursor:pointer;width:100%;text-align:left;font-family:var(--body);
+  font-size:.92rem;line-height:1.5;color:var(--ink);min-height:48px;transition:box-shadow .15s,transform .1s,background .15s}
+.tm-item:hover{background:var(--paper2);box-shadow:var(--shadow-btn-hover);transform:translateY(-1px)}
+.tm-item.sel{background:var(--site-acc-soft);box-shadow:0 0 0 2px var(--site-acc)}
+.tm-item.done{background:var(--gold-soft);box-shadow:none;cursor:default;color:var(--ink2)}
+.tm-item.done:hover{transform:none}
+.tm-item.wrong{animation:shake .32s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.tm-word{font-weight:700;letter-spacing:.03em}
+
 .ex-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 2px}
 .ex-age{font-size:.84rem;color:var(--ink3);margin:0 0 12px}
 .ex-tab{font-family:var(--body-btn);font-weight:600;font-size:.92rem;background:#fff;border:none;color:var(--ink2);
@@ -191,6 +253,7 @@
       <a class="tb-link" href="crossword.html">Crossword</a>
       <a class="tb-link active" href="study.html">Study</a>
       <a class="tb-link" href="passport.html">Passport</a>
+      <a class="tb-link" href="leader.html">For Leaders</a>
       <a class="tb-link" href="about.html">About</a>
     </nav>
 </header>
@@ -205,10 +268,52 @@
       <button class="ex-tab" data-ex="match">Match meanings</button>
       <button class="ex-tab" data-ex="order">Order the events</button>
       <button class="ex-tab" data-ex="lawgospel">Law or Gospel</button>
+      <button class="ex-tab" data-ex="terms">Key terms by stop</button>
     </div>
     <p class="ex-age" id="exAge"></p>
 
     <!-- ============ MATCH MEANINGS ============ -->
+    <div id="catDueBanner"></div>
+
+    <div class="rev-wrap" id="revView" style="display:none">
+      <p class="rev-count" id="revCount"></p>
+      <div class="rev-card">
+        <p class="rev-part" id="revPart"></p>
+        <p class="rev-q" id="revQ"></p>
+        <p class="rev-a" id="revA"></p>
+        <div class="rev-controls" id="revControls"></div>
+        <p class="rev-next" id="revNext"></p>
+      </div>
+      <div style="text-align:center;margin-top:14px">
+        <button class="rev-btn" id="revExit" type="button">Stop reviewing</button>
+      </div>
+    </div>
+
+    <div id="view-terms" style="display:none">
+      <div class="tm-picker" id="tmPicker"></div>
+      <p class="tm-blurb" id="tmBlurb"></p>
+      <div class="tm-progress" id="tmProgress"></div>
+      <div class="tm-cols">
+        <div class="tm-col">
+          <div class="tm-label">The clue</div>
+          <div id="tmLeft"></div>
+        </div>
+        <div class="tm-col">
+          <div class="tm-label">The word</div>
+          <div id="tmRight"></div>
+        </div>
+      </div>
+      <div class="done" id="termsDone">
+        <p class="eyebrow">Stop complete</p>
+        <h2 id="termsDname"></h2>
+        <p id="termsDline"></p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px">
+          <button class="rev-btn primary" id="termsNext" type="button">Next stop</button>
+          <a class="rev-btn" id="termsPlay" href="#">Play this stop's puzzle</a>
+        </div>
+      </div>
+    </div>
+
     <div id="view-match">
       <div class="tracker">
         <span class="tl">Parts learned</span>
@@ -295,6 +400,15 @@
     </button>
   </div>
 
+  <section class="mem-invite">
+    <div class="mi-body">
+      <span class="mi-kicker">Also here</span>
+      <span class="mi-title">Learn it by heart</span>
+      <span class="mi-text">The Commandments, the Creed, the Lord's Prayer, and the daily prayers, with the words fading a little each round until you can say them on your own.</span>
+    </div>
+    <a class="mi-btn" href="verse-fade.html">Open Memorize</a>
+  </section>
+
   <section class="sources">
     <h2>Sources</h2>
     <p>The wording in these exercises is an original plain-English paraphrase, written for this site and not a quotation of any single copyrighted modern translation. For the historic texts themselves and further reading:</p>
@@ -316,6 +430,7 @@
 <script src="worlds.js"></script>
 <script src="state.js"></script>
 <script src="engine.js"></script>
+<script src="review.js"></script>
 <script>
 /* ============================================================
    THE SIX CHIEF PARTS — Luther's Small Catechism, in his own
@@ -574,6 +689,13 @@ function updateProg(){
 function finishPart(){
   var p=PARTS[currentIdx];
   mastered[p.key]=Date.now();
+  if(typeof fpStamp==="function") fpStamp("catechism","study");
+  if(typeof LWReview!=="undefined"){
+    p.pairs.forEach(function(pair,i){
+      LWReview.start("cat:"+p.key+":"+i,{kind:"catechism",name:pair[0],answer:pair[1],part:p.name});
+    });
+  }
+  if(typeof fpSoundDone==="function") fpSoundDone();
   saveMastered(mastered);
   updateTracker();
   buildPartGrid();
@@ -651,6 +773,7 @@ function checkOrder(){
     document.getElementById("orderStatus").textContent="\u00a0";
     document.getElementById("orderDline").textContent="Eisleben to Eisleben, every stop in between in the right order. That's the whole shape of the story.";
     document.getElementById("orderDone").classList.add("show");
+    if(typeof fpStamp==="function") fpStamp("eisleben","study");
   }else{
     document.getElementById("orderStatus").textContent="Not quite yet \u2014 the years are showing now. Move the ones that are out of place and check again.";
   }
@@ -726,6 +849,7 @@ document.getElementById("lgNextBtn").addEventListener("click",function(){
   if(lgIdx>=lgSet.length){
     document.getElementById("lgDline").textContent="You sorted "+lgCorrectCount+" of "+lgSet.length+" correctly. Law shows us what we owe; Gospel shows us what we're given.";
     document.getElementById("lgDone").classList.add("show");
+    if(typeof fpStamp==="function" && lgCorrectCount>=Math.ceil(lgSet.length*0.67)) fpStamp("catechism","study");
   }else{
     showLgCard();
   }
@@ -735,12 +859,236 @@ document.getElementById("lgAgainBtn").addEventListener("click",function(){startL
 /* ============================================================
    EXERCISE ROUTER
    ============================================================ */
-var EXLABEL={match:["What Does This Mean?","The Small Catechism, in full"],order:["Order the Events","Luther's life, in sequence"],lawgospel:["Law or Gospel?","The core Lutheran distinction"]};
-var EXAGE={match:"Good for all ages. Kids can match the simple words, and grown-ups can read the fuller meanings.",order:"Good for all ages. Younger kids may want a helper nearby for a few of the harder dates.",lawgospel:"Best for confirmation students, teens, and adults. It asks for some background in the topic."};
-function showExercise(name){
-  ["match","order","lawgospel"].forEach(function(ex){
-    document.getElementById("view-"+ex).style.display=(ex===name)?"":"none";
+
+/* ============================================================
+   KEY TERMS BY STOP
+   The eleven stops each carry their own clue set in worlds.js,
+   written for the crossword. A clue and its answer are already a
+   study pair, so this exercise reads them straight from there.
+   No second copy of the content to keep in step, and Study stops
+   being three exercises that are the same for every stop.
+   ============================================================ */
+var TM_KEYS = (typeof WORLDS !== "undefined") ? Object.keys(WORLDS) : [];
+var tmWorld = TM_KEYS[0] || null;
+var tmPairs = [], tmMatched = {}, tmSelLeft = null, tmSelRight = null, tmLock = false;
+
+function tmLoadDone(){
+  if(typeof LW==="undefined") return {};
+  var s=LW.getSave("terms","progress");
+  return (s&&s.worlds)?s.worlds:{};
+}
+function tmSaveDone(d){
+  if(typeof LW==="undefined") return;
+  LW.setSave("terms","progress",{worlds:d,at:Date.now()});
+}
+var tmDone = tmLoadDone();
+
+function tmBuild(){
+  if(!tmWorld||typeof WORLDS==="undefined") return;
+  var w=WORLDS[tmWorld], clues=w.clues||{};
+  var terms=Object.keys(clues);
+  /* eight at a time keeps a phone screen workable and a class session short */
+  var seed=0; for(var i=0;i<tmWorld.length;i++) seed=(seed*31+tmWorld.charCodeAt(i))>>>0;
+  terms=terms.slice().sort();
+  var picked=[];
+  for(var n=0;n<terms.length&&picked.length<8;n++){
+    picked.push(terms[(n*7+seed)%terms.length]);
+    picked=picked.filter(function(v,ix,a){return a.indexOf(v)===ix;});
+  }
+  if(picked.length<Math.min(8,terms.length)) picked=terms.slice(0,8);
+  tmPairs=picked.map(function(t){return {term:t, clue:clues[t]};});
+  tmMatched={}; tmSelLeft=null; tmSelRight=null; tmLock=false;
+  document.getElementById("termsDone").classList.remove("show");
+  tmRender();
+}
+
+function tmShuffled(arr,salt){
+  var out=arr.slice(), seed=salt;
+  for(var i=out.length-1;i>0;i--){
+    seed=(seed*1103515245+12345)>>>0;
+    var j=seed%(i+1); var t=out[i]; out[i]=out[j]; out[j]=t;
+  }
+  return out;
+}
+
+function tmRender(){
+  var w=WORLDS[tmWorld];
+  /* the stop picker, with a mark on stops already finished */
+  var pick=document.getElementById("tmPicker"); pick.innerHTML="";
+  TM_KEYS.forEach(function(k,i){
+    var b=document.createElement("button");
+    b.className="tm-w"+(k===tmWorld?" on":""); b.type="button";
+    b.innerHTML=(WORLDS[k].motif||"")+" "+esc(WORLDS[k].name)+(tmDone[k]?' <span class="dot">\u2713</span>':"");
+    b.onclick=function(){ tmWorld=k; safeReplaceState("study.html?exercise=terms&world="+k); tmBuild(); };
+    pick.appendChild(b);
   });
+  document.getElementById("tmBlurb").textContent =
+    (w.flavor||"") + " Match each clue to the word it describes.";
+  var got=Object.keys(tmMatched).length;
+  document.getElementById("tmProgress").textContent = got+" of "+tmPairs.length+" matched";
+
+  var L=document.getElementById("tmLeft"), R=document.getElementById("tmRight");
+  L.innerHTML=""; R.innerHTML="";
+  tmShuffled(tmPairs,7).forEach(function(p){
+    var b=document.createElement("button");
+    b.className="tm-item"+(tmMatched[p.term]?" done":"")+(tmSelLeft===p.term?" sel":"");
+    b.type="button"; b.textContent=p.clue;
+    if(!tmMatched[p.term]) b.onclick=function(){ tmPickLeft(p.term,b); };
+    L.appendChild(b);
+  });
+  tmShuffled(tmPairs,23).forEach(function(p){
+    var b=document.createElement("button");
+    b.className="tm-item"+(tmMatched[p.term]?" done":"")+(tmSelRight===p.term?" sel":"");
+    b.type="button"; b.innerHTML='<span class="tm-word">'+esc(p.term)+'</span>';
+    if(!tmMatched[p.term]) b.onclick=function(){ tmPickRight(p.term,b); };
+    R.appendChild(b);
+  });
+}
+
+function tmPickLeft(term,el){ if(tmLock)return; tmSelLeft=term; tmRender(); tmTry(); }
+function tmPickRight(term,el){ if(tmLock)return; tmSelRight=term; tmRender(); tmTry(); }
+
+function tmTry(){
+  if(!tmSelLeft||!tmSelRight) return;
+  var a=tmSelLeft, b=tmSelRight;
+  if(a===b){
+    tmMatched[a]=1; tmSelLeft=null; tmSelRight=null;
+    if(typeof fpSoundFound==="function") fpSoundFound();
+    tmRender();
+    if(Object.keys(tmMatched).length===tmPairs.length) tmFinish();
+  }else{
+    tmLock=true;
+    var items=document.querySelectorAll(".tm-item.sel");
+    for(var i=0;i<items.length;i++) items[i].classList.add("wrong");
+    if(typeof fpSoundOops==="function") fpSoundOops();
+    setTimeout(function(){ tmSelLeft=null; tmSelRight=null; tmLock=false; tmRender(); },420);
+  }
+}
+
+function tmFinish(){
+  var w=WORLDS[tmWorld];
+  tmDone[tmWorld]=Date.now(); tmSaveDone(tmDone);
+  /* this stop's own terms, so this stop's own stamp */
+  if(typeof fpStamp==="function") fpStamp(tmWorld,"study");
+  if(typeof fpSoundDone==="function") fpSoundDone();
+  /* every pair enters the review schedule on its own card */
+  if(typeof LWReview!=="undefined"){
+    tmPairs.forEach(function(p){
+      LWReview.start("term:"+tmWorld+":"+p.term,{
+        kind:"catechism", name:p.clue, answer:p.term, part:w.name
+      });
+    });
+  }
+  document.getElementById("termsDname").textContent=w.name;
+  document.getElementById("termsDline").textContent=
+    "All "+tmPairs.length+" terms matched. They will come back for review over the next few weeks so they stay put.";
+  var play=document.getElementById("termsPlay");
+  if(play) play.href="word-search.html?world="+tmWorld;
+  document.getElementById("termsDone").classList.add("show");
+  tmRender();
+}
+
+/* ============================================================
+   REVIEW
+   Cards that have been learned, brought back on review.js's
+   schedule. Question first, answer on request, two buttons.
+   ============================================================ */
+var revQueue=[],revItem=null;
+
+function renderCatDueBanner(){
+  var host=document.getElementById("catDueBanner"); if(!host) return;
+  if(typeof LWReview==="undefined"){host.innerHTML="";return;}
+  var due=LWReview.dueList("catechism");
+  if(!due.length){host.innerHTML="";host.style.display="none";return;}
+  host.style.display="";
+  host.innerHTML='<div class="due-card"><div class="due-body">'+
+    '<span class="due-kicker">Ready to review</span>'+
+    '<span class="due-line">'+(due.length===1?"One card is ready to come back to.":due.length+" cards are ready to come back to.")+'</span>'+
+    '</div><button class="due-btn" id="catStartReview" type="button">Review now</button></div>';
+  document.getElementById("catStartReview").onclick=startCatReview;
+}
+
+function startCatReview(){
+  revQueue=LWReview.dueList("catechism").slice();
+  if(!revQueue.length) return;
+  ["match","order","lawgospel","terms"].forEach(function(ex){
+    var v=document.getElementById("view-"+ex); if(v) v.style.display="none";
+  });
+  document.getElementById("matchPartsSection").style.display="none";
+  document.getElementById("exTabs").style.display="none";
+  document.getElementById("catDueBanner").style.display="none";
+  document.getElementById("revView").style.display="";
+  document.getElementById("pageBadge").textContent="Review";
+  document.getElementById("paMeta").textContent="What you have already learned";
+  var rb=document.getElementById("retBar"); if(rb) rb.classList.remove("show");
+  nextCatCard();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function exitCatReview(){
+  document.getElementById("revView").style.display="none";
+  document.getElementById("exTabs").style.display="";
+  renderCatDueBanner();
+  showExercise("match");
+}
+
+function nextCatCard(){
+  var c=document.getElementById("revControls");
+  if(!revQueue.length){
+    document.getElementById("revPart").textContent="";
+    document.getElementById("revQ").textContent="That's everything due today.";
+    document.getElementById("revA").className="rev-a";
+    document.getElementById("revCount").textContent="";
+    document.getElementById("revNext").textContent="";
+    c.innerHTML='<button class="rev-btn primary" id="revDone" type="button">Back to study</button>';
+    document.getElementById("revDone").onclick=exitCatReview;
+    if(typeof fpSoundDone==="function") fpSoundDone();
+    return;
+  }
+  revItem=revQueue.shift();
+  document.getElementById("revCount").textContent=(revQueue.length+1)+" to review";
+  document.getElementById("revPart").textContent=revItem.part||"";
+  document.getElementById("revQ").textContent=revItem.name;
+  var a=document.getElementById("revA"); a.textContent=revItem.answer||""; a.className="rev-a";
+  document.getElementById("revNext").textContent="";
+  c.innerHTML='<button class="rev-btn primary" id="revShow" type="button">Show the answer</button>';
+  document.getElementById("revShow").onclick=revealCatCard;
+}
+
+function revealCatCard(){
+  document.getElementById("revA").className="rev-a show";
+  var c=document.getElementById("revControls");
+  c.innerHTML='<button class="rev-btn primary" id="revKnew" type="button">I knew it</button>'+
+              '<button class="rev-btn" id="revNot" type="button">Not yet</button>';
+  document.getElementById("revKnew").onclick=function(){gradeCat(true)};
+  document.getElementById("revNot").onclick=function(){gradeCat(false)};
+}
+
+function gradeCat(good){
+  if(revItem){
+    LWReview.grade(revItem.id,good);
+    document.getElementById("revNext").textContent=good
+      ? LWReview.nextLabel(revItem.id)+"."
+      : "No trouble. This one comes back tomorrow.";
+  }
+  if(good&&typeof fpSoundFound==="function") fpSoundFound();
+  setTimeout(nextCatCard,620);
+}
+document.getElementById("revExit").addEventListener("click",exitCatReview);
+document.getElementById("termsNext").addEventListener("click",function(){
+  var i=TM_KEYS.indexOf(tmWorld);
+  tmWorld=TM_KEYS[(i+1)%TM_KEYS.length];
+  safeReplaceState("study.html?exercise=terms&world="+tmWorld);
+  tmBuild(); window.scrollTo({top:0,behavior:"smooth"});
+});
+
+var EXLABEL={match:["What Does This Mean?","The Small Catechism, in full"],order:["Order the Events","Luther's life, in sequence"],lawgospel:["Law or Gospel?","The core Lutheran distinction"],terms:["Key Terms","The people and places, stop by stop"]};
+var EXAGE={match:"Good for all ages. Kids can match the simple words, and grown-ups can read the fuller meanings.",order:"Good for all ages. Younger kids may want a helper nearby for a few of the harder dates.",lawgospel:"Best for confirmation students, teens, and adults. It asks for some background in the topic.",terms:"Good for all ages, and the closest thing here to a quiz on each stop of the trail."};
+function showExercise(name){
+  ["match","order","lawgospel","terms"].forEach(function(ex){
+    var v=document.getElementById("view-"+ex); if(v) v.style.display=(ex===name)?"":"none";
+  });
+  var rv=document.getElementById("revView"); if(rv) rv.style.display="none";
   document.getElementById("matchPartsSection").style.display=(name==="match")?"":"none";
   document.querySelectorAll(".ex-tab").forEach(function(t){t.classList.toggle("on",t.dataset.ex===name)});
   document.getElementById("pageBadge").textContent=EXLABEL[name][0];
@@ -749,6 +1097,7 @@ function showExercise(name){
   document.title=EXLABEL[name][0]+" | Luther's World";
   if(name==="order"&&orderCurrent.length===0)shuffleOrder();
   if(name==="lawgospel"&&lgSet.length===0)startLawGospel();
+  if(name==="terms"&&tmPairs.length===0)tmBuild();
   /* the return bar only earns its place under the match exercise, where the
      six part cards push the exercise off a phone screen */
   var rb=document.getElementById("retBar");
@@ -766,6 +1115,9 @@ document.querySelectorAll(".ex-tab").forEach(function(t){
 updateTracker();
 loadPart();
 initReturnBar();
+renderCatDueBanner();
+var startWorld=params.get("world");
+if(startWorld&&typeof WORLDS!=="undefined"&&WORLDS[startWorld]) tmWorld=startWorld;
 var startEx=params.get("exercise");
 if(!startEx||!EXLABEL[startEx])startEx="match";
 showExercise(startEx);

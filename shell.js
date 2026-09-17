@@ -13,6 +13,7 @@ var LWShell = (function () {
     { id: "crossword", href: "crossword.html", label: "Crossword" },
     { id: "study", href: "study.html", label: "Study" },
     { id: "passport", href: "passport.html", label: "Passport" },
+    { id: "leader", href: "leader.html", label: "For Leaders" },
     { id: "about", href: "about.html", label: "About" }
   ];
 
