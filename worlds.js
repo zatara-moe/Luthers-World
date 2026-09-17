@@ -63,7 +63,7 @@ var WORLDS = {
     lines:["Every verse found. The whole congregation can sing now.","The fortress hymn is complete, word for word.","All found, a mighty tune, fully sung."]},
 
   augsburg:{name:"Augsburg",char:"Melanchthon",archetype:"The Careful Scribe",tag:"Putting it in writing",motif:"\uD83D\uDCDC",
-    flavor:"A quiet professor writes a summary of belief. The Saxon chancellor reads it aloud. An emperor listens.",bankLabel:"Words from the confession",
+    flavor:"Philip Melanchthon writes a summary of what Lutherans believe. Luther, banned from the Diet, follows from Coburg by letter. The Saxon chancellor reads the confession aloud. An emperor listens.",bankLabel:"Words from the confession",
     accent:"#2E4C74",acc:"#2E4C74",accDeep:"#1C3252",accSoft:"#DCE4F0",
     paper:"#F7F9FC",paper2:"#ECF0F8",found:"#D6DEEE",foundInk:"#16233A",
     pool:["CONFESSION","MELANCHTHON","ARTICLE","CREED","DOCTRINE","EMPEROR","PRINCES","ASSEMBLY","SIGNATURE","THEOLOGY","UNITY","DEFENSE","STATEMENT","COUNCIL","ALLIANCE","TEACHING","CHURCH","FAITH","READING","SUMMARY"],

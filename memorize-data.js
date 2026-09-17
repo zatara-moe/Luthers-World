@@ -151,7 +151,7 @@ var MEM_PASSAGES = [
   { key:"life-katharina", set:"life", world:"katharina",
     name:"Katharina's House: A Holy Calling",
     lead:"The idea behind Luther's teaching on marriage and everyday work, written for this site.",
-    text:"In God's sight, the work of a housewife and the work of a priest are not different at all. Both are callings, and both can be holy." },
+    text:"In God's sight, the work of a housewife and the work of a priest are not different at all. Both are callings. Both are holy." },
   { key:"life-coburg", set:"life", world:"coburg",
     name:"Coburg: A Mighty Fortress",
     lead:"Written the year of the Diet of Augsburg, the idea behind the hymn he is best known for.",
@@ -167,5 +167,5 @@ var MEM_PASSAGES = [
   { key:"life-scripture", set:"life", world:"scripture",
     name:"Bible Stories: Told to Be Kept",
     lead:"Why the old stories are told and retold, written for this site.",
-    text:"Scripture was written so that ordinary people could hear it, hold onto it, and pass it on to the next generation." }
+    text:"The Word of God does not return empty. It goes out, and it creates faith in those who hear it. That is why the stories keep being told." }
 ];
