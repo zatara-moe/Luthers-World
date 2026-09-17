@@ -85,8 +85,33 @@
 .ret-btn:hover{background:var(--site-acc-deep)}
 .ret-btn svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .ret-btn .rb-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-@media(min-width:900px){.ret-bar{display:none}}
+@media(min-width:900px){
+  .ret-bar{left:auto;right:24px;bottom:24px;width:auto;max-width:360px;border-top:none;
+    border-radius:var(--radius-md);box-shadow:var(--shadow-lg);padding:10px;
+    background:rgba(250,246,236,.98)}
+  .ret-btn{min-width:240px}
+}
 @media(prefers-reduced-motion:reduce){.ret-bar{transition:none}}
+/* ── chip strip: what else is in here, visible before you scroll ──
+   The detailed cards still live at the foot of the page for browsing,
+   but the choice itself belongs above the exercise, not below it. ── */
+.chip-wrap{position:relative;margin:2px 0 16px}
+.chip-strip{display:flex;gap:7px;overflow-x:auto;scroll-snap-type:x proximity;
+  padding:4px 2px 8px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.chip-strip::-webkit-scrollbar{height:5px}
+.chip-strip::-webkit-scrollbar-thumb{background:var(--rule);border-radius:9px}
+.chip{flex:none;scroll-snap-align:start;display:inline-flex;align-items:center;gap:6px;
+  font-family:var(--body-btn);font-weight:600;font-size:.84rem;background:#fff;border:none;color:var(--ink2);
+  padding:9px 13px;border-radius:999px;cursor:pointer;min-height:40px;white-space:nowrap;
+  box-shadow:var(--shadow-btn);text-decoration:none;transition:box-shadow .15s,background .15s,color .15s}
+.chip:hover{background:var(--paper2);color:var(--ink);box-shadow:var(--shadow-btn-hover)}
+.chip.on{background:var(--grad-acc);color:#fff;box-shadow:var(--shadow-btn-acc)}
+.chip .tick{font-size:.76rem;color:var(--gold-deep)}
+.chip.on .tick{color:#fff}
+.chip .cnum{font-size:.72rem;color:var(--ink4)}
+.chip.on .cnum{color:rgba(255,255,255,.75)}
+@media(min-width:900px){.chip-strip{flex-wrap:wrap;overflow-x:visible}}
+
 .part-grid{display:grid;gap:11px}
 @media(min-width:600px){.part-grid{grid-template-columns:1fr 1fr}}
 .pc{position:relative;background:#fff;border:2px solid var(--rule);border-radius:14px;display:flex;align-items:center;gap:14px;
@@ -271,6 +296,9 @@
       <button class="ex-tab" data-ex="terms">Key terms by stop</button>
     </div>
     <p class="ex-age" id="exAge"></p>
+    <div class="chip-wrap" id="chipWrap">
+      <div class="chip-strip" id="chipStrip" role="tablist" aria-label="Choose what to study"></div>
+    </div>
 
     <!-- ============ MATCH MEANINGS ============ -->
     <div id="catDueBanner"></div>
@@ -290,7 +318,6 @@
     </div>
 
     <div id="view-terms" style="display:none">
-      <div class="tm-picker" id="tmPicker"></div>
       <p class="tm-blurb" id="tmBlurb"></p>
       <div class="tm-progress" id="tmProgress"></div>
       <div class="tm-cols">
@@ -387,16 +414,16 @@
   </div>
 
   <section class="parts-section" id="matchPartsSection">
-    <div class="ws-title">The Six Chief Parts, and Daily Prayers</div>
-    <div class="ws-sub">Pick any part to study. Order doesn't matter.</div>
+    <div class="ws-title">All seven parts, with your progress</div>
+    <div class="ws-sub">The same list as the row at the top, shown here with how far you have got in each.</div>
     <div class="part-grid" id="partGrid"></div>
     <p class="study-more">Want the full text, not just the matching exercise? <a href="https://www.digitallutheranchurch.com/library/small-catechism" target="_blank" rel="noopener">Read the Small Catechism</a> at Digital Lutheran Church.</p>
   </section>
 
   <div class="ret-bar" id="retBar">
     <button class="ret-btn" id="retBtn" type="button">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-      <span class="rb-name" id="retName">Back to the exercise</span>
+      <span class="rb-name" id="retName">Keep going</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
     </button>
   </div>
 
@@ -551,10 +578,11 @@ function updateTracker(){
    viewports where the part grid actually pushes it off screen. ── */
 function initReturnBar(){
   var bar=document.getElementById("retBar"), btn=document.getElementById("retBtn"),
-      nameEl=document.getElementById("retName"), target=document.querySelector(".puzzle-area");
+      target=document.querySelector(".puzzle-area");
   if(!bar||!btn||!target)return;
   btn.addEventListener("click",function(){
-    target.scrollIntoView({behavior:reducedMotion()?"auto":"smooth",block:"start"});
+    var t=forwardTarget();
+    if(t) t.go(); else target.scrollIntoView({behavior:reducedMotion()?"auto":"smooth",block:"start"});
   });
   if(!("IntersectionObserver" in window))return;
   new IntersectionObserver(function(entries){
@@ -563,10 +591,7 @@ function initReturnBar(){
     });
   },{threshold:0, rootMargin:"-70px 0px 0px 0px"}).observe(target);
 }
-function updateReturnName(){
-  var nameEl=document.getElementById("retName");
-  if(nameEl&&PARTS[currentIdx])nameEl.textContent="Back to "+PARTS[currentIdx].name;
-}
+function updateReturnName(){ updateForwardBar(); }
 
 function buildPartGrid(){
   var el=document.getElementById("partGrid");el.innerHTML="";
@@ -699,6 +724,8 @@ function finishPart(){
   saveMastered(mastered);
   updateTracker();
   buildPartGrid();
+  renderChips(_curEx);
+  updateForwardBar();
   setTimeout(function(){
     dlineEl.textContent="Every part of \u201c"+p.name+"\u201d matched. That's real catechism study, not just a game.";
     doneEl.classList.add("show");
@@ -913,15 +940,7 @@ function tmShuffled(arr,salt){
 
 function tmRender(){
   var w=WORLDS[tmWorld];
-  /* the stop picker, with a mark on stops already finished */
-  var pick=document.getElementById("tmPicker"); pick.innerHTML="";
-  TM_KEYS.forEach(function(k,i){
-    var b=document.createElement("button");
-    b.className="tm-w"+(k===tmWorld?" on":""); b.type="button";
-    b.innerHTML=(WORLDS[k].motif||"")+" "+esc(WORLDS[k].name)+(tmDone[k]?' <span class="dot">\u2713</span>':"");
-    b.onclick=function(){ tmWorld=k; safeReplaceState("study.html?exercise=terms&world="+k); tmBuild(); };
-    pick.appendChild(b);
-  });
+  /* the stop picker now lives in the chip strip above the exercise */
   document.getElementById("tmBlurb").textContent =
     (w.flavor||"") + " Match each clue to the word it describes.";
   var got=Object.keys(tmMatched).length;
@@ -986,6 +1005,8 @@ function tmFinish(){
   if(play) play.href="word-search.html?world="+tmWorld;
   document.getElementById("termsDone").classList.add("show");
   tmRender();
+  renderChips("terms");
+  updateForwardBar();
 }
 
 /* ============================================================
@@ -1082,6 +1103,101 @@ document.getElementById("termsNext").addEventListener("click",function(){
   tmBuild(); window.scrollTo({top:0,behavior:"smooth"});
 });
 
+
+/* ============================================================
+   CHIP STRIP
+   The selection lives above the exercise now. Match shows its
+   seven parts, Key Terms shows the eleven stops, and the two
+   exercises with nothing to pick simply hide the strip. One
+   idiom instead of two, and a first-time visitor can see what
+   else is in here without scrolling past work they just did.
+   ============================================================ */
+function renderChips(name){
+  var wrap=document.getElementById("chipWrap"), strip=document.getElementById("chipStrip");
+  if(!wrap||!strip) return;
+  strip.innerHTML="";
+  if(name!=="match"&&name!=="terms"){ wrap.style.display="none"; return; }
+  wrap.style.display="";
+
+  if(name==="match"){
+    PARTS.forEach(function(p,i){
+      var got=!!mastered[p.key], on=(i===currentIdx);
+      var a=document.createElement("a");
+      a.className="chip"+(on?" on":"");
+      a.href="study.html?part="+p.key;
+      a.setAttribute("role","tab");
+      a.setAttribute("aria-selected",on?"true":"false");
+      a.innerHTML=esc(p.name)+(got?' <span class="tick">\u2713</span>'
+        :' <span class="cnum">'+(progress[p.key]||0)+'/'+p.pairs.length+'</span>');
+      strip.appendChild(a);
+    });
+  }else{
+    TM_KEYS.forEach(function(k){
+      var on=(k===tmWorld), got=!!tmDone[k];
+      var b=document.createElement("button");
+      b.className="chip"+(on?" on":""); b.type="button";
+      b.setAttribute("role","tab");
+      b.setAttribute("aria-selected",on?"true":"false");
+      b.innerHTML=(WORLDS[k].motif||"")+" "+esc(WORLDS[k].name)+(got?' <span class="tick">\u2713</span>':"");
+      b.onclick=function(){
+        tmWorld=k; safeReplaceState("study.html?exercise=terms&world="+k);
+        tmBuild(); renderChips("terms"); updateForwardBar();
+      };
+      strip.appendChild(b);
+    });
+  }
+  /* keep the active chip in view without yanking the page */
+  var act=strip.querySelector(".chip.on");
+  if(act&&strip.scrollWidth>strip.clientWidth){
+    strip.scrollLeft=Math.max(0, act.offsetLeft-strip.clientWidth/2+act.offsetWidth/2);
+  }
+}
+
+/* ============================================================
+   FORWARD BAR
+   Finishing something is the moment with the most momentum, so
+   the sticky bar points at the next thing rather than back at
+   the one just done.
+   ============================================================ */
+var _curEx="match";
+function forwardTarget(){
+  if(_curEx==="match"){
+    /* prefer the next part still unfinished, else simply the next one */
+    for(var step=1;step<=PARTS.length;step++){
+      var p=PARTS[(currentIdx+step)%PARTS.length];
+      if(!mastered[p.key]) return {label:"Next: "+p.name, go:function(){location.href="study.html?part="+p.key;}};
+    }
+    var nx=PARTS[(currentIdx+1)%PARTS.length];
+    return {label:"Next: "+nx.name, go:function(){location.href="study.html?part="+nx.key;}};
+  }
+  if(_curEx==="terms"){
+    var i=TM_KEYS.indexOf(tmWorld);
+    for(var st=1;st<=TM_KEYS.length;st++){
+      var k=TM_KEYS[(i+st)%TM_KEYS.length];
+      if(!tmDone[k]) return {label:"Next: "+WORLDS[k].name, go:function(){
+        tmWorld=k; safeReplaceState("study.html?exercise=terms&world="+k);
+        tmBuild(); renderChips("terms"); updateForwardBar();
+        document.querySelector(".puzzle-area").scrollIntoView({behavior:reducedMotion()?"auto":"smooth",block:"start"});
+      }};
+    }
+    var nk=TM_KEYS[(i+1)%TM_KEYS.length];
+    return {label:"Next: "+WORLDS[nk].name, go:function(){
+      tmWorld=nk; safeReplaceState("study.html?exercise=terms&world="+nk);
+      tmBuild(); renderChips("terms"); updateForwardBar();
+      document.querySelector(".puzzle-area").scrollIntoView({behavior:reducedMotion()?"auto":"smooth",block:"start"});
+    }};
+  }
+  return null;
+}
+function updateForwardBar(){
+  var bar=document.getElementById("retBar"), nameEl=document.getElementById("retName");
+  if(!bar||!nameEl) return;
+  var t=forwardTarget();
+  if(!t){ bar.dataset.enabled="0"; bar.classList.remove("show"); return; }
+  bar.dataset.enabled=(_curEx==="match"||_curEx==="terms")?"1":"0";
+  nameEl.textContent=t.label;
+}
+
 var EXLABEL={match:["What Does This Mean?","The Small Catechism, in full"],order:["Order the Events","Luther's life, in sequence"],lawgospel:["Law or Gospel?","The core Lutheran distinction"],terms:["Key Terms","The people and places, stop by stop"]};
 var EXAGE={match:"Good for all ages. Kids can match the simple words, and grown-ups can read the fuller meanings.",order:"Good for all ages. Younger kids may want a helper nearby for a few of the harder dates.",lawgospel:"Best for confirmation students, teens, and adults. It asks for some background in the topic.",terms:"Good for all ages, and the closest thing here to a quiz on each stop of the trail."};
 function showExercise(name){
@@ -1100,8 +1216,11 @@ function showExercise(name){
   if(name==="terms"&&tmPairs.length===0)tmBuild();
   /* the return bar only earns its place under the match exercise, where the
      six part cards push the exercise off a phone screen */
+  _curEx=name;
+  renderChips(name);
+  updateForwardBar();
   var rb=document.getElementById("retBar");
-  if(rb){rb.dataset.enabled=(name==="match")?"1":"0";if(name!=="match")rb.classList.remove("show");}
+  if(rb&&name!=="match"&&name!=="terms"){rb.dataset.enabled="0";rb.classList.remove("show");}
 }
 document.querySelectorAll(".ex-tab").forEach(function(t){
   t.addEventListener("click",function(){
