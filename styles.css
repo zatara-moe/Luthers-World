@@ -90,7 +90,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   .tb-more-btn{display:flex}
 }
 .tb-side{display:flex;align-items:center;gap:8px;flex-shrink:0;position:relative}
-.tb-nav{max-width:860px;margin:0 auto;padding:0 20px;display:flex;gap:20px;border-top:1px solid var(--rule);overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tb-nav{max-width:860px;margin:0 auto;padding:0 20px;display:flex;gap:14px;border-top:1px solid var(--rule);overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .tb-nav::-webkit-scrollbar{display:none}
 .tb-link{font-family:var(--body-btn);font-size:.88rem;font-weight:600;color:var(--ink3);text-decoration:none;padding:11px 1px;min-height:44px;display:flex;align-items:center;white-space:nowrap;border-bottom:2.5px solid transparent;margin-bottom:-1px;transition:color .15s,border-color .15s}
 

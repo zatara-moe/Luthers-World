@@ -202,7 +202,7 @@
 .tm-w .dot{font-size:.7rem;color:var(--gold-deep)}
 .tm-w.on .dot{color:#fff}
 .tm-blurb{font-size:.88rem;color:var(--ink3);line-height:1.5;margin:0 0 12px;max-width:60ch}
-.tm-progress{font-size:.84rem;font-weight:700;color:var(--ink2);margin-bottom:12px}
+.tm-progress{display:none}
 .tm-cols{display:grid;gap:12px}
 @media(min-width:620px){.tm-cols{grid-template-columns:1fr 1fr}}
 .tm-label{font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px}
@@ -217,9 +217,10 @@
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .tm-word{font-weight:700;letter-spacing:.03em}
 
-.ex-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 2px}
+.ex-tabs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:14px 0 2px}
+.ex-tabs::-webkit-scrollbar{display:none}
 .ex-age{font-size:.84rem;color:var(--ink3);margin:0 0 12px}
-.ex-tab{font-family:var(--body-btn);font-weight:600;font-size:.92rem;background:#fff;border:none;color:var(--ink2);
+.ex-tab{flex:none;scroll-snap-align:start;font-family:var(--body-btn);font-weight:600;font-size:.92rem;background:#fff;border:none;color:var(--ink2);
   box-shadow:var(--shadow-btn);transition:box-shadow .15s ease,transform .1s ease,background .15s,color .15s;
   padding:10px 16px;border-radius:var(--radius-sm);cursor:pointer;min-height:46px}
 .ex-tab:hover{background:var(--paper2);color:var(--ink);box-shadow:var(--shadow-btn-hover);transform:translateY(-1px)}
@@ -1131,8 +1132,7 @@ function renderChips(name){
       a.href="study.html?part="+p.key;
       a.setAttribute("role","tab");
       a.setAttribute("aria-selected",on?"true":"false");
-      a.innerHTML=esc(p.name)+(got?' <span class="tick">\u2713</span>'
-        :' <span class="cnum">'+(progress[p.key]||0)+'/'+p.pairs.length+'</span>');
+      a.innerHTML=esc(p.name)+(got?' <span class="tick">\u2713</span>':'');
       strip.appendChild(a);
     });
   }else{
