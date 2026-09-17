@@ -51,9 +51,11 @@
 /* ── passage list ── */
 .pass-grid{display:grid;gap:10px}
 @media(min-width:600px){.pass-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.pass-grid{grid-template-columns:1fr 1fr 1fr}}
 .pass-card{display:flex;align-items:flex-start;gap:12px;padding:15px 16px;background:#fff;border:none;
   border-radius:var(--radius-md);box-shadow:var(--shadow-btn);cursor:pointer;text-align:left;
-  font-family:var(--body);color:var(--ink);transition:box-shadow .15s ease,transform .15s ease;width:100%}
+  font-family:var(--body);color:var(--ink);transition:box-shadow .15s ease,transform .15s ease;
+  width:100%;min-height:76px;box-sizing:border-box}
 .pass-card:hover{box-shadow:var(--shadow-btn-hover);transform:translateY(-1px)}
 .pass-card:active{box-shadow:var(--shadow-btn-press);transform:translateY(0)}
 .pass-card.learned{box-shadow:0 0 0 1.5px var(--gold),var(--shadow-btn)}
@@ -66,6 +68,8 @@
 /* ── the fading passage ── */
 .vf-stage{background:#fff;border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:24px 22px;margin:16px 0}
 .vf-lead{font-size:.92rem;font-weight:700;color:var(--site-acc);line-height:1.45;margin-bottom:14px}
+.vf-srcnote{font-size:.8rem;color:var(--ink3);font-style:italic;line-height:1.5;margin:-6px 0 14px;padding-bottom:12px;border-bottom:1px solid var(--rule)}
+.vf-srcnote a{color:var(--ink3);text-decoration:underline}
 .vf-text{font-size:1.28rem;line-height:2.1;color:var(--ink);letter-spacing:.005em}
 .vf-w{display:inline}
 /* a hidden word becomes a tappable blank sized to the word it replaces */
@@ -161,6 +165,7 @@
       <p class="vf-stagelabel" id="vfStageLabel"></p>
       <div class="vf-stage">
         <p class="vf-lead" id="vfLead"></p>
+        <p class="vf-srcnote" id="vfSrcNote" style="display:none"></p>
         <p class="vf-text" id="vfText"></p>
       </div>
       <div class="vf-controls">
@@ -179,8 +184,8 @@
 
   <section class="sources">
     <h2>About these words</h2>
-    <p>The wording here is an original plain-English paraphrase written for this site, following the structure of Martin Luther's <em>Small Catechism</em> (1529). It is not a quotation of any single copyrighted modern translation. For the historic texts, see <a href="https://bookofconcord.org" target="_blank" rel="noopener">bookofconcord.org</a> or read the <a href="https://www.digitallutheranchurch.com/library/small-catechism" target="_blank" rel="noopener">Small Catechism at Digital Lutheran Church</a>.</p>
-    <p>If your congregation memorizes a particular translation, use theirs. The point is that the words stay with you, not that they match ours.</p>
+    <p>The Ten Commandments, the Creed, the Lord's Prayer, and the Daily Prayers use the actual 1921 Triglot Concordia translation of Luther's <em>Small Catechism</em>, which is in the public domain. It is the same text published at <a href="https://bookofconcord.org" target="_blank" rel="noopener">bookofconcord.org</a>. The Luther's Life passages are an original plain-English summary written for this site, not a quotation.</p>
+    <p>The 1921 translation is one historic English edition among several still used today. If your congregation studies from a different one, such as a current Concordia Publishing House text, use that wording for anything you need to match exactly. You can also read the Small Catechism at <a href="https://www.digitallutheranchurch.com/library/small-catechism" target="_blank" rel="noopener">Digital Lutheran Church</a>.</p>
   </section>
 
   <footer class="foot">

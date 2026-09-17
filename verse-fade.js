@@ -30,7 +30,11 @@
   var COMMON = {"the":1,"a":1,"an":1,"and":1,"or":1,"but":1,"of":1,"to":1,"in":1,"on":1,
     "at":1,"by":1,"for":1,"is":1,"be":1,"as":1,"it":1,"so":1,"we":1,"i":1,"he":1,"his":1,
     "him":1,"me":1,"my":1,"us":1,"our":1,"that":1,"this":1,"not":1,"do":1,"all":1,"from":1,
-    "with":1,"what":1,"who":1,"has":1,"have":1,"are":1,"was":1,"you":1,"your":1,"they":1,"them":1};
+    "with":1,"what":1,"who":1,"has":1,"have":1,"are":1,"was":1,"you":1,"your":1,"they":1,"them":1,
+    /* archaic forms in the 1921 translation, so they fade last like their
+       modern equivalents do, rather than being treated as content words */
+    "thy":1,"thee":1,"thou":1,"thine":1,"thyself":1,"ye":1,"unto":1,"hast":1,"hath":1,
+    "art":1,"wilt":1,"shalt":1,"doth":1,"dost":1,"verily":1,"may":1,"would":1,"should":1};
 
   var el = function (id) { return document.getElementById(id); };
   function esc(s) {
@@ -182,6 +186,15 @@
     for (var i = 0; i < hideCount; i++) hidden[order[i]] = true;
 
     el("vfLead").textContent = passage.lead;
+    var srcNote = el("vfSrcNote");
+    if (srcNote) {
+      if (passage.set !== "life") {
+        srcNote.style.display = "";
+        srcNote.innerHTML = "1921 public domain translation. If your congregation uses a different edition, memorize theirs instead.";
+      } else {
+        srcNote.style.display = "none";
+      }
+    }
     el("vfStageLabel").textContent = STEP_LABEL[step];
     el("vfPtext").textContent = "Step " + (step + 1) + " of " + STEPS.length;
     el("vfFill").style.width = Math.round((step / (STEPS.length - 1)) * 100) + "%";

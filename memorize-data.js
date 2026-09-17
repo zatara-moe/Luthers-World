@@ -2,9 +2,16 @@
    VERSE FADE — CONTENT
    Short, rhythmic texts that were written to be memorized.
 
-   Wording is an original plain-English paraphrase prepared for
-   this site, not a quotation of any one copyrighted modern
-   translation. See the Sources note on the page.
+   The Commandments, Creed, Lord's Prayer, and Daily Prayers use
+   the actual 1921 Triglot Concordia translation of Luther's Small
+   Catechism, which is in the public domain. It is the same text
+   published at bookofconcord.org, cited in Sources on this page.
+   This is real historic wording, not a paraphrase written for
+   this site -- but it is one specific English translation among
+   several still in use. If your congregation studies from a
+   different edition (a current Concordia Publishing House text,
+   for instance), use that wording instead. See the note on the
+   page itself before you start.
 
    Each passage carries:
      key    unique id, used for per-player progress
@@ -15,101 +22,105 @@
      world  optional world key, so finishing can stamp a passport
    ============================================================ */
 var MEM_SETS = [
-  { key: "commandments", name: "The Ten Commandments", blurb: "Luther's short explanation of each one. Every explanation begins the same way, which makes them easier to learn together than apart." },
-  { key: "prayers",      name: "Daily Prayers",        blurb: "The blessings and table graces Luther wrote for ordinary days. The shortest texts here, and the most used." },
-  { key: "creed",        name: "The Creed",            blurb: "What Christians confess about the Father, the Son, and the Holy Spirit." },
-  { key: "lordsprayer",  name: "The Lord's Prayer",    blurb: "The prayer Jesus taught, petition by petition." },
+  { key: "commandments", name: "The Ten Commandments", blurb: "The 1921 public domain translation. Every explanation begins the same way, which makes them easier to learn together than apart." },
+  { key: "prayers",      name: "Daily Prayers",        blurb: "The 1921 public domain translation of the blessings and table graces Luther wrote for ordinary days." },
+  { key: "creed",        name: "The Creed",            blurb: "The 1921 public domain translation. What Christians confess about the Father, the Son, and the Holy Spirit." },
+  { key: "lordsprayer",  name: "The Lord's Prayer",    blurb: "The 1921 public domain translation, the prayer Jesus taught, petition by petition." },
   { key: "life",         name: "Luther's Life",        blurb: "One line from each stop on the trail. Some are his own documented words; some are the idea the stop is best known for. The lead line under each one says which." }
 ];
 
 var MEM_PASSAGES = [
-  /* ── The Ten Commandments ── */
+  /* ── The Ten Commandments ──
+     1921 Triglot Concordia translation, public domain. */
   { key:"c1", set:"commandments", world:"catechism",
     name:"The First Commandment",
     lead:"You shall have no other gods.",
-    text:"We should fear, love, and trust God above all things." },
+    text:"We should fear, love, and trust in God above all things." },
   { key:"c2", set:"commandments", world:"catechism",
     name:"The Second Commandment",
     lead:"You shall not misuse God's name.",
-    text:"We should fear and love God, so that we do not use his name to curse, swear, or deceive, but call on it in every trouble, pray, praise, and give thanks." },
+    text:"We should fear and love God that we may not curse, swear, use witchcraft, lie, or deceive by His name, but call upon it in every trouble, pray, praise, and give thanks." },
   { key:"c3", set:"commandments", world:"catechism",
     name:"The Third Commandment",
     lead:"Remember the Sabbath day.",
-    text:"We should fear and love God, so that we do not neglect his word, but hold it sacred and gladly hear and learn it." },
+    text:"We should fear and love God that we may not despise preaching and His Word, but hold it sacred, and gladly hear and learn it." },
   { key:"c4", set:"commandments", world:"catechism",
     name:"The Fourth Commandment",
     lead:"Honor your father and mother.",
-    text:"We should fear and love God, so that we do not despise our parents and those in authority, but honor, serve, obey, love, and value them." },
+    text:"We should fear and love God that we may not despise nor anger our parents and masters, but give them honor, serve, obey, and hold them in love and esteem." },
   { key:"c5", set:"commandments", world:"catechism",
     name:"The Fifth Commandment",
     lead:"You shall not murder.",
-    text:"We should fear and love God, so that we do not hurt our neighbor in body, but help and support him in every need." },
+    text:"We should fear and love God that we may not hurt nor harm our neighbor in his body, but help and befriend him in every bodily need." },
   { key:"c6", set:"commandments", world:"catechism",
     name:"The Sixth Commandment",
     lead:"You shall not commit adultery.",
-    text:"We should fear and love God, so that we lead a pure and decent life in word and deed, and each love and honor his spouse." },
+    text:"We should fear and love God that we may lead a chaste and decent life in words and deeds, and each love and honor his spouse." },
   { key:"c7", set:"commandments", world:"catechism",
     name:"The Seventh Commandment",
     lead:"You shall not steal.",
-    text:"We should fear and love God, so that we do not take our neighbor's money or property, but help him to keep and improve what is his." },
+    text:"We should fear and love God that we may not take our neighbor's money or property, nor get them by false ware or dealing, but help him to improve and protect his property and business." },
   { key:"c8", set:"commandments", world:"catechism",
     name:"The Eighth Commandment",
     lead:"You shall not give false testimony.",
-    text:"We should fear and love God, so that we do not tell lies about our neighbor, betray him, or ruin his name, but defend him, speak well of him, and put the kindest meaning on everything." },
+    text:"We should fear and love God that we may not deceitfully belie, betray, slander, or defame our neighbor, but defend him, speak well of him, and put the best construction on everything." },
   { key:"c9", set:"commandments", world:"catechism",
     name:"The Ninth Commandment",
     lead:"You shall not covet your neighbor's house.",
-    text:"We should fear and love God, so that we do not scheme to get our neighbor's home, but help him to keep it." },
+    text:"We should fear and love God that we may not craftily seek to get our neighbor's inheritance or house, and obtain it by a show of right, but help and be of service to him in keeping it." },
   { key:"c10", set:"commandments", world:"catechism",
     name:"The Tenth Commandment",
     lead:"You shall not covet anything that is your neighbor's.",
-    text:"We should fear and love God, so that we do not draw away those who belong to our neighbor, but encourage them to stay and do their duty." },
+    text:"We should fear and love God that we may not estrange, force, or entice away our neighbor's wife, servants, or cattle, but urge them to stay and do their duty." },
 
-  /* ── Daily Prayers ── */
+  /* ── Daily Prayers ──
+     Same 1921 translation. */
   { key:"p1", set:"prayers", world:"catechism",
     name:"Morning Blessing",
     lead:"On waking.",
-    text:"I thank you, my heavenly Father, that you have kept me this night from all harm and danger. Keep me this day also from sin and every evil, so that all I do and how I live will please you." },
+    text:"I thank Thee, my Heavenly Father, through Jesus Christ, Thy dear Son, that Thou hast kept me this night from all harm and danger; and I pray Thee to keep me this day also from sin and all evil, that all my doings and life may please Thee. For into Thy hands I commend myself, my body and soul, and all things. Let Thy holy angel be with me, that the Wicked Foe may have no power over me. Amen." },
   { key:"p2", set:"prayers", world:"catechism",
     name:"Evening Blessing",
     lead:"Before sleep.",
-    text:"I thank you, my heavenly Father, that you have graciously kept me this day. Forgive me every wrong I have done, and keep me this night, for into your hands I commend myself." },
+    text:"I thank Thee, my Heavenly Father, through Jesus Christ, Thy dear Son, that Thou hast graciously kept me this day, and I pray Thee to forgive me all my sins, where I have done wrong, and graciously keep me this night. For into Thy hands I commend myself, my body and soul, and all things. Let Thy holy angel be with me, that the Wicked Foe may have no power over me. Amen." },
   { key:"p3", set:"prayers", world:"catechism",
     name:"Grace Before Meals",
     lead:"Before eating.",
-    text:"The eyes of all look to you, and you give them their food at the right time. You open your hand and satisfy every living thing." },
+    text:"Lord God, Heavenly Father, bless us and these Thy gifts, which we take from Thy bountiful goodness, through Jesus Christ, our Lord. Amen." },
   { key:"p4", set:"prayers", world:"catechism",
     name:"Grace After Meals",
     lead:"After eating.",
-    text:"We thank you, Lord God, for all your gifts, for your goodness never runs out, and your mercy lasts forever." },
+    text:"We thank Thee, Lord God, Father, through Jesus Christ, our Lord, for all Thy benefits, who livest and reignest forever and ever." },
 
-  /* ── The Creed ── */
+  /* ── The Creed ──
+     Same 1921 translation. */
   { key:"cr1", set:"creed", world:"catechism",
     name:"The First Article: Creation",
     lead:"I believe in God, the Father almighty, maker of heaven and earth.",
-    text:"God made me and every creature. He gave me my body and soul, my eyes, ears, and all my members, my reason and all my senses, and he still keeps them. All of this he does out of pure fatherly goodness, without any worth or merit in me." },
+    text:"I believe that God has made me and all creatures; that He has given me my body and soul, eyes, ears, and all my limbs, my reason, and all my senses, and still preserves them; and all this out of pure, fatherly, divine goodness and mercy, without any merit or worthiness in me; for all which I owe it to Him to thank, praise, serve, and obey Him. This is most certainly true." },
   { key:"cr2", set:"creed", world:"catechism",
     name:"The Second Article: Redemption",
     lead:"I believe in Jesus Christ, his only Son, our Lord.",
-    text:"Jesus Christ is true God and also true man. He has redeemed me, a lost and condemned person, not with gold or silver, but with his holy and precious blood, so that I may be his own and live under him in his kingdom." },
+    text:"I believe that Jesus Christ, true God, begotten of the Father from eternity, and also true man, born of the Virgin Mary, is my Lord, who has redeemed me, a lost and condemned creature, purchased and won me from all sins, from death, and from the power of the devil, not with gold or silver, but with His holy, precious blood and with His innocent suffering and death. This is most certainly true." },
   { key:"cr3", set:"creed", world:"catechism",
     name:"The Third Article: Being Made Holy",
     lead:"I believe in the Holy Spirit.",
-    text:"I cannot by my own reason or strength believe in Jesus Christ my Lord, or come to him. But the Holy Spirit has called me by the gospel, given me his gifts, and kept me in the true faith." },
+    text:"I believe that I cannot by my own reason or strength believe in Jesus Christ, my Lord, or come to Him; but the Holy Ghost has called me by the Gospel, enlightened me with His gifts, sanctified and kept me in the true faith." },
 
-  /* ── The Lord's Prayer ── */
+  /* ── The Lord's Prayer ──
+     Same 1921 translation. */
   { key:"lp1", set:"lordsprayer", world:"catechism",
     name:"The Whole Prayer",
     lead:"The prayer Jesus taught his disciples.",
-    text:"Our Father in heaven, hallowed be your name. Your kingdom come. Your will be done on earth as it is in heaven. Give us today our daily bread. Forgive us our sins, as we forgive those who sin against us. Lead us not into temptation, but deliver us from evil." },
+    text:"Our Father who art in heaven, hallowed be Thy name, Thy kingdom come, Thy will be done on earth as it is in heaven. Give us this day our daily bread; and forgive us our trespasses as we forgive those who trespass against us; and lead us not into temptation, but deliver us from evil. For Thine is the kingdom and the power and the glory forever and ever. Amen." },
   { key:"lp2", set:"lordsprayer", world:"catechism",
     name:"Daily Bread",
-    lead:"Give us today our daily bread. What does this mean?",
-    text:"God gives daily bread to everyone, even to those who do not ask. We pray here that he would help us know it as a gift, and receive it with thanks." },
+    lead:"Give us this day our daily bread. What does this mean?",
+    text:"God gives daily bread, even without our prayer, to all wicked men; but we pray in this petition that He would lead us to know it, and to receive our daily bread with thanksgiving." },
   { key:"lp3", set:"lordsprayer", world:"catechism",
     name:"Forgiveness",
-    lead:"Forgive us our sins, as we forgive those who sin against us. What does this mean?",
-    text:"We pray that our Father would not look at our sins, or refuse us because of them. We do not deserve what we ask, but we pray that he would give it all to us by grace." },
+    lead:"Forgive us our trespasses, as we forgive those who trespass against us. What does this mean?",
+    text:"We pray in this petition that our Father in heaven would not look upon our sins, nor deny such petitions on account of them; for we are worthy of none of the things for which we pray, neither have we deserved them; but that He would grant them all to us by grace; for we daily sin much, and indeed deserve nothing but punishment. So will we verily, on our part, also heartily forgive and also readily do good to those who sin against us." },
 
   /* ── Luther's Life: one line per stop on the trail ──
      Five of these render documented things Luther is recorded as
