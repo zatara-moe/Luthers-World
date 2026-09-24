@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<script>/* apply saved text size and theme before the first paint */(function(){try{var s=JSON.parse(localStorage.getItem("lw_v2")||"null"),p=s&&s.activePlayer,c=(p&&s.settings&&s.settings[p])||{},d=document.documentElement;d.style.fontSize={small:"100%",medium:"112.5%",large:"128%"}[c.textSize]||"112.5%";if(c.theme==="dark")d.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<style>html{background:#faf8f5}html[data-theme="dark"]{background:#1b1519}</style>
 <title>Study: Match, Order, and Law or Gospel | Luther's World</title>
 <meta name="description" content="Three confirmation study exercises: match each part of the Small Catechism to its meaning, put Luther's life in order, and sort statements as Law or Gospel. Given freely, for confirmation classes and anyone studying on their own.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -29,7 +31,7 @@
 .pa-badge{font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--site-acc)}
 .pa-meta{font-size:1.75rem;font-weight:700;line-height:1.22;letter-spacing:-.02em;color:var(--ink)}
 
-.tracker{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:none;border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:12px 16px;margin:14px 0 18px;flex-wrap:wrap}
+.tracker{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--paper);border:none;border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:12px 16px;margin:14px 0 18px;flex-wrap:wrap}
 .tracker .tl{font-size:.92rem;font-weight:700;color:var(--ink2)}
 .tracker .tc{font-size:.92rem;font-weight:700;color:var(--gold-deep);background:var(--gold-soft);padding:5px 12px;border-radius:20px}
 
@@ -45,7 +47,7 @@
 @media(max-width:520px){.match-cols{gap:8px}}
 .mcol h3{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px}
 .mcard{display:block;width:100%;text-align:left;font-family:var(--body);font-size:.95rem;line-height:1.35;
-  background:#fff;border:none;box-shadow:var(--shadow-btn);border-radius:var(--radius-sm);padding:12px 13px;margin-bottom:8px;cursor:pointer;color:var(--ink);
+  background:var(--paper);border:none;box-shadow:var(--shadow-btn);border-radius:var(--radius-sm);padding:12px 13px;margin-bottom:8px;cursor:pointer;color:var(--ink);
   transition:box-shadow .15s ease,transform .1s ease}
 .match-opt:hover{box-shadow:var(--shadow-btn-hover);transform:translateY(-1px)}
 .match-opt:active{box-shadow:var(--shadow-btn-press);transform:translateY(0)}
@@ -102,7 +104,7 @@
 .chip-strip::-webkit-scrollbar{height:5px}
 .chip-strip::-webkit-scrollbar-thumb{background:var(--rule);border-radius:9px}
 .chip{flex:none;scroll-snap-align:start;display:inline-flex;align-items:center;gap:6px;
-  font-family:var(--body-btn);font-weight:600;font-size:.84rem;background:#fff;border:none;color:var(--ink2);
+  font-family:var(--body-btn);font-weight:600;font-size:.84rem;background:var(--paper);border:none;color:var(--ink2);
   padding:9px 13px;border-radius:999px;cursor:pointer;min-height:40px;white-space:nowrap;
   box-shadow:var(--shadow-btn);text-decoration:none;transition:box-shadow .15s,background .15s,color .15s}
 .chip:hover{background:var(--paper2);color:var(--ink);box-shadow:var(--shadow-btn-hover)}
@@ -115,7 +117,7 @@
 
 .part-grid{display:grid;gap:11px}
 @media(min-width:600px){.part-grid{grid-template-columns:1fr 1fr}}
-.pc{position:relative;background:#fff;border:2px solid var(--rule);border-radius:14px;display:flex;align-items:center;gap:14px;
+.pc{position:relative;background:var(--paper);border:2px solid var(--rule);border-radius:14px;display:flex;align-items:center;gap:14px;
   padding:15px 16px;cursor:pointer;text-decoration:none;color:var(--ink);
   transition:border-color .15s,background .15s,transform .12s}
 .pc:hover{border-color:var(--site-acc);transform:translateY(-2px)}
@@ -149,7 +151,7 @@
 .study-intro{font-size:.92rem;color:var(--ink2);margin:0 0 14px;line-height:1.55}
 .study-more{font-size:.9rem;color:var(--ink3);margin-top:16px;text-align:center}
 .study-more a{color:var(--site-acc);font-weight:700}
-.mem-invite{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:#fff;border-radius:var(--radius-md);
+.mem-invite{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--paper);border-radius:var(--radius-md);
   box-shadow:var(--shadow-sm);padding:20px 22px;margin:30px 0 0}
 .mi-body{flex:1;min-width:220px}
 .mi-kicker{display:block;font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--site-acc)}
@@ -178,14 +180,14 @@
 .due-btn:hover{background:var(--grad-acc-hover);box-shadow:var(--shadow-btn-acc-hover)}
 .rev-wrap{margin:16px 0}
 .rev-count{font-size:.86rem;color:var(--ink3);margin-bottom:10px}
-.rev-card{background:#fff;border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:26px 22px;text-align:center}
+.rev-card{background:var(--paper);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:26px 22px;text-align:center}
 .rev-part{font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--site-acc);margin-bottom:10px}
 .rev-q{font-size:1.2rem;font-weight:700;line-height:1.45;color:var(--ink);max-width:40ch;margin:0 auto}
 .rev-a{font-size:1.05rem;line-height:1.65;color:var(--ink2);max-width:46ch;margin:18px auto 0;display:none;
   padding-top:18px;border-top:1px solid var(--rule)}
 .rev-a.show{display:block;animation:fade .3s ease}
 .rev-controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
-.rev-btn{font-family:var(--body-btn);font-weight:600;font-size:.95rem;background:#fff;border:none;color:var(--ink2);
+.rev-btn{font-family:var(--body-btn);font-weight:600;font-size:.95rem;background:var(--paper);border:none;color:var(--ink2);
   padding:12px 22px;border-radius:var(--radius-sm);cursor:pointer;min-height:48px;box-shadow:var(--shadow-btn);
   text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .rev-btn:hover{background:var(--paper2);color:var(--ink);box-shadow:var(--shadow-btn-hover)}
@@ -195,7 +197,7 @@
 
 /* ── key terms by stop ── */
 .tm-picker{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0 8px}
-.tm-w{font-family:var(--body-btn);font-weight:600;font-size:.84rem;background:#fff;border:none;color:var(--ink2);
+.tm-w{font-family:var(--body-btn);font-weight:600;font-size:.84rem;background:var(--paper);border:none;color:var(--ink2);
   padding:9px 13px;border-radius:var(--radius-sm);cursor:pointer;min-height:42px;box-shadow:var(--shadow-btn);
   display:inline-flex;align-items:center;gap:6px}
 .tm-w:hover{background:var(--paper2);color:var(--ink);box-shadow:var(--shadow-btn-hover)}
@@ -207,7 +209,7 @@
 .tm-cols{display:grid;gap:12px}
 @media(min-width:620px){.tm-cols{grid-template-columns:1fr 1fr}}
 .tm-label{font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px}
-.tm-item{background:#fff;border:none;border-radius:var(--radius-md);box-shadow:var(--shadow-btn);
+.tm-item{background:var(--paper);border:none;border-radius:var(--radius-md);box-shadow:var(--shadow-btn);
   padding:13px 15px;margin-bottom:8px;cursor:pointer;width:100%;text-align:left;font-family:var(--body);
   font-size:.92rem;line-height:1.5;color:var(--ink);min-height:48px;transition:box-shadow .15s,transform .1s,background .15s}
 .tm-item:hover{background:var(--paper2);box-shadow:var(--shadow-btn-hover);transform:translateY(-1px)}
@@ -221,7 +223,7 @@
 /* ── key terms: one at a time (default) ──
    One clue, four words, the answer and its reason on the same screen.
    Nothing to hold in memory while scrolling. */
-.tm-mode{display:inline-flex;gap:4px;padding:4px;background:#fff;border-radius:var(--radius-sm);box-shadow:var(--shadow-btn);margin:0 0 14px}
+.tm-mode{display:inline-flex;gap:4px;padding:4px;background:var(--paper);border-radius:var(--radius-sm);box-shadow:var(--shadow-btn);margin:0 0 14px}
 .tm-mode button{font-family:var(--body-btn);font-weight:600;font-size:.86rem;border:none;background:transparent;color:var(--ink2);
   padding:8px 14px;border-radius:8px;cursor:pointer;min-height:40px}
 .tm-mode button.on{background:var(--grad-acc);color:#fff;box-shadow:var(--shadow-btn-acc)}
@@ -229,7 +231,7 @@
 .tm-track{flex:1;height:6px;background:#e4ddd2;border-radius:999px;overflow:hidden}
 .tm-fill{height:100%;background:var(--acc,var(--site-acc));border-radius:999px;transition:width .3s ease}
 .tm-count{font-size:.84rem;font-weight:700;color:var(--ink3);white-space:nowrap}
-.tm-card{background:#fff;border-radius:var(--radius-md);box-shadow:var(--shadow-md);padding:20px 18px;margin-bottom:14px}
+.tm-card{background:var(--paper);border-radius:var(--radius-md);box-shadow:var(--shadow-md);padding:20px 18px;margin-bottom:14px}
 .tm-cardhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
 .tm-cardhead .tm-label{margin:0}
 .tm-say{width:44px;height:44px;flex:none;border:none;border-radius:50%;background:var(--paper2);color:var(--ink2);cursor:pointer;
@@ -238,11 +240,11 @@
 .tm-clue{font-family:var(--display);font-weight:600;font-size:1.3rem;line-height:1.35;color:var(--ink)}
 .tm-choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
 .tm-choice{font-family:var(--body-btn);font-weight:700;font-size:1rem;letter-spacing:.03em;min-height:62px;padding:10px;
-  background:#fff;border:2px solid transparent;border-radius:12px;box-shadow:var(--shadow-btn);color:var(--ink);cursor:pointer;
+  background:var(--paper);border:2px solid transparent;border-radius:12px;box-shadow:var(--shadow-btn);color:var(--ink);cursor:pointer;
   transition:box-shadow .15s,background .15s,opacity .2s}
 .tm-choice:hover{background:var(--paper2);box-shadow:var(--shadow-btn-hover)}
 .tm-choice.out{opacity:.4;cursor:default;box-shadow:none}
-.tm-choice.out:hover{background:#fff}
+.tm-choice.out:hover{background:var(--paper)}
 .tm-choice.right{background:var(--gold-soft);border-color:var(--gold);color:var(--gold-deep);cursor:default}
 .tm-note{border-radius:var(--radius-md);padding:14px 16px;margin-bottom:14px;font-size:.98rem;line-height:1.55}
 .tm-note.miss{background:var(--paper2);color:var(--ink2)}
@@ -257,7 +259,7 @@
 .ex-tabs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:14px 0 2px}
 .ex-tabs::-webkit-scrollbar{display:none}
 .ex-age{font-size:.84rem;color:var(--ink3);margin:0 0 12px}
-.ex-tab{flex:none;scroll-snap-align:start;font-family:var(--body-btn);font-weight:600;font-size:.92rem;background:#fff;border:none;color:var(--ink2);
+.ex-tab{flex:none;scroll-snap-align:start;font-family:var(--body-btn);font-weight:600;font-size:.92rem;background:var(--paper);border:none;color:var(--ink2);
   box-shadow:var(--shadow-btn);transition:box-shadow .15s ease,transform .1s ease,background .15s,color .15s;
   padding:10px 16px;border-radius:var(--radius-sm);cursor:pointer;min-height:46px}
 .ex-tab:hover{background:var(--paper2);color:var(--ink);box-shadow:var(--shadow-btn-hover);transform:translateY(-1px)}
@@ -267,7 +269,7 @@
 
 /* order-the-events exercise */
 .order-list{display:flex;flex-direction:column;gap:8px;margin:16px 0}
-.order-item{display:flex;align-items:center;gap:12px;background:#fff;border:none;box-shadow:var(--shadow-btn);border-radius:var(--radius-md);padding:12px 14px;transition:box-shadow .15s ease}
+.order-item{display:flex;align-items:center;gap:12px;background:var(--paper);border:none;box-shadow:var(--shadow-btn);border-radius:var(--radius-md);padding:12px 14px;transition:box-shadow .15s ease}
 .order-item.correct{border-color:var(--gold);background:var(--gold-soft)}
 .order-item.incorrect{border-color:#b5454b}
 .order-item .oi-motif{font-size:1.4rem;flex-shrink:0}
@@ -276,7 +278,7 @@
 .order-item .oi-tag{font-size:.82rem;color:var(--ink2)}
 .order-item .oi-year{font-size:.86rem;font-weight:700;color:var(--gold-deep);min-width:44px;text-align:right}
 .order-moves{display:flex;flex-direction:column;gap:4px}
-.order-moves button{width:36px;height:36px;border-radius:var(--radius-sm);border:none;background:#fff;color:var(--ink2);font-size:1rem;cursor:pointer;
+.order-moves button{width:36px;height:36px;border-radius:var(--radius-sm);border:none;background:var(--paper);color:var(--ink2);font-size:1rem;cursor:pointer;
   box-shadow:var(--shadow-btn);transition:box-shadow .15s ease,transform .1s ease,color .15s}
 .order-moves button:hover{color:var(--site-acc);box-shadow:var(--shadow-btn-hover);transform:translateY(-1px)}
 .order-moves button:active{box-shadow:var(--shadow-btn-press);transform:translateY(0)}
@@ -285,11 +287,11 @@
 
 /* law or gospel exercise */
 .lg-progress{font-size:.9rem;color:var(--ink2);margin-bottom:10px}
-.lg-card{background:#fff;border:none;box-shadow:var(--shadow-sm);border-radius:var(--radius-md);padding:26px 22px;text-align:center;margin-bottom:16px}
+.lg-card{background:var(--paper);border:none;box-shadow:var(--shadow-sm);border-radius:var(--radius-md);padding:26px 22px;text-align:center;margin-bottom:16px}
 .lg-statement{font-family:var(--display);font-size:1.3rem;line-height:1.5;color:var(--ink)}
 .lg-choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:420px;margin:0 auto}
 .lg-btn{font-family:var(--body-btn);font-weight:600;font-size:1.05rem;padding:16px;border-radius:var(--radius-md);border:none;
-  background:#fff;cursor:pointer;min-height:56px;
+  background:var(--paper);cursor:pointer;min-height:56px;
   box-shadow:0 1px 3px rgba(36,26,34,.07),0 4px 12px rgba(36,26,34,.08);
   transition:box-shadow .15s ease,transform .15s ease}
 .lg-btn.law{color:#5a3a1e}
@@ -306,7 +308,13 @@
 </style>
 </head>
 <body>
-<main class="col">
+<script src="state.js?v=20260924"></script>
+<script src="shell.js?v=20260924"></script>
+<script>if(typeof LWShell!=="undefined")LWShell.mount({page:"study"});</script>
+<script src="bottom-nav.js?v=20260924"></script>
+<script>setTimeout(function(){var m=document.querySelector("main.lw-building");if(m)m.classList.remove("lw-building");},1200);</script>
+
+<main class="col lw-main lw-building">
   <h1 class="sr-only">Confirmation Study: Match, Order, and Law or Gospel</h1>
   <div class="puzzle-area">
     <div class="pa-head"><span class="pa-badge" id="pageBadge">Study</span><span class="pa-meta" id="paMeta"></span></div>
@@ -465,15 +473,13 @@
   </section>
 
   <section class="sources">
-    <h2>Sources</h2>
-    <p>The wording in the Six Chief Parts matching exercise uses the actual 1921 Triglot Concordia translation of Luther's <em>Small Catechism</em>, which is in the public domain. It is the same text published at <a href="https://bookofconcord.org" target="_blank" rel="noopener">bookofconcord.org</a>. The Law or Gospel and Order the Events exercises use original wording written for this site.</p>
+    <h2>Where the words come from</h2>
+    <p>The catechism wording in Match Meanings comes from a 1921 English translation of Luther's <em>Small Catechism</em>. It is in the public domain, so anyone may use it. The Law or Gospel and Order the Events exercises were written for this site.</p>
     <ul>
-      <li>The Six Chief Parts and Daily Prayers follow the structure of Martin Luther's <em>Small Catechism</em> (1529). Read the full text at <a href="https://www.digitallutheranchurch.com/library/small-catechism" target="_blank" rel="noopener">Digital Lutheran Church</a>.</li>
-      <li>The Augsburg Confession, the Small and Large Catechisms, and the rest of the Lutheran confessional writings are collected in <em>The Book of Concord</em> (1580), available in full at <a href="https://bookofconcord.org" target="_blank" rel="noopener">bookofconcord.org</a>.</li>
-      <li>Luther's own writings, letters, and hymns, in English translation, are archived by <a href="https://www.projectwittenberg.org" target="_blank" rel="noopener">Project Wittenberg</a> and the <a href="https://www.ccel.org" target="_blank" rel="noopener">Christian Classics Ethereal Library</a>.</li>
-      <li>Dates and events in the Order the Events exercise follow standard Reformation-era scholarship, consistent with widely used biographies such as Roland Bainton's <em>Here I Stand</em>.</li>
+      <li>The six parts and the daily prayers follow Luther's <em>Small Catechism</em> from 1529. Read the whole catechism at <a href="https://www.digitallutheranchurch.com/library/small-catechism" target="_blank" rel="noopener">Digital Lutheran Church</a>.</li>
+      <li>Luther's catechisms and the Augsburg Confession are in a book called <em>The Book of Concord</em>, first printed in 1580.</li>
+      <li>The dates in Order the Events follow standard histories of Luther's life.</li>
     </ul>
-    <p class="sources-note">Something here look off? We'd genuinely like to know. Confirmation content should hold up to a real teacher's second look.</p>
   </section>
 
   <footer class="foot">
@@ -483,7 +489,6 @@
 </main>
 
 <script src="worlds.js?v=20260924"></script>
-<script src="state.js?v=20260924"></script>
 <script>if(typeof LW!=="undefined"){var _t=LW.get("theme");if(_t==="dark")document.documentElement.setAttribute("data-theme","dark");}</script>
 <script src="engine.js?v=20260924"></script>
 <script src="review.js?v=20260924"></script>
@@ -492,7 +497,7 @@
    THE SIX CHIEF PARTS — Luther's Small Catechism (1529).
    All wording is taken directly from the 1921 Triglot Concordia
    translation, which is in the public domain. It is the same
-   text published at bookofconcord.org. No paraphrase.
+   text, in the public domain. No paraphrase.
    ============================================================ */
 var PARTS = [
  {key:"commandments", name:"The Ten Commandments", icon:"tablet", sub:"Match each commandment to Luther\u2019s explanation from the Small Catechism.", leftLabel:"The commandment",
@@ -517,14 +522,14 @@ var PARTS = [
  {key:"lordsprayer", name:"The Lord\u2019s Prayer", icon:"hands", sub:"Match each petition to Luther\u2019s explanation from the Small Catechism.", leftLabel:"The petition",
   pairs:[
    ["Our Father who art in heaven","God thereby tenderly induces us to believe that He is our true Father, and that we are His true children, so that we may with all boldness and confidence ask Him as dear children ask their dear father."],
-   ["Hallowed be Thy name","God\u2019s name is indeed holy in itself; but we pray in this petition that it may be holy among us also \u2014 when the Word of God is taught in its truth and purity, and we as the children of God also lead a holy life according to it."],
-   ["Thy kingdom come","We pray in this petition that it may come unto us also \u2014 when our Heavenly Father gives us His Holy Spirit, so that by His grace we believe His holy Word, and lead a godly life, here in time, and yonder in eternity."],
+   ["Hallowed be Thy name","God\u2019s name is indeed holy in itself; but we pray in this petition that it may be holy among us also: when the Word of God is taught in its truth and purity, and we as the children of God also lead a holy life according to it."],
+   ["Thy kingdom come","We pray in this petition that it may come unto us also: when our Heavenly Father gives us His Holy Spirit, so that by His grace we believe His holy Word, and lead a godly life, here in time, and yonder in eternity."],
    ["Thy will be done on earth as it is in heaven","We pray in this petition that God would break and hinder every evil counsel and will which would not let us hallow His name nor let His kingdom come, and that He would strengthen and preserve us steadfast in His Word and faith unto our end."],
    ["Give us this day our daily bread","God gives daily bread, even without our prayer, to all wicked men; but we pray in this petition that He would lead us to know it, and to receive our daily bread with thanksgiving."],
    ["Forgive us our trespasses as we forgive those who trespass against us","We pray in this petition that our Father in heaven would not look upon our sins, nor on their account deny our prayer; but that He would grant them all to us by grace; for we daily sin much and indeed deserve nothing but punishment. So will we also heartily forgive those who sin against us."],
    ["Lead us not into temptation","We pray in this petition that God would guard and keep us, so that the devil, the world, and our flesh may not deceive us nor seduce us into misbelief, despair, and other great shame and vice; and though we be assailed by them, that still we may finally overcome and obtain the victory."],
    ["Deliver us from evil","We pray in this petition, as the sum of all, that our Father in heaven would deliver us from all manner of evil, of body and soul, property and honor, and at last, when our last hour has come, grant us a blessed end, and graciously take us from this vale of tears to Himself in heaven."],
-   ["For Thine is the kingdom, and the power, and the glory, forever and ever. Amen.","That I should be certain that these petitions are acceptable to our Father in heaven, and heard by Him; for He Himself has commanded us so to pray, and has promised to hear us. Amen, Amen \u2014 that is, Yea, yea, it shall be so."]
+   ["For Thine is the kingdom, and the power, and the glory, forever and ever. Amen.","That I should be certain that these petitions are acceptable to our Father in heaven, and heard by Him; for He Himself has commanded us so to pray, and has promised to hear us. Amen, Amen: that is, Yea, yea, it shall be so."]
   ]},
  {key:"baptism", name:"Holy Baptism", icon:"drop", sub:"Match each question about Baptism to Luther\u2019s answer from the Small Catechism.", leftLabel:"The question",
   pairs:[
@@ -660,7 +665,7 @@ function loadPart(){
   document.getElementById("partName").textContent=p.name;
   document.getElementById("partSub").textContent=p.sub;
   document.getElementById("leftLabel").textContent=p.leftLabel;
-  document.title="What Does This Mean? \u2014 "+p.name+" | Luther's World";
+  document.title="What Does This Mean?: "+p.name+" | Luther's World";
   curPairs=p.pairs.map(function(pair,i){return{id:"p"+i,term:pair[0],meaning:pair[1]}});
   total=curPairs.length;matchedCount=0;
   selLeft=null;selRight=null;
@@ -726,7 +731,7 @@ function tryMatch(){
     selLeft=null;selRight=null;
     if(matchedCount===total)finishPart();
   }else{
-    say("Not quite \u2014 read it once more.");
+    say("Not quite: read it once more.");
     selLeft.el.classList.add("wrong");selRight.el.classList.add("wrong");
     var l=selLeft.el,r=selRight.el;
     setTimeout(function(){
@@ -832,7 +837,7 @@ function checkOrder(){
     document.getElementById("orderDone").classList.add("show");
     if(typeof fpStamp==="function") fpStamp("eisleben","study");
   }else{
-    document.getElementById("orderStatus").textContent="Not quite yet \u2014 the years are showing now. Move the ones that are out of place and check again.";
+    document.getElementById("orderStatus").textContent="Not quite yet. The years are showing now. Move the ones that are out of place and check again.";
   }
 }
 document.getElementById("orderCheckBtn").addEventListener("click",checkOrder);
@@ -847,19 +852,19 @@ document.getElementById("orderAgainBtn").addEventListener("click",function(){shu
    ============================================================ */
 var LAW_GOSPEL=[
  {text:"Have no other gods. Trust nothing above the one true God.",answer:"law",explain:"A command God gives us to keep."},
- {text:"Love God with your whole heart, and your neighbor as yourself.",answer:"law",explain:"A command, and an impossibly high one \u2014 that's part of what Law does."},
+ {text:"Love God with your whole heart, and your neighbor as yourself.",answer:"law",explain:"A command, and an impossibly high one: that's part of what Law does."},
  {text:"Be perfect, the way your Father in heaven is perfect.",answer:"law",explain:"A demand no one can fully meet on their own."},
- {text:"Honor your father and mother.",answer:"law",explain:"One of the Ten Commandments \u2014 a command, not a promise."},
+ {text:"Honor your father and mother.",answer:"law",explain:"One of the Ten Commandments: a command, not a promise."},
  {text:"You shall not steal, lie, or covet what belongs to your neighbor.",answer:"law",explain:"Law tells us what to do, and not do."},
- {text:"What sin pays out, in the end, is death \u2014 nothing less.",answer:"law",explain:"Law also includes the verdict: this is what sin has earned us."},
+ {text:"What sin pays out, in the end, is death: nothing less.",answer:"law",explain:"Law also includes the verdict: this is what sin has earned us."},
  {text:"Whoever does not love does not know God.",answer:"law",explain:"A statement that exposes where we fall short, which is Law's job."},
- {text:"God loved the world enough to give his only Son.",answer:"gospel",explain:"A gift, not a demand \u2014 that's the Gospel."},
+ {text:"God loved the world enough to give his only Son.",answer:"gospel",explain:"A gift, not a demand: that's the Gospel."},
  {text:"Your sins are forgiven, for Christ's sake.",answer:"gospel",explain:"A promise freely given, not something earned."},
- {text:"Christ didn't wait for us to clean up first \u2014 he died for us at our worst.",answer:"gospel",explain:"Christ acted for us before we did anything to deserve it \u2014 pure Gospel."},
- {text:"You are saved by grace, through faith, not by anything you've done.",answer:"gospel",explain:"Explicitly rules out earning it \u2014 the definition of Gospel."},
- {text:"He promised never to leave \u2014 not for a moment, not until the end of time.",answer:"gospel",explain:"A promise of presence, not a command to obey."},
- {text:"There is no condemnation for those who belong to Christ Jesus.",answer:"gospel",explain:"The opposite of a verdict against us \u2014 Gospel removes the condemnation Law reveals."},
- {text:"Given and shed for you, for the forgiveness of sins.",answer:"gospel",explain:"The words of the Lord's Supper \u2014 a gift given, not a task assigned."},
+ {text:"Christ didn't wait for us to clean up first: he died for us at our worst.",answer:"gospel",explain:"Christ acted for us before we did anything to deserve it: pure Gospel."},
+ {text:"You are saved by grace, through faith, not by anything you've done.",answer:"gospel",explain:"Explicitly rules out earning it: the definition of Gospel."},
+ {text:"He promised never to leave: not for a moment, not until the end of time.",answer:"gospel",explain:"A promise of presence, not a command to obey."},
+ {text:"There is no condemnation for those who belong to Christ Jesus.",answer:"gospel",explain:"The opposite of a verdict against us: Gospel removes the condemnation Law reveals."},
+ {text:"Given and shed for you, for the forgiveness of sins.",answer:"gospel",explain:"The words of the Lord's Supper: a gift given, not a task assigned."},
  {text:"Live a holy life, because the God you belong to is holy himself.",answer:"law",explain:"A command to imitate God's own holiness. High, and inescapable on our own."},
  {text:"Do to others what you would want them to do to you.",answer:"law",explain:"The Golden Rule is still a command to keep, not a promise handed to you."},
  {text:"Keep every part of the law but fail at only one, and you've broken the whole thing.",answer:"law",explain:"Law's demand is all-or-nothing, which is part of why it can't save anyone."},
@@ -867,7 +872,7 @@ var LAW_GOSPEL=[
  {text:"Treat each other with kindness and a soft heart, and forgive one another.",answer:"law",explain:"This one sounds warm, but it's still an instruction about how to act. Law can be gentle-sounding and still be Law."},
  {text:"Tell each other where you've fallen short, and carry each other in prayer.",answer:"law",explain:"An instruction to follow, even a good and healthy one. That still makes it Law."},
  {text:"Put your trust in the Lord Jesus, and salvation is yours.",answer:"gospel",explain:"This sounds like a command, but Lutheran theology is clear: faith is not something we produce by our own will. The Holy Spirit creates the very trust being called for, through the Word. The proclamation that brings faith is Gospel, not Law."},
- {text:"You've been saved by grace alone, received through faith \u2014 none of it earned, all of it given.",answer:"gospel",explain:"It directly rules out earning it, twice. About as clearly Gospel as a sentence gets."},
+ {text:"You've been saved by grace alone, received through faith: none of it earned, all of it given.",answer:"gospel",explain:"It directly rules out earning it, twice. About as clearly Gospel as a sentence gets."},
  {text:"You were once distant from God; now Christ's own blood has brought you close.",answer:"gospel",explain:"Something done for you, already finished, not something left for you to do."},
  {text:"Bring me your exhaustion, he says, and I will give you rest in its place.",answer:"gospel",explain:"An invitation and a promise, not a performance to complete first."},
  {text:"There is nothing in this world, or beyond it, that can pull you out of God's love in Christ.",answer:"gospel",explain:"A promise about what can't undo God's love. Pure Gospel."},
@@ -895,7 +900,7 @@ function answerLg(choice){
   document.getElementById("lgGospelBtn").disabled=true;
   var fb=document.getElementById("lgFeedback");
   fb.classList.add("show",right?"right":"wrong");
-  document.getElementById("lgVerdict").textContent=right?"That's right \u2014 this is "+item.answer.charAt(0).toUpperCase()+item.answer.slice(1)+".":"Not quite \u2014 this is actually "+item.answer.charAt(0).toUpperCase()+item.answer.slice(1)+".";
+  document.getElementById("lgVerdict").textContent=right?"That's right. This is "+item.answer.charAt(0).toUpperCase()+item.answer.slice(1)+".":"Not quite: this is actually "+item.answer.charAt(0).toUpperCase()+item.answer.slice(1)+".";
   document.getElementById("lgExplain").textContent=item.explain;
   document.getElementById("lgNextWrap").style.display="block";
 }
@@ -1384,8 +1389,8 @@ var startEx=params.get("exercise");
 if(!startEx||!EXLABEL[startEx])startEx="match";
 showExercise(startEx);
 </script>
-<script src="shell.js?v=20260924"></script>
 <script>if(typeof LWShell!=="undefined")LWShell.mount({page:"study"});</script>
-<script src="bottom-nav.js?v=20260924"></script>
+<script>/* first render is done: show the content */(function(){var m=document.querySelector("main.lw-building");if(m)m.classList.remove("lw-building");})();</script>
+<noscript><style>.lw-building{visibility:visible}</style></noscript>
 </body>
 </html>

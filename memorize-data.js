@@ -4,13 +4,12 @@
 
    The Commandments, Creed, Lord's Prayer, and Daily Prayers use
    the actual 1921 Triglot Concordia translation of Luther's Small
-   Catechism, which is in the public domain. It is the same text
-   published at bookofconcord.org, cited in Sources on this page.
+   Catechism, which is in the public domain. It is historic wording,
+   not a paraphrase written for this site.
    This is real historic wording, not a paraphrase written for
    this site -- but it is one specific English translation among
    several still in use. If your congregation studies from a
-   different edition (a current Concordia Publishing House text,
-   for instance), use that wording instead. See the note on the
+   different edition, use that wording instead. See the note on the
    page itself before you start.
 
    Each passage carries:

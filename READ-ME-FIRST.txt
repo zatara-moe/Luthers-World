@@ -1,3 +1,45 @@
+WHAT'S NEW (September 24, 2026, part 10): NO OUTSIDE CREDITS, EASIER READING, NO FLICKER
+======================================================================================
+Replace your whole site folder with this one, as always.
+
+1. No credit to other organizations
+   - Removed a local church's name everywhere: the About page credit line (5 places,
+     including search-engine data) and two placeholder examples in form fields.
+   - Removed references to other publishers, websites, and an outside author. The
+     pages now simply say the 1921 catechism translation is in the public domain.
+   - Removed the city name from two footers.
+   - About now says: "Luther's World is a free project of Hope for Americans, made by
+     a small team of volunteers."
+   - The NRSV "used by permission" notice now appears only if Scripture quoting is
+     ever turned on, because permission has not been requested yet.
+   - Kept on purpose: the creeds line naming the English Language Liturgical
+     Consultation. Their free-use terms require that attribution.
+
+2. Easier to read
+   - Lighter page background (light warm paper instead of grayish beige), darker
+     secondary text, and a crisp edge on cards. Every text element on every page now
+     meets the standard contrast level, in light mode and in dark mode.
+   - Dark mode: about 45 spots where cards stayed white behind light text now follow
+     the theme, and trail stop colors have dark-mode versions.
+   - Reading level: every explanatory passage was scored (Scripture retellings and
+     Luther's actual teachings were left as they are). The typical passage now reads
+     at about a 4th-5th grade level, and nothing reads above an 8th grade level except
+     where one unavoidable word (like "congregation") nudges it to 8.0-8.5.
+   - The About page was rewritten in plain language and now describes Learn the Faith.
+     It also no longer repeats the error about writing "A Mighty Fortress" at Coburg.
+   - Seven Luther's Trail stop stories and much of the church history book were
+     rewritten in shorter sentences. The facts did not change.
+   - On phones, titles and headings step down a size so they don't crowd the screen.
+
+3. No flicker between pages
+   - Pages used to draw first and then jump: the header appeared late, text size and
+     dark mode were applied late, and Study and Memorize built their content after the
+     first frame. Now your saved text size and theme apply before anything is drawn,
+     the header and tab bar draw first, and Study and Memorize show their content only
+     once it's complete.
+   - Measured result: no layout movement on any page, in light or dark mode.
+   - Browsers that support it now fade smoothly from one page to the next.
+
 WHAT'S NEW (September 24, 2026, part 9): ONE VISUAL FRAMEWORK FOR THE WHOLE SITE
 ================================================================================
 Replace your whole site folder with this one, as always.

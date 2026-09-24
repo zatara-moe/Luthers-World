@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<script>/* apply saved text size and theme before the first paint */(function(){try{var s=JSON.parse(localStorage.getItem("lw_v2")||"null"),p=s&&s.activePlayer,c=(p&&s.settings&&s.settings[p])||{},d=document.documentElement;d.style.fontSize={small:"100%",medium:"112.5%",large:"128%"}[c.textSize]||"112.5%";if(c.theme==="dark")d.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<style>html{background:#faf8f5}html[data-theme="dark"]{background:#1b1519}</style>
 <title>Free Word Search Puzzles About Martin Luther | Luther's World</title>
 <meta name="description" content="Play free word search puzzles that follow Martin Luther's life, the Small Catechism, the church year, and Bible stories. Three difficulty levels, big clear text, unlimited puzzles.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -50,15 +52,15 @@
 .inst{font-size:.84rem;color:var(--ink3);margin-bottom:8px}
 .wrap{position:relative}
 #fx{position:absolute;inset:0;pointer-events:none;z-index:6}
-.grid{container-type:inline-size;display:grid;background:#fff;border:none;box-shadow:var(--shadow-sm);border-radius:var(--radius-sm);overflow:hidden}
-.cell{position:relative;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:var(--body);font-size:max(15px,calc(var(--fm,.54)*100cqi/var(--cols,10)));border-bottom:1px solid #efe8d8;border-right:1px solid #efe8d8;color:var(--ink);cursor:pointer;touch-action:none;transition:background .15s,box-shadow .15s,color .15s;background:#fff}
+.grid{container-type:inline-size;display:grid;background:var(--paper);border:none;box-shadow:var(--shadow-sm);border-radius:var(--radius-sm);overflow:hidden}
+.cell{position:relative;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:var(--body);font-size:max(15px,calc(var(--fm,.54)*100cqi/var(--cols,10)));border-bottom:1px solid #efe8d8;border-right:1px solid #efe8d8;color:var(--ink);cursor:pointer;touch-action:none;transition:background .15s,box-shadow .15s,color .15s;background:var(--paper)}
 .cell.alt{background:var(--paper2)}
 .cell.sel{background:var(--acc-soft);box-shadow:inset 0 0 0 2px var(--acc)}
 .cell.sealing{animation:seal .48s ease forwards}
 @keyframes seal{0%{background:var(--acc-soft);box-shadow:inset 0 0 0 2px var(--acc)}45%{background:var(--acc);color:#fff;transform:scale(1.05)}100%{background:var(--found);color:var(--found-ink);box-shadow:inset 0 0 0 1.5px var(--acc);transform:scale(1)}}
 .cell.found{background:var(--found);color:var(--found-ink);box-shadow:inset 0 0 0 1.5px var(--acc)}
 .cell.found::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,transparent 44%,var(--acc) 44%,var(--acc) 56%,transparent 56%);opacity:.2;pointer-events:none}
-.word-flash{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);padding:8px 24px;border-radius:var(--radius-sm);font-size:1.5rem;font-weight:700;color:var(--acc-deep);pointer-events:none;z-index:7;background:#fff;opacity:0}
+.word-flash{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);padding:8px 24px;border-radius:var(--radius-sm);font-size:1.5rem;font-weight:700;color:var(--acc-deep);pointer-events:none;z-index:7;background:var(--paper);opacity:0}
 .word-flash.show{animation:wflash .75s ease forwards}
 @keyframes wflash{0%{opacity:0;transform:translate(-50%,-50%) scale(.7)}12%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}65%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(.95)}}
 .prog{display:flex;align-items:center;gap:10px;margin:8px 0 0}
@@ -81,7 +83,11 @@
 </style>
 </head>
 <body>
-<main class="col">
+<script src="state.js?v=20260924"></script>
+<script src="shell.js?v=20260924"></script>
+<script>if(typeof LWShell!=="undefined")LWShell.mount({page:"wordsearch"});</script>
+<script src="bottom-nav.js?v=20260924"></script>
+<main class="col lw-main">
   <h1 class="sr-only">Free Word Search Puzzles About Martin Luther's Life</h1>
   <div class="puzzle-area">
     <div class="pa-head"><span class="pa-badge">Word Search</span><span class="pa-meta" id="paMeta"></span></div>
@@ -141,7 +147,6 @@
 </main>
 
 <script src="worlds.js?v=20260924"></script>
-<script src="state.js?v=20260924"></script>
 <script src="engine.js?v=20260924"></script>
 <script>if(typeof LW!=="undefined"){var _t=LW.get("theme");if(_t==="dark")document.documentElement.setAttribute("data-theme","dark");}</script>
 <script>
@@ -182,7 +187,7 @@ document.addEventListener("pointermove",function(e){if(!down)return;var el=docum
 document.addEventListener("pointerup",onUp);
 function buildWords(){var s=puzzle.words.slice().sort();wordsEl.innerHTML="";for(var i=0;i<s.length;i++){var w=s[i],e=document.createElement("span");e.className="w"+(found.has(w)?" found":"");e.dataset.word=w;e.innerHTML='<span class="wl">'+w+'</span><span class="wc2">'+w.length+'</span>';wordsEl.appendChild(e)}}
 function hint(){var u=puzzle.words.filter(function(w){return!found.has(w)});if(!u.length)return;var c=puzzle.placements[u[0]];if(!c||!c.length)return;var el=cellEl(c[0]);if(!el)return;el.style.transition="background .15s";el.style.background=WORLDS[world].acc;setTimeout(function(){el.style.background="";setTimeout(function(){el.style.transition=""},200)},800)}
-function checkDone(){if(puzzle.words.length>0&&found.size===puzzle.words.length){var justStamped=typeof fpStamp==="function"?fpStamp(world,"word-search"):false;if(typeof fpSoundDone==="function")fpSoundDone();var live=document.getElementById("wsLive");if(live)live.textContent="Puzzle complete. All words found.";setTimeout(function(){var eyebrowEl=document.getElementById("doneEyebrow");if(eyebrowEl)eyebrowEl.textContent=justStamped?"Puzzle complete \u2014 stamp added!":"Puzzle complete";var flavor=WORLDS[world].lines[Math.floor(Math.random()*WORLDS[world].lines.length)];dlineEl.textContent=(justStamped?WORLDS[world].name+" is now in your Passport. ":"")+flavor;var backEl=document.getElementById("backBtn");if(backEl){backEl.href="worlds/"+world+".html";backEl.textContent="Back to "+WORLDS[world].name}doneEl.classList.add("show");if(window.LWStampMoment)LWStampMoment(world);field.confetti([WORLDS[world].acc,"#c99a2e","#f5efe0","#e9c46a"]);setTimeout(function(){field.confetti([WORLDS[world].acc,WORLDS[world].accSoft,"#f5efe0"])},650)},500)}}
+function checkDone(){if(puzzle.words.length>0&&found.size===puzzle.words.length){var justStamped=typeof fpStamp==="function"?fpStamp(world,"word-search"):false;if(typeof fpSoundDone==="function")fpSoundDone();var live=document.getElementById("wsLive");if(live)live.textContent="Puzzle complete. All words found.";setTimeout(function(){var eyebrowEl=document.getElementById("doneEyebrow");if(eyebrowEl)eyebrowEl.textContent=justStamped?"Puzzle complete. Stamp added!":"Puzzle complete";var flavor=WORLDS[world].lines[Math.floor(Math.random()*WORLDS[world].lines.length)];dlineEl.textContent=(justStamped?WORLDS[world].name+" is now in your Passport. ":"")+flavor;var backEl=document.getElementById("backBtn");if(backEl){backEl.href="worlds/"+world+".html";backEl.textContent="Back to "+WORLDS[world].name}doneEl.classList.add("show");if(window.LWStampMoment)LWStampMoment(world);field.confetti([WORLDS[world].acc,"#c99a2e","#f5efe0","#e9c46a"]);setTimeout(function(){field.confetti([WORLDS[world].acc,WORLDS[world].accSoft,"#f5efe0"])},650)},500)}}
 function build(){
   counters[world]=counters[world]||1;
   puzzle=generate(world,diff,counters[world]);
@@ -242,8 +247,6 @@ setActive("diffSeg","diff",diff);setActive("sizeSeg","size",fm.toFixed(2));showD
 skin();buildWorldCards();build();
 </script>
 <script src="stamp-moment.js?v=20260924"></script>
-<script src="shell.js?v=20260924"></script>
 <script>if(typeof LWShell!=="undefined")LWShell.mount({page:"wordsearch"});</script>
-<script src="bottom-nav.js?v=20260924"></script>
 </body>
 </html>

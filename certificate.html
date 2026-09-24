@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>/* apply saved text size and theme before the first paint */(function(){try{var s=JSON.parse(localStorage.getItem("lw_v2")||"null"),p=s&&s.activePlayer,c=(p&&s.settings&&s.settings[p])||{},d=document.documentElement;d.style.fontSize={small:"100%",medium:"112.5%",large:"128%"}[c.textSize]||"112.5%";if(c.theme==="dark")d.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<style>html{background:#faf8f5}html[data-theme="dark"]{background:#1b1519}</style>
 <title>Certificate · Luther's World</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -40,7 +42,7 @@ main.lw-main{padding-top:28px}
 .sign div{flex:1;border-top:1px solid #6b5c66;padding-top:6px}
 @media print{
   @page{size:letter landscape;margin:0}
-  body{background:#fff;padding:0}
+  body{background:var(--paper);padding:0}
   .tools,.topbar,.lw-tabbar{display:none !important}
   body.lw-has-tabbar{padding-bottom:0}
   main.lw-main{max-width:none;padding:0;margin:0}
@@ -56,13 +58,17 @@ main.lw-main{padding-top:28px}
 </style>
 </head>
 <body>
-<main>
+<script src="state.js?v=20260924"></script>
+<script src="shell.js?v=20260924"></script>
+<script>if(typeof LWShell!=="undefined")LWShell.mount({page:"passport"});</script>
+<script src="bottom-nav.js?v=20260924"></script>
+<main class="lw-main">
 <div class="tools" id="tools">
   <a class="back" href="passport.html">‹ Your Passport</a>
   <div id="status"></div>
   <div class="row" id="fields">
     <label>Name on the certificate<input id="nm" maxlength="40" placeholder="Your name"></label>
-    <label>Church or group (optional)<input id="grp" maxlength="60" placeholder="Shepherd of the Hills Lutheran"></label>
+    <label>Church or group (optional)<input id="grp" maxlength="60" placeholder="Your church or group"></label>
   </div>
   <div class="row" id="acts"><button class="print" type="button" onclick="window.print()">Print certificate</button></div>
 </div>
@@ -80,7 +86,6 @@ main.lw-main{padding-top:28px}
 </div>
 </main>
 <script src="worlds.js?v=20260924"></script>
-<script src="state.js?v=20260924"></script>
 <script>if(typeof LW!=="undefined"){var _t=LW.get("theme");if(_t==="dark")document.documentElement.setAttribute("data-theme","dark");}</script>
 <script>
 (function(){
@@ -122,8 +127,6 @@ var PR=[["Our Father","The Invitation","M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0
   document.getElementById("cert").hidden=false;
 })();
 </script>
-<script src="shell.js?v=20260924"></script>
 <script>if(typeof LWShell!=="undefined")LWShell.mount({page:"passport"});</script>
-<script src="bottom-nav.js?v=20260924"></script>
 </body>
 </html>

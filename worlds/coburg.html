@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<script>/* apply saved text size and theme before the first paint */(function(){try{var s=JSON.parse(localStorage.getItem("lw_v2")||"null"),p=s&&s.activePlayer,c=(p&&s.settings&&s.settings[p])||{},d=document.documentElement;d.style.fontSize={small:"100%",medium:"112.5%",large:"128%"}[c.textSize]||"112.5%";if(c.theme==="dark")d.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<style>html{background:#faf8f5}html[data-theme="dark"]{background:#1b1519}</style>
 <title>Coburg | A Mighty Fortress Is Our God | Luther's World</title>
 <meta name="description" content="Coburg Castle, where Martin Luther waited out the Diet of Augsburg and wrote the hymn that became his most famous.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -46,7 +48,11 @@ body{background:#FAF8FD}
 </style>
 </head>
 <body>
-<main>
+<script src="../state.js?v=20260924"></script>
+<script src="../shell.js?v=20260924"></script>
+<script>if(typeof LWShell!=="undefined")LWShell.mount({page:"home",base:"../"});</script>
+<script src="../bottom-nav.js?v=20260924"></script>
+<main class="lw-main">
 <div class="col wd-wrap">
   <section class="wd-hero">
     <div class="wd-icotile"><svg viewBox="0 0 24 24" fill="none" stroke="#4C3170" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
@@ -57,8 +63,8 @@ body{background:#FAF8FD}
   </section>
 
   <section class="wd-story">
-    <p>In 1530, still an outlaw under imperial law, Luther could not travel to Augsburg for the Diet where his followers hoped to present their case to the emperor. He waited instead at Coburg Castle, as close to the proceedings as he was legally permitted to get, sending a steady stream of letters and advice to Philipp Melanchthon, who represented the Lutheran cause in his place.</p>
-    <p>Not long before, Luther had written “Ein feste Burg ist unser Gott” (“A Mighty Fortress Is Our God”) from Psalm 46. He wanted the whole congregation singing, and he wrote hymns plain enough for everyone in the pews. It remains one of the most recognizable hymns to come out of the Reformation.</p>
+    <p>In 1530, Luther was still an outlaw. He couldn't travel to Augsburg, where his friends would explain their beliefs to the emperor. So he waited at Coburg Castle, as close as the law allowed. From there he sent letter after letter to his friend Philipp Melanchthon, who spoke for the Lutherans in his place.</p>
+    <p>A short time before, Luther had written the hymn “A Mighty Fortress Is Our God,” based on Psalm 46. He wanted the whole congregation to sing, so he wrote hymns plain enough for everyone. It's still one of the best-known hymns of the Reformation.</p>
   </section>
 
   <section class="wd-games">
@@ -91,17 +97,14 @@ body{background:#FAF8FD}
   <section class="wd-kitchen" id="kitchen" style="margin:34px 0 10px">
     <div class="sec-head"><h2>At the kitchen table</h2><p class="hint">For parents, grandparents, and mentors. About ten minutes. You don't need the answers.</p></div>
     <p style="font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:1.05rem;background:#ddeee5;color:#1f4d38;border-radius:14px;padding:12px 16px;margin:0 0 12px">“God, our mighty fortress, be our strength tonight. Amen.”</p>
-    <ol style="padding:0;margin:0"><li style="background:#fff;border-radius:14px;box-shadow:0 1px 3px rgba(36,26,34,.06);padding:14px 16px;margin:0 0 10px;list-style:none"><p style="font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:1.08rem;line-height:1.45;margin:0 0 8px">Luther wrote “A Mighty Fortress Is Our God” from Psalm 46, for the whole congregation to sing. What song helps you when you&#x27;re worried?</p><p style="font-size:.9rem;line-height:1.5;color:#4c3f49;margin:0;background:#f7f5f2;border-radius:10px;padding:8px 10px"><strong style="font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:#6b5c66">Listen for</strong><br>Any song. Music is one of the ways God comforts people.</p></li><li style="background:#fff;border-radius:14px;box-shadow:0 1px 3px rgba(36,26,34,.06);padding:14px 16px;margin:0 0 10px;list-style:none"><p style="font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:1.08rem;line-height:1.45;margin:0 0 8px">Why might it matter that everyone in church sings, and not only the choir?</p><p style="font-size:.9rem;line-height:1.5;color:#4c3f49;margin:0;background:#f7f5f2;border-radius:10px;padding:8px 10px"><strong style="font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:#6b5c66">If they&#x27;re not sure</strong><br>Luther believed faith belongs to everyone. Singing together says: this is ours.</p></li><li style="background:#fff;border-radius:14px;box-shadow:0 1px 3px rgba(36,26,34,.06);padding:14px 16px;margin:0 0 10px;list-style:none"><p style="font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:1.08rem;line-height:1.45;margin:0 0 8px">What does this mean for us this week?</p><p style="font-size:.9rem;line-height:1.5;color:#4c3f49;margin:0;background:#f7f5f2;border-radius:10px;padding:8px 10px"><strong style="font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:#6b5c66">Why this question</strong><br>Maybe: sing or play one song together, even badly.</p></li></ol>
+    <ol style="padding:0;margin:0"><li style="background:var(--paper);border-radius:14px;box-shadow:0 1px 3px rgba(36,26,34,.06);padding:14px 16px;margin:0 0 10px;list-style:none"><p style="font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:1.08rem;line-height:1.45;margin:0 0 8px">Luther wrote “A Mighty Fortress Is Our God” from Psalm 46, for the whole congregation to sing. What song helps you when you&#x27;re worried?</p><p style="font-size:.9rem;line-height:1.5;color:var(--ink2);margin:0;background:var(--paper2);border-radius:10px;padding:8px 10px"><strong style="font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)">Listen for</strong><br>Any song. Music is one of the ways God comforts people.</p></li><li style="background:var(--paper);border-radius:14px;box-shadow:0 1px 3px rgba(36,26,34,.06);padding:14px 16px;margin:0 0 10px;list-style:none"><p style="font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:1.08rem;line-height:1.45;margin:0 0 8px">Why might it matter that everyone in church sings, and not only the choir?</p><p style="font-size:.9rem;line-height:1.5;color:var(--ink2);margin:0;background:var(--paper2);border-radius:10px;padding:8px 10px"><strong style="font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)">If they&#x27;re not sure</strong><br>Luther believed faith belongs to everyone. Singing together says: this is ours.</p></li><li style="background:var(--paper);border-radius:14px;box-shadow:0 1px 3px rgba(36,26,34,.06);padding:14px 16px;margin:0 0 10px;list-style:none"><p style="font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:1.08rem;line-height:1.45;margin:0 0 8px">What does this mean for us this week?</p><p style="font-size:.9rem;line-height:1.5;color:var(--ink2);margin:0;background:var(--paper2);border-radius:10px;padding:8px 10px"><strong style="font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)">Why this question</strong><br>Maybe: sing or play one song together, even badly.</p></li></ol>
     <p style="font-size:1rem;line-height:1.5;margin:6px 0 0"><strong>Share:</strong> Tell about a hymn or song that has carried you through something.</p>
-    <p style="margin:14px 0 0"><button type="button" onclick="window.print()" style="font:inherit;font-weight:700;background:#fff;border:none;border-radius:10px;box-shadow:0 1px 2px rgba(36,26,34,.08),0 3px 8px rgba(36,26,34,.08);padding:12px 16px;min-height:44px;cursor:pointer">Print this card</button></p>
+    <p style="margin:14px 0 0"><button type="button" onclick="window.print()" style="font:inherit;font-weight:700;color:var(--ink);background:var(--paper);border:none;border-radius:10px;box-shadow:0 1px 2px rgba(36,26,34,.08),0 3px 8px rgba(36,26,34,.08);padding:12px 16px;min-height:44px;cursor:pointer">Print this card</button></p>
   </section>
 </main>
 
 <script src="../worlds.js?v=20260924"></script>
-<script src="../state.js?v=20260924"></script>
 <script src="../engine.js?v=20260924"></script>
-<script src="../shell.js?v=20260924"></script>
-<script src="../bottom-nav.js?v=20260924"></script>
 <script>
 (function(){
   if(typeof LWShell!=="undefined") LWShell.mount({page:"home",base:"../"});

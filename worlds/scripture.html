@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<script>/* apply saved text size and theme before the first paint */(function(){try{var s=JSON.parse(localStorage.getItem("lw_v2")||"null"),p=s&&s.activePlayer,c=(p&&s.settings&&s.settings[p])||{},d=document.documentElement;d.style.fontSize={small:"100%",medium:"112.5%",large:"128%"}[c.textSize]||"112.5%";if(c.theme==="dark")d.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<style>html{background:#faf8f5}html[data-theme="dark"]{background:#1b1519}</style>
 <title>Bible Stories | Old Stories, Gently Told | Luther's World</title>
 <meta name="description" content="The Old Testament stories at the heart of Christian teaching for children and adults alike, from Noah to Daniel.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -46,7 +48,11 @@ body{background:#FFFCF4}
 </style>
 </head>
 <body>
-<main>
+<script src="../state.js?v=20260924"></script>
+<script src="../shell.js?v=20260924"></script>
+<script>if(typeof LWShell!=="undefined")LWShell.mount({page:"home",base:"../"});</script>
+<script src="../bottom-nav.js?v=20260924"></script>
+<main class="lw-main">
 <div class="col wd-wrap">
   <section class="wd-hero">
     <div class="wd-icotile"><svg viewBox="0 0 24 24" fill="none" stroke="#8A6A1E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-1.8-2-4.2-3-7-3v14c2.8 0 5.2 1 7 3 1.8-2 4.2-3 7-3V3c-2.8 0-5.2 1-7 3z"/></svg></div>
@@ -57,8 +63,8 @@ body{background:#FFFCF4}
   </section>
 
   <section class="wd-story">
-    <p>Luther believed Scripture belonged in the hands and the language of ordinary people, not locked behind Latin and a scholar's training. Long before and after his own translation work, children and adults learned the faith through a handful of Old Testament stories: Noah and the ark, Moses leading his people out of Egypt, young David facing Goliath, Joseph and his coat of many colors, Jonah swallowed by a great fish, and Daniel kept safe in the lions' den.</p>
-    <p>They aren't Luther's stories. Most are thousands of years older than the Reformation. But his catechism took for granted that every household would keep telling them. Old stories, gently told, passed down the same way for generation after generation.</p>
+    <p>Luther believed the Bible belonged to ordinary people, in their own language. It shouldn't be locked away in Latin, for scholars only. Families have always learned the faith through a few Old Testament stories. Think of Noah and the ark, and Moses leading his people out of Egypt. Think of David and Goliath, Joseph and his coat, Jonah and the big fish, and Daniel with the lions.</p>
+    <p>They aren't Luther's stories. Most are thousands of years older than he was. But his catechism expected every family to keep telling them. Old stories, told gently, passed down from one generation to the next.</p>
   </section>
 
   <section class="wd-games">
@@ -91,17 +97,14 @@ body{background:#FFFCF4}
   <section class="wd-kitchen" id="kitchen" style="margin:34px 0 10px">
     <div class="sec-head"><h2>At the kitchen table</h2><p class="hint">For parents, grandparents, and mentors. About ten minutes. You don't need the answers.</p></div>
     <p style="font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:1.05rem;background:#ddeee5;color:#1f4d38;border-radius:14px;padding:12px 16px;margin:0 0 12px">“God, thank you for the stories that have been told for so long. Amen.”</p>
-    <ol style="padding:0;margin:0"><li style="background:#fff;border-radius:14px;box-shadow:0 1px 3px rgba(36,26,34,.06);padding:14px 16px;margin:0 0 10px;list-style:none"><p style="font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:1.08rem;line-height:1.45;margin:0 0 8px">What&#x27;s a Bible story you remember from when you were little?</p><p style="font-size:.9rem;line-height:1.5;color:#4c3f49;margin:0;background:#f7f5f2;border-radius:10px;padding:8px 10px"><strong style="font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:#6b5c66">Listen for</strong><br>Noah, David, Jonah, the Christmas story. Ask what they remember about it.</p></li><li style="background:#fff;border-radius:14px;box-shadow:0 1px 3px rgba(36,26,34,.06);padding:14px 16px;margin:0 0 10px;list-style:none"><p style="font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:1.08rem;line-height:1.45;margin:0 0 8px">Which person in the Bible would you want to have lunch with, and what would you ask?</p><p style="font-size:.9rem;line-height:1.5;color:#4c3f49;margin:0;background:#f7f5f2;border-radius:10px;padding:8px 10px"><strong style="font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:#6b5c66">If they&#x27;re stuck</strong><br>Offer yours first. Peter and Mary Magdalene are good conversation starters.</p></li><li style="background:#fff;border-radius:14px;box-shadow:0 1px 3px rgba(36,26,34,.06);padding:14px 16px;margin:0 0 10px;list-style:none"><p style="font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:1.08rem;line-height:1.45;margin:0 0 8px">What does this mean for us this week?</p><p style="font-size:.9rem;line-height:1.5;color:#4c3f49;margin:0;background:#f7f5f2;border-radius:10px;padding:8px 10px"><strong style="font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:#6b5c66">Why this question</strong><br>Stories become ours when we ask what they mean for us.</p></li></ol>
+    <ol style="padding:0;margin:0"><li style="background:var(--paper);border-radius:14px;box-shadow:0 1px 3px rgba(36,26,34,.06);padding:14px 16px;margin:0 0 10px;list-style:none"><p style="font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:1.08rem;line-height:1.45;margin:0 0 8px">What&#x27;s a Bible story you remember from when you were little?</p><p style="font-size:.9rem;line-height:1.5;color:var(--ink2);margin:0;background:var(--paper2);border-radius:10px;padding:8px 10px"><strong style="font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)">Listen for</strong><br>Noah, David, Jonah, the Christmas story. Ask what they remember about it.</p></li><li style="background:var(--paper);border-radius:14px;box-shadow:0 1px 3px rgba(36,26,34,.06);padding:14px 16px;margin:0 0 10px;list-style:none"><p style="font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:1.08rem;line-height:1.45;margin:0 0 8px">Which person in the Bible would you want to have lunch with, and what would you ask?</p><p style="font-size:.9rem;line-height:1.5;color:var(--ink2);margin:0;background:var(--paper2);border-radius:10px;padding:8px 10px"><strong style="font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)">If they&#x27;re stuck</strong><br>Offer yours first. Peter and Mary Magdalene are good conversation starters.</p></li><li style="background:var(--paper);border-radius:14px;box-shadow:0 1px 3px rgba(36,26,34,.06);padding:14px 16px;margin:0 0 10px;list-style:none"><p style="font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:1.08rem;line-height:1.45;margin:0 0 8px">What does this mean for us this week?</p><p style="font-size:.9rem;line-height:1.5;color:var(--ink2);margin:0;background:var(--paper2);border-radius:10px;padding:8px 10px"><strong style="font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)">Why this question</strong><br>Stories become ours when we ask what they mean for us.</p></li></ol>
     <p style="font-size:1rem;line-height:1.5;margin:6px 0 0"><strong>Share:</strong> Tell which Bible story has meant the most to you, and why.</p>
-    <p style="margin:14px 0 0"><button type="button" onclick="window.print()" style="font:inherit;font-weight:700;background:#fff;border:none;border-radius:10px;box-shadow:0 1px 2px rgba(36,26,34,.08),0 3px 8px rgba(36,26,34,.08);padding:12px 16px;min-height:44px;cursor:pointer">Print this card</button></p>
+    <p style="margin:14px 0 0"><button type="button" onclick="window.print()" style="font:inherit;font-weight:700;color:var(--ink);background:var(--paper);border:none;border-radius:10px;box-shadow:0 1px 2px rgba(36,26,34,.08),0 3px 8px rgba(36,26,34,.08);padding:12px 16px;min-height:44px;cursor:pointer">Print this card</button></p>
   </section>
 </main>
 
 <script src="../worlds.js?v=20260924"></script>
-<script src="../state.js?v=20260924"></script>
 <script src="../engine.js?v=20260924"></script>
-<script src="../shell.js?v=20260924"></script>
-<script src="../bottom-nav.js?v=20260924"></script>
 <script>
 (function(){
   if(typeof LWShell!=="undefined") LWShell.mount({page:"home",base:"../"});

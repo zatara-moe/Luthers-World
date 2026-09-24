@@ -41,6 +41,7 @@
   }
 
   function injectTabbar() {
+    if (document.querySelector(".lw-tabbar")) return;
     var base = /\/worlds\//.test(location.pathname) ? "../" : "";
     var cur = currentId();
     var bar = document.createElement("nav");
@@ -62,7 +63,8 @@
      topbar snippet); this just wires the toggle. */
   function wireMoreMenu() {
     var btn = document.getElementById("tbMoreBtn"), menu = document.getElementById("tbMoreMenu");
-    if (!btn || !menu) return;
+    if (!btn || !menu || btn.dataset.wired) return;
+    btn.dataset.wired = "1";
     btn.addEventListener("click", function (e) {
       e.stopPropagation();
       var open = menu.classList.toggle("open");
@@ -88,9 +90,13 @@
     wireMoreMenu();
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
+  /* Draw the tab bar as soon as <body> exists so it is part of the
+     first paint; wire the More menu once its button is present. */
+  if (document.body) {
+    injectTabbar();
+    if (document.getElementById("tbMoreBtn")) wireMoreMenu();
+    else document.addEventListener("DOMContentLoaded", wireMoreMenu);
   } else {
-    init();
+    document.addEventListener("DOMContentLoaded", init);
   }
 })();

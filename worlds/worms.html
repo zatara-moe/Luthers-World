@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<script>/* apply saved text size and theme before the first paint */(function(){try{var s=JSON.parse(localStorage.getItem("lw_v2")||"null"),p=s&&s.activePlayer,c=(p&&s.settings&&s.settings[p])||{},d=document.documentElement;d.style.fontSize={small:"100%",medium:"112.5%",large:"128%"}[c.textSize]||"112.5%";if(c.theme==="dark")d.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<style>html{background:#faf8f5}html[data-theme="dark"]{background:#1b1519}</style>
 <title>Worms | Here I Stand | Luther's World</title>
 <meta name="description" content="The Diet of Worms, 1521, where Martin Luther was ordered to recant his writings before Emperor Charles V and refused.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -46,7 +48,11 @@ body{background:#F6F9FB}
 </style>
 </head>
 <body>
-<main>
+<script src="../state.js?v=20260924"></script>
+<script src="../shell.js?v=20260924"></script>
+<script>if(typeof LWShell!=="undefined")LWShell.mount({page:"home",base:"../"});</script>
+<script src="../bottom-nav.js?v=20260924"></script>
+<main class="lw-main">
 <div class="col wd-wrap">
   <section class="wd-hero">
     <div class="wd-icotile"><svg viewBox="0 0 24 24" fill="none" stroke="#243C52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7l7-4 7 4"/><path d="M5 17l7 4 7-4"/></svg></div>
@@ -57,8 +63,8 @@ body{background:#F6F9FB}
   </section>
 
   <section class="wd-story">
-    <p>By 1521, Luther's writings had made him famous and dangerous in equal measure. He was summoned to appear before the Diet of Worms, an imperial assembly presided over by the newly crowned Emperor Charles V, and ordered to recant. Luther asked for one night to consider his answer.</p>
-    <p>The next day, April 18, 1521, he gave it: he could not recant unless he was convinced by Scripture or plain reason, because to act against his conscience was neither safe nor right. Tradition remembers the moment with the words “Here I stand, I can do no other.” The emperor granted him safe passage home, but the Edict of Worms that followed declared him an outlaw. Anyone could harm him without punishment, and his books were to be burned.</p>
+    <p>By 1521, Luther's writings had made him famous, and in danger. He was ordered to appear before the Diet of Worms, a meeting of the empire's leaders led by the young Emperor Charles V. They told him to take back what he had written. Luther asked for one night to think.</p>
+    <p>The next day, April 18, 1521, he answered. He could not take it back unless Scripture or clear reasons proved him wrong. Going against his conscience was neither safe nor right. People remember the moment with the words “Here I stand, I can do no other.” The emperor let him travel home safely. But soon after, a new law made Luther an outlaw. Anyone could hurt him without being punished, and his books were to be burned.</p>
   </section>
 
   <section class="wd-games">
@@ -91,17 +97,14 @@ body{background:#F6F9FB}
   <section class="wd-kitchen" id="kitchen" style="margin:34px 0 10px">
     <div class="sec-head"><h2>At the kitchen table</h2><p class="hint">For parents, grandparents, and mentors. About ten minutes. You don't need the answers.</p></div>
     <p style="font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:1.05rem;background:#ddeee5;color:#1f4d38;border-radius:14px;padding:12px 16px;margin:0 0 12px">“God, steady us when we feel pressure. Amen.”</p>
-    <ol style="padding:0;margin:0"><li style="background:#fff;border-radius:14px;box-shadow:0 1px 3px rgba(36,26,34,.06);padding:14px 16px;margin:0 0 10px;list-style:none"><p style="font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:1.08rem;line-height:1.45;margin:0 0 8px">At Worms, powerful people told Luther to take back what he had written. He said his conscience was held captive by the Word of God. Have you ever been pressured to take back something you believed?</p><p style="font-size:.9rem;line-height:1.5;color:#4c3f49;margin:0;background:#f7f5f2;border-radius:10px;padding:8px 10px"><strong style="font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:#6b5c66">Listen for</strong><br>Peer pressure, online pressure, team pressure. All count.</p></li><li style="background:#fff;border-radius:14px;box-shadow:0 1px 3px rgba(36,26,34,.06);padding:14px 16px;margin:0 0 10px;list-style:none"><p style="font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:1.08rem;line-height:1.45;margin:0 0 8px">What helps you stand firm and still be kind?</p><p style="font-size:.9rem;line-height:1.5;color:#4c3f49;margin:0;background:#f7f5f2;border-radius:10px;padding:8px 10px"><strong style="font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:#6b5c66">If they&#x27;re stuck</strong><br>Friends who share your values, prayer, knowing what you believe before the pressure comes.</p></li><li style="background:#fff;border-radius:14px;box-shadow:0 1px 3px rgba(36,26,34,.06);padding:14px 16px;margin:0 0 10px;list-style:none"><p style="font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:1.08rem;line-height:1.45;margin:0 0 8px">What does this mean for us this week?</p><p style="font-size:.9rem;line-height:1.5;color:#4c3f49;margin:0;background:#f7f5f2;border-radius:10px;padding:8px 10px"><strong style="font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:#6b5c66">Why this question</strong><br>Luther&#x27;s question turns courage into something small and practical.</p></li></ol>
+    <ol style="padding:0;margin:0"><li style="background:var(--paper);border-radius:14px;box-shadow:0 1px 3px rgba(36,26,34,.06);padding:14px 16px;margin:0 0 10px;list-style:none"><p style="font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:1.08rem;line-height:1.45;margin:0 0 8px">At Worms, powerful people told Luther to take back what he had written. He said his conscience was held captive by the Word of God. Have you ever been pressured to take back something you believed?</p><p style="font-size:.9rem;line-height:1.5;color:var(--ink2);margin:0;background:var(--paper2);border-radius:10px;padding:8px 10px"><strong style="font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)">Listen for</strong><br>Peer pressure, online pressure, team pressure. All count.</p></li><li style="background:var(--paper);border-radius:14px;box-shadow:0 1px 3px rgba(36,26,34,.06);padding:14px 16px;margin:0 0 10px;list-style:none"><p style="font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:1.08rem;line-height:1.45;margin:0 0 8px">What helps you stand firm and still be kind?</p><p style="font-size:.9rem;line-height:1.5;color:var(--ink2);margin:0;background:var(--paper2);border-radius:10px;padding:8px 10px"><strong style="font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)">If they&#x27;re stuck</strong><br>Friends who share your values, prayer, knowing what you believe before the pressure comes.</p></li><li style="background:var(--paper);border-radius:14px;box-shadow:0 1px 3px rgba(36,26,34,.06);padding:14px 16px;margin:0 0 10px;list-style:none"><p style="font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:1.08rem;line-height:1.45;margin:0 0 8px">What does this mean for us this week?</p><p style="font-size:.9rem;line-height:1.5;color:var(--ink2);margin:0;background:var(--paper2);border-radius:10px;padding:8px 10px"><strong style="font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)">Why this question</strong><br>Luther&#x27;s question turns courage into something small and practical.</p></li></ol>
     <p style="font-size:1rem;line-height:1.5;margin:6px 0 0"><strong>Share:</strong> Tell about a time you stood firm, or a time you gave in and what you learned.</p>
-    <p style="margin:14px 0 0"><button type="button" onclick="window.print()" style="font:inherit;font-weight:700;background:#fff;border:none;border-radius:10px;box-shadow:0 1px 2px rgba(36,26,34,.08),0 3px 8px rgba(36,26,34,.08);padding:12px 16px;min-height:44px;cursor:pointer">Print this card</button></p>
+    <p style="margin:14px 0 0"><button type="button" onclick="window.print()" style="font:inherit;font-weight:700;color:var(--ink);background:var(--paper);border:none;border-radius:10px;box-shadow:0 1px 2px rgba(36,26,34,.08),0 3px 8px rgba(36,26,34,.08);padding:12px 16px;min-height:44px;cursor:pointer">Print this card</button></p>
   </section>
 </main>
 
 <script src="../worlds.js?v=20260924"></script>
-<script src="../state.js?v=20260924"></script>
 <script src="../engine.js?v=20260924"></script>
-<script src="../shell.js?v=20260924"></script>
-<script src="../bottom-nav.js?v=20260924"></script>
 <script>
 (function(){
   if(typeof LWShell!=="undefined") LWShell.mount({page:"home",base:"../"});

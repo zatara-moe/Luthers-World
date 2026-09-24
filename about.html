@@ -3,8 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>/* apply saved text size and theme before the first paint */(function(){try{var s=JSON.parse(localStorage.getItem("lw_v2")||"null"),p=s&&s.activePlayer,c=(p&&s.settings&&s.settings[p])||{},d=document.documentElement;d.style.fontSize={small:"100%",medium:"112.5%",large:"128%"}[c.textSize]||"112.5%";if(c.theme==="dark")d.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<style>html{background:#faf8f5}html[data-theme="dark"]{background:#1b1519}</style>
 <title>About Luther's World: Free, Easy-to-Read Puzzles</title>
-<meta name="description" content="Luther's World makes free word search and crossword puzzles that follow Martin Luther's life and the Lutheran tradition, designed to be easy on the eyes and welcoming to every age. A Hope for Americans project, made in Flagstaff, Arizona.">
+<meta name="description" content="Luther's World makes free word search and crossword puzzles that follow Martin Luther's life and the Lutheran tradition, designed to be easy on the eyes and welcoming to every age. A free Hope for Americans project.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
@@ -21,17 +23,10 @@
 <link rel="stylesheet" href="styles.css?v=20260924">
 <link rel="stylesheet" href="shell.css?v=20260924">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"AboutPage","name":"About Luther's World","url":"https://luthersworld.com/about.html","isPartOf":{"@type":"WebSite","name":"Luther's World","url":"https://luthersworld.com/"},"mainEntity":{"@type":"Organization","name":"Hope for Americans","description":"A nonprofit stewarded by Shepherd of the Hills Lutheran Church in Flagstaff, Arizona, building free civic and community digital tools.","address":{"@type":"PostalAddress","addressLocality":"Flagstaff","addressRegion":"AZ","addressCountry":"US"}}}
+{"@context":"https://schema.org","@type":"AboutPage","name":"About Luther's World","url":"https://luthersworld.com/about.html","isPartOf":{"@type":"WebSite","name":"Luther's World","url":"https://luthersworld.com/"},"mainEntity":{"@type":"Organization","name":"Hope for Americans","description":"Free digital tools for communities, made by volunteers."}}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Is Luther's World free?","acceptedAnswer":{"@type":"Answer","text":"Yes, and it always will be. Open it and play. There's nothing to sign up for, nothing to buy, and no ads. A gift stops being a gift once you charge for it."}},
-{"@type":"Question","name":"Do I need to create an account to play?","acceptedAnswer":{"@type":"Answer","text":"No account needed. Your progress and passport stamps are saved on your own device, and the games work on a phone, tablet, or computer."}},
-{"@type":"Question","name":"What ages is Luther's World for?","acceptedAnswer":{"@type":"Answer","text":"It's built to be welcoming to every age, with large clear letters, calm colors, big buttons, and no clock or score. It works well for older players, and for grandparents and grandchildren playing side by side."}},
-{"@type":"Question","name":"What topics do the puzzles cover?","acceptedAnswer":{"@type":"Answer","text":"Eleven worlds. Eight follow Martin Luther's life: Eisleben, Erfurt, Wittenberg, Worms, Wartburg, Katharina's House, Coburg, and Augsburg. The other three cover the Small Catechism, the Church Year, and Bible stories."}},
-{"@type":"Question","name":"Is Luther's World affiliated with one Lutheran denomination?","acceptedAnswer":{"@type":"Answer","text":"No. It isn't built for one Lutheran church body or synod. The history, hymns, and catechism belong to the whole tradition, and it's made for anyone curious about Martin Luther's life, whether or not they're Lutheran."}},
-{"@type":"Question","name":"Who makes Luther's World?","acceptedAnswer":{"@type":"Answer","text":"Luther's World is a project of Hope for Americans, a nonprofit stewarded by Shepherd of the Hills Lutheran Church in Flagstaff, Arizona."}}
-]}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type": "Question", "name": "Is Luther's World free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, and it always will be. There's nothing to sign up for, nothing to buy, and no ads."}},{"@type": "Question", "name": "Do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "No. Just open it and play. Your progress and stamps are saved on your own device. It works on a phone, tablet, or computer."}},{"@type": "Question", "name": "What ages is it for?", "acceptedAnswer": {"@type": "Answer", "text": "Every age. The letters are large, the buttons are big, and there are no timers. Grandparents and grandchildren can play together."}},{"@type": "Question", "name": "What topics does it cover?", "acceptedAnswer": {"@type": "Answer", "text": "Eleven stops. Eight follow Luther's life: Eisleben, Erfurt, Wittenberg, Worms, Wartburg, Katharina's House, Coburg, and Augsburg. Three more cover the Small Catechism, the church year, and Bible stories. Learn the Faith adds the creeds, the Lord's Prayer, and church history."}},{"@type": "Question", "name": "Is it tied to one Lutheran church body?", "acceptedAnswer": {"@type": "Answer", "text": "No. It's made for anyone curious about Luther, Lutheran or not."}},{"@type": "Question", "name": "Who makes Luther's World?", "acceptedAnswer": {"@type": "Answer", "text": "A small team of volunteers, as a free project of Hope for Americans."}}]}
 </script>
 <style>
 .prose{padding:30px 0 0}
@@ -54,88 +49,92 @@
 </style>
 </head>
 <body>
-<main class="col">
+<script src="state.js?v=20260924"></script>
+<script src="shell.js?v=20260924"></script>
+<script>if(typeof LWShell!=="undefined")LWShell.mount({page:"about"});</script>
+<script src="bottom-nav.js?v=20260924"></script>
+<main class="col lw-main">
   <article class="prose">
     <p class="lw-eyebrow">About</p>
-    <h1>Puzzles that follow the reformer's life</h1>
-    <p class="lead">Word searches and crosswords built around Martin Luther's story and the Lutheran tradition, given away freely and made to be gentle on the eyes and welcoming to every age.</p>
+    <h1>Puzzles and lessons that follow Luther's life</h1>
+    <p class="lead">Free word searches, crosswords, and short lessons about Martin Luther and the Christian faith. Easy to read, and made for every age.</p>
 
     <h2>What Luther's World is</h2>
-    <p>Luther's World is a small, free puzzle book that lives on the web. Every puzzle is built around a stop on Martin Luther's life: his hometown of Eisleben, the storm that sent him into the monastery, the door in Wittenberg, the trial at Worms, the hidden translation at the Wartburg, his household with Katharina von Bora, the hymn he wrote at Coburg, and the confession read aloud at Augsburg. There are also puzzles on the Small Catechism, the church year, and Bible stories. You can play a new puzzle every day, or go straight to any world and play as long as you like.</p>
-    <p>Open it and play. There's nothing to sign up for, nothing to buy, and no account standing between you and the puzzle.</p>
+    <p>Luther's World is a free puzzle book and study companion on the web. It follows eleven stops, from Luther's hometown to the stories every family retells.</p>
+    <p>Eight stops follow his life. You'll visit the town where he was born, the storm that sent him to a monastery, and the door in Wittenberg. You'll stand at his trial at Worms and find the castle where he hid. You'll meet his wife, Katharina, and follow him to Coburg and Augsburg. Three more stops cover the Small Catechism, the church year, and Bible stories.</p>
+    <p>There's also <a href="confirmation.html">Learn the Faith</a>. It has three short books: the creeds, the Lord's Prayer, and the history of the church. Each one works with the Bible you already have.</p>
+    <p>Open it and play. There's nothing to sign up for and nothing to buy.</p>
 
     <h2>Made to be easy to read</h2>
-    <p>Puzzles should feel calm, not stressful. Luther's World is built with that in mind, especially for older players, players who are new to puzzles, and anyone who finds most apps too loud or too small to read:</p>
+    <p>Puzzles should feel calm, not stressful. So Luther's World is built for older players, new players, and anyone who finds most apps too loud or too small.</p>
     <ul>
-      <li>Large, clear letters throughout, in a typeface designed for easy reading.</li>
-      <li>One simple color scheme, not a different one on every page.</li>
-      <li>Play at your own pace, with no clock and no score to chase.</li>
-      <li>Big buttons that are easy to tap, even if your hands aren't as steady as they used to be.</li>
-      <li>Tap-to-select or drag, whichever feels easier to you.</li>
-      <li>Motion that respects your device's reduced-motion setting.</li>
+      <li>Large, clear letters in a typeface made for easy reading.</li>
+      <li>One simple color scheme on every page.</li>
+      <li>No clock and no score to chase.</li>
+      <li>Big buttons that are easy to tap.</li>
+      <li>Tap or drag, whichever is easier for you.</li>
+      <li>Less motion if your device asks for it.</li>
     </ul>
 
     <h2>Learning, hidden inside the fun</h2>
-    <p>A word search teaches names and spelling. A crossword clue quietly teaches the story: "Struck close enough to knock him to the ground" leads you to lightning, "The former nun who became Luther's wife" leads you to Katharina. Nobody feels lectured. You just solve the puzzle, and the story comes with it. It also makes a good travel game &mdash; a printed puzzle works fine on the long stretches between towns, signal or not.</p>
-    <p>For confirmation classes and anyone doing real catechism study, there's also <a href="study.html">Study</a> &mdash; matching, ordering, and Law-or-Gospel exercises covering the Six Chief Parts and the shape of Luther's life.</p>
+    <p>A word search teaches names and spelling. A crossword clue teaches the story. "Struck close enough to knock him to the ground" leads you to lightning. Nobody feels lectured. You solve the puzzle, and the story comes with it.</p>
+    <p>For confirmation classes, there's also <a href="study.html">Study</a>. You can match, put events in order, and sort Law from Gospel.</p>
 
     <h2>Why it's free</h2>
-    <p>The idea at the center of everything Luther wrote is that grace is a gift, not a payment. God's favor can't be earned by good behavior and can't be purchased at any price &mdash; it is given freely, for Christ's sake, received through faith, to people who did nothing to deserve it. Luther spent a good part of his life arguing against a church that had started selling forgiveness. It seemed fitting, then, to build something in his name that isn't for sale either.</p>
-    <p>So Luther's World costs nothing, keeps nothing from you behind a signup screen, and won't ever put an ad between you and the puzzle. Not because free is a clever pricing strategy, but because a gift stops being a gift the moment you charge for it.</p>
+    <p>Luther taught that grace is a gift, not a payment. You can't earn God's love, and you can't buy it. God gives it freely, for Christ's sake.</p>
+    <p>Luther spent years arguing against a church that sold forgiveness. So it seemed right to make something in his name that isn't for sale either. There are no ads and no signup. A gift stops being a gift once you charge for it.</p>
 
     <h2>A note on Luther himself</h2>
     <div class="note-box">
-      <p>Martin Luther's early writing reshaped the church and put scripture into plain, living German that a farmer or a child could actually understand. His later writing, especially about Jewish people, was harsh and shameful, and it was later used to justify real harm. We don't pretend that isn't part of his history.</p>
-      <p>Lutheran church bodies across traditions have formally addressed and condemned those writings &mdash; the Lutheran Church&ndash;Missouri Synod in 1983, the Evangelical Lutheran Church in America in 1994, and others since. Luther's World follows that lead: our puzzles focus on his life, his translation work, his hymns, and his teaching, and we don't build content around the writings the church itself has disavowed.</p>
+      <p>Luther's early writing changed the church. He put the Bible into plain German that a farmer or a child could understand.</p>
+      <p>His later writing about Jewish people was harsh and shameful. It was later used to justify real harm. We don't pretend that isn't part of his story.</p>
+      <p>Lutheran churches have formally rejected those writings, including the ELCA in 1994. Luther's World follows that lead. We focus on his life, his translation work, his hymns, and his teaching.</p>
     </div>
 
     <h2>Who makes it</h2>
-    <p>Luther's World is a project of <strong>Hope for Americans</strong>, a nonprofit stewarded by Shepherd of the Hills Lutheran Church in Flagstaff, Arizona. It's built with care and given away freely, a small act of grace passed along, meant as a kind corner of the internet for readers of every age &mdash; especially the grandparents and grandchildren who might play it together on a long car ride.</p>
-    <p>Luther's World isn't built for one Lutheran church body. Whatever synod your congregation belongs to &mdash; or if you're not Lutheran at all and just curious about the man who started it &mdash; these puzzles are for you. The history, hymns, and catechism here belong to the whole tradition, not one corner of it.</p>
-    <p>Looking for something deeper than a puzzle &mdash; daily prayer, Luther's own writing, or a church near you? <a href="https://www.digitallutheranchurch.com" target="_blank" rel="noopener">Digital Lutheran Church</a> is a sibling project in the same tradition, built for that.</p>
+    <p>Luther's World is a free project of <strong>Hope for Americans</strong>, made by a small team of volunteers. We hope it's a kind corner of the internet for every age.</p>
+    <p>It isn't built for one Lutheran church body. The history, hymns, and catechism belong to everyone. If you're simply curious about Luther, it's for you too.</p>
+    <p>Looking for daily prayer or more of Luther's own writing? <a href="https://www.digitallutheranchurch.com" target="_blank" rel="noopener">Digital Lutheran Church</a> is a sister project made for that.</p>
 
     <div class="faq">
-      <h2>Frequently asked questions</h2>
+      <h2>Questions people ask</h2>
       <div class="faq-item">
         <h3>Is Luther's World free?</h3>
-        <p>Yes, and it always will be. Open it and play &mdash; there's nothing to sign up for, nothing to buy, and no ad waiting to interrupt you. See "Why it's free" above for the reason behind that.</p>
+        <p>Yes, and it always will be. There's nothing to sign up for, nothing to buy, and no ads.</p>
       </div>
       <div class="faq-item">
-        <h3>Do I need to create an account to play?</h3>
-        <p>No account needed. Just open it and play. Your progress and passport stamps are saved on your own device, and the games work on a phone, tablet, or computer.</p>
+        <h3>Do I need an account?</h3>
+        <p>No. Just open it and play. Your progress and stamps are saved on your own device. It works on a phone, tablet, or computer.</p>
       </div>
       <div class="faq-item">
-        <h3>What ages is Luther's World for?</h3>
-        <p>It's built to be welcoming to every age, with large clear letters, one simple color scheme, no timers or scores, and big buttons &mdash; designed especially for older players and grandparents and grandchildren playing together.</p>
+        <h3>What ages is it for?</h3>
+        <p>Every age. The letters are large, the buttons are big, and there are no timers. Grandparents and grandchildren can play together.</p>
       </div>
       <div class="faq-item">
-        <h3>What topics do the puzzles cover?</h3>
-        <p>Eleven worlds built around stops on Martin Luther's life &mdash; Eisleben, Erfurt, Wittenberg, Worms, Wartburg, Katharina's House, Coburg, and Augsburg &mdash; plus the Small Catechism, the Church Year, and Bible stories.</p>
+        <h3>What topics does it cover?</h3>
+        <p>Eleven stops. Eight follow Luther's life: Eisleben, Erfurt, Wittenberg, Worms, Wartburg, Katharina's House, Coburg, and Augsburg. Three more cover the Small Catechism, the church year, and Bible stories. Learn the Faith adds the creeds, the Lord's Prayer, and church history.</p>
       </div>
       <div class="faq-item">
-        <h3>Is Luther's World affiliated with one Lutheran denomination?</h3>
-        <p>No. It isn't built for one Lutheran church body or synod. The history, hymns, and catechism belong to the whole tradition, and it's made for anyone curious about Martin Luther's life, whether or not they're Lutheran.</p>
+        <h3>Is it tied to one Lutheran church body?</h3>
+        <p>No. It's made for anyone curious about Luther, Lutheran or not.</p>
       </div>
       <div class="faq-item">
         <h3>Who makes Luther's World?</h3>
-        <p>Luther's World is a project of Hope for Americans, a nonprofit stewarded by Shepherd of the Hills Lutheran Church in Flagstaff, Arizona.</p>
+        <p>A small team of volunteers, as a free project of Hope for Americans.</p>
       </div>
     </div>
 
-    <p style="text-align:center;margin-top:10px"><a class="start-btn" href="index.html">Play today's puzzle</a></p>
+    <p style="margin-top:10px"><a class="start-btn" href="index.html">Play today's puzzle</a></p>
   </article>
 
   <footer class="foot">
     <p class="fline">Freely given, like grace.</p>
-    <p>Made with care in Flagstaff, Arizona, at 7,000 feet.</p>
+    <p>Made with care by volunteers.</p>
   </footer>
 </main>
 
 <script src="engine.js?v=20260924"></script>
 <script>(function(){try{var s=JSON.parse(localStorage.getItem("lw_v2")||"null");if(s&&s.activePlayer){var t=(s.settings[s.activePlayer]||{}).theme;if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
-<script src="state.js?v=20260924"></script>
-<script src="shell.js?v=20260924"></script>
 <script>if(typeof LWShell!=="undefined")LWShell.mount({page:"about"});</script>
-<script src="bottom-nav.js?v=20260924"></script>
 </body>
 </html>

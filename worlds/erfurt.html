@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<script>/* apply saved text size and theme before the first paint */(function(){try{var s=JSON.parse(localStorage.getItem("lw_v2")||"null"),p=s&&s.activePlayer,c=(p&&s.settings&&s.settings[p])||{},d=document.documentElement;d.style.fontSize={small:"100%",medium:"112.5%",large:"128%"}[c.textSize]||"112.5%";if(c.theme==="dark")d.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<style>html{background:#faf8f5}html[data-theme="dark"]{background:#1b1519}</style>
 <title>Erfurt | The Storm That Sent Luther Into the Monastery | Luther's World</title>
 <meta name="description" content="Erfurt, Germany, where a terrified law student named Martin Luther vowed to become a monk during a thunderstorm, and the anxious years that followed.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -46,7 +48,11 @@ body{background:#F7F9FA}
 </style>
 </head>
 <body>
-<main>
+<script src="../state.js?v=20260924"></script>
+<script src="../shell.js?v=20260924"></script>
+<script>if(typeof LWShell!=="undefined")LWShell.mount({page:"home",base:"../"});</script>
+<script src="../bottom-nav.js?v=20260924"></script>
+<main class="lw-main">
 <div class="col wd-wrap">
   <section class="wd-hero">
     <div class="wd-icotile"><svg viewBox="0 0 24 24" fill="none" stroke="#3C4854" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.657 18H18a4 4 0 0 0 .284-7.984 4 4 0 1 0-4.257-5.494A4 4 0 0 0 6.5 8.5a4 4 0 0 0-1.86 7.5"/><path d="M12 13l-1.5 3h2L11 19"/></svg></div>
@@ -91,17 +97,14 @@ body{background:#F7F9FA}
   <section class="wd-kitchen" id="kitchen" style="margin:34px 0 10px">
     <div class="sec-head"><h2>At the kitchen table</h2><p class="hint">For parents, grandparents, and mentors. About ten minutes. You don't need the answers.</p></div>
     <p style="font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:1.05rem;background:#ddeee5;color:#1f4d38;border-radius:14px;padding:12px 16px;margin:0 0 12px">“God, help us be honest with each other tonight. Amen.”</p>
-    <ol style="padding:0;margin:0"><li style="background:#fff;border-radius:14px;box-shadow:0 1px 3px rgba(36,26,34,.06);padding:14px 16px;margin:0 0 10px;list-style:none"><p style="font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:1.08rem;line-height:1.45;margin:0 0 8px">Caught in a terrible storm, Luther promised to become a monk. Have you ever made a promise because you were scared?</p><p style="font-size:.9rem;line-height:1.5;color:#4c3f49;margin:0;background:#f7f5f2;border-radius:10px;padding:8px 10px"><strong style="font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:#6b5c66">Listen for</strong><br>Fear-promises are very human. It opens a door to talk about God&#x27;s promises, which don&#x27;t depend on ours.</p></li><li style="background:#fff;border-radius:14px;box-shadow:0 1px 3px rgba(36,26,34,.06);padding:14px 16px;margin:0 0 10px;list-style:none"><p style="font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:1.08rem;line-height:1.45;margin:0 0 8px">For years Luther worried he could never be good enough for God. What would you tell him?</p><p style="font-size:.9rem;line-height:1.5;color:#4c3f49;margin:0;background:#f7f5f2;border-radius:10px;padding:8px 10px"><strong style="font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:#6b5c66">If they say “try harder”</strong><br>Luther tried that. What finally helped was learning that God&#x27;s love is a gift, not a grade.</p></li><li style="background:#fff;border-radius:14px;box-shadow:0 1px 3px rgba(36,26,34,.06);padding:14px 16px;margin:0 0 10px;list-style:none"><p style="font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:1.08rem;line-height:1.45;margin:0 0 8px">What does this mean for us this week?</p><p style="font-size:.9rem;line-height:1.5;color:#4c3f49;margin:0;background:#f7f5f2;border-radius:10px;padding:8px 10px"><strong style="font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:#6b5c66">Why this question</strong><br>Luther&#x27;s own question. Maybe: we don&#x27;t have to earn love in this family either.</p></li></ol>
+    <ol style="padding:0;margin:0"><li style="background:var(--paper);border-radius:14px;box-shadow:0 1px 3px rgba(36,26,34,.06);padding:14px 16px;margin:0 0 10px;list-style:none"><p style="font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:1.08rem;line-height:1.45;margin:0 0 8px">Caught in a terrible storm, Luther promised to become a monk. Have you ever made a promise because you were scared?</p><p style="font-size:.9rem;line-height:1.5;color:var(--ink2);margin:0;background:var(--paper2);border-radius:10px;padding:8px 10px"><strong style="font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)">Listen for</strong><br>Fear-promises are very human. It opens a door to talk about God&#x27;s promises, which don&#x27;t depend on ours.</p></li><li style="background:var(--paper);border-radius:14px;box-shadow:0 1px 3px rgba(36,26,34,.06);padding:14px 16px;margin:0 0 10px;list-style:none"><p style="font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:1.08rem;line-height:1.45;margin:0 0 8px">For years Luther worried he could never be good enough for God. What would you tell him?</p><p style="font-size:.9rem;line-height:1.5;color:var(--ink2);margin:0;background:var(--paper2);border-radius:10px;padding:8px 10px"><strong style="font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)">If they say “try harder”</strong><br>Luther tried that. What finally helped was learning that God&#x27;s love is a gift, not a grade.</p></li><li style="background:var(--paper);border-radius:14px;box-shadow:0 1px 3px rgba(36,26,34,.06);padding:14px 16px;margin:0 0 10px;list-style:none"><p style="font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:1.08rem;line-height:1.45;margin:0 0 8px">What does this mean for us this week?</p><p style="font-size:.9rem;line-height:1.5;color:var(--ink2);margin:0;background:var(--paper2);border-radius:10px;padding:8px 10px"><strong style="font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)">Why this question</strong><br>Luther&#x27;s own question. Maybe: we don&#x27;t have to earn love in this family either.</p></li></ol>
     <p style="font-size:1rem;line-height:1.5;margin:6px 0 0"><strong>Share:</strong> Tell about a time you felt you weren&#x27;t good enough, and someone showed you grace.</p>
-    <p style="margin:14px 0 0"><button type="button" onclick="window.print()" style="font:inherit;font-weight:700;background:#fff;border:none;border-radius:10px;box-shadow:0 1px 2px rgba(36,26,34,.08),0 3px 8px rgba(36,26,34,.08);padding:12px 16px;min-height:44px;cursor:pointer">Print this card</button></p>
+    <p style="margin:14px 0 0"><button type="button" onclick="window.print()" style="font:inherit;font-weight:700;color:var(--ink);background:var(--paper);border:none;border-radius:10px;box-shadow:0 1px 2px rgba(36,26,34,.08),0 3px 8px rgba(36,26,34,.08);padding:12px 16px;min-height:44px;cursor:pointer">Print this card</button></p>
   </section>
 </main>
 
 <script src="../worlds.js?v=20260924"></script>
-<script src="../state.js?v=20260924"></script>
 <script src="../engine.js?v=20260924"></script>
-<script src="../shell.js?v=20260924"></script>
-<script src="../bottom-nav.js?v=20260924"></script>
 <script>
 (function(){
   if(typeof LWShell!=="undefined") LWShell.mount({page:"home",base:"../"});

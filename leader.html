@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<title>Leader's Guide &mdash; Confirmation Course Plan | Luther's World</title>
+<script>/* apply saved text size and theme before the first paint */(function(){try{var s=JSON.parse(localStorage.getItem("lw_v2")||"null"),p=s&&s.activePlayer,c=(p&&s.settings&&s.settings[p])||{},d=document.documentElement;d.style.fontSize={small:"100%",medium:"112.5%",large:"128%"}[c.textSize]||"112.5%";if(c.theme==="dark")d.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<style>html{background:#faf8f5}html[data-theme="dark"]{background:#1b1519}</style>
+<title>Leader's Guide: Confirmation Course Plan | Luther's World</title>
 <meta name="description" content="A leader's guide for Luther's World: eleven sessions on Luther's life and a six-session short course, at your own pace, with what each unit teaches, a class-session plan, and printable handouts with answer keys. Free to use and copy.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -34,7 +36,7 @@
   background:var(--grad-acc,var(--site-acc));color:#fff;text-decoration:none;
   padding:13px 22px;border-radius:var(--radius-sm);min-height:48px;display:inline-flex;align-items:center;
   box-shadow:var(--shadow-btn-acc,none)}
-.lg-btn.sec{background:#fff;color:var(--ink2);box-shadow:var(--shadow-btn,none)}
+.lg-btn.sec{background:var(--paper);color:var(--ink2);box-shadow:var(--shadow-btn,none)}
 
 h2.lg-h{font-size:1.18rem;font-weight:700;margin:34px 0 6px}
 .lg-sub{font-size:.92rem;color:var(--ink3);line-height:1.55;margin-bottom:14px;max-width:62ch}
@@ -43,14 +45,14 @@ h2.lg-h{font-size:1.18rem;font-weight:700;margin:34px 0 6px}
 /* the session shape */
 .shape{display:grid;gap:10px;margin:14px 0}
 @media(min-width:640px){.shape{grid-template-columns:repeat(4,1fr)}}
-.shape-step{background:#fff;border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:16px}
+.shape-step{background:var(--paper);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:16px}
 .shape-min{font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--site-acc)}
 .shape-name{font-weight:700;font-size:1rem;margin:4px 0 4px}
 .shape-txt{font-size:.86rem;color:var(--ink2);line-height:1.5}
 
 /* unit table */
 .units{display:flex;flex-direction:column;gap:8px;margin:14px 0}
-.unit{background:#fff;border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:15px 17px;
+.unit{background:var(--paper);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:15px 17px;
   display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
 .unit-n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--site-acc-soft);color:var(--site-acc);
   display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem}
@@ -68,7 +70,7 @@ h2.lg-h{font-size:1.18rem;font-weight:700;margin:34px 0 6px}
 .core-tag{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-deep);
   margin-top:5px;display:block}
 
-.note{background:#fff;border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:18px 20px;margin:16px 0}
+.note{background:var(--paper);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:18px 20px;margin:16px 0}
 .note h3{font-size:1rem;font-weight:700;margin-bottom:7px}
 .note p{font-size:.92rem;color:var(--ink2);line-height:1.62;max-width:62ch}
 .note p+p{margin-top:9px}
@@ -86,15 +88,19 @@ h2.lg-h{font-size:1.18rem;font-weight:700;margin:34px 0 6px}
 <script>(function(){try{var s=JSON.parse(localStorage.getItem("lw_v2")||"null");if(s&&s.activePlayer){var t=(s.settings[s.activePlayer]||{}).theme;if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
 </head>
 <body>
-<main class="col">
+<script src="state.js?v=20260924"></script>
+<script src="shell.js?v=20260924"></script>
+<script>if(typeof LWShell!=="undefined")LWShell.mount({page:"leader"});</script>
+<script src="bottom-nav.js?v=20260924"></script>
+<main class="col lw-main">
   <section class="lg-hero">
     <p class="lg-eyebrow">For pastors and confirmation teachers</p>
     <h1>Eleven sessions on Luther's life, ready to hand out.</h1>
     <p class="lg-lead">Every unit below is a complete session: a story to read, two puzzles to play, terms to learn, and a passage to take home. Print the handouts for the whole class, keep the answer key for yourself, and use as much or as little of the site as you like. It costs nothing, and it always will.</p>
-    <a href="confirmation.html" style="display:flex;gap:14px;align-items:center;margin:18px 0 4px;padding:16px 18px;background:#fff;border-radius:16px;box-shadow:0 1px 3px rgba(36,26,34,.08);text-decoration:none;color:inherit;border:1.5px solid #c99a2e">
+    <a href="confirmation.html" style="display:flex;gap:14px;align-items:center;margin:18px 0 4px;padding:16px 18px;background:var(--paper);border-radius:16px;box-shadow:0 1px 3px rgba(36,26,34,.08);text-decoration:none;color:var(--ink);border:1.5px solid #c99a2e">
       <span style="flex:none;width:44px;height:44px;border-radius:50%;background:#faf3e2;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#6e5412" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7a3 3 0 0 1 3 3v13a3 3 0 0 0-3-3H4zM20 4h-7a3 3 0 0 0-3 3v13a3 3 0 0 1 3-3h7z"/></svg></span>
-      <span style="flex:1"><strong style="display:block;font-size:1.02rem">New: Learn the Faith leader tools</strong><span style="font-size:.92rem;color:#4c3f49">Scripts, prayers, and answer keys for The Creed Path (5 sessions on the creeds), Teach Us to Pray (7 on the Lord's Prayer), and How the Church Got Here (9 on church history). Add yourself as a leader to open them.</span></span>
-      <span aria-hidden="true" style="font-size:1.3rem;color:#796973">&rsaquo;</span>
+      <span style="flex:1"><strong style="display:block;font-size:1.02rem">New: Learn the Faith leader tools</strong><span style="font-size:.92rem;color:var(--ink2)">Scripts, prayers, and answer keys for The Creed Path (5 sessions on the creeds), Teach Us to Pray (7 on the Lord's Prayer), and How the Church Got Here (9 on church history). Add yourself as a leader to open them.</span></span>
+      <span aria-hidden="true" style="font-size:1.3rem;color:var(--ink3)">&rsaquo;</span>
     </a>
     <div class="lg-actions">
       <a class="lg-btn" href="printable.html">Print a unit handout</a>
@@ -130,7 +136,7 @@ h2.lg-h{font-size:1.18rem;font-weight:700;margin:34px 0 6px}
 
   <div class="note">
     <h3>About the memory work</h3>
-    <p>The <a href="verse-fade.html">Memorize</a> page holds a passage for every stop, plus the Catechism itself: the Commandments, the Creed, the Lord's Prayer, and the Daily Prayers. Each unit's own passage is either a documented thing Luther said or wrote, put into plain English, or the idea that stop is best known for. The lead line above each one says which kind it is, so you always know what you are handing a student.</p>
+    <p>The <a href="verse-fade.html">Memorize</a> page has a short passage for every stop. It also has the Commandments, the Creed, the Lord's Prayer, and the Daily Prayers. Some stop passages are things Luther really said or wrote, put into plain English. Others sum up the main idea of the stop. The line above each passage tells you which kind it is.</p>
   </div>
 
   <h2 class="lg-h">Scope and sequence</h2>
@@ -148,16 +154,16 @@ h2.lg-h{font-size:1.18rem;font-weight:700;margin:34px 0 6px}
 
   <div class="note">
     <h3>A word about Luther himself</h3>
-    <p>Luther's later writing about Jewish people was harsh and shameful, and it was later used to justify real harm. The ELCA formally repudiated those writings in 1994, and this site follows that lead: the units cover his life, his translation work, his hymns, and his teaching, and build nothing on the writings the church has disavowed.</p>
+    <p>Luther's later writing about Jewish people was harsh and shameful. It was later used to justify real harm. The ELCA formally rejected those writings in 1994, and this site follows that lead. The units cover his life, his translation work, his hymns, and his teaching.</p>
     <p>If it comes up in your class, and with confirmation students it sometimes does, it is worth saying plainly rather than working around. The <a href="about.html">About page</a> has the same note in language a student can read.</p>
   </div>
 
   <h2 class="lg-h">Using it in the room</h2>
   <ul class="lg-list">
-    <li><strong>No devices?</strong> Print the handouts. Every unit works on paper alone, answer key included.</li>
+    <li><strong>No devices?</strong> Print the handouts. Every unit works on paper, with the answer key.</li>
     <li><strong>One screen at the front?</strong> Run the crossword as a group. Students call out answers and one person types.</li>
     <li><strong>A tablet per table?</strong> Have each table add its own player name so progress stays separate.</li>
-    <li><strong>Mixed ages?</strong> The word search has three difficulty levels on the same word list, so a younger sibling can play the same unit.</li>
+    <li><strong>Mixed ages?</strong> The word search has three levels with the same words. Younger kids can play the same unit.</li>
     <li><strong>Sending work home?</strong> The printed handout and that stop's memory passage are the take-home for every unit.</li>
   </ul>
 
@@ -237,9 +243,6 @@ h2.lg-h{font-size:1.18rem;font-weight:700;margin:34px 0 6px}
   });
 })();
 </script>
-<script src="state.js?v=20260924"></script>
-<script src="shell.js?v=20260924"></script>
 <script>if(typeof LWShell!=="undefined")LWShell.mount({page:"leader"});</script>
-<script src="bottom-nav.js?v=20260924"></script>
 </body>
 </html>

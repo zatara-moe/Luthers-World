@@ -13,20 +13,20 @@
 <link rel="stylesheet" href="styles.css?v=20260924">
 <style>
 /* ── screen chrome, hidden when printing ── */
-.pr-bar{background:#fff;border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:18px 20px;margin:20px 0}
+.pr-bar{background:var(--paper);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:18px 20px;margin:20px 0}
 .pr-bar h1{font-size:1.15rem;font-weight:700;margin-bottom:4px}
 .pr-bar p{font-size:.9rem;color:var(--ink2);line-height:1.55;margin-bottom:14px;max-width:62ch}
 .pr-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .pr-sel{font-family:var(--body);font-size:.95rem;padding:11px 14px;border:1px solid var(--rule);
-  border-radius:var(--radius-sm);min-height:46px;background:#fff;color:var(--ink);min-width:220px}
+  border-radius:var(--radius-sm);min-height:46px;background:var(--paper);color:var(--ink);min-width:220px}
 .pr-btn{font-family:var(--body-btn,var(--body));font-weight:600;font-size:.95rem;background:var(--grad-acc,var(--site-acc));
   color:#fff;border:none;padding:12px 22px;border-radius:var(--radius-sm);cursor:pointer;min-height:48px;
   box-shadow:var(--shadow-btn-acc,none)}
-.pr-btn.sec{background:#fff;color:var(--ink2);box-shadow:var(--shadow-btn,none);border:1px solid var(--rule)}
+.pr-btn.sec{background:var(--paper);color:var(--ink2);box-shadow:var(--shadow-btn,none);border:1px solid var(--rule)}
 .pr-check{display:flex;align-items:center;gap:8px;font-size:.9rem;color:var(--ink2);cursor:pointer}
 
 /* ── the sheet ── */
-.sheet{background:#fff;border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:34px 36px;margin:20px 0}
+.sheet{background:var(--paper);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:34px 36px;margin:20px 0}
 .sh-head{border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:18px;
   display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
 .sh-unit{font-size:.74rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3)}
@@ -80,10 +80,10 @@
 /* ══ PRINT ══ */
 @media print{
   @page{size:letter portrait;margin:0.55in}
-  html,body{background:#fff !important;font-size:11pt}
+  html,body{background:var(--paper) !important;font-size:11pt}
   .noprint,.topbar,.tb-nav,.foot,.lw-bar,.lw-top,.pr-bar{display:none !important}
   .col,main{max-width:none !important;padding:0 !important;margin:0 !important}
-  .sheet{box-shadow:none !important;border-radius:0 !important;padding:0 !important;margin:0 !important;background:#fff !important}
+  .sheet{box-shadow:none !important;border-radius:0 !important;padding:0 !important;margin:0 !important;background:var(--paper) !important}
   .page-break{break-before:page;page-break-before:always}
   .sh-sec,.ws-grid,.mem-box,.key-grid{break-inside:avoid;page-break-inside:avoid}
   .kt-item{break-inside:avoid}

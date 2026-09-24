@@ -15,21 +15,21 @@ html{font-size:112.5%}
   --story:var(--body);
 
   /* ink scale — four steps, purple-black base */
-  --ink:#241a22;--ink2:#4c3f49;--ink3:#796973;--ink4:#a0949c;
+  --ink:#241a22;--ink2:#4c3f49;--ink3:#5f515a;--ink4:#7a6d76;
 
   /* surface scale: lifted from parchment to layered neutrals */
-  --rule:#e4e0da;--paper:#ffffff;--paper2:#f5f3f0;--page:#f0eeeb;
+  --rule:#e4e0da;--paper:#ffffff;--paper2:#f3f0eb;--page:#faf8f5;
 
   /* brand */
   --site-acc:#5b2a54;--site-acc-deep:#3f2247;--site-acc-soft:#f3ecf2;
-  --gold:#c99a2e;--gold-deep:#8a6a1c;--gold-soft:#faf3e2;
+  --gold:#c99a2e;--gold-deep:#6e5412;--gold-soft:#faf3e2;
 
   /* per-world overrides (set by game pages via inline style) */
   --acc:var(--w-acc,var(--site-acc));--acc-deep:var(--w-acc-deep,var(--site-acc-deep));--acc-soft:var(--w-acc-soft,var(--site-acc-soft));
   --found:var(--w-found,#f3ecf2);--found-ink:var(--w-found-ink,#4c3a12);
 
   /* elevation */
-  --shadow-sm:0 1px 3px rgba(0,0,0,.05), 0 1px 2px rgba(0,0,0,.03);
+  --shadow-sm:0 0 0 1px rgba(36,26,34,.07), 0 1px 3px rgba(36,26,34,.06), 0 1px 2px rgba(36,26,34,.03);
   --shadow-md:0 2px 8px rgba(0,0,0,.06), 0 1px 3px rgba(0,0,0,.04);
   --shadow-lg:0 4px 16px rgba(0,0,0,.08), 0 2px 4px rgba(0,0,0,.04);
 
@@ -37,7 +37,7 @@ html{font-size:112.5%}
      deepens on hover, compresses on press. Neutral (ink-tinted)
      for white/quiet buttons; the -acc variants tint to whatever
      --acc resolves to on that page (site purple or a world color). */
-  --shadow-btn:0 1px 2px rgba(36,26,34,.06), 0 3px 8px rgba(36,26,34,.07);
+  --shadow-btn:0 0 0 1px rgba(36,26,34,.07), 0 1px 2px rgba(36,26,34,.06), 0 3px 8px rgba(36,26,34,.07);
   --shadow-btn-hover:0 2px 4px rgba(36,26,34,.07), 0 6px 14px rgba(36,26,34,.10);
   --shadow-btn-press:0 1px 1px rgba(36,26,34,.08);
   --shadow-btn-acc:0 1px 2px color-mix(in srgb, var(--acc) 45%, transparent), 0 4px 10px color-mix(in srgb, var(--acc) 32%, transparent), inset 0 1px 0 rgba(255,255,255,.12);
@@ -77,6 +77,10 @@ html{font-size:112.5%}
 [data-theme="dark"] body { background: var(--page) !important; }
 
 
+/* medium text is the default before any script runs, so pages never
+   draw at 16px and then jump to 18px */
+html{font-size:112.5%;background:var(--page)}
+@view-transition{navigation:auto}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
 /* visually hidden but present for screen readers & crawlers */
@@ -336,3 +340,35 @@ html[data-theme="dark"] body li a{color:var(--site-acc-text)}
 html[data-theme="dark"] body .tb-link.active{color:var(--ink);border-color:var(--site-acc-text)}
 /* the certificate is a paper document: it keeps its print colors in either theme */
 html body .cert, html body .cert .brand{color:#241a22}
+
+html body .prose a.start-btn, html body a.btn-primary, html body a.lg-btn.primary{color:#fff;border-bottom:none}
+
+/* type steps down on phones so titles don't crowd a small screen;
+   tablets and up keep the full scale */
+@media (max-width:560px){
+  :root{--t-h1:1.5rem;--t-h2:1.15rem;--t-lead:1rem;--hero-top:22px}
+  html body .prose p, html body .prose li, html body .wd-story p{line-height:1.65}
+}
+
+/* dark mode: trail stop colors get dark-mode versions. Deep accents become a
+   light tint (readable text on dark), soft accents become a dark tint
+   (readable panels). Set on body so they win over the stop's own values. */
+html[data-theme="dark"] body{
+  --acc-deep:color-mix(in srgb, var(--w-acc, var(--site-acc)) 45%, white);
+  --acc-soft:color-mix(in srgb, var(--w-acc, var(--site-acc)) 24%, var(--paper));
+  --found:color-mix(in srgb, var(--w-acc, var(--site-acc)) 30%, var(--paper));
+  --found-ink:var(--ink);
+}
+html[data-theme="dark"] body .wd-wrap{--acc-deep:color-mix(in srgb, var(--acc) 45%, white);--acc-soft:color-mix(in srgb, var(--acc) 24%, var(--paper))}
+
+html[data-theme="dark"] body .wd-wrap{--paper:#261e24;--paper2:#2e252c}
+html[data-theme="dark"] body .sheet{background:var(--paper)}
+html[data-theme="dark"] body .mi-kicker, html[data-theme="dark"] body .shape-min,
+html[data-theme="dark"] body .unit-link, html[data-theme="dark"] body .unit-n,
+html[data-theme="dark"] body .wd-navlink{color:var(--site-acc-text)}
+:root[data-theme="dark"]{--ink4:#9a8f97}
+
+/* pages that build their content with a script keep that area hidden until
+   the first render is done, so it appears complete instead of jumping.
+   The header and tab bar are outside it and draw immediately. */
+.lw-building{visibility:hidden}

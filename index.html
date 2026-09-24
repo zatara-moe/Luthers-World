@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<script>/* apply saved text size and theme before the first paint */(function(){try{var s=JSON.parse(localStorage.getItem("lw_v2")||"null"),p=s&&s.activePlayer,c=(p&&s.settings&&s.settings[p])||{},d=document.documentElement;d.style.fontSize={small:"100%",medium:"112.5%",large:"128%"}[c.textSize]||"112.5%";if(c.theme==="dark")d.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<style>html{background:#faf8f5}html[data-theme="dark"]{background:#1b1519}</style>
 <title>Luther's World | Free Word Search &amp; Crossword Puzzles About Martin Luther</title>
 <meta name="description" content="Free word search and crossword puzzles that follow Martin Luther's life, from Eisleben to the Augsburg Confession, plus the Small Catechism, the church year, and Bible stories. A new daily puzzle and a passport of stamps to collect, given freely, easy to read, and built for every age.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -29,7 +31,11 @@
 </script>
 </head>
 <body>
-<main>
+<script src="state.js?v=20260924"></script>
+<script src="shell.js?v=20260924"></script>
+<script>if(typeof LWShell!=="undefined")LWShell.mount({page:"home"});</script>
+<script src="bottom-nav.js?v=20260924"></script>
+<main class="lw-main">
   <section class="lw-head">
     <p class="lw-eyebrow" id="welcome">Welcome</p>
     <h1 class="lw-title">Walk through Martin Luther's life, one stop at a time.</h1>
@@ -76,14 +82,12 @@
 
   <footer class="foot">
     <p class="fline">Freely given, like grace.</p>
-    <p>A <a href="about.html">Hope for Americans</a> project. Made with care in Flagstaff, Arizona.</p>
+    <p>A <a href="about.html">Hope for Americans</a> project. Made with care by volunteers.</p>
   </footer>
 </main>
 
 <script src="worlds.js?v=20260924"></script>
-<script src="state.js?v=20260924"></script>
 <script src="engine.js?v=20260924"></script>
-<script src="shell.js?v=20260924"></script>
 <script>
 /* If this person is partway through Learn the Faith, the home card picks up where they left off. */
 (function(){try{
@@ -100,7 +104,6 @@
   a.querySelector(".lw-ctaline").textContent=({stops:"The Creed Path",church:"How the Church Got Here",prayer:"Teach Us to Pray"})[best.k]+", "+(best.k==="church"?"chapter ":"stop ")+best.n+". Your place is saved.";
 }catch(e){}})();
 </script>
-<script src="bottom-nav.js?v=20260924"></script>
 <script>
 /* ============================================================
    HOME — the trail

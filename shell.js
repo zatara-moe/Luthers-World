@@ -187,7 +187,7 @@ var LWShell = (function () {
 
   /* ---------- shared masthead header (same markup every page uses) ---------- */
   function buildHeader() {
-    var header = el("header", "topbar");
+    var header = el("header", "topbar lw-mounted");
 
     var top = el("div", "tb-top");
     var brand = el("a", "tb-brand");
@@ -238,16 +238,28 @@ var LWShell = (function () {
 
   return {
     mount: function (opts) {
+      if (document.querySelector("header.lw-mounted")) return;
       opts = opts || {};
       cur = opts.page || "";
       base = opts.base || "";
       applyTextSize();
       applyTheme();
 
+      /* Runs at the very top of <body>, before the page content is
+         parsed, so the header is part of the first paint and nothing
+         below it moves. Pages that still call mount() at the bottom
+         get the same result, just later. */
       var main = document.querySelector("main");
-      if (!main) return;
-      main.classList.add("lw-main");
-      main.parentNode.insertBefore(buildHeader(), main);
+      var header = buildHeader();
+      if (main) {
+        main.classList.add("lw-main");
+        main.parentNode.insertBefore(header, main);
+      } else {
+        document.body.insertBefore(header, document.body.firstChild);
+        document.addEventListener("DOMContentLoaded", function () {
+          var m = document.querySelector("main"); if (m) m.classList.add("lw-main");
+        });
+      }
       document.body.classList.add("lw-shelled");
 
       document.addEventListener("click", function (e) {
