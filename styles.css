@@ -258,3 +258,81 @@ body.lw-has-tabbar{padding-bottom:76px}
 .lw-ctamotif svg{width:42px;height:42px}
 .lw-stopmotif svg{width:20px;height:20px}
 .pa-sil svg{width:100%;height:100%;opacity:.12}
+
+/* ═══════════════════════════════════════════════════════════════
+   ONE FRAMEWORK
+   Every page is built from the same five parts, in the same order:
+   shared header → page hero (eyebrow, title, one-line lead) →
+   content → section headings → controls. Each Luther's Trail stop
+   brings its color to the CONTENT (icon tile, found letters,
+   progress, stamp), never to the header, headings, or buttons.
+   Type: Atkinson Hyperlegible for every heading and label. Source
+   Serif is reserved for the wordmark and for words meant to be read
+   slowly (clues, Luther's explanations, completion lines).
+   "html body" raises specificity so page-level <style> blocks
+   can't drift away from these rules again.
+   ═══════════════════════════════════════════════════════════════ */
+:root{
+  --t-eyebrow:.74rem; --t-h1:1.75rem; --t-h2:1.25rem; --t-h3:1.05rem; --t-lead:1.05rem;
+  --measure:68ch; --hero-top:28px; --hero-gap:10px; --section-gap:34px;
+  --grad-site:linear-gradient(180deg, color-mix(in srgb, var(--site-acc) 82%, white 18%), var(--site-acc));
+  --grad-site-glass:linear-gradient(180deg, color-mix(in srgb, var(--site-acc) 74%, white 26%) 0%, var(--site-acc) 55%, var(--site-acc-deep) 100%);
+  --shadow-site-glass:0 1px 0 rgba(255,255,255,.25) inset, 0 2px 3px color-mix(in srgb, var(--site-acc-deep) 45%, transparent), 0 4px 9px color-mix(in srgb, var(--site-acc-deep) 32%, transparent);
+}
+
+/* 1. page hero: same top spacing on every page */
+html body .puzzle-area{padding-top:0}
+html body .lw-head, html body .lg-hero, html body .wd-hero, html body .prose,
+html body .puzzle-area>.pa-head{padding-top:var(--hero-top)}
+html body .pp-hero{padding-top:var(--hero-top);text-align:left}
+html body .pp-hero .av{margin:0 0 12px}
+html body .pp-hero .sub{margin:0 0 4px;max-width:var(--measure)}
+
+/* 2. eyebrow: one style, always site purple */
+html body .lw-eyebrow, html body .lg-eyebrow, html body .pa-badge, html body .wd-arch{
+  font-family:var(--body);font-size:var(--t-eyebrow);font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--site-acc);margin:0 0 8px}
+
+/* 3. page title (h1): one size, one face */
+html body .lw-title, html body .lg-hero h1, html body .prose h1, html body .pp-hero h1,
+html body .wd-name, html body .pa-name{
+  font-family:var(--body);font-size:var(--t-h1);font-weight:700;line-height:1.22;
+  letter-spacing:-.02em;color:var(--ink);margin:0 0 6px}
+
+/* 4. lead line under the title: readable width, never tinted */
+html body .lw-sub, html body .lg-lead, html body .prose .lead, html body .pp-hero .sub,
+html body .wd-tag, html body .pa-flavor, html body .study-intro, html body .vf-intro{
+  font-family:var(--body);font-size:var(--t-lead);line-height:1.6;color:var(--ink2);
+  max-width:var(--measure);font-style:normal}
+
+/* 5. section headings (h2) and card titles (h3) */
+html body .prose h2, html body .lw-sec h2, html body .sec-head h2, html body .part-name,
+html body .vf-done h2, html body .pp-sechead h2, html body .lg-sec h2, html body main > section > h2{
+  font-family:var(--body);font-size:var(--t-h2);font-weight:700;line-height:1.3;letter-spacing:-.01em;color:var(--ink)}
+html body .card-name, html body .pc-name, html body .order-item .oi-name{
+  font-family:var(--body);font-size:var(--t-h3);font-weight:700;line-height:1.3}
+
+/* 6. reading width for running text */
+html body .prose p, html body .prose ul, html body .wd-story, html body .lg-lead,
+html body .note p{max-width:var(--measure)}
+
+/* 7. controls: every "selected" state is the same solid site purple,
+      every primary action is the same glass button, on every page */
+html body .sb.active, html body .ex-tab.on, html body .chip.on, html body .set-tab.on,
+html body .tm-mode button.on, html body .lw-toggle.on, html body .lw-sz.on{
+  background:var(--grad-site);color:#fff;text-shadow:none;
+  box-shadow:0 1px 2px color-mix(in srgb, var(--site-acc) 45%, transparent),0 4px 10px color-mix(in srgb, var(--site-acc) 30%, transparent)}
+html body .btn-primary, html body .tool-btn.primary, html body .done .next-btn{
+  background:var(--grad-site-glass);box-shadow:var(--shadow-site-glass);color:#fff}
+
+/* dark mode: purple TEXT gets a lighter tint of the same plum so it stays
+   readable; purple BUTTONS keep the deep plum so white labels hold contrast */
+:root[data-theme="dark"]{--site-acc-text:#e3bddb}
+html[data-theme="dark"] body .lw-eyebrow, html[data-theme="dark"] body .lg-eyebrow,
+html[data-theme="dark"] body .pa-badge, html[data-theme="dark"] body .wd-arch,
+html[data-theme="dark"] body .lw-sec a, html[data-theme="dark"] body .back-link,
+html[data-theme="dark"] body .tools a.back, html[data-theme="dark"] body p a,
+html[data-theme="dark"] body li a{color:var(--site-acc-text)}
+html[data-theme="dark"] body .tb-link.active{color:var(--ink);border-color:var(--site-acc-text)}
+/* the certificate is a paper document: it keeps its print colors in either theme */
+html body .cert, html body .cert .brand{color:#241a22}

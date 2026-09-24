@@ -1,3 +1,56 @@
+WHAT'S NEW (September 24, 2026, part 9): ONE VISUAL FRAMEWORK FOR THE WHOLE SITE
+================================================================================
+Replace your whole site folder with this one, as always.
+
+Every page is now built from the same five parts, in the same order:
+shared header -> page hero (kicker, title, one-line lead) -> content ->
+section headings -> buttons. Details:
+
+1. One header on every page
+   Seven pages (About, For Leaders, Word Search, Crossword, Study, Memorize,
+   Passport) each had their own copy of the header, and the copies had drifted:
+   some said "Home" instead of "Daily", most were missing "Learn the Faith",
+   and none had the player name or settings. All pages now use the single shared
+   header, including the certificate page. The header is pixel-identical on
+   phone (60px), tablet (68px), and desktop (115px), so nothing jumps when you
+   move between pages. Menu order everywhere: Daily, Word Search, Crossword,
+   Learn the Faith, Study, Memorize, Passport, For Leaders, About.
+   Learn the Faith now also has the phone "..." More menu and always shows
+   "Walk the story. Learn the faith." under the wordmark.
+
+2. One type scale
+   Every page title: same size, weight, and typeface. Every section heading:
+   same size. Headings use Atkinson Hyperlegible everywhere; the serif is kept
+   for the wordmark and for words meant to be read slowly (clues, Luther's
+   explanations, completion lines). Learn the Faith's text was about 6-11%
+   smaller than the rest of the site; it now matches at all three text sizes.
+
+3. One button language
+   A selected option (difficulty, tabs, chips) is the same solid site purple on
+   every page. A main action button is the same purple glass button everywhere.
+   Trail stop colors (navy for Augsburg, red for Wittenberg, and so on) now live
+   in the puzzle content: icons, found letters, progress bars, stamps. They no
+   longer recolor the buttons.
+
+4. One page grid and spacing
+   Every page's content starts on the same left edge, and every kicker sits the
+   same 28px below the header. Long paragraphs (About, For Leaders, stop stories)
+   are capped at a comfortable reading width. Passport's header is left-aligned
+   like every other page. Crossword's title now sits on the page like Word
+   Search's, not inside the puzzle card.
+
+5. Fixes found during the review
+   - Study: a "Next" pop-up was peeking 17px up from the bottom of the screen on
+     desktop even when inactive. It now stays fully hidden until it's needed.
+   - Certificate: in the locked "Almost there" state, the name fields and Print
+     button were showing. They now stay hidden until the book is complete.
+   - Dark mode: purple kickers, links, and the active menu item were nearly
+     invisible on the dark background. They now use a lighter tint of the same
+     plum (contrast 10.8:1 or better). The certificate stays cream paper in
+     either theme.
+
+No content was changed.
+
 WHAT'S NEW (September 24, 2026, part 8): BRAND CONSISTENCY PASS
 ================================================================
 Replace your whole site folder with this one, as always.
