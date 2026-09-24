@@ -59,6 +59,24 @@ html{font-size:112.5%}
   --radius-sm:10px;  /* buttons, pills, nav links, small controls */
   --radius-md:16px;  /* cards, containers, sheets, modals */
 }
+
+/* ── dark mode — opt-in via data-theme="dark" on <html> ── */
+:root[data-theme="dark"]{
+  --page:#1b1519;--paper:#261e24;--paper2:#2e252c;
+  --ink:#f3edf1;--ink2:#d6ccd3;--ink3:#b3a6af;--ink4:#857b82;--rule:#3a3037;
+  --gold:#c99a2e;--gold-soft:#3a3020;--gold-deep:#e6c877;
+  --site-acc-soft:#3a2536;--found:#3a2536;--found-ink:#d6ccd3;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.4),0 1px 2px rgba(0,0,0,.3);
+  --shadow-md:0 2px 8px rgba(0,0,0,.45),0 1px 3px rgba(0,0,0,.35);
+  --shadow-lg:0 4px 16px rgba(0,0,0,.5),0 2px 4px rgba(0,0,0,.4);
+  --shadow-btn:0 1px 2px rgba(0,0,0,.4),0 3px 8px rgba(0,0,0,.3);
+  --shadow-btn-hover:0 2px 4px rgba(0,0,0,.45),0 6px 14px rgba(0,0,0,.4);
+  --shadow-btn-press:0 1px 1px rgba(0,0,0,.5);
+}
+/* Puzzle pages override body background via inline style; reclaim it in dark mode */
+[data-theme="dark"] body { background: var(--page) !important; }
+
+
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
 /* visually hidden but present for screen readers & crawlers */
@@ -75,7 +93,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 
 /* ── top bar — masthead + underline nav (shared by every page,
    including the Daily/home shell — see shell.js) ─────────────── */
-.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);box-shadow:0 1px 2px rgba(36,26,34,.04),0 4px 14px rgba(36,26,34,.05)}
+.topbar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(8px);box-shadow:0 1px 2px rgba(36,26,34,.04),0 4px 14px rgba(36,26,34,.05)}
 .tb-top{max-width:960px;margin:0 auto;padding:14px 20px 10px;display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative}
 .tb-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
 .tb-name{display:flex;flex-direction:column;line-height:1.25}
@@ -87,7 +105,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .tb-more-btn{display:none;align-items:center;justify-content:center;width:38px;height:38px;
   border-radius:50%;background:transparent;border:none;color:var(--ink2);cursor:pointer;flex:none}
 .tb-more-btn:hover{background:var(--paper2)}
-.tb-more-menu{display:none;position:absolute;top:100%;right:20px;margin-top:6px;background:#fff;
+.tb-more-menu{display:none;position:absolute;top:100%;right:20px;margin-top:6px;background:var(--paper);
   border:1px solid var(--rule);border-radius:var(--radius-md);box-shadow:var(--shadow-md);
   padding:6px;min-width:160px;z-index:60}
 .tb-more-menu.open{display:block}
@@ -108,7 +126,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
    label. The top .tb-nav takes back over at 900px, where this
    bar hides and its body padding is released. ── */
 .lw-tabbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;
-  background:rgba(250,246,236,.97);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  background:color-mix(in srgb,var(--paper) 97%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
   border-top:1px solid var(--rule);padding-bottom:env(safe-area-inset-bottom)}
 .lw-tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
   padding:8px 4px;min-height:56px;text-decoration:none;color:var(--ink3);font-family:var(--body-btn);
@@ -134,7 +152,7 @@ body.lw-has-tabbar{padding-bottom:76px}
 .card{
   display:flex;align-items:center;gap:14px;
   width:100%;padding:16px 18px;
-  background:#fff;border:none;border-radius:var(--radius-md);
+  background:var(--paper);border:none;border-radius:var(--radius-md);
   box-shadow:var(--shadow-sm);
   text-decoration:none;color:var(--ink);cursor:pointer;
   transition:box-shadow .18s ease,transform .18s ease;
@@ -165,7 +183,7 @@ body.lw-has-tabbar{padding-bottom:76px}
    completion CTA). One gradient + one highlight + one press physics,
    reused everywhere so the whole app reads as one tactile system
    instead of a different button per page. ────────────────────────── */
-.btn-secondary{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-family:var(--body-btn);font-weight:600;font-size:.92rem;background:#fff;border:none;color:var(--ink2);padding:10px 18px;border-radius:var(--radius-sm);cursor:pointer;min-height:46px;
+.btn-secondary{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-family:var(--body-btn);font-weight:600;font-size:.92rem;background:var(--paper);border:none;color:var(--ink2);padding:10px 18px;border-radius:var(--radius-sm);cursor:pointer;min-height:46px;
   box-shadow:var(--shadow-btn);transition:box-shadow .15s ease,transform .1s ease,background .15s,color .15s}
 .btn-secondary:hover{background:var(--paper2);color:var(--ink);box-shadow:var(--shadow-btn-hover);transform:translateY(-1px)}
 .btn-secondary:active{box-shadow:var(--shadow-btn-press);transform:translateY(0)}
@@ -180,14 +198,14 @@ body.lw-has-tabbar{padding-bottom:76px}
 
 /* ── segmented controls + tool buttons ─────────────────────────── */
 .seg{display:flex;gap:6px;flex-wrap:wrap}
-.sb{background:#fff;border:none;color:var(--ink2);padding:9px 16px;border-radius:var(--radius-sm);font-weight:600;font-size:.92rem;cursor:pointer;min-height:46px;font-family:var(--body-btn);
+.sb{background:var(--paper);border:none;color:var(--ink2);padding:9px 16px;border-radius:var(--radius-sm);font-weight:600;font-size:.92rem;cursor:pointer;min-height:46px;font-family:var(--body-btn);
   box-shadow:var(--shadow-btn);transition:box-shadow .15s ease,transform .1s ease,background .15s,color .15s}
 .sb:hover{background:var(--paper2);color:var(--ink);box-shadow:var(--shadow-btn-hover);transform:translateY(-1px)}
 .sb:active{box-shadow:var(--shadow-btn-press);transform:translateY(0)}
 .sb.active{background:var(--grad-glass);color:#fff;box-shadow:var(--shadow-glass)}
 .sb.active:hover{transform:translateY(-1px)}
 .sb.active:active{box-shadow:var(--shadow-glass-press);transform:translateY(1px)}
-.tool-btn{font-family:var(--body-btn);font-weight:600;font-size:.92rem;background:#fff;border:none;color:var(--ink2);padding:10px 18px;border-radius:var(--radius-sm);cursor:pointer;min-height:46px;
+.tool-btn{font-family:var(--body-btn);font-weight:600;font-size:.92rem;background:var(--paper);border:none;color:var(--ink2);padding:10px 18px;border-radius:var(--radius-sm);cursor:pointer;min-height:46px;
   box-shadow:var(--shadow-btn);transition:box-shadow .15s ease,transform .1s ease,background .15s,color .15s}
 .tool-btn:hover{background:var(--paper2);color:var(--ink);box-shadow:var(--shadow-btn-hover);transform:translateY(-1px)}
 .tool-btn:active{box-shadow:var(--shadow-btn-press);transform:translateY(0)}
@@ -200,7 +218,7 @@ body.lw-has-tabbar{padding-bottom:76px}
 .pa-badge{font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--site-acc)}
 
 /* ── completion banner ─────────────────────────────────────────── */
-.done{display:none;margin:18px 0;text-align:center;padding:22px 18px;border-radius:var(--radius-md);background:#fff;border:none;box-shadow:var(--shadow-md)}
+.done{display:none;margin:18px 0;text-align:center;padding:22px 18px;border-radius:var(--radius-md);background:var(--paper);border:none;box-shadow:var(--shadow-md)}
 .done-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .done.show{display:block;animation:fade .5s ease}
 @keyframes fade{from{opacity:0}to{opacity:1}}
@@ -228,7 +246,7 @@ body.lw-has-tabbar{padding-bottom:76px}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .done.show{animation:none}
-  .card:hover{background:#fff}
+  .card:hover{background:var(--paper)}
   .card:hover .card-cta{transform:none}
 }
 

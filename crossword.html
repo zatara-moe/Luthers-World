@@ -28,12 +28,12 @@
 </script>
 <style>
 .puzzle-area{padding:22px 0 0}
-.pa-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px;flex-wrap:wrap}
+.pa-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:20px}
 .pa-badge{font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--site-acc)}
 .pa-meta{font-size:.82rem;color:var(--ink3)}
-.pa-world{display:flex;align-items:center;gap:10px;margin-bottom:3px}
+.pa-world{display:flex;align-items:center;gap:10px;margin:4px 0 2px}
 .pa-sil{width:34px;height:34px;flex-shrink:0;font-size:1.7rem;display:flex;align-items:center;justify-content:center}
-.pa-name{font-family:var(--display);font-size:1.4rem;font-weight:600}
+.pa-name{font-family:var(--body);font-size:1.75rem;font-weight:700;letter-spacing:-.02em;margin-top:4px}
 .pa-flavor{font-family:var(--body);font-size:.96rem;color:var(--acc-deep);margin-bottom:12px}
 
 /* the puzzle "sheet" - an activity book page */
@@ -239,6 +239,7 @@
 <script src="worlds.js?v=20260924"></script>
 <script src="state.js?v=20260924"></script>
 <script src="engine.js?v=20260924"></script>
+<script>if(typeof LW!=="undefined"){var _t=LW.get("theme");if(_t==="dark")document.documentElement.setAttribute("data-theme","dark");}</script>
 <script>
 
 /* ===== CROSSWORD GENERATOR =====
@@ -352,7 +353,7 @@ function skinWorld(){
   document.getElementById("paName").textContent=w.name;
   document.getElementById("paFlavor").textContent=w.flavor;
   document.getElementById("paSil").innerHTML=w.icon||"";
-  document.body.style.background=w.paper;
+  
 }
 
 function cellAt(r,c){return xwEl.querySelector('.xc[data-r="'+r+'"][data-c="'+c+'"]')}

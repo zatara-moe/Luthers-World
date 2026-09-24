@@ -38,15 +38,6 @@
   --sans:'Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',sans-serif;
   --fs:17px;
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --page:#1b1519;--paper:#261e24;--paper2:#2e252c;--ink:#f3edf1;--ink2:#d6ccd3;--ink3:#b3a6af;--rule:#3a3037;
-    --plum-soft:#3a2536;--gold-soft:#3a3020;--gold-deep:#e6c877;--green-soft:#1f3a2e;--blue-soft:#1f2c40;
-    --shadow:0 1px 3px rgba(0,0,0,.4);--shadow-btn:0 1px 2px rgba(0,0,0,.4),0 3px 8px rgba(0,0,0,.3);--shadow-lift:0 4px 18px rgba(0,0,0,.45);
-  }
-  :root:not([data-theme="light"]) a:not(.glass):not(.btn){color:#e3bddb}
-  :root:not([data-theme="light"]) .back,:root:not([data-theme="light"]) .kick{color:var(--ink2) !important}
-}
 :root[data-theme="dark"]{
   --page:#1b1519;--paper:#261e24;--paper2:#2e252c;--ink:#f3edf1;--ink2:#d6ccd3;--ink3:#b3a6af;--rule:#3a3037;
   --plum-soft:#3a2536;--gold-soft:#3a3020;--gold-deep:#e6c877;--green-soft:#1f3a2e;--blue-soft:#1f2c40;
@@ -207,7 +198,7 @@ input:focus,textarea:focus{border-color:var(--acc);outline:none}
 }
 
 /* site navigation, matching every other Luther's World page */
-.sitenav{max-width:1000px;margin:0 auto;padding:0 16px;display:none;gap:18px;border-top:1px solid var(--rule);overflow-x:auto;scrollbar-width:none}
+.sitenav{max-width:960px;margin:0 auto;padding:0 20px;display:none;gap:clamp(10px,1.4vw,18px);border-top:1px solid var(--rule);overflow-x:auto;scrollbar-width:none}
 .sitenav::-webkit-scrollbar{display:none}
 .sitenav a{font-size:.84rem;font-weight:700;color:var(--ink3);text-decoration:none;min-height:44px;display:flex;align-items:center;white-space:nowrap;border-bottom:2.5px solid transparent}
 .sitenav a:hover{color:var(--ink)}
@@ -217,8 +208,7 @@ input:focus,textarea:focus{border-color:var(--acc);outline:none}
 .tabbar a svg{width:22px;height:22px}
 .tabbar a.on{color:var(--plum)}
 body{padding-bottom:76px}
-@media(min-width:900px){.sitenav{display:flex}.tabbar{display:none}body{padding-bottom:0}.tb-in{max-width:1000px}}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .tabbar{background:rgba(38,30,36,.97)}}
+@media(min-width:900px){main{max-width:800px}.sitenav{display:flex}.tabbar{display:none}body{padding-bottom:0}.tb-in{max-width:960px}}
 @media print{.tabbar,.sitenav{display:none !important}}
 body.plainfont{--serif:var(--sans)}
 body.plainfont .serif,body.plainfont .verse,body.plainfont h1.serif{font-family:var(--sans)}
@@ -1803,7 +1793,7 @@ function load(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);re
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S,function(k,v){return (this===S&&k==="players")?undefined:v;}));}catch(e){}}
 function hasLW(){return typeof LW!=="undefined"&&LW.players;}
 function isDefaultName(n){return /^Player \d+$/.test(n||"");}
-function sync(){if(!hasLW())return;S.people=S.people||{};var lp=LW.players();
+function sync(){applyThemeCP&&applyThemeCP();if(!hasLW())return;S.people=S.people||{};var lp=LW.players();
   S.players=lp.filter(function(q){return S.people[q.id]&&S.people[q.id].role;}).map(function(q){var o=S.people[q.id];o.id=q.id;o.name=q.name;o.avatar=q.avatar;return o;});
   var was=S.current;S.current=LW.activeId();if(was!==S.current&&hasRev())LWReview.reload();}
 function avc(q){var list=hasLW()?LW.AVATARS:[{c:"#5b2a54"}];var x=list[(q&&q.avatar)||0]||list[0];return [x.c,"#fff"];}
@@ -1916,7 +1906,7 @@ function vPlayersForm(first){
   }
   return '<section class="stack"><h2>'+(first?"Who's using this device?":"Players on this device")+'</h2><p class="small">Each person keeps their own progress. Add everyone who will use it.</p>'+list+
    (role===null&&intendedLabel()?'<div class="note gold stack" style="gap:8px"><b>You\'re here for '+esc(intendedLabel())+'.</b><span class="small">Jump right in. You can add your name later.</span><button class="glass" data-a="jumpin">Start now</button></div>':'')+
-   (role===null?'<div class="stack"><b>'+(intendedLabel()?"Or tell us who you are":"Who are you?")+'</b>'+[["student","I'm here to learn","Preparing for confirmation, new to faith, or just curious"],["parent","I'm a parent or mentor","A 10-minute conversation guide for each topic"],["leader","I'm leading a group","Scripts, prayers, and answer keys"]].map(function(x){return '<button class="qopt" data-a="role" data-r="'+x[0]+'" style="flex-direction:column;gap:2px"><b style="font-size:1.05rem">'+x[1]+'</b><span class="small">'+x[2]+'</span></button>';}).join("")+'</div>':
+   (role===null?'<div class="stack"><b>'+(intendedLabel()?"Or tell us who you are":"Who are you?")+'</b>'+[["student","I'm here to learn","Preparing for confirmation, new to faith, or just curious"],["parent","I'm a parent or mentor","A 10-minute conversation guide for each topic"],["leader","I'm leading a group","Scripts, prayers, and answer keys"]].map(function(x){return '<button class="qopt" data-a="role" data-r="'+x[0]+'" style="flex-direction:row;align-items:center;gap:12px"><span style="flex:1;display:flex;flex-direction:column;gap:2px;text-align:left"><b style="font-size:1.05rem">'+x[1]+'</b><span class="small">'+x[2]+'</span></span><span style="color:var(--ink3);font-size:1.2rem;flex:none">›</span></button>';}).join("")+'</div>':
    '<div class="card stack"><label class="fld">'+(setup?"Your name":"Their name")+'<input type="text" id="pname" maxlength="18" value="'+esc(pre)+'" placeholder="First name or a nickname" autocomplete="off"></label>'+
    '<div class="seg" style="grid-template-columns:repeat(3,1fr)" role="group" aria-label="Role">'+["student","parent","leader"].map(function(r){return '<button data-a="role" data-r="'+r+'" aria-pressed="'+(role===r)+'">'+nice(r.toUpperCase())+'</button>';}).join("")+'</div>'+
    (role==="parent"&&anyStudent?'<p class="note plum small" style="color:var(--plum-deep)">Parents see which steps are done, never what a student wrote. Students can turn this off anytime.</p>':'')+
@@ -1950,7 +1940,7 @@ var PATHS=[
   {id:"pray",title:"Learning to pray",line:"Seven short stops through the Lord's Prayer, ending with a prayer of your own.",href:"#/teach-us-to-pray"},
   {id:"history",title:"Curious about the church's story",line:"Two thousand years of history and traditions, one chapter at a time.",href:"#/church-book"},
   {id:"minutes",title:"Just a few minutes a day",line:"Short practice with Bible skills, words, and verses.",href:"#/practice"}];
-function startPaths(){return '<div class="stack"><b>What brings you here?</b>'+PATHS.map(function(x){return '<a class="qopt" href="'+x.href+'" style="flex-direction:column;gap:2px;text-decoration:none"><b style="font-size:1.02rem">'+esc(x.title)+'</b><span class="small">'+esc(x.line)+'</span></a>';}).join("")+'</div>';}
+function startPaths(){return '<div class="stack"><b>What brings you here?</b>'+PATHS.map(function(x){return '<a class="qopt" href="'+x.href+'" style="flex-direction:row;align-items:center;gap:12px;text-decoration:none"><span class="grow" style="display:flex;flex-direction:column;gap:2px"><b style="font-size:1.02rem">'+esc(x.title)+'</b><span class="small">'+esc(x.line)+'</span></span><span style="color:var(--ink3);font-size:1.2rem;flex:none">›</span></a>';}).join("")+'</div>';}
 var TOPICS=[
   {t:"Creeds and what we believe",items:[["creed",1],["creed",5]]},
   {t:"God the Creator",items:[["creed",2]]},
@@ -2354,6 +2344,7 @@ function drawQR(){var el=document.getElementById("qr");if(!el)return;el.innerHTM
 /* ----- settings, kit ----- */
 function vSettings(){setAcc(null);var s=S.settings;
   return topbar("Settings")+'<main>'+backLink("#/","Home")+'<h1>Reading and sound</h1><div class="card stack"><b>Text size</b><div class="seg" style="grid-template-columns:repeat(3,1fr)" role="group" aria-label="Text size">'+[["s","Smaller"],["m","Normal"],["l","Larger"]].map(function(x){return '<button data-a="size" data-s="'+x[0]+'" aria-pressed="'+(s.size===x[0])+'">'+x[1]+'</button>';}).join("")+'</div></div>'+
+   '<div class="card stack" style="gap:10px"><b>Theme</b><p class="small">Dark background, light text.</p><div class="seg" style="grid-template-columns:1fr 1fr">' + [['light','Light'],['dark','Dark']].map(function(p){return '<button data-a="theme" data-v="'+p[0]+'" aria-pressed="'+((hasLW()?LW.get('theme')||'light':'light')===p[0])+'" class="'+(((hasLW()?LW.get('theme'):null)||'light')===p[0]?'on':'')+'">'+p[1]+'</button>';}).join('')+'</div></div>'+
    '<label class="card switch"><span class="stack" style="gap:3px"><b>Calm mode</b><span class="small">No animations and no sounds.</span></span><input type="checkbox" data-a="calm" '+(s.calm?"checked":"")+'></label>'+
    '<label class="card switch"><span class="stack" style="gap:3px"><b>One simple font</b><span class="small">Shows everything in the same easy-to-read letters, with no fancy serif type.</span></span><input type="checkbox" data-a="plain" '+(s.plain?"checked":"")+'></label>'+
    '<div class="card row" style="justify-content:space-between"><span class="stack" style="gap:3px"><b>Sounds</b><span class="small">Shared with every Luther\'s World page</span></span><button class="btn" data-a="sound" aria-pressed="'+(hasLW()&&LW.get("sound")!==false)+'">'+(hasLW()&&LW.get("sound")===false?"Off":"On")+'</button></div>'+
@@ -2476,6 +2467,7 @@ document.addEventListener("click",function(e){
   case "print":window.print();break;
   case "pstop":UI.parentStop=+d.n;render();break;
   case "ptrail":UI.trailStop=+d.i;render();break;
+  case "theme":if(hasLW()){LW.set("theme",d.v);applyThemeCP();render();}break;
   case "pbook":UI.parentBook=d.b;UI.parentStop=null;render();break;
   case "tpick":{var T=UI.talk,i2=T.picked.indexOf(d.w);if(i2>-1)T.picked.splice(i2,1);else T.picked.push(d.w);var sp3=stopProg(+route()[1]);sp3.answers.talk=T.picked.join(", ");save();render();break;}
   case "tnext":UI.talk.turn++;render();break;
@@ -2516,12 +2508,14 @@ document.addEventListener("change",function(e){
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&UI.menu){UI.menu=false;render();}if(e.key==="Enter"&&e.target.id==="pname"){e.preventDefault();document.querySelector("[data-a=addplayer]").click();}if(e.key==="Enter"&&e.target.id==="lcode"){e.preventDefault();document.querySelector("[data-a=lcode]").click();}});
 var lt;function updLink(){clearTimeout(lt);lt=setTimeout(function(){var el=document.getElementById("jlink");if(el)el.textContent=joinLink();drawQR();},400);}
 
+function applyThemeCP(){var t=hasLW()?LW.get("theme"):"light";if(t==="dark")document.documentElement.setAttribute("data-theme","dark");else document.documentElement.removeAttribute("data-theme");}
+applyThemeCP();
 tryJoin();
 render();
 })();
 
 </script>
-<!-- Vercel Web Analytics: cookieless visit counts. Turns on when enabled in the Vercel dashboard. -->
+<!-- Vercel Web Analytics -->
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

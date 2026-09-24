@@ -29,12 +29,12 @@
 <style>
 .puzzle-area{padding:22px 0 0}
 .ws-intro{font-size:1.05rem;line-height:1.65;color:var(--ink2);max-width:60ch;margin:6px 0 18px}
-.pa-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px;flex-wrap:wrap}
+.pa-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:20px}
 .pa-badge{font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--site-acc)}
 .pa-meta{font-size:.82rem;color:var(--ink3)}
-.pa-world{display:flex;align-items:center;gap:10px;margin-bottom:3px}
+.pa-world{display:flex;align-items:center;gap:10px;margin:4px 0 2px}
 .pa-sil{width:34px;height:34px;flex-shrink:0;font-size:1.7rem;display:flex;align-items:center;justify-content:center}
-.pa-name{font-family:var(--display);font-size:1.4rem;font-weight:600}
+.pa-name{font-family:var(--body);font-size:1.75rem;font-weight:700;letter-spacing:-.02em;margin-top:4px}
 .pa-flavor{font-family:var(--body);font-size:.96rem;color:var(--acc-deep);margin-bottom:10px}
 .diff-row{display:flex;align-items:center;gap:8px;margin-bottom:2px;flex-wrap:wrap}
 .diff-row .dl{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
@@ -161,6 +161,7 @@
 <script src="worlds.js?v=20260924"></script>
 <script src="state.js?v=20260924"></script>
 <script src="engine.js?v=20260924"></script>
+<script>if(typeof LW!=="undefined"){var _t=LW.get("theme");if(_t==="dark")document.documentElement.setAttribute("data-theme","dark");}</script>
 <script>
 var DIFF={gentle:{size:9,count:6,dirs:[[1,0],[0,1]],fill:"uniform",maxLen:7},classic:{size:12,count:10,dirs:[[1,0],[0,1],[1,1],[1,-1]],fill:"smart",maxLen:9},challenge:{size:15,count:16,dirs:[[1,0],[0,1],[1,1],[1,-1],[-1,0],[0,-1],[-1,-1],[-1,1]],fill:"smart",maxLen:99}};
 function canPlace(g,w,r,c,dx,dy,R,C){for(var i=0;i<w.length;i++){if(r+dx*i<0||r+dx*i>=R||c+dy*i<0||c+dy*i>=C)return false;if(g[r+dx*i][c+dy*i]!==""&&g[r+dx*i][c+dy*i]!==w[i])return false}return true}
@@ -179,7 +180,7 @@ function safeReplaceState(url){try{history.replaceState(null,"",url)}catch(e){}}
 var puzzle=null,found=new Set(),pending=null,down=false,dragged=false,sel=[];
 var gridEl=document.getElementById("grid"),wordsEl=document.getElementById("words"),fillEl=document.getElementById("fill"),ptEl=document.getElementById("ptext"),doneEl=document.getElementById("done"),dlineEl=document.getElementById("dline"),flashEl=document.getElementById("wordFlash");
 
-function skin(){var w=WORLDS[world],s=document.documentElement.style;s.setProperty("--w-acc",w.acc);s.setProperty("--w-acc-deep",w.accDeep);s.setProperty("--w-acc-soft",w.accSoft);s.setProperty("--w-paper",w.paper);s.setProperty("--w-paper2",w.paper2);s.setProperty("--w-found",w.found);s.setProperty("--w-found-ink",w.foundInk);document.getElementById("paName").textContent=w.name;document.getElementById("paFlavor").textContent=w.flavor;document.getElementById("bkLabel").textContent=w.bankLabel;document.getElementById("paSil").innerHTML=w.icon||w.motif;document.body.style.background=w.paper}
+function skin(){var w=WORLDS[world],s=document.documentElement.style;s.setProperty("--w-acc",w.acc);s.setProperty("--w-acc-deep",w.accDeep);s.setProperty("--w-acc-soft",w.accSoft);s.setProperty("--w-paper",w.paper);s.setProperty("--w-paper2",w.paper2);s.setProperty("--w-found",w.found);s.setProperty("--w-found-ink",w.foundInk);document.getElementById("paName").textContent=w.name;document.getElementById("paFlavor").textContent=w.flavor;document.getElementById("bkLabel").textContent=w.bankLabel;document.getElementById("paSil").innerHTML=w.icon||w.motif;}
 function cellEl(c){return gridEl.querySelector('.cell[data-row="'+c.row+'"][data-col="'+c.col+'"]')}
 function lineCells(a,b){var dr=Math.sign(b.row-a.row),dc=Math.sign(b.col-a.col);if(dr===0&&dc===0)return[a];if(dr!==0&&dc!==0&&Math.abs(b.row-a.row)!==Math.abs(b.col-a.col))return null;var steps=Math.max(Math.abs(b.row-a.row),Math.abs(b.col-a.col)),out=[];for(var i=0;i<=steps;i++)out.push({row:a.row+i*dr,col:a.col+i*dc});return out}
 function paint(cells){gridEl.querySelectorAll(".cell.sel").forEach(function(c){c.classList.remove("sel")});for(var i=0;i<cells.length;i++){var el=cellEl(cells[i]);if(el)el.classList.add("sel")}}

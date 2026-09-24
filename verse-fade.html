@@ -24,10 +24,10 @@
 </script>
 <style>
 .puzzle-area{padding:22px 0 0}
-.pa-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px;flex-wrap:wrap}
+.pa-head{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:24px 0 6px}
 .pa-badge{font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--site-acc)}
-.pa-meta{font-size:.82rem;color:var(--ink3)}
-.vf-intro{font-size:.92rem;color:var(--ink3);margin:2px 0 6px;font-style:italic}
+.pa-meta{font-size:1.75rem;font-weight:700;line-height:1.22;letter-spacing:-.02em;color:var(--ink)}
+.vf-intro{font-size:.92rem;color:var(--ink2);margin:0 0 14px;line-height:1.55}
 
 /* ── review nudge ── */
 #dueBanner{margin:16px 0 4px}
@@ -197,6 +197,7 @@
 
 <script src="worlds.js?v=20260924"></script>
 <script src="state.js?v=20260924"></script>
+<script>if(typeof LW!=="undefined"){var _t=LW.get("theme");if(_t==="dark")document.documentElement.setAttribute("data-theme","dark");}</script>
 <script src="engine.js?v=20260924"></script>
 <script src="review.js?v=20260924"></script>
 <script src="memorize-data.js?v=20260924"></script>

@@ -1,3 +1,74 @@
+WHAT'S NEW (September 24, 2026, part 8): BRAND CONSISTENCY PASS
+================================================================
+Replace your whole site folder with this one, as always.
+
+Every page now reads as one product. Specific changes:
+
+1. Page backgrounds
+   Word Search and Crossword pages previously changed their entire background to a
+   world-specific tinted color (rose for Wittenberg, sage for Wartburg, etc.) that
+   made those pages look like different websites. They now use the same warm parchment
+   as every other page. World accent colors still appear on puzzle cells, buttons,
+   icons, and progress bars — just not the full page background.
+
+2. Page hero sections — consistent eyebrow → h1 pattern on every page
+   Study:    eyebrow "WHAT DOES THIS MEAN?" → h1 "The Small Catechism, in full"
+   Memorize: eyebrow "MEMORIZE" → h1 "The words fade as you go"
+   Passport: eyebrow "LUTHER'S WORLD" → h1 "Your Passport"
+   Leader:   eyebrow already present; h1 now uses the same typeface as every other h1
+   About:    eyebrow "LUTHER'S WORLD" → h1 "Puzzles that follow the reformer's life"
+
+   Before this fix, Study and Memorize had a tiny horizontal badge + text that was
+   visually unrelated to the home page's large hero section. Every page now uses the
+   same visual rhythm: small purple kicker, large bold title, optional subtitle.
+
+3. Typography
+   The Leader page h1 used Source Serif 4 (the display font). It now uses Atkinson
+   Hyperlegible (the body font) at the same size and weight as every other h1, matching
+   the home page and the world stop pages.
+
+No content was changed. No functionality was changed.
+
+WHAT'S NEW (September 24, 2026, part 7): DARK MODE AND VISUAL CONSISTENCY
+==========================================================================
+Replace your whole site folder with this one, as always.
+
+1. Dark mode — an opt-in choice, not automatic
+   The previous update prevented the companion from going dark on your OS's dark mode
+   setting. This update adds a proper Dark/Light toggle to the settings panel on every
+   page, so people can choose it deliberately.
+
+   - On the MAIN SITE: open the ⚙ gear icon in the top right. Choose Light or Dark under
+     "Theme." One tap, and every page on the site switches.
+   - On LEARN THE FAITH: open Settings from the main menu. Same Theme toggle.
+   - The preference is saved per player and persists across all pages automatically.
+   - Light is the default. Dark mode is available but never forced by the OS.
+
+2. Visual consistency — Learn the Faith matches the rest of the site
+   - The companion content area is now 800px wide on desktop (was 680px) so it no longer
+     feels like a narrow phone app in a browser window.
+   - The role selection cards on the welcome screen now have the same chevron arrow `›`
+     that every navigation card on the main site uses.
+   - The companion's nav container aligns with the site's 960px layout.
+
+3. No content was changed.
+
+WHAT'S NEW (September 24, 2026, part 6): STYLE CONTINUITY FIX
+=============================================================
+Replace your whole site folder with this one, as always.
+
+What was wrong: "Learn the Faith" used a separate CSS file that responded to the
+operating system's dark mode setting. Anyone using a phone, tablet, or computer set
+to dark mode would click "Learn the Faith" and see the page switch to a near-black
+background with white text — a completely different look from the rest of the site.
+Word Search, Crossword, Study, and every other page stayed light cream regardless of
+the OS setting, so the shift was jarring.
+
+What changed:
+- Learn the Faith now stays in light mode always, matching every other page on the site.
+- The companion's navigation container was also updated to 960px (matching last update).
+- No content was changed.
+
 WHAT'S NEW (September 24, 2026, part 5): LAYOUT AND NAVIGATION ALIGNMENT
 =========================================================================
 Replace your whole site folder with this one, as always.

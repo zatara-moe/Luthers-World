@@ -40,6 +40,14 @@ var LWShell = (function () {
     var s = LW.get("textSize") || "medium";
     document.documentElement.style.fontSize = SIZES[s] || SIZES.medium;
   }
+  function applyTheme() {
+    var t = LW.get("theme") || "light";
+    if (t === "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+    }
+  }
 
   /* ---------- player pill + panel ---------- */
   function closePanel() {
@@ -138,6 +146,22 @@ var LWShell = (function () {
     sRow.appendChild(sBtn);
     panel.appendChild(sRow);
 
+    var mRow = el("div", "lw-srow", '<span class="lw-slabel">Theme</span>');
+    var seg2 = el("div", "lw-seg");
+    [["light", "Light"], ["dark", "Dark"]].forEach(function (pair) {
+      var b = el("button", "lw-toggle", pair[1]);
+      b.setAttribute("aria-pressed", (LW.get("theme") || "light") === pair[0] ? "true" : "false");
+      b.classList.toggle("on", (LW.get("theme") || "light") === pair[0]);
+      b.onclick = function () {
+        LW.set("theme", pair[0]); applyTheme();
+        seg2.querySelectorAll(".lw-toggle").forEach(function (o) { o.classList.remove("on"); o.setAttribute("aria-pressed","false"); });
+        b.classList.add("on"); b.setAttribute("aria-pressed","true");
+      };
+      seg2.appendChild(b);
+    });
+    mRow.appendChild(seg2);
+    panel.appendChild(mRow);
+
     var tRow = el("div", "lw-srow", '<span class="lw-slabel">Text size</span>');
     var seg = el("div", "lw-seg");
     [["small", "A"], ["medium", "A"], ["large", "A"]].forEach(function (pair, i) {
@@ -218,6 +242,7 @@ var LWShell = (function () {
       cur = opts.page || "";
       base = opts.base || "";
       applyTextSize();
+      applyTheme();
 
       var main = document.querySelector("main");
       if (!main) return;

@@ -24,9 +24,9 @@
 </script>
 <style>
 .puzzle-area{padding:22px 0 0}
-.pa-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px;flex-wrap:wrap}
+.pa-head{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:24px 0 6px}
 .pa-badge{font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--site-acc)}
-.pa-meta{font-size:.82rem;color:var(--ink3)}
+.pa-meta{font-size:1.75rem;font-weight:700;line-height:1.22;letter-spacing:-.02em;color:var(--ink)}
 
 .tracker{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:none;border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:12px 16px;margin:14px 0 18px;flex-wrap:wrap}
 .tracker .tl{font-size:.92rem;font-weight:700;color:var(--ink2)}
@@ -145,7 +145,7 @@
 @media(max-width:560px){.match-cols{grid-template-columns:1fr 1fr}}
 
 /* exercise picker tabs */
-.study-intro{font-size:.92rem;color:var(--ink3);margin:2px 0 4px;font-style:italic}
+.study-intro{font-size:.92rem;color:var(--ink2);margin:0 0 14px;line-height:1.55}
 .study-more{font-size:.9rem;color:var(--ink3);margin-top:16px;text-align:center}
 .study-more a{color:var(--site-acc);font-weight:700}
 .mem-invite{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:#fff;border-radius:var(--radius-md);
@@ -327,7 +327,7 @@
   <h1 class="sr-only">Confirmation Study: Match, Order, and Law or Gospel</h1>
   <div class="puzzle-area">
     <div class="pa-head"><span class="pa-badge" id="pageBadge">Study</span><span class="pa-meta" id="paMeta"></span></div>
-    <p class="study-intro">Study given freely, the same as everything else here. Take your time with it.</p>
+    <p class="study-intro">The Small Catechism. Match, order, and identify. Free, at your own pace.</p>
 
     <div class="ex-tabs" id="exTabs">
       <button class="ex-tab" data-ex="match">Match meanings</button>
@@ -501,6 +501,7 @@
 
 <script src="worlds.js?v=20260924"></script>
 <script src="state.js?v=20260924"></script>
+<script>if(typeof LW!=="undefined"){var _t=LW.get("theme");if(_t==="dark")document.documentElement.setAttribute("data-theme","dark");}</script>
 <script src="engine.js?v=20260924"></script>
 <script src="review.js?v=20260924"></script>
 <script>
