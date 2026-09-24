@@ -1,3 +1,21 @@
+WHAT'S NEW (September 24, 2026, part 14): BUTTON CONSISTENCY (CONTINUED)
+=========================================================================
+Replace your whole site folder with this one, as always.
+
+Two remaining buttons on the main site were still using a flat solid color
+instead of the glass gradient. Both are now fixed.
+
+1. About page -- "Play today's puzzle" button
+   The call-to-action button at the bottom of the About page now uses the
+   same glass gradient and highlight strip as every other primary button.
+
+2. Study page -- "Return to Start" button hover
+   On hover, this button now lifts one pixel instead of switching to a
+   flat darker purple, matching the hover physics everywhere else.
+
+Both changes are CSS-only.
+
+----------------------------------------------------------------------
 WHAT'S NEW (September 24, 2026, part 13): BUTTON CONSISTENCY
 =============================================================
 Replace your whole site folder with this one, as always.

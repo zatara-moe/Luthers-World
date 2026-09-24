@@ -84,8 +84,8 @@
 .ret-bar.show{transform:translateY(0);pointer-events:auto;visibility:visible}
 .ret-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;max-width:660px;margin:0 auto;
   min-height:50px;padding:12px 18px;background:var(--grad-site-glass);box-shadow:var(--shadow-site-glass);color:#fff;border:none;border-radius:999px;
-  font-family:var(--body);font-weight:700;font-size:1rem;cursor:pointer;text-decoration:none}
-.ret-btn:hover{background:var(--site-acc-deep)}
+  font-family:var(--body);font-weight:700;font-size:1rem;cursor:pointer;text-decoration:none;transition:box-shadow .1s ease,transform .1s ease}
+.ret-btn:hover{transform:translateY(-1px)}
 .ret-btn svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .ret-btn .rb-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(min-width:900px){

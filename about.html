@@ -44,8 +44,10 @@
 .note-box{background:var(--paper2);border:none;box-shadow:var(--shadow-sm);border-radius:var(--radius-md);padding:18px 20px;margin:16px 0}
 .note-box p{margin-bottom:10px}
 .note-box p:last-child{margin-bottom:0}
-.start-btn{display:inline-block;margin-top:10px;font-family:var(--body);font-weight:700;font-size:1.05rem;background:var(--site-acc);color:#fff;text-decoration:none;padding:14px 28px;border-radius:var(--radius-sm);min-height:48px}
-.start-btn:hover{background:var(--site-acc-deep)}
+.start-btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;margin-top:10px;font-family:var(--body-btn);font-weight:700;font-size:1.05rem;background:var(--grad-site-glass);box-shadow:var(--shadow-site-glass);color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.2);text-decoration:none;padding:11px 28px;border-radius:999px;min-height:48px;transition:box-shadow .1s ease,transform .1s ease}
+.start-btn::before{content:"";position:absolute;top:1px;left:8%;right:8%;height:38%;background:linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,0));border-radius:999px 999px 40% 40%;pointer-events:none}
+.start-btn:hover{transform:translateY(-1px)}
+.start-btn:active{box-shadow:var(--shadow-glass-press);transform:translateY(2px) scale(.99)}
 </style>
 </head>
 <body>
