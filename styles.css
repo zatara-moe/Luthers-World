@@ -372,3 +372,58 @@ html[data-theme="dark"] body .wd-navlink{color:var(--site-acc-text)}
    the first render is done, so it appears complete instead of jumping.
    The header and tab bar are outside it and draw immediately. */
 .lw-building{visibility:hidden}
+
+/* ═══════════════════════════════════════════════════════════════
+   ACCORDION — one component for every question list and long note.
+   Built on <details>/<summary>: works without scripts, opens with
+   Enter or Space, and screen readers announce "collapsed/expanded".
+   The question stays visible; the answer opens underneath.
+   ═══════════════════════════════════════════════════════════════ */
+.lw-acc{margin:14px 0 26px;background:var(--paper);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);overflow:hidden;interpolate-size:allow-keywords}
+.lw-acc > details + details{border-top:1px solid var(--rule)}
+.lw-acc summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  min-height:58px;padding:14px 20px;cursor:pointer;color:var(--ink);font-family:var(--body);font-weight:700;
+  font-size:1.02rem;line-height:1.35;transition:background .15s}
+.lw-acc summary::-webkit-details-marker{display:none}
+.lw-acc summary > h2, .lw-acc summary > h3, .lw-acc summary .lw-acc-q{font:inherit;color:inherit;margin:0;letter-spacing:0}
+.lw-acc summary .lw-acc-sub{display:block;font-weight:400;font-size:.9rem;color:var(--ink3);margin-top:3px}
+.lw-acc summary::after{content:"";flex:none;width:9px;height:9px;margin:-4px 4px 0 0;border-right:2.5px solid var(--ink3);
+  border-bottom:2.5px solid var(--ink3);transform:rotate(45deg);transition:transform .2s ease,margin .2s ease}
+.lw-acc details[open] > summary::after{transform:rotate(-135deg);margin-top:4px}
+.lw-acc summary:hover{background:var(--paper2)}
+.lw-acc summary:hover::after{border-color:var(--ink)}
+.lw-acc summary:focus-visible{outline:3px solid var(--site-acc);outline-offset:-3px;border-radius:var(--radius-sm)}
+.lw-acc-body{padding:0 20px 18px;color:var(--ink2);font-size:1rem;line-height:1.65}
+.lw-acc-body > * {max-width:68ch}
+.lw-acc-body p{margin:0}
+.lw-acc-body p + p, .lw-acc-body p + ul, .lw-acc-body ul + p{margin-top:10px}
+.lw-acc-body ul{margin:0;padding-left:22px}
+.lw-acc-body li + li{margin-top:6px}
+/* smooth open/close where the browser supports it */
+@supports (interpolate-size:allow-keywords){
+  .lw-acc details::details-content{block-size:0;overflow:hidden;transition:block-size .25s ease,content-visibility .25s allow-discrete}
+  .lw-acc details[open]::details-content{block-size:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  .lw-acc details::details-content{transition:none}
+  .lw-acc summary::after{transition:none}
+}
+@media (max-width:560px){
+  .lw-acc summary{padding:14px 16px}
+  .lw-acc-body{padding:0 16px 16px}
+}
+/* a single collapsed note at the bottom of a page */
+.lw-acc.lw-acc-note{box-shadow:none;border:1px solid var(--rule);background:transparent}
+@media print{
+  .lw-acc details > *:not(summary){display:block !important}
+  .lw-acc summary::after{display:none}
+  .lw-acc{box-shadow:none;border:1px solid #ccc}
+}
+
+/* the kitchen-table guide keeps its own cards inside the accordion */
+.lw-acc-body.lw-kt > *{max-width:none}
+.lw-acc-body.lw-kt ol{padding:0}
+
+/* printable handout preview is a paper document: it keeps paper colors in either theme */
+html[data-theme="dark"] body .sheet{--page:#faf8f5;--paper:#ffffff;--paper2:#f3f0eb;--ink:#241a22;--ink2:#4c3f49;--ink3:#5f515a;--ink4:#7a6d76;--rule:#e4e0da;
+  --acc-deep:var(--w-acc-deep,#3f2247);--acc-soft:var(--w-acc-soft,#f3ecf2);--gold-deep:#6e5412;--gold-soft:#faf3e2;background:#fff;color:#241a22}

@@ -1,3 +1,68 @@
+WHAT'S NEW (September 24, 2026, part 12): ONE OFFICIAL LUTHER ROSE
+==================================================================
+Replace your whole site folder with this one, as always.
+
+1. A new official mark, with the cross back in the heart
+   The site used two different roses: a purple heart with no cross for the
+   logo and icons, and a separately drawn heraldic rose on the celebration
+   screen. Both are replaced by one mark: a red heart with a black cross, a
+   white five-petal rose, and gold leaves on the site's plum color.
+   It now appears in:
+   - the header on every page, including Learn the Faith
+   - the browser tab icon (favicon.svg)
+   - the phone home-screen icons (icon-192.png, icon-512.png,
+     apple-touch-icon.png), plus a new icon-maskable-512.png so Android
+     no longer crops the edge
+   - the celebration screen (luther-rose.png)
+   - the home and Learn the Faith share cards (og-home.jpg, og-learn.jpg)
+   - all 74 stamp and "finished" share images in stamp/img
+
+2. Cleanup
+   - Deleted og-image.png and luther-rose-160.png. Nothing used them, and the
+     old share image had outdated wording.
+   - manifest.json: background color now matches the site, the description
+     covers more than puzzles, and the maskable icon is listed.
+   - Icons and scripts carry a new version tag, so returning visitors see the
+     new mark right away instead of a cached old one.
+
+Note: Facebook, iMessage, and Slack keep old link previews for a while. To
+refresh one right away, paste the link into Facebook's Sharing Debugger.
+
+
+WHAT'S NEW (September 24, 2026, part 11): TIDY QUESTION SECTIONS
+==================================================================
+Replace your whole site folder with this one, as always.
+
+1. Questions and long notes now open and close
+   Question lists now show just the questions. Tap one to open the answer.
+   It works with a mouse, a finger, or the keyboard (Enter or Space), and screen
+   readers announce whether each one is open or closed.
+   - About: "Questions people ask" (6 questions).
+   - For Leaders: "Using it in the room" (5 quick questions), and a new
+     "Good to know" group holding the four longer notes (memory work, what
+     students keep, a word about Luther, copying).
+   - Learn the Faith leader tools: "When they ask..." now matches the same style,
+     and more than one answer can be open at a time.
+   - Study and Memorize: the long "where the words come from" note at the bottom
+     is now one line you can open.
+   - Every Luther's Trail stop: the "At the kitchen table" parent guide is now one
+     line near the bottom, so kids reach the games and the next stop faster.
+     Stop pages are about a third shorter.
+   Printing still includes everything: every section opens by itself when you
+   print. A link straight to a section (like worlds/erfurt.html#kitchen) opens it.
+   Search engines can still read every answer.
+
+2. Printable handout page brought into the site framework
+   This page still had an old copy of the header, without "Learn the Faith" or
+   the name and settings buttons. It now uses the shared header like every other
+   page, follows your text size and dark mode, and no longer shifts while the
+   handout loads. The handout preview stays on white paper in dark mode, and the
+   printed sheet looks exactly as before.
+
+3. Footer line matched
+   The For Leaders and printable pages now use the same footer line as everywhere
+   else: "Freely given, like grace."
+
 WHAT'S NEW (September 24, 2026, part 10): NO OUTSIDE CREDITS, EASIER READING, NO FLICKER
 ======================================================================================
 Replace your whole site folder with this one, as always.
