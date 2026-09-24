@@ -1,3 +1,30 @@
+WHAT'S NEW (September 24, 2026, part 13): BUTTON CONSISTENCY
+=============================================================
+Replace your whole site folder with this one, as always.
+
+All interactive buttons on the Learn the Faith screen now use the same
+glass gradient treatment as every other page on the site.
+
+1. Role selector (Student / Parent / Leader)
+   The selected button now shows the glass gradient (the same plum gradient
+   used by every primary action on the main site) instead of a flat solid
+   fill. Hover and press physics match the main site.
+
+2. Continue button
+   Gradient and shadow now use the same color formula as the main site so
+   both always stay in sync.
+
+3. Tool selector buttons
+   The "Read," "Glossary," and "Recall" tool buttons inside lessons now also
+   use the glass gradient when active instead of a flat fill.
+
+4. Secondary button hover
+   All secondary (white/paper) buttons on the Learn the Faith screen now
+   lift one pixel on hover, matching the rest of the site.
+
+These changes are CSS-only and affect nothing structural.
+
+----------------------------------------------------------------------
 WHAT'S NEW (September 24, 2026, part 12): ONE OFFICIAL LUTHER ROSE
 ==================================================================
 Replace your whole site folder with this one, as always.
