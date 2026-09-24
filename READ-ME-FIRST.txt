@@ -1,3 +1,24 @@
+WHAT'S NEW (September 24, 2026, part 5): LAYOUT AND NAVIGATION ALIGNMENT
+=========================================================================
+Replace your whole site folder with this one, as always.
+
+This update fixes a layout misalignment that affected every page at desktop widths.
+No content changed.
+
+What was wrong: The navigation bar (Daily, Word Search, etc.) used a 1000px container
+while the page content used a 860px container. At wide desktop screens this put the
+"Daily" link 70px to the left of where the page content started. On world pages the
+offset was 90px because of a second layer of padding.
+
+What changed:
+- A single unified container width (960px) is now used for the navigation bar, the
+  brand row, and all page content. The nav left edge and the content left edge match
+  on every page, at every desktop viewport width from 900px up.
+- The nav gap scales with viewport width (CSS clamp) so items fit comfortably at the
+  900px desktop breakpoint and spread naturally at wider screens.
+- World pages no longer double up padding from two container layers.
+- Tablet (560-899px) and phone (<560px) layouts are unchanged.
+
 WHAT'S NEW (September 24, 2026, part 4): A NEW BOOK, AND A WRITING PASS ACROSS THE SITE
 =====================================================================================
 Replace your whole site folder with this one, as always.

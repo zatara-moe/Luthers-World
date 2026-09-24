@@ -76,7 +76,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 /* ── top bar — masthead + underline nav (shared by every page,
    including the Daily/home shell — see shell.js) ─────────────── */
 .topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);box-shadow:0 1px 2px rgba(36,26,34,.04),0 4px 14px rgba(36,26,34,.05)}
-.tb-top{max-width:860px;margin:0 auto;padding:14px 20px 10px;display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative}
+.tb-top{max-width:960px;margin:0 auto;padding:14px 20px 10px;display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative}
 .tb-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
 .tb-name{display:flex;flex-direction:column;line-height:1.25}
 .tb-nm{font-family:var(--display);font-size:1.2rem;font-weight:600;color:var(--ink)}
@@ -99,7 +99,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   .tb-more-btn{display:flex}
 }
 .tb-side{display:flex;align-items:center;gap:8px;flex-shrink:0;position:relative}
-.tb-nav{max-width:1000px;margin:0 auto;padding:0 20px;display:flex;gap:18px;border-top:1px solid var(--rule);overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tb-nav{max-width:960px;margin:0 auto;padding:0 20px;display:flex;gap:clamp(10px,1.4vw,18px);border-top:1px solid var(--rule);overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .tb-nav::-webkit-scrollbar{display:none}
 .tb-link{font-family:var(--body-btn);font-size:.88rem;font-weight:600;color:var(--ink3);text-decoration:none;padding:11px 1px;min-height:44px;display:flex;align-items:center;white-space:nowrap;border-bottom:2.5px solid transparent;margin-bottom:-1px;transition:color .15s,border-color .15s}
 
@@ -123,7 +123,9 @@ body.lw-has-tabbar{padding-bottom:76px}
 .tb-link:hover{color:var(--ink)}
 .tb-link.active{color:var(--site-acc-deep);border-color:var(--site-acc)}
 
-.col{max-width:860px;margin:0 auto;padding:0 20px}
+.col{max-width:960px;margin:0 auto;padding:0 20px}
+.lw-main .wd-wrap{padding-left:0;padding-right:0;max-width:100%}
+
 
 /* ── THE CARD — one component, used for every "tap to go" element ── */
 /* Adapted from Gerah's .path-row: white bg, 1px border, consistent
@@ -232,7 +234,7 @@ body.lw-has-tabbar{padding-bottom:76px}
 
 /* phone: the bottom tab bar replaces the top menu (this rule must come after .tb-nav) */
 @media(max-width:899px){.tb-nav{display:none}}
-@media(min-width:900px){.tb-top{max-width:1000px}.tb-link{font-size:.84rem}}
+@media(min-width:900px){.tb-link{font-size:.84rem}}
 
 /* line icons replace emoji: size them wherever an emoji used to sit */
 .lw-ctamotif svg{width:42px;height:42px}
