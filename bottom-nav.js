@@ -26,7 +26,7 @@
     { id: "home", href: "index.html", label: "Home", icon: "home" },
     { id: "wordsearch", href: "word-search.html", label: "Words", icon: "search" },
     { id: "crossword", href: "crossword.html", label: "Cross", icon: "grid" },
-    { id: "learn", href: "verse-fade.html", label: "Learn", icon: "book" },
+    { id: "learn", href: "confirmation.html", label: "Learn", icon: "book" },
     { id: "passport", href: "passport.html", label: "Passport", icon: "ribbon" }
   ];
 
@@ -34,7 +34,7 @@
     var p = location.pathname;
     if (/word-search\.html/.test(p)) return "wordsearch";
     if (/crossword\.html/.test(p)) return "crossword";
-    if (/study\.html/.test(p) || /verse-fade\.html/.test(p)) return "learn";
+    if (/study\.html/.test(p) || /verse-fade\.html/.test(p) || /confirmation\.html/.test(p)) return "learn";
     if (/passport\.html/.test(p)) return "passport";
     if (/index\.html/.test(p) || /\/$/.test(p)) return "home";
     return "";

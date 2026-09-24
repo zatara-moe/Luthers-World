@@ -1,0 +1,140 @@
+WHAT'S NEW (September 24, 2026, part 4): A NEW BOOK, AND A WRITING PASS ACROSS THE SITE
+=====================================================================================
+Replace your whole site folder with this one, as always.
+
+1. New book in Learn the Faith: TEACH US TO PRAY (the Lord's Prayer)
+   - Seven stops: Our Father, God's Name, Kingdom and Will, Daily Bread, Forgive Us,
+     Deliver Us, and Amen. Stop 7 ends with the learner writing a short prayer in their own
+     words, in five parts that follow the shape of the Lord's Prayer. Only they see it.
+   - The prayer and Luther's explanations use the 1921 public domain translation, the same
+     wording as Memorize. Scripture is retold in our own words with a "Read it in the NRSV" link.
+   - Every stop has Kitchen Table questions for parents and a 40-minute script for leaders.
+   - Passport: a new "Teach Us to Pray" section. The full collection is now 32 stamps.
+   - Certificate: certificate.html?book=prayer
+   - 8 new share pages with designed preview images: our-father, gods-name, kingdom-and-will,
+     daily-bread, forgive-us, deliver-us, amen, and finished-teach-us-to-pray.
+     The "all stamps" share page and image now say All 32 stamps.
+   - Also added to: Browse topics and search, "What brings you here?" (Learning to pray),
+     Parent mode, Leader tools, the home page's "Pick up where you left off," and leader.html.
+
+   PASTOR REVIEW, PLEASE: the prayers, "why it matters" lines, and parent and leader guides
+   in this book. Three places were written with extra care and are worth a close read:
+   the note for learners who find "father" a hard word (Stop 1), forgiveness never meaning
+   staying unsafe (Stop 5), and despair and hopelessness (Stop 6).
+
+2. Writing pass across the site
+   - Removed every em dash from visible text and rewrote those sentences by hand.
+   - Replaced stock phrases ("not just," "journey," "remarkable," and similar) with plain,
+     specific wording, including a few generic lines in the leader scripts.
+   - Fixed a history error on the Coburg page: Luther wrote "A Mighty Fortress" a short time
+     before his 1530 stay at Coburg (between 1527 and 1529), not during it.
+   - The footer line is now "Freely given, like grace."
+
+WHAT'S NEW (September 24, 2026, part 3): ONE PRACTICE, A FINISH LINE, AND PARENT GUIDES FOR THE TRAIL
+===========================================================================================
+Replace your whole site folder with this one, as always.
+
+1. One Daily Practice for everything
+   - Learn the Faith now uses the site's own review schedule (review.js), the same one Study and
+     Memorize use. Daily Practice brings back everything someone has learned anywhere: key terms,
+     memory verses, catechism cards from Study, and passages from Memorize.
+   - Same two gentle answers everywhere: "Show me again" or "I knew it". Nothing is ever overdue.
+   - Anyone's older Learn the Faith practice carries over automatically.
+   - The home page shows "Daily practice: N ready to review" when something is due.
+
+2. A finish line
+   - Finishing a book in Learn the Faith now gets its own moment: "You finished The Creed Path",
+     with a certificate and a Show a friend button.
+   - Finishing all eleven Luther's Trail stops shows the same moment after the last puzzle.
+   - NEW PAGE certificate.html: a printable one-page landscape certificate for each book, or for
+     all 25 stamps. The learner checks their name, adds a church or group if they like, and prints.
+     There is a line for a pastor, mentor, or leader to sign. It stays locked until the book is done.
+   - The Passport shows "Complete · Certificate" on each finished book.
+   - 4 new share pages with designed preview images: finished-luthers-trail, finished-creed-path,
+     finished-how-the-church-got-here, finished-all. Like the stamp pages, they never include names.
+
+3. Kitchen Table guides for Luther's Trail
+   - Every Luther's Trail stop page (worlds/*.html) now ends with "At the kitchen table": an opening
+     line, three questions with notes on what to listen for, something to share, and a Print button.
+   - Parent mode in Learn the Faith now has a third book, Luther's Trail, with the same guides.
+   - Please ask your pastor to read these over, like the Learn the Faith guides.
+
+LUTHER'S WORLD · UPDATE PACKAGE (September 24, 2026)
+
+This folder is the complete website. Replace everything at once.
+
+HOW TO UPLOAD (GitHub website, no terminal)
+1. Unzip this file on your computer.
+2. Open your Luther's World repository on github.com.
+3. Click "Add file", then "Upload files".
+4. Open the unzipped "Luthers_World_publish" folder, select EVERYTHING
+   inside it (including the "worlds" folder), and drag it all onto the page.
+5. Click "Commit changes". Vercel publishes it in about a minute.
+
+Files with the same name are replaced. Nothing needs to be deleted.
+
+WHAT'S NEW (journey review)
+- A friend who taps a shared stamp lands on that stop, even after setup,
+  with a "Start now" option that skips setup entirely. Their name is asked
+  after their first stamp, when it means something.
+- The home page picks up where you left off in Learn the Faith.
+- Finishing a word search or crossword now shows the stamp itself, a link
+  to your Passport, and "Show a friend." Copy says "stamp added."
+- The leader page links to the new leader tools, and back.
+
+EARLIER (sharing and shorter stops)
+- "Show a friend" on every stamp, in Learn the Faith and in the Passport.
+  Each of the 25 stamps has its own share page (luthersworld.com/stamp/...)
+  with a designed preview image, title, and one-line description, so links
+  look like an experience in iMessage, WhatsApp, Discord, and Snapchat.
+  A tall story image is included for Instagram and Snapchat stories.
+  Nothing shared includes a name or anything the learner wrote.
+- New preview images for the home page and Learn the Faith.
+- The study-guide quiz is now an optional "Check myself" after key terms.
+- The creed on each reading screen folds away until you open it.
+- Clean addresses: pages work without ".html" (old links still work).
+- Browsers now pick up updated site files right away instead of keeping
+  old copies for up to a year.
+
+EARLIER (learner review)
+- Your place is saved inside games and writing, not just between steps.
+- Each stop says how long it takes, that you can stop anytime, and where
+  a good break is.
+- A one-tap "quick guess" opens each stop.
+- Pocket lines are whole phrases from the creeds, not fragments.
+- Writing offers sentence starters and a clear "Skip this one."
+- Text size and sound match the settings on every other page.
+- New "One simple font" option for easier reading.
+
+EARLIER (brand unification)
+- One player per person: names set on any page carry across the whole
+  site, including Learn the Faith. "Player 1" now asks "Add your name."
+- One Passport: stamps from Luther's Trail, The Creed Path, and How the
+  Church Got Here, all in the same seal design. (The old Passport was
+  reading an outdated save format and could miss new stamps. Fixed.)
+- Save a copy / Load a saved copy now backs up everything.
+- One navigation: Learn the Faith has the same menu and bottom tabs as
+  every page. The "Learn" tab now opens Learn the Faith.
+- No emoji: line icons and colored initials everywhere.
+- New tagline in the header: "Walk the story. Learn the faith."
+- Fixed: the top menu no longer doubles up with the bottom tabs on
+  phones, and the desktop menu no longer cuts off.
+- Copy: "Not stamped yet" instead of "Not yet earned"; leader pages say
+  sessions at your own pace instead of weeks.
+
+LINK TO SHARE
+https://luthersworld.com/confirmation.html
+
+BEFORE SENDING IT TO THE CHURCH
+- Have a pastor read the prayers and the "why it matters" lines.
+
+ABOUT SCRIPTURE
+- Students read Scripture in their own printed NRSV Bible. The app points
+  to each passage and asks about it; it never shows the Bible text.
+- A short retelling in our own words appears after they answer, and a
+  "Read it in the NRSV" link helps anyone without a Bible nearby.
+- Students still read the full NRSV text in their printed packet.
+- To see how many people use the page, turn on Web Analytics for this
+  project in your Vercel dashboard (Analytics tab). It needs no cookies.
+- When use grows, ask the NRSV permissions office about showing the text.
+  The NRSV text is already prepared in scripture-nrsv.js (kept separately).

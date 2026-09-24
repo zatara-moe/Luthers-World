@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<title>Study — Match, Order, and Law or Gospel | Luther's World</title>
+<title>Study: Match, Order, and Law or Gospel | Luther's World</title>
 <meta name="description" content="Three confirmation study exercises: match each part of the Small Catechism to its meaning, put Luther's life in order, and sort statements as Law or Gospel. Given freely, for confirmation classes and anyone studying on their own.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -12,13 +12,13 @@
 <meta property="og:title" content="Study | Luther's World">
 <meta property="og:description" content="Match the catechism, order the events of Luther's life, and sort Law from Gospel. Free confirmation study exercises.">
 <meta property="og:url" content="https://luthersworld.com/study.html">
-<meta property="og:image" content="https://luthersworld.com/og-image.png">
+<meta property="og:image" content="https://luthersworld.com/og-home.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://luthersworld.com/study.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20260924">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":["WebPage","LearningResource"],"name":"Luther's World Study","url":"https://luthersworld.com/study.html","isAccessibleForFree":true,"learningResourceType":"Interactive Exercise","educationalUse":"Confirmation study","description":"Three confirmation study exercises: match each part of the Small Catechism to its meaning, put Luther's life in order, and sort statements as Law or Gospel.","about":[{"@type":"Person","name":"Martin Luther"},{"@type":"Thing","name":"Small Catechism"}],"isPartOf":{"@type":"WebSite","name":"Luther's World","url":"https://luthersworld.com/"}}
 </script>
@@ -213,8 +213,44 @@
 .tm-item.sel{background:var(--site-acc-soft);box-shadow:0 0 0 2px var(--site-acc)}
 .tm-item.done{background:var(--gold-soft);box-shadow:none;cursor:default;color:var(--ink2)}
 .tm-item.done:hover{transform:none}
-.tm-item.wrong{animation:shake .32s}
+/* a wrong pair tints softly instead of shaking: no motion, no sense of punishment */
+.tm-item.wrong{background:#f6e6e4;box-shadow:0 0 0 2px #d9a8a2}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* ── key terms: one at a time (default) ──
+   One clue, four words, the answer and its reason on the same screen.
+   Nothing to hold in memory while scrolling. */
+.tm-mode{display:inline-flex;gap:4px;padding:4px;background:#fff;border-radius:var(--radius-sm);box-shadow:var(--shadow-btn);margin:0 0 14px}
+.tm-mode button{font-family:var(--body-btn);font-weight:600;font-size:.86rem;border:none;background:transparent;color:var(--ink2);
+  padding:8px 14px;border-radius:8px;cursor:pointer;min-height:40px}
+.tm-mode button.on{background:var(--grad-acc);color:#fff;box-shadow:var(--shadow-btn-acc)}
+.tm-bar{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.tm-track{flex:1;height:6px;background:#e4ddd2;border-radius:999px;overflow:hidden}
+.tm-fill{height:100%;background:var(--acc,var(--site-acc));border-radius:999px;transition:width .3s ease}
+.tm-count{font-size:.84rem;font-weight:700;color:var(--ink3);white-space:nowrap}
+.tm-card{background:#fff;border-radius:var(--radius-md);box-shadow:var(--shadow-md);padding:20px 18px;margin-bottom:14px}
+.tm-cardhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.tm-cardhead .tm-label{margin:0}
+.tm-say{width:44px;height:44px;flex:none;border:none;border-radius:50%;background:var(--paper2);color:var(--ink2);cursor:pointer;
+  display:flex;align-items:center;justify-content:center}
+.tm-say:hover{background:var(--rule)}
+.tm-clue{font-family:var(--display);font-weight:600;font-size:1.3rem;line-height:1.35;color:var(--ink)}
+.tm-choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.tm-choice{font-family:var(--body-btn);font-weight:700;font-size:1rem;letter-spacing:.03em;min-height:62px;padding:10px;
+  background:#fff;border:2px solid transparent;border-radius:12px;box-shadow:var(--shadow-btn);color:var(--ink);cursor:pointer;
+  transition:box-shadow .15s,background .15s,opacity .2s}
+.tm-choice:hover{background:var(--paper2);box-shadow:var(--shadow-btn-hover)}
+.tm-choice.out{opacity:.4;cursor:default;box-shadow:none}
+.tm-choice.out:hover{background:#fff}
+.tm-choice.right{background:var(--gold-soft);border-color:var(--gold);color:var(--gold-deep);cursor:default}
+.tm-note{border-radius:var(--radius-md);padding:14px 16px;margin-bottom:14px;font-size:.98rem;line-height:1.55}
+.tm-note.miss{background:var(--paper2);color:var(--ink2)}
+.tm-note.hit{background:var(--gold-soft);border:1.5px solid var(--gold);color:var(--ink2)}
+.tm-note strong{display:block;color:var(--ink);margin-bottom:2px}
+.tm-note.hit strong{color:var(--gold-deep)}
+.tm-actions{display:flex;gap:10px}
+.tm-actions .rev-btn{flex:1}
+@media (prefers-reduced-motion: reduce){.tm-fill,.tm-choice{transition:none}}
 .tm-word{font-weight:700;letter-spacing:.03em}
 
 .ex-tabs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:14px 0 2px}
@@ -271,7 +307,7 @@
 <body>
 <header class="topbar">
   <div class="tb-top">
-    <a class="tb-brand" href="index.html"><svg width="38" height="38" viewBox="0 0 280 280" aria-label="Luther's World mark" role="img" style="flex:none"><title>Luther's World</title><defs><radialGradient id="navhg" cx="40%" cy="28%" r="66%"><stop offset="0%" stop-color="#8a4082"/><stop offset="100%" stop-color="#341a32"/></radialGradient></defs><circle cx="140" cy="140" r="111" fill="#faf6ec"/><circle cx="140" cy="140" r="111" fill="none" stroke="#c99a2e" stroke-width="3.5"/><path d="M140,114 C112,96,98,72,101,56 C104,45,124,42,140,42 C156,42,176,45,179,56 C182,72,168,96,140,114Z" fill="#fff" stroke="#c99a2e" stroke-width="2" stroke-linejoin="round"/><path d="M140,114 C112,96,98,72,101,56 C104,45,124,42,140,42 C156,42,176,45,179,56 C182,72,168,96,140,114Z" fill="#fff" stroke="#c99a2e" stroke-width="2" stroke-linejoin="round" transform="rotate(72,140,140)"/><path d="M140,114 C112,96,98,72,101,56 C104,45,124,42,140,42 C156,42,176,45,179,56 C182,72,168,96,140,114Z" fill="#fff" stroke="#c99a2e" stroke-width="2" stroke-linejoin="round" transform="rotate(144,140,140)"/><path d="M140,114 C112,96,98,72,101,56 C104,45,124,42,140,42 C156,42,176,45,179,56 C182,72,168,96,140,114Z" fill="#fff" stroke="#c99a2e" stroke-width="2" stroke-linejoin="round" transform="rotate(216,140,140)"/><path d="M140,114 C112,96,98,72,101,56 C104,45,124,42,140,42 C156,42,176,45,179,56 C182,72,168,96,140,114Z" fill="#fff" stroke="#c99a2e" stroke-width="2" stroke-linejoin="round" transform="rotate(288,140,140)"/><path d="M140,64 C147,68,147,76,140,80 C133,76,133,68,140,64Z" fill="#c99a2e" transform="rotate(36,140,140)"/><path d="M140,64 C147,68,147,76,140,80 C133,76,133,68,140,64Z" fill="#c99a2e" transform="rotate(108,140,140)"/><path d="M140,64 C147,68,147,76,140,80 C133,76,133,68,140,64Z" fill="#c99a2e" transform="rotate(180,140,140)"/><path d="M140,64 C147,68,147,76,140,80 C133,76,133,68,140,64Z" fill="#c99a2e" transform="rotate(252,140,140)"/><path d="M140,64 C147,68,147,76,140,80 C133,76,133,68,140,64Z" fill="#c99a2e" transform="rotate(324,140,140)"/><path d="M140,110 C140,98,121,93,110,107 C99,121,103,142,124,160 C129,165,140,175,140,180 C140,175,151,165,156,160 C177,142,181,121,170,107 C159,93,140,98,140,110Z" fill="url(#navhg)"/></svg><span class="tb-name"><span class="tb-nm">Luther's World</span><span class="tb-tag">Free Lutheran puzzles &amp; study</span></span></a>
+    <a class="tb-brand" href="index.html"><svg width="38" height="38" viewBox="0 0 280 280" aria-label="Luther's World mark" role="img" style="flex:none"><title>Luther's World</title><defs><radialGradient id="navhg" cx="40%" cy="28%" r="66%"><stop offset="0%" stop-color="#8a4082"/><stop offset="100%" stop-color="#341a32"/></radialGradient></defs><circle cx="140" cy="140" r="111" fill="#faf6ec"/><circle cx="140" cy="140" r="111" fill="none" stroke="#c99a2e" stroke-width="3.5"/><path d="M140,114 C112,96,98,72,101,56 C104,45,124,42,140,42 C156,42,176,45,179,56 C182,72,168,96,140,114Z" fill="#fff" stroke="#c99a2e" stroke-width="2" stroke-linejoin="round"/><path d="M140,114 C112,96,98,72,101,56 C104,45,124,42,140,42 C156,42,176,45,179,56 C182,72,168,96,140,114Z" fill="#fff" stroke="#c99a2e" stroke-width="2" stroke-linejoin="round" transform="rotate(72,140,140)"/><path d="M140,114 C112,96,98,72,101,56 C104,45,124,42,140,42 C156,42,176,45,179,56 C182,72,168,96,140,114Z" fill="#fff" stroke="#c99a2e" stroke-width="2" stroke-linejoin="round" transform="rotate(144,140,140)"/><path d="M140,114 C112,96,98,72,101,56 C104,45,124,42,140,42 C156,42,176,45,179,56 C182,72,168,96,140,114Z" fill="#fff" stroke="#c99a2e" stroke-width="2" stroke-linejoin="round" transform="rotate(216,140,140)"/><path d="M140,114 C112,96,98,72,101,56 C104,45,124,42,140,42 C156,42,176,45,179,56 C182,72,168,96,140,114Z" fill="#fff" stroke="#c99a2e" stroke-width="2" stroke-linejoin="round" transform="rotate(288,140,140)"/><path d="M140,64 C147,68,147,76,140,80 C133,76,133,68,140,64Z" fill="#c99a2e" transform="rotate(36,140,140)"/><path d="M140,64 C147,68,147,76,140,80 C133,76,133,68,140,64Z" fill="#c99a2e" transform="rotate(108,140,140)"/><path d="M140,64 C147,68,147,76,140,80 C133,76,133,68,140,64Z" fill="#c99a2e" transform="rotate(180,140,140)"/><path d="M140,64 C147,68,147,76,140,80 C133,76,133,68,140,64Z" fill="#c99a2e" transform="rotate(252,140,140)"/><path d="M140,64 C147,68,147,76,140,80 C133,76,133,68,140,64Z" fill="#c99a2e" transform="rotate(324,140,140)"/><path d="M140,110 C140,98,121,93,110,107 C99,121,103,142,124,160 C129,165,140,175,140,180 C140,175,151,165,156,160 C177,142,181,121,170,107 C159,93,140,98,140,110Z" fill="url(#navhg)"/></svg><span class="tb-name"><span class="tb-nm">Luther's World</span><span class="tb-tag">Walk the story. Learn the faith.</span></span></a>
       <button class="tb-more-btn" id="tbMoreBtn" type="button" aria-label="More" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
       <div class="tb-more-menu" id="tbMoreMenu"><a href="leader.html">For Leaders</a><a href="about.html">About</a></div>
   </div>
@@ -323,8 +359,13 @@
 
     <div id="view-terms" style="display:none">
       <p class="tm-blurb" id="tmBlurb"></p>
+      <div class="tm-mode" role="group" aria-label="How to show the terms">
+        <button type="button" id="tmModeOne" aria-pressed="true" class="on">One at a time</button>
+        <button type="button" id="tmModeAll" aria-pressed="false">See all</button>
+      </div>
       <div class="tm-progress" id="tmProgress"></div>
-      <div class="tm-cols">
+      <div id="tmOne"></div>
+      <div class="tm-cols" id="tmAll" style="display:none">
         <div class="tm-col">
           <div class="tm-label">The clue</div>
           <div id="tmLeft"></div>
@@ -453,15 +494,15 @@
   </section>
 
   <footer class="foot">
-    <p class="fline">A gift, freely given — the way grace always is.</p>
+    <p class="fline">Freely given, like grace.</p>
     <p>A <a href="about.html">Hope for Americans</a> project.</p>
   </footer>
 </main>
 
-<script src="worlds.js"></script>
-<script src="state.js"></script>
-<script src="engine.js"></script>
-<script src="review.js"></script>
+<script src="worlds.js?v=20260924"></script>
+<script src="state.js?v=20260924"></script>
+<script src="engine.js?v=20260924"></script>
+<script src="review.js?v=20260924"></script>
 <script>
 /* ============================================================
    THE SIX CHIEF PARTS — Luther's Small Catechism (1529).
@@ -904,6 +945,17 @@ function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").repl
 var TM_KEYS = (typeof WORLDS !== "undefined") ? Object.keys(WORLDS) : [];
 var tmWorld = TM_KEYS[0] || null;
 var tmPairs = [], tmMatched = {}, tmSelLeft = null, tmSelRight = null, tmLock = false;
+/* one-at-a-time state: which clue is up, which words were tried, whether it's answered */
+var tmOrder = [], tmIdx = 0, tmTried = [], tmHit = false;
+function tmGetMode(){
+  if(typeof LW==="undefined") return "one";
+  var m=LW.getSave("terms","mode");
+  return (m&&m.mode==="all")?"all":"one";
+}
+function tmSetMode(m){
+  if(typeof LW!=="undefined") LW.setSave("terms","mode",{mode:m});
+  tmRender();
+}
 
 function tmLoadDone(){
   if(typeof LW==="undefined") return {};
@@ -931,6 +983,7 @@ function tmBuild(){
   if(picked.length<Math.min(8,terms.length)) picked=terms.slice(0,8);
   tmPairs=picked.map(function(t){return {term:t, clue:clues[t]};});
   tmMatched={}; tmSelLeft=null; tmSelRight=null; tmLock=false;
+  tmOrder=tmShuffled(tmPairs,7).map(function(p){return p.term;}); tmIdx=0; tmTried=[]; tmHit=false;
   document.getElementById("termsDone").classList.remove("show");
   tmRender();
 }
@@ -948,9 +1001,17 @@ function tmRender(){
   var w=WORLDS[tmWorld];
   /* the stop picker now lives in the chip strip above the exercise */
   document.getElementById("tmBlurb").textContent =
-    (w.flavor||"") + " Match each clue to the word it describes.";
+    (w.flavor||"") + (tmGetMode()==="one" ? " Pick the word each clue describes." : " Match each clue to the word it describes.");
   var got=Object.keys(tmMatched).length;
   document.getElementById("tmProgress").textContent = got+" of "+tmPairs.length+" matched";
+
+  var mode=tmGetMode();
+  var mOne=document.getElementById("tmModeOne"), mAll=document.getElementById("tmModeAll");
+  mOne.classList.toggle("on",mode==="one"); mOne.setAttribute("aria-pressed",mode==="one"?"true":"false");
+  mAll.classList.toggle("on",mode==="all"); mAll.setAttribute("aria-pressed",mode==="all"?"true":"false");
+  document.getElementById("tmOne").style.display = mode==="one" ? "" : "none";
+  document.getElementById("tmAll").style.display = mode==="all" ? "" : "none";
+  if(mode==="one"){ tmRenderOne(); return; }
 
   var L=document.getElementById("tmLeft"), R=document.getElementById("tmRight");
   L.innerHTML=""; R.innerHTML="";
@@ -988,6 +1049,97 @@ function tmTry(){
     if(typeof fpSoundOops==="function") fpSoundOops();
     setTimeout(function(){ tmSelLeft=null; tmSelRight=null; tmLock=false; tmRender(); },420);
   }
+}
+
+/* ---------- one at a time ---------- */
+function tmSpeak(text){
+  try{
+    if(!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(text); u.rate=0.92;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+function tmChoicesFor(term){
+  /* the answer plus three other words from this same stop, so every
+     wrong choice is still something worth learning */
+  var w=WORLDS[tmWorld], clues=w.clues||{};
+  var pool=Object.keys(clues).filter(function(t){return t!==term;});
+  (w.pool||[]).forEach(function(t){ if(t!==term&&pool.indexOf(t)<0) pool.push(t); });
+  var salt=0; for(var i=0;i<term.length;i++) salt=(salt*31+term.charCodeAt(i))>>>0;
+  var pick=tmShuffled(pool,salt).slice(0,3);
+  pick.push(term);
+  return tmShuffled(pick,salt+13);
+}
+function tmCurrent(){
+  while(tmIdx<tmOrder.length && tmMatched[tmOrder[tmIdx]] && !tmHit) tmIdx++;
+  return tmIdx<tmOrder.length ? tmOrder[tmIdx] : null;
+}
+function tmRenderOne(){
+  var box=document.getElementById("tmOne"); box.innerHTML="";
+  var got=Object.keys(tmMatched).length, total=tmPairs.length;
+  var term=tmCurrent();
+  var bar=document.createElement("div"); bar.className="tm-bar";
+  bar.innerHTML='<div class="tm-track"><div class="tm-fill" style="width:'+(total?Math.round(got/total*100):0)+'%"></div></div>'+
+    '<span class="tm-count">'+got+' of '+total+'</span>';
+  box.appendChild(bar);
+  if(!term) return; /* finished: the done panel below takes over */
+  var w=WORLDS[tmWorld], clues=w.clues||{}, clue=clues[term];
+
+  var card=document.createElement("div"); card.className="tm-card";
+  var canSpeak=("speechSynthesis" in window);
+  card.innerHTML='<div class="tm-cardhead"><span class="tm-label">Key term · '+esc(w.name)+'</span>'+
+    (canSpeak?'<button type="button" class="tm-say" id="tmSay" aria-label="Read the clue aloud"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg></button>':'')+
+    '</div><p class="tm-clue">'+esc(clue)+'</p>';
+  box.appendChild(card);
+  var say=document.getElementById("tmSay"); if(say) say.onclick=function(){ tmSpeak(clue); };
+
+  var grid=document.createElement("div"); grid.className="tm-choices"; grid.setAttribute("role","group"); grid.setAttribute("aria-label","Choices");
+  tmChoicesFor(term).forEach(function(opt){
+    var b=document.createElement("button"); b.type="button"; b.textContent=opt;
+    var out=tmTried.indexOf(opt)>-1, right=tmHit&&opt===term;
+    b.className="tm-choice"+(out?" out":"")+(right?" right":"");
+    if(out||tmHit){ b.disabled=true; if(out) b.setAttribute("aria-label",opt+", not this one"); }
+    else b.onclick=function(){ tmChoose(term,opt); };
+    grid.appendChild(b);
+  });
+  box.appendChild(grid);
+
+  var live=document.createElement("div"); live.setAttribute("aria-live","polite");
+  if(tmHit){
+    live.className="tm-note hit";
+    live.innerHTML='<strong>Yes: '+esc(term)+'</strong>'+esc(clue);
+  }else if(tmTried.length){
+    var last=tmTried[tmTried.length-1], lc=clues[last];
+    live.className="tm-note miss";
+    live.innerHTML='<strong>Not quite. Try another.</strong>'+
+      (lc ? esc(last.charAt(0)+last.slice(1).toLowerCase())+' is something else: '+esc(lc.charAt(0).toLowerCase()+lc.slice(1))+'.' : '');
+  }
+  if(live.className) box.appendChild(live);
+
+  if(tmHit){
+    var acts=document.createElement("div"); acts.className="tm-actions";
+    var nx=document.createElement("button"); nx.type="button"; nx.className="rev-btn primary";
+    var remaining=tmPairs.length-Object.keys(tmMatched).length;
+    nx.textContent= remaining ? "Next term \u203a" : "See my stamp";
+    nx.onclick=function(){
+      tmHit=false; tmTried=[]; tmIdx++;
+      if(!remaining){ tmFinish(); return; }
+      tmRender(); var c=document.querySelector(".tm-choice:not([disabled])"); if(c) c.focus();
+    };
+    acts.appendChild(nx); box.appendChild(acts);
+    nx.focus();
+  }
+}
+function tmChoose(term,opt){
+  if(opt===term){
+    tmMatched[term]=1; tmHit=true;
+    if(typeof fpSoundFound==="function") fpSoundFound();
+  }else{
+    tmTried.push(opt);
+    if(typeof fpSoundOops==="function") fpSoundOops();
+  }
+  tmRender();
 }
 
 function tmFinish(){
@@ -1102,6 +1254,8 @@ function gradeCat(good){
   setTimeout(nextCatCard,620);
 }
 document.getElementById("revExit").addEventListener("click",exitCatReview);
+document.getElementById("tmModeOne").addEventListener("click",function(){ tmSetMode("one"); });
+document.getElementById("tmModeAll").addEventListener("click",function(){ tmSetMode("all"); });
 document.getElementById("termsNext").addEventListener("click",function(){
   var i=TM_KEYS.indexOf(tmWorld);
   tmWorld=TM_KEYS[(i+1)%TM_KEYS.length];
@@ -1246,6 +1400,6 @@ var startEx=params.get("exercise");
 if(!startEx||!EXLABEL[startEx])startEx="match";
 showExercise(startEx);
 </script>
-<script src="bottom-nav.js"></script>
+<script src="bottom-nav.js?v=20260924"></script>
 </body>
 </html>

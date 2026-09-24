@@ -12,6 +12,7 @@ var LWShell = (function () {
     { id: "wordsearch", href: "word-search.html", label: "Word Search" },
     { id: "crossword", href: "crossword.html", label: "Crossword" },
     { id: "study", href: "study.html", label: "Study" },
+    { id: "confirmation", href: "confirmation.html", label: "Learn the Faith" },
     { id: "memorize", href: "verse-fade.html", label: "Memorize" },
     { id: "passport", href: "passport.html", label: "Passport" },
     { id: "leader", href: "leader.html", label: "For Leaders" },
@@ -70,7 +71,7 @@ var LWShell = (function () {
         var on = p.id === LW.activeId();
         var row = el("div", "lw-prow" + (on ? " on" : ""));
         var pick = el("button", "lw-ppick",
-          '<span class="av">' + LW.AVATARS[p.avatar].e + '</span>' +
+          '<span class="av" style="background:' + LW.AVATARS[p.avatar].c + ';color:#fff;font-size:.8rem;font-weight:700;width:28px;height:28px;min-width:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;line-height:1">' + esc((p.name||'?').charAt(0).toUpperCase()) + '</span>' +
           '<span class="nm">' + esc(p.name) + '</span>' +
           '<span class="ct">' + LW.earnedCount(p.id) + ' stamps</span>');
         pick.onclick = function () { LW.setActive(p.id); closePanel(); location.reload(); };
@@ -167,16 +168,16 @@ var LWShell = (function () {
     var top = el("div", "tb-top");
     var brand = el("a", "tb-brand");
     brand.href = href("index.html");
-    brand.innerHTML = MARK + '<span class="tb-name"><span class="tb-nm">Luther\'s World</span><span class="tb-tag">Free Lutheran puzzles &amp; study</span></span>';
+    brand.innerHTML = MARK + '<span class="tb-name"><span class="tb-nm">Luther\'s World</span><span class="tb-tag">Walk the story. Learn the faith.</span></span>';
     top.appendChild(brand);
 
     var side = el("div", "tb-side");
     var p = LW.active();
     var pill = el("button", "lw-toppill",
-      '<span class="av">' + LW.AVATARS[p.avatar].e + '</span><span>' + esc(p.name) + '</span>');
+      '<span class="av" style="background:' + LW.AVATARS[p.avatar].c + ';color:#fff;font-size:.8rem;font-weight:700;width:28px;height:28px;min-width:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;line-height:1">' + esc((p.name||'?').charAt(0).toUpperCase()) + '</span>' + '<span>' + esc(/^Player \d+$/.test(p.name) ? "Add your name" : p.name) + '</span>');
     pill.onclick = function (e) { e.stopPropagation(); openPlayerPanel(pill); };
     side.appendChild(pill);
-    var set = el("button", "lw-topset", "\u2699\uFE0F");
+    var set = el("button", "lw-topset", '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>');
     set.setAttribute("aria-label", "Settings");
     set.onclick = function (e) { e.stopPropagation(); openSettingsPanel(set); };
     side.appendChild(set);
@@ -191,7 +192,7 @@ var LWShell = (function () {
     top.appendChild(moreBtn);
 
     var moreMenu = el("div", "tb-more-menu",
-      '<a href="' + href("leader.html") + '">For Leaders</a><a href="' + href("about.html") + '">About</a>');
+      '<a href="' + href("confirmation.html") + '">Learn the Faith</a><a href="' + href("leader.html") + '">For Leaders</a><a href="' + href("about.html") + '">About</a>');
     moreMenu.id = "tbMoreMenu";
     top.appendChild(moreMenu);
 
