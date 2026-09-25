@@ -2,6 +2,21 @@
 
 Newest first.
 
+WHAT'S NEW (September 25, 2026, part 37): LANGUAGE SWITCH IN THE HEADER
+======================================================================
+- Every page now has an Español / English button in the header, next
+  to Settings. On phones it reads ES / EN.
+- It opens the same page in the other language when there is one
+  (Church Words and Palabras, Start here and Empieza aquí, the home
+  pages, and every Creed Path lesson). Otherwise it opens that
+  language's home page.
+- It works inside Learn the Faith too, and keeps your place.
+- It remembers the choice, so Learn the Faith follows it. You can
+  always switch back with one tap.
+- The "Aprende la fe en español" link at the bottom of the home page
+  stays, for Spanish speakers who scroll.
+- Every page was checked: nothing below the header changed.
+
 WHAT'S NEW (September 25, 2026, part 36): EVERY LESSON CAN NOW BE FOUND
 =======================================================================
 Upload the same way as always (drag everything, commit). Vercel takes
