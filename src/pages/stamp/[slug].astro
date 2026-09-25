@@ -1,0 +1,69 @@
+---
+// ONE template for every share page at luthersworld.com/stamp/<name>.
+// The words, colors and links for each stamp live in src/data/stamps.json.
+// To add a stamp: add one entry there and put its two images in
+// public/stamp/img/ (<name>.jpg at 1200x630 and <name>-story.jpg at 1080x1920).
+import stamps from "../../data/stamps.json";
+import { SITE, SITE_NAME, VERSION, THEME_COLOR, FONTS, ROSE_SVG } from "../../lib/site";
+
+export function getStaticPaths() {
+  return stamps.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props;
+const url = `${SITE}/stamp/${s.slug}`;
+const image = `${SITE}/stamp/img/${s.slug}.jpg`;
+const color = s.color;
+const css = `*{margin:0;box-sizing:border-box}
+body{font-family:'Atkinson Hyperlegible',system-ui,sans-serif;background:linear-gradient(180deg,${color} 0%,#f5f1ea 55%);color:#241a22;min-height:100vh;padding:env(safe-area-inset-top,0) 20px calc(40px + env(safe-area-inset-bottom,0))}
+main{max-width:520px;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;padding-top:28px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#241a22;font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:1.2rem}
+img.stamp{width:min(78vw,360px);height:auto;border-radius:22px;box-shadow:0 10px 30px rgba(36,26,34,.15)}
+.kick{font-size:.8rem;font-weight:700;letter-spacing:.12em;color:#7a5c14;text-transform:uppercase}
+h1{font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:2.1rem;line-height:1.1}
+p{font-size:1.1rem;line-height:1.55;color:#4c3f49;max-width:34ch}
+.go{display:block;width:100%;max-width:360px;background:linear-gradient(180deg,#8b5d86,#5b2a54 55%,#3f2247);color:#fff;text-decoration:none;font-weight:700;font-size:1.1rem;padding:17px 22px;border-radius:999px;box-shadow:0 4px 12px rgba(63,34,71,.3)}
+.alt{color:#3f2247;font-weight:700;text-decoration:none;padding:10px}
+.small{font-size:.85rem;color:#6b5c66}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+`;
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{s.title} · {SITE_NAME}</title>
+<meta name="description" content={s.description}>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href={url}>
+<meta property="og:site_name" content={SITE_NAME}>
+<meta property="og:type" content="website">
+<meta property="og:title" content={s.title}>
+<meta property="og:description" content={s.description}>
+<meta property="og:url" content={url}>
+<meta property="og:image" content={image}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content={s.imageAlt}>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={s.title}>
+<meta name="twitter:description" content={s.description}>
+<meta name="twitter:image" content={image}>
+<meta name="theme-color" content={THEME_COLOR}>
+<link rel="icon" href={`../favicon.svg?v=${VERSION}`} type="image/svg+xml">
+<link rel="apple-touch-icon" href={`../apple-touch-icon.png?v=${VERSION}`}>
+<link rel="stylesheet" href={FONTS}>
+<style is:inline set:html={css}></style>
+<link rel="stylesheet" href={`../buttons.css?v=${VERSION}`}>
+</head>
+<body>
+<main>
+  <a class="brand" href="../index.html"><Fragment set:html={ROSE_SVG} />{SITE_NAME}</a>
+  <img class="stamp" src={`img/${s.slug}-story.jpg`} alt={s.imageAlt} width="1080" height="1920">
+  <div class="sr"><span>{s.kicker}</span><h1>{s.name}</h1><p>{s.line}</p></div>
+  <a class="go" href={`../${s.goHref}`}>{s.goLabel}</a>
+  <a class="alt" href="../index.html">What is Luther's World?</a>
+  <p class="small">Free. No account. Open your Bible, play, and collect all {stamps.length - 11} stamps.</p>
+</main>
+</body>
+</html>

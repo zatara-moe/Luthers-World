@@ -1,0 +1,53 @@
+---
+// luthersworld.com/learn/<book> and /learn/<lesson>: readable pages for every
+// Learn the Faith book and lesson, built from the app's own lesson files.
+import Page from "../../layouts/Page.astro";
+import Lesson from "../../components/Lesson.astro";
+import BookIndex from "../../components/BookIndex.astro";
+import { englishBooks, spanishCreedBook, bookImage, summary, ES_SLUGS, type Book, type Stop } from "../../lib/lessons";
+import { lessonLd, bookLd } from "../../lib/lesson-seo";
+import { SITE } from "../../lib/site";
+
+export function getStaticPaths() {
+  const books = englishBooks();
+  const es = spanishCreedBook();
+  return [
+    ...books.map((book) => ({ params: { slug: book.home }, props: { book, es } })),
+    ...books.flatMap((book) => book.stops.map((stop) => ({ params: { slug: stop.slug }, props: { book, stop, es } }))),
+  ];
+}
+const { book, stop, es } = Astro.props as { book: Book; stop?: Stop; es: Book };
+const t = {
+  stop: "Stop", chapter: "Chapter", startStop: "Start this stop", startChapter: "Start this chapter",
+  readings: "Read it in your Bible", terms: "Words to know", more: "Keep going", next: "Next",
+  prev: "Before this", allIn: "The whole book", learn: "Learn the Faith", startBook: "Start this book",
+  stops: "stops", chapters: "chapters",
+};
+const root = "../";
+const stopHref = (s: Stop) => s.slug;
+const bookUrl = `${SITE}/learn/${book.home}`;
+const learnUrl = `${SITE}/learn`;
+const hasEs = book.id === "creed";
+
+let title, description, canonical, image, jsonld, alternates;
+if (stop) {
+  canonical = `${SITE}/learn/${stop.slug}`;
+  title = `${stop.question} | ${book.title} | Luther's World`;
+  description = summary(stop.hook);
+  image = `${SITE}/stamp/img/${stop.slug}.jpg`;
+  jsonld = lessonLd(book, stop, canonical, bookUrl, image, description, "en", "Learn", learnUrl);
+  if (hasEs) alternates = { en: canonical, es: `${SITE}/es/aprende/${ES_SLUGS[stop.slug]}` };
+} else {
+  canonical = bookUrl;
+  title = `${book.title} | Learn the Faith | Luther's World`;
+  description = summary(book.line);
+  image = `${SITE}/stamp/img/${bookImage(book.home)}.jpg`;
+  jsonld = bookLd(book, canonical, "en", (s) => `${SITE}/learn/${s.slug}`, "Learn", learnUrl);
+  if (hasEs) alternates = { en: canonical, es: `${SITE}/es/aprende/${es.home}` };
+}
+---
+<Page {title} {description} {canonical} {image} {root} {jsonld} {alternates} lang="en">
+  {stop
+    ? <Lesson {book} {stop} {root} bookHref={book.home} {stopHref} {t} />
+    : <BookIndex {book} {root} {stopHref} {t} />}
+</Page>

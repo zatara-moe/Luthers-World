@@ -1,0 +1,108 @@
+---
+// Shared page frame for pages Astro builds: the same head, menus, fonts and
+// reading styles as About (prose) and Start here (step cards), so new pages
+// look like every other Luther's World page.
+import { SITE, VERSION, FONTS } from "../lib/site";
+interface Props {
+  title: string; description: string; canonical: string; image?: string;
+  lang?: "en" | "es"; root: string; alternates?: { en: string; es: string };
+  jsonld?: object; page?: string;
+}
+const { title, description, canonical, image = `${SITE}/og-learn.jpg`, lang = "en", root, alternates, jsonld, page = "learn" } = Astro.props;
+const v = `?v=${VERSION}`;
+const ld = jsonld ? JSON.stringify(jsonld).replace(/</g, "\\u003c") : "";
+const mount = `if(typeof LWShell!=="undefined")LWShell.mount({page:"${page}",base:"${root}"});`;
+---
+<!DOCTYPE html>
+<html lang={lang} data-lw-root={root} data-lw-lang={lang === "es" ? "es" : undefined}>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+{lang === "es" && <script is:inline src={`${root}lang.js${v}`}></script>}
+<script is:inline>/* apply saved text size and theme before the first paint */(function(){try{var s=JSON.parse(localStorage.getItem("lw_v2")||"null"),p=s&&s.activePlayer,c=(p&&s.settings&&s.settings[p])||{},d=document.documentElement;d.style.fontSize={small:"100%",medium:"112.5%",large:"128%"}[c.textSize]||"112.5%";if(c.theme==="dark")d.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<style is:inline>html{background:#faf8f5}html[data-theme="dark"]{background:#1b1519}</style>
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="icon" href={`${root}favicon.svg${v}`} type="image/svg+xml">
+<link rel="apple-touch-icon" href={`${root}apple-touch-icon.png${v}`}>
+<link rel="manifest" href={`${root}manifest.json`}>
+<meta name="theme-color" content="#5b2a54">
+<link rel="canonical" href={canonical}>
+{alternates && <link rel="alternate" hreflang="en" href={alternates.en}>}
+{alternates && <link rel="alternate" hreflang="es" href={alternates.es}>}
+{alternates && <link rel="alternate" hreflang="x-default" href={alternates.en}>}
+<meta property="og:site_name" content="Luther's World">
+<meta property="og:type" content="article">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={canonical}>
+<meta property="og:image" content={image}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href={FONTS} rel="stylesheet">
+<link rel="stylesheet" href={`${root}styles.css${v}`}>
+<link rel="stylesheet" href={`${root}shell.css${v}`}>
+{jsonld && <script is:inline type="application/ld+json" set:html={ld}></script>}
+<style is:inline>
+.prose{padding:30px 0 0}
+.faq h2{font-size:1.25rem;font-weight:700;margin:30px 0 10px}
+.faq-item{margin-bottom:16px}
+.faq-item h3{font-size:1.05rem;font-weight:700;margin-bottom:5px;color:var(--ink)}
+.faq-item p{font-size:1.02rem;line-height:1.6;color:var(--ink2);margin-bottom:0}
+.prose h1{font-size:1.85rem;font-weight:700;margin-bottom:8px;line-height:1.25}
+.prose .lead{font-size:1.2rem;color:var(--ink2);line-height:1.55;margin-bottom:26px}
+.prose h2{font-size:1.25rem;font-weight:700;margin:30px 0 10px}
+.prose p{font-size:1.05rem;line-height:1.7;color:var(--ink);margin-bottom:14px}
+.prose ul{margin:0 0 14px 0;padding-left:24px}
+.prose li{font-size:1.05rem;line-height:1.65;color:var(--ink);margin-bottom:8px}
+.prose a{color:var(--ink);font-weight:700}
+.note-box{background:var(--paper2);border:none;box-shadow:var(--shadow-sm);border-radius:var(--radius-md);padding:18px 20px;margin:16px 0}
+.note-box p{margin-bottom:10px}
+.note-box p:last-child{margin-bottom:0}
+.start-btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;margin-top:10px;font-family:var(--body-btn);font-weight:700;font-size:1.05rem;background:var(--grad-site-glass);box-shadow:var(--shadow-site-glass);color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.2);text-decoration:none;padding:11px 28px;border-radius:999px;min-height:48px;transition:box-shadow .1s ease,transform .1s ease}
+.start-btn::before{content:"";position:absolute;top:1px;left:8%;right:8%;height:38%;background:linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,0));border-radius:999px 999px 40% 40%;pointer-events:none}
+.start-btn:hover{transform:translateY(-1px)}
+.start-btn:active{box-shadow:var(--shadow-glass-press);transform:translateY(2px) scale(.99)}
+.sp-list{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.sp-step{display:flex;gap:14px;align-items:flex-start;background:var(--paper);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:16px;text-decoration:none;color:var(--ink)}
+.sp-step:hover{box-shadow:var(--shadow-lg)}
+.sp-num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--site-acc-soft);color:var(--site-acc);font-weight:700;display:flex;align-items:center;justify-content:center}
+.sp-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.sp-from{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.sp-title{font-weight:700;font-size:1.08rem}
+.sp-why{font-size:.95rem;line-height:1.5;color:var(--ink2)}
+/* step cards inside reading pages look exactly like Start here */
+.prose .sp-list{padding:0;margin:18px 0 0}
+.prose .sp-list li{margin:0;font-size:inherit;line-height:inherit}
+.prose a.sp-step{font-weight:400;color:var(--ink)}
+</style>
+<link rel="stylesheet" href={`${root}buttons.css${v}`}>
+</head>
+<body>
+<script is:inline src={`${root}state.js${v}`}></script>
+<script is:inline src={`${root}site-nav.js${v}`}></script>
+<script is:inline src={`${root}shell.js${v}`}></script>
+<script is:inline set:html={mount}></script>
+<script is:inline src={`${root}bottom-nav.js${v}`}></script>
+<main class="col lw-main">
+  <article class="prose">
+    <slot />
+  </article>
+
+  {lang === "es" ? (
+    <footer class="foot">
+      <p class="fline">Dado gratis, como la gracia.</p>
+      <p>Un proyecto de <a href={`${root}about.html`}>Hope for Americans</a>.</p>
+    </footer>
+  ) : (
+    <footer class="foot">
+      <p class="fline">Freely given, like grace.</p>
+      <p>Made with care by volunteers.</p>
+    </footer>
+  )}
+</main>
+</body>
+</html>

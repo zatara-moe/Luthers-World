@@ -1,0 +1,21 @@
+---
+// A Learn the Faith book: what it covers and every stop in order.
+import type { Book, Stop } from "../lib/lessons";
+interface Props { book: Book; root: string; stopHref: (s: Stop) => string; t: Record<string, string>; }
+const { book, root, stopHref, t } = Astro.props;
+const unit = book.unit === "Chapter" || book.unit === "Capítulo" ? t.chapter : t.stop;
+---
+<p class="lw-eyebrow">{t.learn}</p>
+<h1>{book.title}</h1>
+<p class="lead">{book.line}</p>
+<a class="start-btn" href={root + book.appHref}>{t.startBook}</a>
+
+<h2>{book.stops.length} {unit === t.chapter ? t.chapters : t.stops}</h2>
+<ul class="sp-list">
+  {book.stops.map((s) => (
+    <li><a class="sp-step" href={stopHref(s)}>
+      <span class="sp-num">{s.n}</span>
+      <span class="sp-body"><span class="sp-from">{s.place}</span><span class="sp-title">{s.question}</span><span class="sp-why">{s.share}</span></span>
+    </a></li>
+  ))}
+</ul>

@@ -1,0 +1,58 @@
+---
+// One lesson page (a stop or chapter in Learn the Faith). Every word comes
+// from the lesson itself; only the section labels are written here.
+import type { Book, Stop } from "../lib/lessons";
+interface Props { book: Book; stop: Stop; root: string; bookHref: string; stopHref: (s: Stop) => string; t: Record<string, string>; }
+const { book, stop, root, bookHref, stopHref, t } = Astro.props;
+const i = book.stops.indexOf(stop);
+const prev = book.stops[i - 1], next = book.stops[i + 1];
+const unit = book.unit === "Chapter" || book.unit === "Capítulo" ? t.chapter : t.stop;
+---
+<p class="lw-eyebrow">{book.title} · {unit} {stop.n}</p>
+<h1>{stop.question}</h1>
+<p class="lead">{stop.hook}</p>
+<a class="start-btn" href={root + stop.appHref}>{unit === t.chapter ? t.startChapter : t.startStop}</a>
+
+{stop.article.length > 0 && (<>
+  <h2>{stop.place}</h2>
+  {stop.article.map((p) => <p>{p}</p>)}
+</>)}
+
+{stop.readings.length > 0 && (<>
+  <h2>{t.readings}</h2>
+  <ul>
+    {stop.readings.map((r) => <li><strong>{r.ref}.</strong> {r.sum}</li>)}
+  </ul>
+</>)}
+
+{stop.creed && (<>
+  <h2>{stop.creed.name}</h2>
+  <div class="note-box">{stop.creed.lines.map((l) => <p>{l}</p>)}</div>
+</>)}
+
+{stop.terms.length > 0 && (<>
+  <h2>{t.terms}</h2>
+  <ul>
+    {stop.terms.map((x) => <li><strong>{x.name}.</strong> {x.text}</li>)}
+  </ul>
+</>)}
+
+<h2>{t.more}</h2>
+<ul class="sp-list">
+  {next && (
+    <li><a class="sp-step" href={stopHref(next)}>
+      <span class="sp-num">{next.n}</span>
+      <span class="sp-body"><span class="sp-from">{t.next}</span><span class="sp-title">{next.question}</span></span>
+    </a></li>
+  )}
+  {prev && (
+    <li><a class="sp-step" href={stopHref(prev)}>
+      <span class="sp-num">{prev.n}</span>
+      <span class="sp-body"><span class="sp-from">{t.prev}</span><span class="sp-title">{prev.question}</span></span>
+    </a></li>
+  )}
+  <li><a class="sp-step" href={bookHref}>
+    <span class="sp-num">{book.stops.length}</span>
+    <span class="sp-body"><span class="sp-from">{t.allIn}</span><span class="sp-title">{book.title}</span></span>
+  </a></li>
+</ul>

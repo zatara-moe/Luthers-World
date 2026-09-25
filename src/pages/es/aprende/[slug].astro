@@ -1,0 +1,50 @@
+---
+// luthersworld.com/es/aprende/...: El Camino del Credo en español.
+import Page from "../../../layouts/Page.astro";
+import Lesson from "../../../components/Lesson.astro";
+import BookIndex from "../../../components/BookIndex.astro";
+import { spanishCreedBook, bookImage, summary, type Book, type Stop } from "../../../lib/lessons";
+import { lessonLd, bookLd } from "../../../lib/lesson-seo";
+import { SITE } from "../../../lib/site";
+
+export function getStaticPaths() {
+  const book = spanishCreedBook();
+  return [
+    { params: { slug: book.home }, props: { book } },
+    ...book.stops.map((stop) => ({ params: { slug: stop.slug }, props: { book, stop } })),
+  ];
+}
+const { book, stop } = Astro.props as { book: Book; stop?: Stop & { enSlug?: string } };
+const t = {
+  stop: "Parada", chapter: "Capítulo", startStop: "Empieza esta parada", startChapter: "Empieza este capítulo",
+  readings: "Lee en tu Biblia", terms: "Palabras para saber", more: "Sigue", next: "Siguiente",
+  prev: "Antes de esta", allIn: "El libro completo", learn: "Aprende la fe", startBook: "Empieza este libro",
+  stops: "paradas", chapters: "capítulos",
+};
+const root = "../../";
+const stopHref = (s: Stop) => s.slug;
+const bookUrl = `${SITE}/es/aprende/${book.home}`;
+const learnUrl = `${SITE}/es`;
+
+let title, description, canonical, image, jsonld, alternates;
+if (stop) {
+  canonical = `${SITE}/es/aprende/${stop.slug}`;
+  title = `${stop.question} | ${book.title} | Luther's World`;
+  description = summary(stop.hook);
+  image = `${SITE}/stamp/img/${stop.enSlug}.jpg`;
+  jsonld = lessonLd(book, stop, canonical, bookUrl, image, description, "es", "Aprende la fe", learnUrl);
+  alternates = { en: `${SITE}/learn/${stop.enSlug}`, es: canonical };
+} else {
+  canonical = bookUrl;
+  title = `${book.title} | Aprende la fe | Luther's World`;
+  description = summary(book.line);
+  image = `${SITE}/stamp/img/${bookImage(book.home)}.jpg`;
+  jsonld = bookLd(book, canonical, "es", (s) => `${SITE}/es/aprende/${s.slug}`, "Aprende la fe", learnUrl);
+  alternates = { en: `${SITE}/learn/creed-path`, es: canonical };
+}
+---
+<Page {title} {description} {canonical} {image} {root} {jsonld} {alternates} lang="es">
+  {stop
+    ? <Lesson {book} {stop} {root} bookHref={book.home} {stopHref} {t} />
+    : <BookIndex {book} {root} {stopHref} {t} />}
+</Page>
