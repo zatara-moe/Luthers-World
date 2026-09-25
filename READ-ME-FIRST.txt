@@ -1,3 +1,78 @@
+WHAT'S NEW (September 24, 2026, part 16): NEW BUTTON STYLE AND COLOR
+====================================================================
+Replace your whole site folder with this one, as always.
+
+Every button on the site has a new look. Only buttons.css changed, so all
+59 pages updated together.
+
+1. New style: "Tactile"
+   The glass shine strip is gone. It made wide buttons look like a button
+   inside a button. Buttons are now solid, with a thicker bottom edge,
+   and they sink onto that edge when pressed. Corners are rounded (16px)
+   instead of full pills.
+
+2. Brighter plum for buttons
+   Main buttons are now #7b3a72, one step brighter than the brand plum.
+   The old button plum was almost as dark as the body text, so buttons
+   blended into paragraphs for older eyes. White text on the new plum
+   still passes the strictest accessibility level.
+   The brand plum (#5b2a54) stays for the logo, header, and button edges.
+
+3. Picked options look different from Go
+   A picked choice (Student, Gentle, Medium, The Ten Commandments) is now
+   light plum with a plum outline. Only the one main action is solid plum.
+
+Color jobs, for reference:
+  bright plum        main buttons
+  light plum         a picked option
+  white, gray edge   every other button
+  dark plum          logo, header, button edges
+  gold               earned things only (stamps, correct answers)
+
+Checked on every page in light and dark mode. No page scrolls sideways
+and no errors.
+
+----------------------------------------------------------------------
+WHAT'S NEW (September 24, 2026, part 15): ONE BUTTON SYSTEM, EVERY PAGE
+=======================================================================
+Replace your whole site folder with this one, as always.
+
+Parts 13 and 14 patched buttons one page at a time. That was the wrong
+approach. A full audit found more than 40 different button looks across
+the site: some pills, some rounded squares, heights from 25px to 54px,
+five corner sizes, two plum gradients, and a gold one on the stamp pages.
+
+Now there is one new file, buttons.css, loaded last on every page
+(all 59 pages, including Learn the Faith and the stamp pages). It is the
+only place a button's look is defined. The rules:
+
+1. Every button is a pill. One shape, everywhere.
+2. PRIMARY (the main "go" action): plum glass, white text, 48px tall.
+3. SECONDARY (every other action): white, dark text, soft shadow, 44px.
+4. TOGGLES (pick one of a set, like Student / Parent / Leader, Gentle /
+   Classic / Challenge, Small / Medium / Large): look like secondary when
+   off and exactly like primary when picked.
+5. Same font and weight on every button. Hover lifts, press sinks.
+   Keyboard users see the same gold focus ring everywhere.
+
+Not changed on purpose: the header, the bottom tab bar, cards and tiles,
+and quiz answer cards. Those are not buttons.
+
+Other fixes found during the audit:
+- Leader page: the "Unit page / Words / Crossword / Print" links pushed
+  the page wider than a phone screen. They now wrap.
+- Word Search: the three "A" text-size buttons were stacking on top of
+  each other on phones. They now sit in a row.
+- The Print button on each stop page was hand-styled and now uses the
+  shared secondary style.
+- Learn the Faith: the "Done" toggle used a one-off gold fill. It now
+  turns plum like every other picked toggle.
+- Dark mode: white buttons get a faint edge so they don't disappear
+  into dark cards.
+
+To change how buttons look in the future, edit buttons.css only.
+
+----------------------------------------------------------------------
 WHAT'S NEW (September 24, 2026, part 14): BUTTON CONSISTENCY (CONTINUED)
 =========================================================================
 Replace your whole site folder with this one, as always.
