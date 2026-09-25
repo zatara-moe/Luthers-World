@@ -200,6 +200,22 @@ var LWShell = (function () {
     if (unnamed) pill.setAttribute("aria-label", "Add your name");
     pill.onclick = function (e) { e.stopPropagation(); openPlayerPanel(pill); };
     side.appendChild(pill);
+    /* Language switch: always in the header, so a learner can go to
+       Spanish and back from any page. It opens the same page in the other
+       language when there is one (the page's hreflang link), otherwise that
+       language's home page, and remembers the choice for Learn the Faith. */
+    var lang = (typeof LW_LANG !== "undefined" && LW_LANG === "es") ? "es" : "en";
+    var to = lang === "es" ? "en" : "es";
+    var twin = document.querySelector('link[rel="alternate"][hreflang="' + to + '"]');
+    var sw = el("a", "lw-toplang", '<span class="lw-lang-long">' + (to === "es" ? "Español" : "English") + '</span><span class="lw-lang-short" aria-hidden="true">' + (to === "es" ? "ES" : "EN") + '</span>');
+    try { sw.href = twin ? new URL(twin.href).pathname : href(to === "es" ? "es/index.html" : "index.html"); }
+    catch (e) { sw.href = href(to === "es" ? "es/index.html" : "index.html"); }
+    sw.setAttribute("lang", to);
+    sw.setAttribute("hreflang", to);
+    sw.setAttribute("data-no-tr", "");
+    sw.setAttribute("aria-label", to === "es" ? "Ver en español" : "View in English");
+    sw.onclick = function () { try { localStorage.setItem("lw-lang", to); } catch (e) {} };
+    side.appendChild(sw);
     var set = el("button", "lw-topset", '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>');
     set.setAttribute("aria-label", "Settings");
     set.onclick = function (e) { e.stopPropagation(); openSettingsPanel(set); };

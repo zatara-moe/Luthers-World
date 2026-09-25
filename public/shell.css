@@ -19,6 +19,12 @@ body.lw-shelled { background: var(--page); }
 .lw-topset:hover { background: var(--page); box-shadow: var(--shadow-btn-hover); transform: translateY(-1px); }
 .lw-topset:active { box-shadow: var(--shadow-btn-press); transform: translateY(0); }
 @media(max-width:400px){.lw-toppill span:last-child{display:none}.lw-toppill{padding:6px 10px}}
+/* language switch (Español / English), same family as the buttons beside it */
+.lw-toplang { display: inline-flex; align-items: center; justify-content: center; height: 36px; padding: 0 13px; background: var(--paper); border-radius: 999px; font-family: var(--body-btn); font-weight: 700; font-size: .82rem; color: var(--ink); text-decoration: none; box-shadow: var(--shadow-btn); transition: box-shadow .15s ease, transform .1s ease, background .15s; }
+.lw-toplang:hover { background: var(--page); box-shadow: var(--shadow-btn-hover); transform: translateY(-1px); }
+.lw-toplang:active { box-shadow: var(--shadow-btn-press); transform: translateY(0); }
+.lw-lang-short { display: none; }
+@media(max-width:400px){ .lw-lang-long { display: none; } .lw-lang-short { display: inline; } .lw-toplang { padding: 0 11px; } }
 
 /* ── panels (players, settings) — drop down from the header ── */
 .lw-panel { position: absolute; top: calc(100% + 8px); right: 0; left: auto; bottom: auto; width: 300px; max-width: calc(100vw - 28px); background: var(--paper); border: none; border-radius: var(--radius-md); padding: 16px; z-index: 60; box-shadow: var(--shadow-lg); }
