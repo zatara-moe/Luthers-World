@@ -1,0 +1,1092 @@
+# Luther's World release notes
+
+Newest first.
+
+WHAT'S NEW (September 25, 2026, part 36): EVERY LESSON CAN NOW BE FOUND
+=======================================================================
+Upload the same way as always (drag everything, commit). Vercel takes
+about two minutes. Part 36 includes parts 34 and 35, so upload only
+this one.
+
+THE PROBLEM IT FIXES
+Learn the Faith is the heart of the site, but to Google and to AI
+search (ChatGPT, Claude, Perplexity) it was one blank page that said
+"This page needs JavaScript turned on." None of its 60 lessons could
+show up in a search.
+
+WHAT'S NEW
+1. Every lesson now has its own page that search engines and AI tools
+   can read, for example:
+     luthersworld.com/learn/our-father
+     luthersworld.com/learn/nicaea
+   Each one shows the lesson's question and opening, the short reading
+   (when the lesson has one), the Bible passages with our retelling,
+   the creed or Luther's explanation, the key words, and a
+   "Start this stop" button that opens that lesson in the app.
+2. Every book has its own page listing its lessons, for example
+   luthersworld.com/learn/teach-us-to-pray, with "Start this book".
+3. El Camino del Credo has the same pages in Spanish, for example
+   luthersworld.com/es/aprende/nicea. Other books get Spanish pages
+   once all their lessons are translated.
+4. These pages are built from the app's own lesson files, so there is
+   nothing new to write or keep up. Fix a lesson in the app, and its
+   page updates by itself.
+5. They use the same look as About and Start here (menus, fonts,
+   buttons, step cards), on phones and computers.
+6. The sitemap now lists all 75 new pages, with each English Creed
+   Path page paired with its Spanish page.
+
+WHAT DID NOT CHANGE
+ - The app works exactly as before. Every existing page was checked
+   screen by screen and looks the same.
+ - The quizzes, questions and puzzles stay inside the app. The pages
+   show what the lesson teaches, not the answers.
+ - Crossword-style clues ("God's true ___") stay in the app too.
+
+AFTER UPLOAD (2 minutes)
+ - In Google Search Console, open Sitemaps and submit sitemap.xml
+   again. Do the same in Bing Webmaster Tools if you use it.
+ - New pages usually start appearing in search within a few weeks.
+
+HAVE A CHURCH LEADER GLANCE AT ONE PAGE
+ - The words are the same ones already in the app, now on a public page.
+
+WHAT'S NEW (September 25, 2026, part 35): HOME PAGE WORDING
+===========================================================
+Upload the same way as part 34 (drag everything, commit).
+
+One change: the home page no longer says the site "works even with
+no signal." It doesn't work offline yet, so the line now reads:
+"Short lessons, puzzles, and stamps to collect. No account needed."
+The printable sheets still say they need no signal. That's true,
+because they're paper.
+
+Includes everything from part 34 below. If you haven't uploaded
+part 34 yet, just upload this one; it has both.
+
+WHAT'S NEW (September 25, 2026, part 34): NEW FOUNDATION (ASTRO) + SEARCH
+=========================================================================
+The site looks exactly the same. We checked it screen by screen on a
+phone and a computer. What changed is underneath, so the site is
+easier to grow and easier for Google and AI search to read.
+
+HOW TO UPLOAD (same as always, GitHub website, no terminal)
+1. Unzip this file on your computer.
+2. Open your Luther's World repository on github.com.
+3. Click "Add file", then "Upload files".
+4. Open the unzipped "Luthers_World_publish" folder, select EVERYTHING
+   inside it, and drag it all onto the page.
+5. Click "Commit changes".
+6. Open your Vercel dashboard and click Deployments. This first time
+   it says "Building" for about two minutes instead of one.
+7. When it says "Ready", open luthersworld.com/words and check that
+   it looks normal.
+
+If anything goes wrong in step 6, Vercel keeps the old site live, so
+visitors never see a broken page. Send me the red error text.
+
+NOTHING NEEDS TO BE DELETED. Your older files stay in the repository,
+but Vercel now publishes only what's in the new "public" and "src"
+folders. (If you ever want a tidy repository, I can list the old
+files to delete. It's optional.)
+
+WHAT'S IN THE FOLDER NOW
+ - public/   All the site's pages, pictures and scripts, as they were.
+ - src/      The new templates and word lists that Astro builds from.
+ - package.json, package-lock.json, astro.config.mjs, vercel.json:
+   settings that tell Vercel how to build the site. Leave them as is.
+
+WHAT CHANGED
+1. The 82 stamp share pages (luthersworld.com/stamp/...) now come from
+   ONE template plus one list (src/data/stamps.json). A new stamp is
+   one new line in that list instead of a new page. The "collect all
+   71 stamps" count now updates by itself.
+2. Church Words and Palabras de la iglesia are now readable by search
+   engines and AI answer engines (ChatGPT, Claude, Perplexity, Google
+   AI). Before, they saw about 400 characters ("Turn on JavaScript").
+   Now they see every word and meaning: about 25,000 characters in
+   English and 32,000 in Spanish.
+3. Each church word is now labeled for search engines as a definition,
+   with its own link (for example luthersworld.com/words#hallowed).
+   That's the kind of thing AI answers quote and link to.
+4. Fixed "Page with redirect" in Google Search Console. The site's
+   official page addresses now match the clean addresses Vercel uses
+   (luthersworld.com/about, not /about.html). Old .html links still work.
+5. The sitemap now tells search engines which pages are the Spanish
+   versions of which English pages.
+6. New file llms.txt: a short plain-language map of the site written
+   for AI tools.
+7. robots.txt now welcomes the main AI search crawlers by name.
+
+AFTER UPLOAD (5 minutes, once)
+ - In Google Search Console, open Sitemaps and submit sitemap.xml
+   again, so Google picks up the new page addresses sooner.
+ - If you use Bing Webmaster Tools, do the same there. Bing's index
+   feeds ChatGPT search and Copilot.
+
+WHAT'S NEXT
+ - Part 35: Learn the Faith (confirmation.html). This is the biggest
+   and most important content on the site, and crawlers still see only
+   "This page needs JavaScript turned on." Building its lessons into
+   the page the same way will do the most for search.
+ - Then: one shared header and footer template for every page, and
+   English and Spanish on the same templates.
+
+=====================================================================
+EARLIER RELEASE NOTES
+=====================================================================
+
+WHAT'S NEW (September 25, 2026, part 33): SPANISH PILOT (EN ESPAÑOL)
+=====================================================================
+Replace your whole site folder with this one, as always. It adds a new
+folder, es/, with the Spanish pages.
+
+In Spanish now:
+ 1. es/index.html: Spanish home (luthersworld.com/es/).
+ 2. El Camino del Credo: all 5 stops, including the family guides.
+ 3. Empieza aquí (es/empieza.html): all 8 steps of the Start here path.
+ 4. Palabras de la iglesia (es/palabras.html): 129 church words, written
+    for Spanish speakers (not translated word for word). 46 of them can
+    be tapped inside the Spanish lessons.
+ 5. Every button, label and note on those screens.
+The rest of the site stays in English. English-only stops say so in
+Spanish, with a link back to what's in Spanish.
+
+How it's built (Luther first):
+ - The Creeds and the Small Catechism are translated straight from
+   Luther's German, not from English. God's name is always "el Señor",
+   as Luther wrote "der HERR". Never "Jehová" or "Yahvé".
+ - Following Luther: "la santa iglesia cristiana", "descendió al
+   infierno", "la resurrección de la carne". Church Words explains each
+   one gently and notes that some churches say it differently.
+ - Bible links in Spanish open Dios Habla Hoy, a plain-language Bible
+   that says "el Señor". Passages are still retold in our own words.
+ - Voice: tú, about 8th grade, neutral Latin American Spanish.
+ - Checked by an independent reviewer for theology and natural Spanish.
+
+How people get there:
+ - "Aprende la fe en español" at the bottom of the English home page,
+   a Spanish link on Start here and Church Words, "En español" on the
+   Learn page, and a Language switch in the app's Settings.
+ - Search engines are told which pages are the Spanish versions.
+
+Also fixed in English:
+ - The Nicene Creed's footnote star (*) can now be tapped.
+ - "Pente means fifty" was wrong: the name comes from the Greek word
+   for fiftieth.
+
+New files: lang.js, es/ (index.html, empieza.html, palabras.html,
+books-es.js, glossary-es.js, ui-es.js).
+
+WHAT'S NEW (September 25, 2026, part 32): TAP-TO-EXPLAIN IN MEMORIZE AND STUDY
+===============================================================================
+Replace your whole site folder with this one, as always.
+
+ 1. Memorize (Verse Fade): old words and picture words in each passage are
+    dotted. Tap one to see what it means, with Listen and a link to the
+    full Church Words list. A word only stays tappable while it is showing,
+    so a meaning never gives away a faded word. A short hint shows on the
+    first step only.
+ 2. Study, Match meanings: a "Words to know" row above the cards lists the
+    tricky words in that part (the cards are buttons, so words can't be
+    tapped inside them).
+ 3. Study, review cards, Law or Gospel, and Key terms: church words are
+    tappable in the text. In Key terms, a word is left plain if its
+    meaning would give away the answer.
+ 4. One shared file, gloss-tap.js, does this for any page. It reads the
+    same word list as Learn the Faith, so every word means the same thing
+    everywhere.
+ 5. Study no longer describes exercises by age ("Kids can match...").
+    Each line now says what the exercise does.
+ 6. Church Words page says where you can tap dotted words.
+
+WHAT'S NEW (September 25, 2026, part 31): FINAL PRE-PUBLISH REVIEW
+===================================================================
+Replace your whole site folder with this one, as always. This is the
+launch build.
+
+Checked: every page and app screen (124 addresses) on a phone and a
+computer, every internal link, every script, the wording rules (no dashes,
+no pastor claims, no outside credits, nothing dated), page titles and
+share text, naming, the sitemap, light and dark contrast, and screen
+reader basics.
+
+Fixed:
+ 1. Home, About, Leader, Passport, Certificate, and the app install text
+    now describe the site the same way: short lessons, puzzles, free.
+ 2. Learn the Faith showed the old menu for a split second while loading.
+    It now shows the new five-item menu from the start.
+ 3. Leader page lists all nine books and says "Word search" plainly.
+ 4. Dark mode: two accent colors were too faint. Fixed.
+ 5. Crossword letter box now has a label for screen readers.
+ 6. Every lesson screen has a heading for screen readers, and an
+    old or mistyped lesson link now opens step 1 instead of a blank page.
+ 7. File versions updated so returning visitors get the new files, not
+    old cached ones.
+
+Still your call: the Sixth Commandment wording, and the creed
+acknowledgment line.
+
+WHAT'S NEW (September 25, 2026, part 30): FIRST-TIME FIXES FROM A 9TH GRADER'S VIEW
+==================================================================================
+Replace your whole site folder with this one, as always.
+
+ 1. Word search starts on Classic for new players (saved choices are kept).
+    Levels are described by grid size, not age ("A 12 by 12 grid with 10
+    words"). No more "ages 5 to 8."
+ 2. Sign-up is one screen: "What should we call you?" and Start. Students go
+    straight in. Parents and leaders use the link below it. Home to first
+    lesson is now 2 taps plus a name (was 7 taps and 4 screens).
+ 3. Home page: headline is about learning; Learn the Faith is the one main
+    card; Start here is smaller; today's trail stop moved into the
+    Luther's Trail section.
+ 4. "About 25 minutes" is now "6 short steps, about 4 minutes each."
+ 5. Bible passages: the short summary shows right away. Finding it in your
+    own Bible is an optional challenge below it. "Read it in the NRSV" is
+    now "Read the whole passage," and "packet" is gone.
+ 6. Pass-the-phone only shows when more than one person uses the device.
+ 7. Quick guess now asks "Which word is it?"
+ 8. The Keep step only says "for your creed" in The Creed Path.
+ 9. A stop with skipped steps says "Ready to stamp?" instead of "You
+    finished."
+10. Step labels fit on small Android phones.
+11. New visitors see a person icon ("Add your name" on computers) instead
+    of a mystery letter.
+12. Each lesson's first screen leads with its question, with the place name
+    as a small label above it.
+Also fixed: "Pick up where you left off" showed "undefined" for Called and
+Sent and When We Gather, and "Start here" now names the stop on the Start
+button for every book.
+
+
+WHAT'S NEW (September 25, 2026, part 29): ANSWER WITHOUT WRITING
+================================================================
+Replace your whole site folder with this one, as always.
+
+1. Every Write question now offers four ways to answer: Type, Pick, Say,
+   or Draw. The app remembers which way each learner likes and opens the
+   next question that way.
+   - PICK: questions that had word lists keep them. Every other question
+     now offers seven plain sentences to tap, like "This is new to me."
+     and "I have a question about this."
+   - SAY: short help for turning on the device's own dictation (phone
+     keyboard microphone, Windows key + H, Fn twice on a Mac, Search + D
+     on a Chromebook), plus an "I said it out loud" button for learners
+     who tell a parent, leader, or friend instead.
+   - DRAW: a drawing pad for finger, stylus, or mouse, with six colors,
+     an eraser, a thick pen, Undo, and Start over. Drawings are saved on
+     the device only, and the answer shows as a small picture.
+2. Writing your own prayer (Teach Us to Pray, stop 7) now has Write it,
+   Say it (pray each part out loud, with the steps read aloud if wanted),
+   and Draw it.
+3. Talk steps say plainly that tapping words or answering out loud is fine.
+   Writing your own creed has a folded "Rather say it than type it?" tip.
+4. PRIVACY: the site never records voices. "Say it" uses the device's own
+   dictation, and drawings never leave the device. The newest 40 drawings
+   are kept so the browser never runs out of room.
+
+
+WHAT'S NEW (September 25, 2026, part 28): START HERE, FOR ANYONE NEW TO FAITH
+=============================================================================
+Replace your whole site folder with this one, as always.
+
+1. New page: start.html. For anyone new to faith, coming back after time
+   away, or never baptized. Find it on the home page ("Start here"), at the
+   top of Learn ("New here?"), and in Learn the Faith's "What brings you
+   here?" list.
+2. Eight steps, using stops that already exist, in an order that needs no
+   background: In the Beginning, God With Us, The Cross, Christ Is Risen,
+   Our Father, The Water and the Word, The Shape (worship), The Neighbor.
+   Each step says why it comes next. Finished steps get a check mark and
+   the button changes to "Continue with step 3" and so on.
+3. "Questions people ask": Do I have to be baptized? Is it too late? Can I
+   take communion if I visit? What if I have doubts? Do I need a Bible?
+   Confusing words? Do I have to join or sign up? Answers follow the same
+   neutral wording as the rest of the site.
+4. Wording fixes so nothing assumes the learner was baptized as a baby:
+   the Why We Confirm chapter's "go and do" and leader tip, two Kitchen
+   Table questions, the font card, and a new hard question, "What if I was
+   never baptized?"
+
+
+WHAT'S NEW (September 25, 2026, part 27): CHURCH WORDS, IN PLAIN LANGUAGE
+=========================================================================
+Replace your whole site folder with this one, as always.
+
+1. New page: words.html (Learn > Study and practice > Church Words, and
+   Guides > At home). 138 church words in eight groups: God and Jesus,
+   Picture words, Old words, In worship, Baptism and communion, the
+   church year, the Bible, Luther and history. Search box, topic
+   buttons, a Listen button on every word, and a Print button.
+2. Every word is written the same way, so readers always know where to
+   look: what it means, "Good to know" (what it does NOT mean, when a
+   literal reading could confuse or scare someone), and where you'll
+   hear it. Plain, literal, calm. No jokes that could be taken literally.
+3. Tap-to-explain inside Learn the Faith: old words and picture words in
+   Luther's catechism text (hallowed, trespasses, old Adam, remission,
+   comprehended, best construction, and more) are now underlined. Tap
+   one and the meaning opens right under that line, with Listen, Close,
+   and a link to the full list.
+4. What to Expect's "Church words" section now comes from the same list,
+   so the two can never disagree.
+5. TO ADD A WORD: add one line to glossary-data.js. The top of that file
+   explains the voice rules. It shows up on the page, in search, and
+   (for old words and picture words) as tap-to-explain in the app.
+
+
+WHAT'S NEW (September 25, 2026, part 26): A PAGE FOR PARENTS
+=============================================================
+Replace your whole site folder with this one, as always.
+
+1. New page: parents.html (Guides > For parents). It explains the
+   Kitchen Table in three steps and lists all ten books, including
+   Luther's Trail. 71 guides in all: a short prayer and three
+   questions for every stop.
+2. No setup needed. A parent can open any book's guides straight
+   from a link, without adding a player. Links look like
+   luthersworld.com/confirmation.html#/parents/worship
+   and they update as you pick a book and stop, so you can send
+   a parent the exact guide for this week.
+3. "See and print all" prints every guide for a book at once,
+   two to a page.
+4. The book picker in the parent guide now includes When We
+   Gather (Worship) and Called and Sent (Everyday faith).
+5. A new book added to catalog.js shows up here automatically.
+
+
+WHAT'S NEW (September 25, 2026, part 25): A SIMPLER MENU THAT HAS ROOM TO GROW
+=================================================================================
+Replace your whole site folder with this one, as always.
+
+1. One menu, five items, the same on every page, phone and computer:
+     Home  ·  Learn  ·  Play  ·  Passport  ·  Guides
+   The old "..." menu on phones is gone. Nothing is hidden anymore:
+   Study and Memorize used to be unreachable on phones.
+
+2. Three new hub pages:
+   - learn.html   Luther's Trail, all nine Learn the Faith books (grouped
+                  by topic), and Study, Memorize, Daily practice, Topics
+   - play.html    Word Search, Crossword, Verse Fade
+   - guides.html  For parents, What to Expect, For group leaders,
+                  Using this with a group, Printable handouts, About
+
+3. HOW TO ADD SOMETHING NEW LATER
+   Do not add it to the menu. Add one entry to catalog.js on the right
+   shelf (a new book, game, or guide), and its hub page shows it.
+   The menu itself lives in one file, site-nav.js. Keep it at five.
+
+4. Earlier today (parts 23 and 24): new book When We Gather; a full
+   content review so nothing reads as made for or approved by pastors
+   and nothing debatable is stated as settled; Called and Sent and
+   When We Gather added to the passport, certificates, and share pages
+   (71 stamps in all); READ-ME-FIRST.txt is no longer served publicly.
+
+
+WHAT'S NEW (September 24, 2026, part 20): THE BIG STORY, AND THREE NEW CHURCH HISTORY CHAPTERS
+===============================================================================================
+Replace your whole site folder with this one, as always.
+
+1. New book in Learn the Faith: THE BIG STORY (the Bible, start to finish)
+     1. In the Beginning           Creation, the Fall, "Where are you?"
+     2. A Promise to Abraham       Faith counted as righteousness
+     3. Rescued and Led            The Exodus, and a God who chose in love
+     4. Kings, Prophets, and Exile David, the prophets, "Comfort, O comfort"
+     5. God With Us                Jesus at the center; how Lutherans read
+                                   the Bible (the manger that holds Christ,
+                                   Law and Gospel in both testaments)
+     6. All Things New             The church sent out, and how it ends
+   - First book in the Library, and a "What brings you here?" path.
+   - New topics: Old Testament stories; Grace and faith.
+   - Content review: 23 changes, mostly Jewish-Christian care (the Jewish
+     people are still God's people; Law is not "the Old Testament").
+
+2. How the Church Got Here: three new chapters (now 12)
+     10. Lutherans in America    New Sweden, Muhlenberg, Jehu Jones
+     11. A church around the world  Ethiopia, Tanzania, Bonhoeffer
+     12. Saying sorry, working together  The 1994, 2016, 2019, and 2021
+         declarations; the 1999 Lutheran-Catholic agreement; full
+         communion partners
+   - Timeline, counts, certificate, and share images updated for 12.
+   - New topics: The church around the world; Saying sorry and making
+     peace.
+   - Content review: 20 changes (for example, the 1994 declaration
+     expressed sorrow; it did not ask forgiveness, so the text now says
+     exactly that).
+
+3. Catechism text corrected
+   - Memorize, Study, and Learn the Faith had a shortened First Article
+     explanation. The missing middle ("clothing and shoes, meat and
+     drink, house and homestead...") is restored.
+   - Third Article: "in the same way He calls" is now "even as He
+     calls," matching the 1921 text.
+
+4. 71 stamps in all. 10 new share pages with preview and story images.
+   The all-stamps certificate still prints on one page.
+
+----------------------------------------------------------------------
+WHAT'S NEW (September 24, 2026, part 19): HE IS RISEN, AND WHAT TO EXPECT
+==========================================================================
+Replace your whole site folder with this one, as always.
+
+1. New book in Learn the Faith: HE IS RISEN (Holy Week and Easter)
+     1. Hosanna                Palm Sunday
+     2. Love One Another       Maundy Thursday
+     3. The Cross              Good Friday
+     4. Waiting in the Dark    Holy Saturday and the Easter Vigil
+     5. Christ Is Risen        Easter Day
+     6. Alive in Us            The fifty days, Thomas, and hope for the dead
+   - Luther's explanation of the Creed's second article (1921 public
+     domain), creed lines, retold Scripture with NRSV links, look-it-up
+     questions, memory verses, Kitchen Table guides, and leader scripts.
+   - Good Friday says plainly that Jewish people are not to blame for
+     Jesus' death, and that the ELCA rejects that teaching.
+   - Stop 4 (grief) shows the 988 help card.
+   - Everywhere the other books appear, plus new topics: Holy Week and
+     Easter; Grief, death, and hope; Doubts and questions.
+   - 50 stamps now. 7 new share pages with preview and story images.
+   - Content review: 34 changes applied, including removing a line that
+     suggested the Palm Sunday crowd "turned on" Jesus, keeping Easter
+     about what God does (not what we do), and firmer crisis steps for
+     leaders (a pastor or church leader, parents, 988, 911, child safety policy).
+
+2. New page: WHAT TO EXPECT (expect.html)
+   Step-by-step guides for a worship service, communion, a baptism,
+   confirmation day, and a funeral, with what you'll hear, see, and do.
+   Plus "It's always okay to..." and 24 church words that don't mean
+   what they sound like (Lamb of God, body and blood, trespasses...).
+   Written for neurodivergent learners and anyone new. Printable.
+   - Linked from the phone "..." menu, the Learn the Faith library,
+     About, For Leaders, and the sitemap.
+   - Disability-inclusion content review: 26 changes,
+     including clearer Lutheran wording on communion, and options for
+     people who can't walk, stand, speak, or use their hands.
+
+3. Smaller fixes
+   - "Why we confirm" no longer assumes every learner was baptized as a
+     baby, and welcomes those who aren't baptized.
+   - Washed and Fed: crossing arms for a blessing is described as a
+     custom in many churches, not a rule.
+
+----------------------------------------------------------------------
+WHAT'S NEW (September 24, 2026, part 18): A NEW BOOK, TEN WORDS
+================================================================
+Replace your whole site folder with this one, as always.
+
+1. New book in Learn the Faith: TEN WORDS (the Ten Commandments)
+   The first chief part of the Small Catechism now has its own lessons.
+   Six stops:
+     1. No Other Gods             The rescue comes first; commandment 1
+     2. God's Name and God's Day  Commandments 2 and 3
+     3. Home and Life             Commandments 4 and 5
+     4. Bodies and Belongings     Commandments 6 and 7
+     5. True Words                Commandment 8, including online life
+     6. Free to Love              Commandments 9 and 10, Law and Gospel
+   - Same shape as the other books: Luther's words (1921 public domain),
+     Scripture retold with "Read it in the NRSV" and a look-it-up
+     question, key terms, a memory verse, Kitchen Table questions, and a
+     40-minute leader script for every stop.
+   - Stops 3 and 4 show the "Carrying something heavy?" card with
+     Call 988 and Text 988.
+   - Added everywhere the other books appear: Library, "What brings you
+     here?", Browse topics (new: The Ten Commandments, Law and Gospel,
+     Friends, family, and online life), Parent mode, Leader tools, home
+     page resume, Passport, and certificate.html?book=ten.
+   - The full collection is now 44 stamps. All share pages, the
+     all-stamps image, and the all-stamps certificate say 44.
+   - 7 new share pages with preview and story images: no-other-gods,
+     name-and-rest, home-and-life, bodies-and-belongings, true-words,
+     free-to-love, and finished-ten-words.
+
+2. Content review, done before release
+   A full content review of the book led to 22 changes, including:
+   - Stop 4 now explains "chaste" in plain words, names online pressure
+     for pictures and "keep it a secret" as warning signs, and tells
+     leaders not to shame kids from divorced, single-parent, or foster
+     families.
+   - Leader tips in Stops 3 and 4: never promise secrecy, tell a pastor or church leader
+     right away, follow the child safety policy and state reporting law.
+   - Removed three things credited to Luther that he didn't say.
+   - Exodus 20 retelling now names children, servants, animals, and
+     foreigners, as the text does.
+   - Voice fixes: no "not only" patterns, no date-bound words.
+   One more such line was fixed in Washed and Fed, Stop 4.
+
+   Have a trusted church leader read Stops 3, 4, and 6 before you share it.
+
+----------------------------------------------------------------------
+WHAT'S NEW (September 24, 2026, part 17): A NEW BOOK, WASHED AND FED
+=====================================================================
+Replace your whole site folder with this one, as always.
+
+1. New book in Learn the Faith: WASHED AND FED
+   Baptism, Confession, and the Lord's Supper, the three parts of the
+   Small Catechism that had no lessons until now. Six stops:
+     1. The Water and the Word   What Baptism is
+     2. Drowned and Raised       Why Baptism is for every day
+     3. Forgiven Out Loud        Confession and forgiveness
+     4. The Lord's Table         What the Lord's Supper is
+     5. Given for You            Who is welcome, and what to expect
+     6. Fed and Sent             The four parts of worship
+   - Luther's words use the same 1921 public domain translation as Study
+     and Memorize. Scripture is retold in our own words, with "Read it in
+     the NRSV" and a look-it-up question for each passage.
+   - Every stop has key terms, a memory verse, Kitchen Table questions for
+     parents, and a 40-minute leader script.
+   - Stop 1 tells learners who aren't baptized that they belong here.
+     Stop 5 walks through exactly what happens at the table (hands, words,
+     cup, crossing your arms for a blessing, gluten-free and juice), for
+     anyone who is nervous or new, including neurodivergent learners.
+   - Added everywhere the other books appear: the Library, "What brings
+     you here?", Browse topics and search (new Baptism, Communion, and
+     Worship topics), Parent mode, Leader tools, the home page's "Pick up
+     where you left off," Passport, and certificate.html?book=washed.
+   - Passport: new "Washed and Fed" section. The full collection is now
+     38 stamps. All share pages and the all-stamps image say 38.
+   - 7 new share pages with designed preview and story images:
+     water-and-word, drowned-and-raised, forgiven-out-loud, the-lords-table,
+     given-for-you, fed-and-sent, and finished-washed-and-fed.
+   - Memorize: a new set, "Baptism, Confession & Communion" (5 passages).
+
+   PLEASE REVIEW: the whole book, and especially Stop 1 (learners
+   who aren't baptized), Stop 3 (confession is never the place to carry
+   someone else's harm), and Stop 5 (who is welcome at the table and first
+   communion, since congregations differ).
+
+2. Safety
+   - A "Carrying something heavy?" card with Call 988 and Text 988 now
+     appears for learners on Forgive Us, Deliver Us, and Forgiven Out Loud.
+   - For Leaders page: new "If a student tells you something hard" note.
+   - Parent and leader tips on hopelessness now say to call or text 988.
+
+3. Accuracy fixes
+   - ELCA founding: voted in 1987, began January 1, 1988.
+   - First Lutherans in America: added the Swedish settlers on the
+     Delaware River (1638), who came first.
+   - Deacons: now described as ordained, called to Word and Service.
+   - The Bible chapter: Luther translated the New Testament at the
+     Wartburg; it was printed in 1522 after he went home.
+   - Church Year stop: Reformation Day remembers October 31, 1517, when
+     Luther sent out the theses (not when they were written).
+   - Bible Stories stop: removed the claim that the catechism asked
+     families to tell Bible stories. The puzzle word WHALE is now FISH.
+   - Two more "A Mighty Fortress was written at Coburg" errors fixed, in
+     Study's Order the Events and a Memorize lead line.
+   - Built-in 2026 class dates removed, so nothing goes out of date.
+     Old saved copies of those dates are cleared automatically.
+
+Checked on phone and desktop, in light and dark mode: no errors and no
+sideways scrolling. The all-38 certificate still prints on one page.
+
+----------------------------------------------------------------------
+WHAT'S NEW (September 24, 2026, part 16): NEW BUTTON STYLE AND COLOR
+====================================================================
+Replace your whole site folder with this one, as always.
+
+Every button on the site has a new look. Only buttons.css changed, so all
+59 pages updated together.
+
+1. New style: "Tactile"
+   The glass shine strip is gone. It made wide buttons look like a button
+   inside a button. Buttons are now solid, with a thicker bottom edge,
+   and they sink onto that edge when pressed. Corners are rounded (16px)
+   instead of full pills.
+
+2. Brighter plum for buttons
+   Main buttons are now #7b3a72, one step brighter than the brand plum.
+   The old button plum was almost as dark as the body text, so buttons
+   blended into paragraphs for older eyes. White text on the new plum
+   still passes the strictest accessibility level.
+   The brand plum (#5b2a54) stays for the logo, header, and button edges.
+
+3. Picked options look different from Go
+   A picked choice (Student, Gentle, Medium, The Ten Commandments) is now
+   light plum with a plum outline. Only the one main action is solid plum.
+
+Color jobs, for reference:
+  bright plum        main buttons
+  light plum         a picked option
+  white, gray edge   every other button
+  dark plum          logo, header, button edges
+  gold               earned things only (stamps, correct answers)
+
+Checked on every page in light and dark mode. No page scrolls sideways
+and no errors.
+
+----------------------------------------------------------------------
+WHAT'S NEW (September 24, 2026, part 15): ONE BUTTON SYSTEM, EVERY PAGE
+=======================================================================
+Replace your whole site folder with this one, as always.
+
+Parts 13 and 14 patched buttons one page at a time. That was the wrong
+approach. A full audit found more than 40 different button looks across
+the site: some pills, some rounded squares, heights from 25px to 54px,
+five corner sizes, two plum gradients, and a gold one on the stamp pages.
+
+Now there is one new file, buttons.css, loaded last on every page
+(all 59 pages, including Learn the Faith and the stamp pages). It is the
+only place a button's look is defined. The rules:
+
+1. Every button is a pill. One shape, everywhere.
+2. PRIMARY (the main "go" action): plum glass, white text, 48px tall.
+3. SECONDARY (every other action): white, dark text, soft shadow, 44px.
+4. TOGGLES (pick one of a set, like Student / Parent / Leader, Gentle /
+   Classic / Challenge, Small / Medium / Large): look like secondary when
+   off and exactly like primary when picked.
+5. Same font and weight on every button. Hover lifts, press sinks.
+   Keyboard users see the same gold focus ring everywhere.
+
+Not changed on purpose: the header, the bottom tab bar, cards and tiles,
+and quiz answer cards. Those are not buttons.
+
+Other fixes found during the audit:
+- Leader page: the "Unit page / Words / Crossword / Print" links pushed
+  the page wider than a phone screen. They now wrap.
+- Word Search: the three "A" text-size buttons were stacking on top of
+  each other on phones. They now sit in a row.
+- The Print button on each stop page was hand-styled and now uses the
+  shared secondary style.
+- Learn the Faith: the "Done" toggle used a one-off gold fill. It now
+  turns plum like every other picked toggle.
+- Dark mode: white buttons get a faint edge so they don't disappear
+  into dark cards.
+
+To change how buttons look in the future, edit buttons.css only.
+
+----------------------------------------------------------------------
+WHAT'S NEW (September 24, 2026, part 14): BUTTON CONSISTENCY (CONTINUED)
+=========================================================================
+Replace your whole site folder with this one, as always.
+
+Two remaining buttons on the main site were still using a flat solid color
+instead of the glass gradient. Both are now fixed.
+
+1. About page -- "Play today's puzzle" button
+   The call-to-action button at the bottom of the About page now uses the
+   same glass gradient and highlight strip as every other primary button.
+
+2. Study page -- "Return to Start" button hover
+   On hover, this button now lifts one pixel instead of switching to a
+   flat darker purple, matching the hover physics everywhere else.
+
+Both changes are CSS-only.
+
+----------------------------------------------------------------------
+WHAT'S NEW (September 24, 2026, part 13): BUTTON CONSISTENCY
+=============================================================
+Replace your whole site folder with this one, as always.
+
+All interactive buttons on the Learn the Faith screen now use the same
+glass gradient treatment as every other page on the site.
+
+1. Role selector (Student / Parent / Leader)
+   The selected button now shows the glass gradient (the same plum gradient
+   used by every primary action on the main site) instead of a flat solid
+   fill. Hover and press physics match the main site.
+
+2. Continue button
+   Gradient and shadow now use the same color formula as the main site so
+   both always stay in sync.
+
+3. Tool selector buttons
+   The "Read," "Glossary," and "Recall" tool buttons inside lessons now also
+   use the glass gradient when active instead of a flat fill.
+
+4. Secondary button hover
+   All secondary (white/paper) buttons on the Learn the Faith screen now
+   lift one pixel on hover, matching the rest of the site.
+
+These changes are CSS-only and affect nothing structural.
+
+----------------------------------------------------------------------
+WHAT'S NEW (September 24, 2026, part 12): ONE OFFICIAL LUTHER ROSE
+==================================================================
+Replace your whole site folder with this one, as always.
+
+1. A new official mark, with the cross back in the heart
+   The site used two different roses: a purple heart with no cross for the
+   logo and icons, and a separately drawn heraldic rose on the celebration
+   screen. Both are replaced by one mark: a red heart with a black cross, a
+   white five-petal rose, and gold leaves on the site's plum color.
+   It now appears in:
+   - the header on every page, including Learn the Faith
+   - the browser tab icon (favicon.svg)
+   - the phone home-screen icons (icon-192.png, icon-512.png,
+     apple-touch-icon.png), plus a new icon-maskable-512.png so Android
+     no longer crops the edge
+   - the celebration screen (luther-rose.png)
+   - the home and Learn the Faith share cards (og-home.jpg, og-learn.jpg)
+   - all 74 stamp and "finished" share images in stamp/img
+
+2. Cleanup
+   - Deleted og-image.png and luther-rose-160.png. Nothing used them, and the
+     old share image had outdated wording.
+   - manifest.json: background color now matches the site, the description
+     covers more than puzzles, and the maskable icon is listed.
+   - Icons and scripts carry a new version tag, so returning visitors see the
+     new mark right away instead of a cached old one.
+
+Note: Facebook, iMessage, and Slack keep old link previews for a while. To
+refresh one right away, paste the link into Facebook's Sharing Debugger.
+
+
+WHAT'S NEW (September 24, 2026, part 11): TIDY QUESTION SECTIONS
+==================================================================
+Replace your whole site folder with this one, as always.
+
+1. Questions and long notes now open and close
+   Question lists now show just the questions. Tap one to open the answer.
+   It works with a mouse, a finger, or the keyboard (Enter or Space), and screen
+   readers announce whether each one is open or closed.
+   - About: "Questions people ask" (6 questions).
+   - For Leaders: "Using it in the room" (5 quick questions), and a new
+     "Good to know" group holding the four longer notes (memory work, what
+     students keep, a word about Luther, copying).
+   - Learn the Faith leader tools: "When they ask..." now matches the same style,
+     and more than one answer can be open at a time.
+   - Study and Memorize: the long "where the words come from" note at the bottom
+     is now one line you can open.
+   - Every Luther's Trail stop: the "At the kitchen table" parent guide is now one
+     line near the bottom, so kids reach the games and the next stop faster.
+     Stop pages are about a third shorter.
+   Printing still includes everything: every section opens by itself when you
+   print. A link straight to a section (like worlds/erfurt.html#kitchen) opens it.
+   Search engines can still read every answer.
+
+2. Printable handout page brought into the site framework
+   This page still had an old copy of the header, without "Learn the Faith" or
+   the name and settings buttons. It now uses the shared header like every other
+   page, follows your text size and dark mode, and no longer shifts while the
+   handout loads. The handout preview stays on white paper in dark mode, and the
+   printed sheet looks exactly as before.
+
+3. Footer line matched
+   The For Leaders and printable pages now use the same footer line as everywhere
+   else: "Freely given, like grace."
+
+WHAT'S NEW (September 24, 2026, part 10): NO OUTSIDE CREDITS, EASIER READING, NO FLICKER
+======================================================================================
+Replace your whole site folder with this one, as always.
+
+1. No credit to other organizations
+   - Removed a local church's name everywhere: the About page credit line (5 places,
+     including search-engine data) and two placeholder examples in form fields.
+   - Removed references to other publishers, websites, and an outside author. The
+     pages now simply say the 1921 catechism translation is in the public domain.
+   - Removed the city name from two footers.
+   - About now says: "Luther's World is a free project of Hope for Americans, made by
+     a small team of volunteers."
+   - The NRSV "used by permission" notice now appears only if Scripture quoting is
+     ever turned on, because permission has not been requested yet.
+   - Kept on purpose: the creeds line naming the English Language Liturgical
+     Consultation. Their free-use terms require that attribution.
+
+2. Easier to read
+   - Lighter page background (light warm paper instead of grayish beige), darker
+     secondary text, and a crisp edge on cards. Every text element on every page now
+     meets the standard contrast level, in light mode and in dark mode.
+   - Dark mode: about 45 spots where cards stayed white behind light text now follow
+     the theme, and trail stop colors have dark-mode versions.
+   - Reading level: every explanatory passage was scored (Scripture retellings and
+     Luther's actual teachings were left as they are). The typical passage now reads
+     at about a 4th-5th grade level, and nothing reads above an 8th grade level except
+     where one unavoidable word (like "congregation") nudges it to 8.0-8.5.
+   - The About page was rewritten in plain language and now describes Learn the Faith.
+     It also no longer repeats the error about writing "A Mighty Fortress" at Coburg.
+   - Seven Luther's Trail stop stories and much of the church history book were
+     rewritten in shorter sentences. The facts did not change.
+   - On phones, titles and headings step down a size so they don't crowd the screen.
+
+3. No flicker between pages
+   - Pages used to draw first and then jump: the header appeared late, text size and
+     dark mode were applied late, and Study and Memorize built their content after the
+     first frame. Now your saved text size and theme apply before anything is drawn,
+     the header and tab bar draw first, and Study and Memorize show their content only
+     once it's complete.
+   - Measured result: no layout movement on any page, in light or dark mode.
+   - Browsers that support it now fade smoothly from one page to the next.
+
+WHAT'S NEW (September 24, 2026, part 9): ONE VISUAL FRAMEWORK FOR THE WHOLE SITE
+================================================================================
+Replace your whole site folder with this one, as always.
+
+Every page is now built from the same five parts, in the same order:
+shared header -> page hero (kicker, title, one-line lead) -> content ->
+section headings -> buttons. Details:
+
+1. One header on every page
+   Seven pages (About, For Leaders, Word Search, Crossword, Study, Memorize,
+   Passport) each had their own copy of the header, and the copies had drifted:
+   some said "Home" instead of "Daily", most were missing "Learn the Faith",
+   and none had the player name or settings. All pages now use the single shared
+   header, including the certificate page. The header is pixel-identical on
+   phone (60px), tablet (68px), and desktop (115px), so nothing jumps when you
+   move between pages. Menu order everywhere: Daily, Word Search, Crossword,
+   Learn the Faith, Study, Memorize, Passport, For Leaders, About.
+   Learn the Faith now also has the phone "..." More menu and always shows
+   "Walk the story. Learn the faith." under the wordmark.
+
+2. One type scale
+   Every page title: same size, weight, and typeface. Every section heading:
+   same size. Headings use Atkinson Hyperlegible everywhere; the serif is kept
+   for the wordmark and for words meant to be read slowly (clues, Luther's
+   explanations, completion lines). Learn the Faith's text was about 6-11%
+   smaller than the rest of the site; it now matches at all three text sizes.
+
+3. One button language
+   A selected option (difficulty, tabs, chips) is the same solid site purple on
+   every page. A main action button is the same purple glass button everywhere.
+   Trail stop colors (navy for Augsburg, red for Wittenberg, and so on) now live
+   in the puzzle content: icons, found letters, progress bars, stamps. They no
+   longer recolor the buttons.
+
+4. One page grid and spacing
+   Every page's content starts on the same left edge, and every kicker sits the
+   same 28px below the header. Long paragraphs (About, For Leaders, stop stories)
+   are capped at a comfortable reading width. Passport's header is left-aligned
+   like every other page. Crossword's title now sits on the page like Word
+   Search's, not inside the puzzle card.
+
+5. Fixes found during the review
+   - Study: a "Next" pop-up was peeking 17px up from the bottom of the screen on
+     desktop even when inactive. It now stays fully hidden until it's needed.
+   - Certificate: in the locked "Almost there" state, the name fields and Print
+     button were showing. They now stay hidden until the book is complete.
+   - Dark mode: purple kickers, links, and the active menu item were nearly
+     invisible on the dark background. They now use a lighter tint of the same
+     plum (contrast 10.8:1 or better). The certificate stays cream paper in
+     either theme.
+
+No content was changed.
+
+WHAT'S NEW (September 24, 2026, part 8): BRAND CONSISTENCY PASS
+================================================================
+Replace your whole site folder with this one, as always.
+
+Every page now reads as one product. Specific changes:
+
+1. Page backgrounds
+   Word Search and Crossword pages previously changed their entire background to a
+   world-specific tinted color (rose for Wittenberg, sage for Wartburg, etc.) that
+   made those pages look like different websites. They now use the same warm parchment
+   as every other page. World accent colors still appear on puzzle cells, buttons,
+   icons, and progress bars — just not the full page background.
+
+2. Page hero sections — consistent eyebrow → h1 pattern on every page
+   Study:    eyebrow "WHAT DOES THIS MEAN?" → h1 "The Small Catechism, part by part"
+   Memorize: eyebrow "MEMORIZE" → h1 "The words fade as you go"
+   Passport: eyebrow "LUTHER'S WORLD" → h1 "Your Passport"
+   Leader:   eyebrow already present; h1 now uses the same typeface as every other h1
+   About:    eyebrow "LUTHER'S WORLD" → h1 "Puzzles that follow the reformer's life"
+
+   Before this fix, Study and Memorize had a tiny horizontal badge + text that was
+   visually unrelated to the home page's large hero section. Every page now uses the
+   same visual rhythm: small purple kicker, large bold title, optional subtitle.
+
+3. Typography
+   The Leader page h1 used Source Serif 4 (the display font). It now uses Atkinson
+   Hyperlegible (the body font) at the same size and weight as every other h1, matching
+   the home page and the world stop pages.
+
+No content was changed. No functionality was changed.
+
+WHAT'S NEW (September 24, 2026, part 7): DARK MODE AND VISUAL CONSISTENCY
+==========================================================================
+Replace your whole site folder with this one, as always.
+
+1. Dark mode — an opt-in choice, not automatic
+   The previous update prevented the companion from going dark on your OS's dark mode
+   setting. This update adds a proper Dark/Light toggle to the settings panel on every
+   page, so people can choose it deliberately.
+
+   - On the MAIN SITE: open the ⚙ gear icon in the top right. Choose Light or Dark under
+     "Theme." One tap, and every page on the site switches.
+   - On LEARN THE FAITH: open Settings from the main menu. Same Theme toggle.
+   - The preference is saved per player and persists across all pages automatically.
+   - Light is the default. Dark mode is available but never forced by the OS.
+
+2. Visual consistency — Learn the Faith matches the rest of the site
+   - The companion content area is now 800px wide on desktop (was 680px) so it no longer
+     feels like a narrow phone app in a browser window.
+   - The role selection cards on the welcome screen now have the same chevron arrow `›`
+     that every navigation card on the main site uses.
+   - The companion's nav container aligns with the site's 960px layout.
+
+3. No content was changed.
+
+WHAT'S NEW (September 24, 2026, part 6): STYLE CONTINUITY FIX
+=============================================================
+Replace your whole site folder with this one, as always.
+
+What was wrong: "Learn the Faith" used a separate CSS file that responded to the
+operating system's dark mode setting. Anyone using a phone, tablet, or computer set
+to dark mode would click "Learn the Faith" and see the page switch to a near-black
+background with white text — a completely different look from the rest of the site.
+Word Search, Crossword, Study, and every other page stayed light cream regardless of
+the OS setting, so the shift was jarring.
+
+What changed:
+- Learn the Faith now stays in light mode always, matching every other page on the site.
+- The companion's navigation container was also updated to 960px (matching last update).
+- No content was changed.
+
+WHAT'S NEW (September 24, 2026, part 5): LAYOUT AND NAVIGATION ALIGNMENT
+=========================================================================
+Replace your whole site folder with this one, as always.
+
+This update fixes a layout misalignment that affected every page at desktop widths.
+No content changed.
+
+What was wrong: The navigation bar (Daily, Word Search, etc.) used a 1000px container
+while the page content used a 860px container. At wide desktop screens this put the
+"Daily" link 70px to the left of where the page content started. On world pages the
+offset was 90px because of a second layer of padding.
+
+What changed:
+- A single unified container width (960px) is now used for the navigation bar, the
+  brand row, and all page content. The nav left edge and the content left edge match
+  on every page, at every desktop viewport width from 900px up.
+- The nav gap scales with viewport width (CSS clamp) so items fit comfortably at the
+  900px desktop breakpoint and spread naturally at wider screens.
+- World pages no longer double up padding from two container layers.
+- Tablet (560-899px) and phone (<560px) layouts are unchanged.
+
+WHAT'S NEW (September 24, 2026, part 4): A NEW BOOK, AND A WRITING PASS ACROSS THE SITE
+=====================================================================================
+Replace your whole site folder with this one, as always.
+
+1. New book in Learn the Faith: TEACH US TO PRAY (the Lord's Prayer)
+   - Seven stops: Our Father, God's Name, Kingdom and Will, Daily Bread, Forgive Us,
+     Deliver Us, and Amen. Stop 7 ends with the learner writing a short prayer in their own
+     words, in five parts that follow the shape of the Lord's Prayer. Only they see it.
+   - The prayer and Luther's explanations use the 1921 public domain translation, the same
+     wording as Memorize. Scripture is retold in our own words with a "Read it in the NRSV" link.
+   - Every stop has Kitchen Table questions for parents and a 40-minute script for leaders.
+   - Passport: a new "Teach Us to Pray" section. The full collection is now 32 stamps.
+   - Certificate: certificate.html?book=prayer
+   - 8 new share pages with designed preview images: our-father, gods-name, kingdom-and-will,
+     daily-bread, forgive-us, deliver-us, amen, and finished-teach-us-to-pray.
+     The "all stamps" share page and image now say All 32 stamps.
+   - Also added to: Browse topics and search, "What brings you here?" (Learning to pray),
+     Parent mode, Leader tools, the home page's "Pick up where you left off," and leader.html.
+
+   PLEASE REVIEW: the prayers, "why it matters" lines, and parent and leader guides
+   in this book. Three places were written with extra care and are worth a close read:
+   the note for learners who find "father" a hard word (Stop 1), forgiveness never meaning
+   staying unsafe (Stop 5), and despair and hopelessness (Stop 6).
+
+2. Writing pass across the site
+   - Removed every em dash from visible text and rewrote those sentences by hand.
+   - Replaced stock phrases ("not just," "journey," "remarkable," and similar) with plain,
+     specific wording, including a few generic lines in the leader scripts.
+   - Fixed a history error on the Coburg page: Luther wrote "A Mighty Fortress" a short time
+     before his 1530 stay at Coburg (between 1527 and 1529), not during it.
+   - The footer line is now "Freely given, like grace."
+
+WHAT'S NEW (September 24, 2026, part 3): ONE PRACTICE, A FINISH LINE, AND PARENT GUIDES FOR THE TRAIL
+===========================================================================================
+Replace your whole site folder with this one, as always.
+
+1. One Daily Practice for everything
+   - Learn the Faith now uses the site's own review schedule (review.js), the same one Study and
+     Memorize use. Daily Practice brings back everything someone has learned anywhere: key terms,
+     memory verses, catechism cards from Study, and passages from Memorize.
+   - Same two gentle answers everywhere: "Show me again" or "I knew it". Nothing is ever overdue.
+   - Anyone's older Learn the Faith practice carries over automatically.
+   - The home page shows "Daily practice: N ready to review" when something is due.
+
+2. A finish line
+   - Finishing a book in Learn the Faith now gets its own moment: "You finished The Creed Path",
+     with a certificate and a Show a friend button.
+   - Finishing all eleven Luther's Trail stops shows the same moment after the last puzzle.
+   - NEW PAGE certificate.html: a printable one-page landscape certificate for each book, or for
+     all 25 stamps. The learner checks their name, adds a church or group if they like, and prints.
+     There is a line for a leader or mentor to sign. It stays locked until the book is done.
+   - The Passport shows "Complete · Certificate" on each finished book.
+   - 4 new share pages with designed preview images: finished-luthers-trail, finished-creed-path,
+     finished-how-the-church-got-here, finished-all. Like the stamp pages, they never include names.
+
+3. Kitchen Table guides for Luther's Trail
+   - Every Luther's Trail stop page (worlds/*.html) now ends with "At the kitchen table": an opening
+     line, three questions with notes on what to listen for, something to share, and a Print button.
+   - Parent mode in Learn the Faith now has a third book, Luther's Trail, with the same guides.
+   - Have a trusted church leader read these over, like the Learn the Faith guides.
+
+LUTHER'S WORLD · UPDATE PACKAGE (September 24, 2026)
+
+This folder is the complete website. Replace everything at once.
+
+HOW TO UPLOAD (GitHub website, no terminal)
+1. Unzip this file on your computer.
+2. Open your Luther's World repository on github.com.
+3. Click "Add file", then "Upload files".
+4. Open the unzipped "Luthers_World_publish" folder, select EVERYTHING
+   inside it (including the "worlds" folder), and drag it all onto the page.
+5. Click "Commit changes". Vercel publishes it in about a minute.
+
+Files with the same name are replaced. Nothing needs to be deleted.
+
+WHAT'S NEW (user-flow review)
+- A friend who taps a shared stamp lands on that stop, even after setup,
+  with a "Start now" option that skips setup entirely. Their name is asked
+  after their first stamp, when it means something.
+- The home page picks up where you left off in Learn the Faith.
+- Finishing a word search or crossword now shows the stamp itself, a link
+  to your Passport, and "Show a friend." Copy says "stamp added."
+- The leader page links to the new leader tools, and back.
+
+EARLIER (sharing and shorter stops)
+- "Show a friend" on every stamp, in Learn the Faith and in the Passport.
+  Each of the 25 stamps has its own share page (luthersworld.com/stamp/...)
+  with a designed preview image, title, and one-line description, so links
+  look like an experience in iMessage, WhatsApp, Discord, and Snapchat.
+  A tall story image is included for Instagram and Snapchat stories.
+  Nothing shared includes a name or anything the learner wrote.
+- New preview images for the home page and Learn the Faith.
+- The study-guide quiz is now an optional "Check myself" after key terms.
+- The creed on each reading screen folds away until you open it.
+- Clean addresses: pages work without ".html" (old links still work).
+- Browsers now pick up updated site files right away instead of keeping
+  old copies for up to a year.
+
+EARLIER (learner review)
+- Your place is saved inside games and writing, not just between steps.
+- Each stop says how long it takes, that you can stop anytime, and where
+  a good break is.
+- A one-tap "quick guess" opens each stop.
+- Pocket lines are whole phrases from the creeds, not fragments.
+- Writing offers sentence starters and a clear "Skip this one."
+- Text size and sound match the settings on every other page.
+- New "One simple font" option for easier reading.
+
+EARLIER (brand unification)
+- One player per person: names set on any page carry across the whole
+  site, including Learn the Faith. "Player 1" now asks "Add your name."
+- One Passport: stamps from Luther's Trail, The Creed Path, and How the
+  Church Got Here, all in the same seal design. (The old Passport was
+  reading an outdated save format and could miss new stamps. Fixed.)
+- Save a copy / Load a saved copy now backs up everything.
+- One navigation: Learn the Faith has the same menu and bottom tabs as
+  every page. The "Learn" tab now opens Learn the Faith.
+- No emoji: line icons and colored initials everywhere.
+- New tagline in the header: "Walk the story. Learn the faith."
+- Fixed: the top menu no longer doubles up with the bottom tabs on
+  phones, and the desktop menu no longer cuts off.
+- Copy: "Not stamped yet" instead of "Not yet earned"; leader pages say
+  sessions at your own pace instead of weeks.
+
+LINK TO SHARE
+https://luthersworld.com/confirmation.html
+
+BEFORE SENDING IT TO THE CHURCH
+- Have a trusted church leader read the prayers and the "why it matters" lines.
+
+ABOUT SCRIPTURE
+- Students read Scripture in their own printed NRSV Bible. The app points
+  to each passage and asks about it; it never shows the Bible text.
+- A short retelling in our own words appears after they answer, and a
+  "Read it in the NRSV" link helps anyone without a Bible nearby.
+- Students still read the full NRSV text in their printed packet.
+- To see how many people use the page, turn on Web Analytics for this
+  project in your Vercel dashboard (Analytics tab). It needs no cookies.
+- When use grows, ask the NRSV permissions office about showing the text.
+  The NRSV text is already prepared in scripture-nrsv.js (kept separately).
