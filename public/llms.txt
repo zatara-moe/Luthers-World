@@ -1,0 +1,52 @@
+# Luther's World
+
+> Free, short lessons on the Lutheran faith for confirmation and beyond, plus puzzles and stamps that follow Martin Luther's life. Written at about an 8th grade reading level. No account, no ads, and progress stays on the learner's own device. Available in English, with a Spanish section.
+
+Luther's World teaches from Martin Luther's Small Catechism: the Ten Commandments, the Apostles' Creed, the Lord's Prayer, Baptism, and Holy Communion. Scripture is never quoted in full. Each lesson points the learner to a passage to read in their own Bible (the NRSV) and then retells it in plain words. Church words are explained literally, including what they do not mean.
+
+## Learn the faith
+- [Learn the Faith](https://luthersworld.com/confirmation): Books of short stops on the creeds, the Commandments, the Lord's Prayer, Baptism and Communion, Easter, the Bible, and the church's story. For confirmation, new members, young adults, and anyone curious.
+- [New to faith? Start here](https://luthersworld.com/start): Eight short steps through who God is, who Jesus is, Easter, prayer, and what happens at church. No background needed.
+- [Church words in plain language](https://luthersworld.com/words): More than 120 church words explained plainly, such as hallowed, Lamb of God, Trinity, grace, and Advent, with notes on what each word does not mean.
+- [What to expect at church](https://luthersworld.com/expect): Step-by-step guides to a Lutheran worship service, Communion, Baptism, confirmation day, and a funeral.
+- [Study the Small Catechism](https://luthersworld.com/study): Match each part of the Small Catechism to its meaning, put Luther's life in order, and sort statements as Law or Gospel.
+- [Memorize the catechism](https://luthersworld.com/verse-fade): Learn the Ten Commandments, the Creed, the Lord's Prayer, the daily prayers, and Luther's words on Baptism and Communion by heart.
+
+## Learn the Faith books (each lesson has its own page)
+- [The Creed Path](https://luthersworld.com/learn/creed-path): The Apostles' and Nicene Creeds, part by part.
+- [Ten Words](https://luthersworld.com/learn/ten-words): The Ten Commandments.
+- [Teach Us to Pray](https://luthersworld.com/learn/teach-us-to-pray): The Lord's Prayer, one line at a time.
+- [Washed and Fed](https://luthersworld.com/learn/washed-and-fed): Baptism, confession, and the Lord's Supper.
+- [The Big Story](https://luthersworld.com/learn/the-big-story): The whole Bible as one story, with Jesus at the center.
+- [He Is Risen](https://luthersworld.com/learn/he-is-risen): Holy Week and Easter.
+- [When We Gather](https://luthersworld.com/learn/when-we-gather): Lutheran worship and the church year.
+- [Called and Sent](https://luthersworld.com/learn/called-and-sent): Faith in everyday life.
+- [How the Church Got Here](https://luthersworld.com/learn/church-book): Two thousand years of church history.
+
+## Luther's Trail (Martin Luther's life)
+- [Eisleben](https://luthersworld.com/worlds/eisleben): Where Luther was born in 1483 and died in 1546.
+- [Erfurt](https://luthersworld.com/worlds/erfurt): The thunderstorm vow that sent a law student into the monastery.
+- [Wittenberg](https://luthersworld.com/worlds/wittenberg): The Ninety-Five Theses, 1517.
+- [Worms](https://luthersworld.com/worlds/worms): The Diet of Worms, 1521, where Luther refused to take back his writings.
+- [Wartburg](https://luthersworld.com/worlds/wartburg): Luther in hiding as Junker Georg, translating the New Testament into German.
+- [Katharina's House](https://luthersworld.com/worlds/katharina): Katharina von Bora and the Luther household.
+- [Coburg](https://luthersworld.com/worlds/coburg): Coburg Castle and "A Mighty Fortress Is Our God."
+- [Augsburg](https://luthersworld.com/worlds/augsburg): The Augsburg Confession, 1530.
+- [The Small Catechism](https://luthersworld.com/worlds/catechism): Why Luther wrote it in 1529, and its Six Chief Parts.
+- [The Church Year](https://luthersworld.com/worlds/churchyear): Advent through the season after Pentecost.
+- [Bible Stories](https://luthersworld.com/worlds/scripture): Old Testament stories from Noah to Daniel.
+
+## Play
+- [Word search puzzles](https://luthersworld.com/word-search): Free word searches on Luther's life, the Small Catechism, the church year, and Bible stories.
+- [Crossword puzzles](https://luthersworld.com/crossword): Free crosswords where every clue teaches part of Luther's story.
+
+## For families and group leaders
+- [Kitchen Table guides for parents](https://luthersworld.com/parents): A short prayer and three questions for every stop.
+- [Leader's guide](https://luthersworld.com/leader): Session plans, prayers, and answer keys for confirmation groups. Free to use and copy.
+- [About Luther's World](https://luthersworld.com/about): Who it is for and how it works.
+
+## En español
+- [Luther's World en español](https://luthersworld.com/es): El Camino del Credo, con el Catecismo Menor traducido del alemán original de Lutero.
+- [Empieza aquí](https://luthersworld.com/es/empieza): Ocho pasos cortos para quien empieza en la fe.
+- [El Camino del Credo](https://luthersworld.com/es/aprende/el-camino-del-credo): Los credos, parte por parte, en español.
+- [Palabras de la iglesia](https://luthersworld.com/es/palabras): Más de cien palabras de la iglesia en palabras sencillas.

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>/* apply saved text size and theme before the first paint */(function(){try{var s=JSON.parse(localStorage.getItem("lw_v2")||"null"),p=s&&s.activePlayer,c=(p&&s.settings&&s.settings[p])||{},d=document.documentElement;d.style.fontSize={small:"100%",medium:"112.5%",large:"128%"}[c.textSize]||"112.5%";if(c.theme==="dark")d.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<style>html{background:#faf8f5}html[data-theme="dark"]{background:#1b1519}</style>
+<title>For Parents: Kitchen Table Guides | Luther's World</title>
+<meta name="description" content="About ten minutes at the kitchen table: a short prayer and three questions for every stop in every Learn the Faith book and on Luther's Trail. You don't need the answers. Free, no signup, printable.">
+<link rel="icon" href="favicon.svg?v=2026092532" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026092532">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#5b2a54">
+<meta property="og:title" content="Kitchen Table Guides for Parents">
+<meta property="og:description" content="A short prayer and three questions for every stop. About ten minutes. You don't need the answers.">
+<meta property="og:url" content="https://luthersworld.com/parents">
+<meta property="og:image" content="https://luthersworld.com/og-home.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://luthersworld.com/parents">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=2026092532">
+<link rel="stylesheet" href="shell.css?v=2026092532">
+<style>
+ol.kt{list-style:none;padding:0;margin:14px 0 0;counter-reset:st;display:grid;gap:10px}
+@media(min-width:760px){ol.kt{grid-template-columns:repeat(3,1fr)}}
+ol.kt>li{counter-increment:st;position:relative;background:var(--paper);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:14px 16px 14px 60px;font-size:.98rem;line-height:1.55;color:var(--ink2)}
+ol.kt>li::before{content:counter(st);position:absolute;left:14px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--site-acc-soft);color:var(--site-acc);font-weight:700;display:flex;align-items:center;justify-content:center}
+ol.kt b{display:block;color:var(--ink);font-size:1.02rem}
+.kt-note{margin-top:12px;font-size:.9rem;color:var(--ink3);line-height:1.55;max-width:60ch}
+</style>
+<link rel="stylesheet" href="buttons.css?v=2026092532">
+</head>
+<body>
+<script src="state.js?v=2026092532"></script>
+<script src="site-nav.js?v=2026092532"></script>
+<script src="shell.js?v=2026092532"></script>
+<script>if(typeof LWShell!=="undefined")LWShell.mount({page:"parents"});</script>
+<script src="bottom-nav.js?v=2026092532"></script>
+<script src="catalog.js?v=2026092532"></script>
+<main class="lw-main">
+  <section class="lw-head">
+    <p class="lw-eyebrow">For parents</p>
+    <h1 class="lw-title">The Kitchen Table</h1>
+    <p class="lw-sub">About ten minutes, once a week. You don't need the answers. Every stop in every book has its own short guide.</p>
+    <ol class="kt">
+      <li><b>Pick the book</b>Choose the one your learner is working on, then the stop.</li>
+      <li><b>Start with one line</b>Each guide opens with a short prayer you can read aloud.</li>
+      <li><b>Ask, listen, share</b>Ask three questions, listen more than you talk, then share one thing of your own.</li>
+    </ol>
+    <p class="kt-note">No setup or signup. Print one guide, or all the guides for a book at once. If your learner uses this device and chooses to share, you can also see which steps they've finished, never what they wrote.</p>
+  </section>
+  <div id="hub"></div>
+  <noscript><p><a href="confirmation.html#/parents/creed">Open the Kitchen Table guides</a></p></noscript>
+</main>
+<script>
+(function(){
+  var learn=LW_CATALOG.learn, faith=null;
+  learn.forEach(function(s){if(s.id==="faith")faith=s;});
+  var guides=function(c){return c.replace(/(\d+) (stops|chapters)/,"$1 guides");};
+  LW_CATALOG.parents=[
+    {id:"books",title:"Learn the Faith",sub:"Pick the book your learner is working on.",
+     groups:faith.groups.map(function(g){return {title:g.title,items:g.items.map(function(it){
+       return {id:it.id,title:it.title,count:guides(it.count),line:it.line,href:"confirmation.html#/parents/"+it.id,color:it.color};})};})},
+    {id:"trail",title:"Luther's Trail",sub:"One guide for each of the eleven stops in Luther's life.",
+     items:[{title:"Luther's Trail",count:"11 guides",line:"From Eisleben to the Church Year: questions about names, courage, home, and faith.",href:"confirmation.html#/parents/trail",icon:"compass"}]}
+  ];
+  lwRenderHub("parents");
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+/* ============================================================
+   LUTHER'S WORLD · CATALOG (what the Learn, Play, and Guides hubs show)
+   To add something new, add one entry to the right shelf below.
+   Nothing else needs to change: the hub page draws itself from
+   this list, and the site menu stays at five items.
+   Trail stops come from worlds.js, so they are not repeated here.
+   ============================================================ */
+var LW_CATALOG = {
+
+  learn: [
+    { id: "start", title: "New here?", sub: "For anyone new to faith, coming back, or never baptized.",
+      items: [
+        { title: "Start here", count: "8 short steps", line: "Who God is, who Jesus is, Easter, prayer, and what happens at church. No background needed.", href: "start.html", icon: "compass" },
+        { title: "En español", count: "El Camino del Credo y más", line: "The Creed Path, the Start here steps, and Church Words in Spanish, with the Creed and catechism translated from Luther's German.", href: "es/index.html", icon: "book" }
+      ] },
+    { id: "faith", title: "Learn the Faith", sub: "Short, step-by-step books for confirmation and beyond. Keep a Bible nearby.",
+      groups: [
+        { title: "The basics of the faith", items: [
+          { id: "creed", title: "The Creed Path", count: "5 stops", line: "What Christians believe, ending with a statement of faith in your own words.", href: "confirmation.html#/creed-path", color: ["#8a4f14", "#fff8ec"] },
+          { id: "ten", title: "Ten Words", count: "6 stops", line: "The Ten Commandments: God's gift for living free and loving our neighbors.", href: "confirmation.html#/ten-words", color: ["#33404c", "#eef1f4"] },
+          { id: "prayer", title: "Teach Us to Pray", count: "7 stops", line: "The Lord's Prayer, one line at a time, ending with a prayer of your own.", href: "confirmation.html#/teach-us-to-pray", color: ["#6a2a4a", "#fbeef4"] },
+          { id: "washed", title: "Washed and Fed", count: "6 stops", line: "Baptism, confession, and the Lord's Supper, including what to expect at the table.", href: "confirmation.html#/washed-and-fed", color: ["#1c4f6d", "#eaf3f9"] }
+        ] },
+        { title: "The Bible and worship", items: [
+          { id: "story", title: "The Big Story", count: "6 stops", line: "The whole Bible as one story, with Jesus at the center.", href: "confirmation.html#/the-big-story", color: ["#274a28", "#eef6ee"] },
+          { id: "risen", title: "He Is Risen", count: "6 stops", line: "From Palm Sunday to the empty tomb, and what Easter means for us.", href: "confirmation.html#/he-is-risen", color: ["#664e12", "#fbf6ea"] },
+          { id: "worship", title: "When We Gather", count: "6 stops", line: "The shape of Lutheran worship and the seasons of the church year.", href: "confirmation.html#/when-we-gather", color: ["#5c1c2a", "#f4e4e8"] }
+        ] },
+        { title: "Faith in the world", items: [
+          { id: "sent", title: "Called and Sent", count: "6 stops", line: "Faith in everyday life: your calling, your neighbors, God's gifts, and hope.", href: "confirmation.html#/called-and-sent", color: ["#6e3c10", "#f5e3cc"] },
+          { id: "church", title: "How the Church Got Here", count: "12 chapters", line: "Two thousand years of the church's story and traditions, one chapter at a time.", href: "confirmation.html#/church-book", color: ["#2e4c74", "#eef3fa"] }
+        ] }
+      ] },
+    { id: "trail", title: "Luther's Trail", sub: "Eleven stops through Martin Luther's life. Each has puzzles to play and a stamp to collect.", trail: true },
+    { id: "practice", title: "Study and practice", sub: "Short sessions for learning the catechism and Bible words by heart.",
+      items: [
+        { title: "Study the Catechism", count: "Match, order, sort", line: "Match each part of the Small Catechism to Luther's explanation, put his life in order, and sort Law and Gospel.", href: "study.html", icon: "study" },
+        { title: "Memorize", count: "Words fade each round", line: "The Commandments, the Creed, the Lord's Prayer, and more. The words fade a little each time until you know them.", href: "verse-fade.html", icon: "fade" },
+        { title: "Daily practice", count: "A few minutes", line: "A quick round of Bible skills, church words, and verses.", href: "confirmation.html#/practice", icon: "spark" },
+        { title: "Church Words", count: "Plain meanings", line: "Old words, picture words, and worship words explained plainly: what they mean, and what they don't.", href: "words.html", icon: "info" },
+        { title: "Browse by topic", count: "Find a stop", line: "Look up a stop by what you want to learn about.", href: "confirmation.html#/topics", icon: "search" }
+      ] }
+  ],
+
+  play: [
+    { id: "games", title: "Puzzles", sub: "Free puzzles for every stop on the trail. No clock and no score.",
+      items: [
+        { title: "Word Search", count: "Three levels", line: "Find hidden words from Luther's life, the catechism, the church year, and Bible stories.", href: "word-search.html", icon: "search" },
+        { title: "Crossword", count: "Check and reveal help", line: "Every clue teaches a piece of Luther's story.", href: "crossword.html", icon: "grid" },
+        { title: "Verse Fade", count: "Memory game", line: "Say a passage again and again as the words fade, until it's yours.", href: "verse-fade.html", icon: "fade" }
+      ] }
+  ],
+
+  guides: [
+    { id: "home", title: "At home", sub: "For families and anyone getting ready for church.",
+      items: [
+        { title: "For parents", count: "Kitchen Table guides", line: "About ten minutes at the table: a short prayer and three questions for every stop in every book.", href: "parents.html", icon: "home" },
+        { title: "Church Words", count: "Plain meanings", line: "What hallowed, trespasses, and Lamb of God really mean. Handy before a service.", href: "words.html", icon: "info" },
+        { title: "What to Expect at Church", count: "Picture guides", line: "Step by step: a worship service, communion, baptism, confirmation day, and a funeral.", href: "expect.html", icon: "compass" }
+      ] },
+    { id: "church", title: "At church", sub: "For group leaders, mentors, and teachers.",
+      items: [
+        { title: "For group leaders", count: "Session plans", line: "What each unit teaches, a plan for class time, and answer keys.", href: "leader.html", icon: "people" },
+        { title: "Using this with a group", count: "Setup and sharing", line: "Set up a group, share a link, and help learners at every level.", href: "confirmation.html#/kit", icon: "book" },
+        { title: "Printable handouts", count: "One page per stop", line: "A word search, key terms, and a memory passage, with an answer key.", href: "printable.html", icon: "print" }
+      ] },
+    { id: "about", title: "About", sub: "",
+      items: [
+        { title: "About Luther's World", count: "Free, no ads", line: "Why this was made, who it's for, and how your progress stays on your own device.", href: "about.html", icon: "info" }
+      ] }
+  ]
+};
+
+var LW_ICONS = {
+  book: "M4 4h7a3 3 0 0 1 3 3v13a3 3 0 0 0-3-3H4zM20 4h-7a3 3 0 0 0-3 3v13a3 3 0 0 1 3-3h7z",
+  study: "M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9",
+  fade: "M4 7h16M4 12h11M4 17h6",
+  spark: "M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6",
+  search: "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-4.35-4.35",
+  grid: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
+  home: "M3 11l9-8 9 8M5 10v10h14V10",
+  compass: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z",
+  people: "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-1a6 6 0 0 1 12 0v1M17 11a3 3 0 1 0 0-6M22 21v-1a5 5 0 0 0-4-4.9",
+  print: "M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z",
+  info: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v6M12 7.5v.5"
+};
+
+/* Draws a hub into #hub. Uses the same card styles as the home page trail. */
+function lwRenderHub(which) {
+  var root = document.getElementById("hub");
+  if (!root) return;
+  var shelves = LW_CATALOG[which] || [];
+  var esc = function (s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); };
+  var ico = function (d, stroke) { return '<svg viewBox="0 0 24 24" fill="none" stroke="' + stroke + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; };
+  var card = function (it, soft, deep, iconSvg) {
+    return '<a class="lw-stop" href="' + esc(it.href) + '" style="--s-ico:' + soft + '"><div class="lw-stoptop"><span class="lw-stopmotif">' + iconSvg +
+      '</span><span class="lw-stoparch">' + esc(it.count || "") + '</span></div><span class="lw-stopname">' + esc(it.title) +
+      '</span><span class="lw-stopline">' + esc(it.line) + '</span><div class="lw-stopfoot"><span class="lw-stopchev">&#8250;</span></div></a>';
+  };
+  var plain = function (it) { return card(it, "var(--site-acc-soft, #f3ecf2)", "", ico(LW_ICONS[it.icon] || LW_ICONS.book, "var(--site-acc, #5b2a54)")); };
+  var html = "";
+  if (shelves.length > 1) {
+    html += '<nav class="hub-jump" aria-label="On this page">' + shelves.map(function (s) {
+      return '<a href="#' + s.id + '">' + esc(s.title) + '</a>';
+    }).join("") + '</nav>';
+  }
+  shelves.forEach(function (s) {
+    html += '<section class="hub-shelf" id="' + s.id + '"><div class="lw-sec"><div><h2>' + esc(s.title) + '</h2>' +
+      (s.sub ? '<span class="lw-secsub">' + esc(s.sub) + '</span>' : '') + '</div></div>';
+    if (s.trail && typeof WORLDS !== "undefined") {
+      var keys = typeof WKEYS !== "undefined" ? WKEYS : Object.keys(WORLDS);
+      html += '<div class="lw-trail">' + keys.map(function (k) {
+        var w = WORLDS[k];
+        return card({ href: "worlds/" + k + ".html", count: w.archetype, title: w.name, line: w.flavor }, w.accSoft, w.accDeep, w.icon);
+      }).join("") + '</div>';
+    }
+    if (s.groups) s.groups.forEach(function (g) {
+      html += '<h3 class="hub-group">' + esc(g.title) + '</h3><div class="lw-trail">' + g.items.map(function (it) {
+        return card(it, it.color[1], it.color[0], ico(LW_ICONS.book, it.color[0]));
+      }).join("") + '</div>';
+    });
+    if (s.items) html += '<div class="lw-trail">' + s.items.map(plain).join("") + '</div>';
+    html += '</section>';
+  });
+  root.innerHTML = html;
+}

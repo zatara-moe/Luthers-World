@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<script>/* apply saved text size and theme before the first paint */(function(){try{var s=JSON.parse(localStorage.getItem("lw_v2")||"null"),p=s&&s.activePlayer,c=(p&&s.settings&&s.settings[p])||{},d=document.documentElement;d.style.fontSize={small:"100%",medium:"112.5%",large:"128%"}[c.textSize]||"112.5%";if(c.theme==="dark")d.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<style>html{background:#faf8f5}html[data-theme="dark"]{background:#1b1519}</style>
+<title>My Passport: Collect a Stamp for Every Stop | Luther's World</title>
+<meta name="description" content="Your Luther&#x27;s World passport: a stamp for every stop on Luther&#x27;s Trail and in every Learn the Faith book. Progress is saved on your own device.">
+<link rel="icon" href="favicon.svg?v=2026092532" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026092532">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#5b2a54">
+<meta property="og:title" content="My Luther's World Passport">
+<meta property="og:description" content="Collect a stamp for every stop on the Luther trail you complete, given freely, one stamp at a time.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://luthersworld.com/passport">
+<meta property="og:image" content="https://luthersworld.com/og-home.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://luthersworld.com/passport">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=2026092532">
+<link rel="stylesheet" href="shell.css?v=2026092532">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"My Luther's World Passport","url":"https://luthersworld.com/passport","description":"Collect a stamp for every stop on the Luther trail you complete. Given freely, with your progress saved right on your own device.","isPartOf":{"@type":"WebSite","name":"Luther's World","url":"https://luthersworld.com/"}}
+</script>
+<style>
+.pp-hero{text-align:center;padding:38px 0 6px}
+.pp-hero .motif{font-size:2.5rem;margin-bottom:8px}
+.pp-hero h1{font-size:1.9rem;font-weight:700;letter-spacing:-.01em;margin-bottom:10px}
+.pp-hero .sub{font-size:1.12rem;color:var(--ink2);max-width:42ch;margin:0 auto 4px}
+.pp-count{display:inline-block;margin-top:14px;font-size:.95rem;font-weight:700;color:var(--ink);background:var(--paper);border:none;box-shadow:var(--shadow-btn);padding:9px 18px;border-radius:20px}
+
+/* the passport book */
+.pp-book{margin:24px 0 0}
+.pp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:520px){.pp-grid{grid-template-columns:repeat(3,1fr)}}
+
+.pp-stamp{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;
+  background:var(--paper);border:none;box-shadow:var(--shadow-btn);border-radius:var(--radius-md);padding:20px 12px 16px;text-decoration:none;color:var(--ink);
+  transition:box-shadow .18s ease,transform .18s ease}
+.pp-stamp.got{box-shadow:0 0 0 1.5px var(--gold),var(--shadow-sm)}
+.pp-stamp:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px)}
+.pp-stamp.got:hover{box-shadow:0 0 0 1.5px var(--gold),var(--shadow-lg);transform:translateY(-2px)}
+.pp-stamp:active{transform:translateY(0);box-shadow:var(--shadow-sm)}
+.pp-disc{position:relative;width:68px;height:68px;display:flex;align-items:center;justify-content:center;border-radius:var(--radius-md);font-size:2rem}
+.pp-stamp.got .pp-disc{background:var(--gold-soft);border:1px solid var(--gold)}
+.pp-stamp.locked .pp-disc{border:2px dashed var(--rule);color:var(--ink3);opacity:.7;font-size:1.4rem}
+.pp-stamp.locked{opacity:.9}
+.pp-arch{font-size:.98rem;font-weight:700;line-height:1.2;color:var(--ink)}
+.pp-stamp.locked .pp-arch{color:var(--ink2);font-weight:400}
+.pp-char{font-size:.78rem;font-weight:700;color:var(--ink2)}
+.pp-cta{font-size:.82rem;font-weight:700;color:var(--s-acc,var(--site-acc-deep));margin-top:2px}
+.pp-stamp.locked .pp-cta{color:var(--ink2)}
+
+.pp-note{text-align:center;font-size:.98rem;color:var(--ink2);margin:24px auto 0;max-width:50ch;line-height:1.6}
+
+/* save & backup */
+.pp-backup{margin:26px 0 0;background:var(--paper);border:none;box-shadow:var(--shadow-sm);border-radius:var(--radius-md);padding:18px 20px;text-align:center}
+.pp-backup h2{font-size:1.02rem;font-weight:700;margin-bottom:6px}
+.pp-backup p{font-size:.92rem;color:var(--ink2);line-height:1.55;max-width:48ch;margin:0 auto 14px}
+.pp-backup-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.pp-backup-row .tool-btn{min-height:44px}
+.pp-backup-msg{font-size:.86rem;color:var(--ink2);margin-top:10px;min-height:1.2em}
+
+/* explore strip */
+.pp-explore{padding:34px 0 0}
+.pp-explore .ws-title{font-size:1.3rem;font-weight:700;text-align:center;margin-bottom:4px}
+.pp-explore .ws-sub{font-size:1rem;color:var(--ink2);text-align:center;margin-bottom:18px}
+
+/* win banner */
+.pp-win{display:none;text-align:center;background:var(--gold-soft);border:none;box-shadow:0 0 0 1.5px var(--gold),var(--shadow-sm);border-radius:var(--radius-md);padding:22px 18px;margin:22px 0 0}
+.pp-win.show{display:block;animation:fade .5s ease}
+.pp-win .we{font-size:.86rem;font-weight:700;color:var(--ink2);margin-bottom:8px}
+.pp-win .wl{font-size:1.3rem;color:var(--ink);max-width:34ch;margin:0 auto;line-height:1.45}
+@media(prefers-reduced-motion:reduce){.pp-win.show{animation:none}}
+
+/* seal stamps, one design for every book */
+.pp-section{margin:30px 0 0}
+.pp-sechead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
+.pp-sechead h2{font-size:1.15rem;font-weight:700}
+.pp-sechead span{font-size:.88rem;font-weight:700;color:var(--gold-deep)}
+.pp-stamp{padding-bottom:12px}
+.pp-link{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:inherit;width:100%}
+.pp-share{margin-top:8px;font:inherit;font-size:.82rem;font-weight:700;color:var(--site-acc-deep,#3f2247);background:var(--gold-soft,#faf3e2);border:1px dashed var(--gold,#c99a2e);border-radius:999px;padding:7px 12px;min-height:36px;cursor:pointer}
+.pp-seal{position:relative;width:112px;height:112px;margin:0 auto}
+.pp-seal svg.ring{position:absolute;inset:0;width:100%;height:100%}
+.pp-seal .ic{position:absolute;left:50%;top:50%;width:40px;height:40px;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center}
+.pp-seal .ic svg{width:40px;height:40px}
+.pp-stamp.got .pp-seal{transform:rotate(-6deg)}
+.pp-stamp.locked .pp-seal .ic{opacity:.35;filter:grayscale(1)}
+.pp-hero .av{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;color:#fff;font-size:1.6rem;font-weight:700}
+</style>
+<link rel="stylesheet" href="buttons.css?v=2026092532">
+</head>
+<body>
+<script src="state.js?v=2026092532"></script>
+<script src="site-nav.js?v=2026092532"></script>
+<script src="shell.js?v=2026092532"></script>
+<script>if(typeof LWShell!=="undefined")LWShell.mount({page:"passport"});</script>
+<script src="bottom-nav.js?v=2026092532"></script>
+<main class="col lw-main">
+  <section class="pp-hero">
+    <div class="av" id="ppAv" style="background:#5b2a54">?</div>
+    <p class="lw-eyebrow">Your stamps</p>
+    <h1 id="ppTitle">Your Passport</h1>
+    <p class="sub">Every stop you finish adds a stamp here: Luther's Trail and every Learn the Faith book.</p>
+    <div class="pp-count" id="ppCount"></div>
+  </section>
+
+  <div class="pp-win" id="ppWin">
+    <p class="we">Passport complete</p>
+    <p class="wl">Every stamp in every book. You've been to every stop.</p>
+    <p style="margin-top:10px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a href="certificate.html?book=all" style="font-weight:700">Get your certificate &rsaquo;</a><button type="button" class="pp-share" data-slug="finished-all" data-name="All 71 stamps" data-finished="1">Show a friend</button></p>
+  </div>
+
+  <section class="pp-book">
+    <div class="pp-section"><div class="pp-sechead"><h2>Luther's Trail</h2><span id="cntTrail"></span></div><div class="pp-grid" id="ppGrid"></div></div>
+    <div class="pp-section"><div class="pp-sechead"><h2>The Creed Path</h2><span id="cntCreed"></span></div><div class="pp-grid" id="ppCreed"></div></div>
+    <div class="pp-section"><div class="pp-sechead"><h2>The Big Story</h2><span id="cntStory"></span></div><div class="pp-grid" id="ppStory"></div></div>
+    <div class="pp-section"><div class="pp-sechead"><h2>Ten Words</h2><span id="cntTen"></span></div><div class="pp-grid" id="ppTen"></div></div>
+    <div class="pp-section"><div class="pp-sechead"><h2>Teach Us to Pray</h2><span id="cntPrayer"></span></div><div class="pp-grid" id="ppPrayer"></div></div>
+    <div class="pp-section"><div class="pp-sechead"><h2>Washed and Fed</h2><span id="cntWashed"></span></div><div class="pp-grid" id="ppWashed"></div></div>
+    <div class="pp-section"><div class="pp-sechead"><h2>He Is Risen</h2><span id="cntRisen"></span></div><div class="pp-grid" id="ppRisen"></div></div>
+    <div class="pp-section"><div class="pp-sechead"><h2>When We Gather</h2><span id="cntWorship"></span></div><div class="pp-grid" id="ppWorship"></div></div>
+    <div class="pp-section"><div class="pp-sechead"><h2>Called and Sent</h2><span id="cntSent"></span></div><div class="pp-grid" id="ppSent"></div></div>
+    <div class="pp-section"><div class="pp-sechead"><h2>How the Church Got Here</h2><span id="cntChurch"></span></div><div class="pp-grid" id="ppChurch"></div></div>
+    <p class="pp-note" id="ppNote"></p>
+  </section>
+
+  <section class="pp-backup">
+    <h2>Your progress lives on this device</h2>
+    <p>Since you can open this and play without signing anything, your passport lives right here on this device. If you clear your browser or move to a new phone or tablet, save a copy first so this passport can come with you.</p>
+    <div class="pp-backup-row">
+      <button class="tool-btn" id="exportBtn" type="button">Save a copy</button>
+      <button class="tool-btn" id="importBtn" type="button">Load a saved copy</button>
+      <input type="file" id="importFile" accept="application/json" style="display:none">
+    </div>
+    <p class="pp-backup-msg" id="backupMsg"></p>
+  </section>
+
+  <section class="pp-explore">
+    <div class="ws-title">Keep collecting</div>
+    <div class="ws-sub">Pick a stop you haven't finished yet. Every puzzle is free.</div>
+    <div class="lw-trail" id="exploreGrid"></div>
+  </section>
+
+  <footer class="foot">
+    <p class="fline">Freely given, like grace.</p>
+    <p>Your passport is saved on this device only.<br>A <a href="about.html">Hope for Americans</a> project.</p>
+  </footer>
+</main>
+
+<script src="worlds.js?v=2026092532"></script>
+<script>if(typeof LW!=="undefined"){var _t=LW.get("theme");if(_t==="dark")document.documentElement.setAttribute("data-theme","dark");}</script>
+<script src="engine.js?v=2026092532"></script>
+<script>
+(function(){
+  if(typeof WORLDS==="undefined"||typeof LW==="undefined"){console.error("worlds.js or state.js did not load");return;}
+  var keys=Object.keys(WORLDS);
+  var COMP_KEY="lw-creedpath-v1";
+var CPS=["nicaea","creation","caesarea-philippi","pentecost","your-table"],CHS=["church-history","seasons-and-colors","church-leaders","women-of-faith","the-messiah","the-bible","why-we-confirm","thanksgiving","christmas","lutherans-in-america","a-church-around-the-world","saying-sorry"];
+var CP=[["Nicaea","The Council","M8 3h9a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8M8 3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2M10 8h6M10 12h6M10 16h4","#2e4c74","#dce4f0"],["Creation","The Maker","M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z","#3e6b3f","#dceedc"],["Caesarea Philippi","The Question","M7.5 4a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM10 10l10 10M15 15l2.5-2.5M18 18l2.5-2.5","#8a4f14","#f5dfc0"],["Jerusalem","The Wind","M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z","#a52a33","#f5d9d9"],["Your Table","The Confessor","M4 20h4L19 9l-4-4L4 16zM13 7l4 4","#7a5c14","#faf3e2"]];
+var BS=[["In the Beginning","Creation","M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18","#3e6b3f","#dceedc"],["A Promise","Abraham","M12 3l1.5 3.5L17 8l-3.5 1.5L12 13l-1.5-3.5L7 8l3.5-1.5zM18 14l.8 1.7 1.7.8-1.7.8L18 19l-.8-1.7-1.7-.8 1.7-.8zM6 15l.6 1.3 1.3.6-1.3.6L6 19l-.6-1.3-1.3-.6 1.3-.6z","#2e4c74","#dce4f0"],["Rescued and Led","The Exodus","M4 20c4 0 4-6 8-6s4-6 8-6M18 5l2 3-3 1","#8a4f14","#f5dfc0"],["Kings and Prophets","The Kingdom","M6 20V4c6 2 10 8 12 16zM9 8v10M12 11v8M15 15v4","#7a5c14","#faf3e2"],["God With Us","The Center","M4 10h16l-2 8H6zM8 10l-2-5M16 10l2-5M9 14h6","#8b3a62","#f7e4ee"],["All Things New","New Creation","M4 20V10l4-3 4 3v10M12 20V6l4-3 4 3v14M3 20h18","#2a6f97","#dbeaf3"]],BSS=["in-the-beginning","a-promise","rescued-and-led","kings-and-prophets","god-with-us","all-things-new"];
+var RS=[["Hosanna","Palm Sunday","M12 21V9M12 9C9 6 5 6 3 8M12 9c3-3 7-3 9-1M12 9C11 5 8 3 5 3M12 9c1-4 4-6 7-6","#5a7a2e","#e8f0da"],["Love One Another","Maundy Thursday","M3 11h18a9 6 0 0 1-18 0zM8 7c0-2 2-2 2-4M14 7c0-2 2-2 2-4","#7a4a8a","#efe4f3"],["The Cross","Good Friday","M12 3v18M7 8h10","#5b1f2a","#f1dcdf"],["Waiting","Holy Saturday","M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z","#44505c","#e2e6ea"],["Christ Is Risen","Easter Day","M3 18h18M6 18a6 6 0 0 1 12 0M12 5v3M4.5 10.5l2 1.2M19.5 10.5l-2 1.2","#8a6a1c","#faf3e2"],["Alive in Us","Fifty Days","M12 21v-9M12 12c0-4 3-7 7-7 0 4-3 7-7 7zM12 14c0-3-2-5-5-5 0 3 2 5 5 5","#2a6f97","#dbeaf3"]],RSS=["hosanna","love-one-another","the-cross","waiting-in-the-dark","christ-is-risen","alive-in-us"];
+var WG=[["The Shape","Four Movements","M12 3v18M3 12h18","#7a3a3a","#f4e4e4"],["The Gathering","Coming Together","M13 3H5a2 2 0 0 0-2 2v16h4v-8h6v8h4V5a2 2 0 0 0-2-2z","#6a3a5a","#f0e4ef"],["The Word","The Readings","M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h6","#3a3a7a","#e4e4f4"],["The Meal","Holy Communion","M6 3h12l-2 9H8zM8 12a4 4 0 0 0 8 0M12 16v4M9 20h6","#7a6a1a","#f4f0d4"],["The Sending","The Blessing","M5 12h14M12 5l7 7-7 7","#2a5a3a","#d8f0e4"],["The Seasons","Church Year","M19 4H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zM16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01","#3a5a6a","#d8eef4"]],WGS=["the-shape","the-gathering","the-word","the-meal","the-sending","the-seasons"];
+var SN=[["Holy Calling","Your Work","M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z","#a05c1a","#f5e3cc"],["The Neighbor","Loving Others","M18 11V8a2 2 0 0 0-4 0v3M14 10V6a2 2 0 0 0-4 0v4M10 10V4a2 2 0 0 0-4 0v10a8 8 0 0 0 16 0v-3a2 2 0 0 0-4 0v3","#7a4a2a","#f2dcd8"],["In Trust","Holding Gifts","M12 22V11M12 11c-3-2.5-7-7-3-10 2-2 6-1 3 10zM12 11c3-2.5 7-7 3-10-2-2-6-1-3 10z","#6b6a1f","#f0eecc"],["The Earth","Creation Care","M12 22V11M12 11c-3-2.5-7-7-3-10 2-2 6-1 3 10zM12 11c3-2.5 7-7 3-10-2-2-6-1-3 10z","#3a6a3a","#daeeda"],["The Wider Table","Other Faiths","M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 0c-3 0-5 4.5-5 10s2 10 5 10 5-4.5 5-10-2-10-5-10zM2 12h20","#5a3a7a","#e8dff4"],["The Promise Holds","Sure Hope","M12 2v3M4.22 6.22l2.12 2.12M1 13h3M4.22 19.78l2.12-2.12M12 21v-3M17.66 17.66l2.12 2.12M21 13h-3M17.66 6.22l2.12-2.12M12 8a5 5 0 1 0 0 10A5 5 0 0 0 12 8zM3 21h18","#2a4a7a","#d8e2f4"]],SNS=["holy-calling","the-neighbor","in-trust","the-earth","the-wider-table","the-promise-holds"];
+var TW=[["No Other Gods","The First Word","M4 20V7a3 3 0 0 1 6 0v13zM14 20V7a3 3 0 0 1 6 0v13zM6 11h2M6 14h2M16 11h2M16 14h2","#4a5a6a","#e3e8ec"],["Name and Rest","Second and Third","M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z","#3d4f8f","#e5e9f7"],["Home and Life","Fourth and Fifth","M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5","#8b3a62","#f7e4ee"],["Respect","Sixth and Seventh","M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z","#2f7473","#dcefee"],["True Words","The Eighth","M4 5h16v11H9l-5 4z","#a5452a","#f7e1d9"],["Free to Love","Ninth and Tenth","M5 11h14v10H5zM8 11V7a4 4 0 0 1 7.5-2","#3f7a4a","#e0f0e3"]],TWS=["no-other-gods","name-and-rest","home-and-life","bodies-and-belongings","true-words","free-to-love"];
+var WS=[["Water and Word","The Claim","M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z","#2a6f97","#dbeaf3"],["Drowned and Raised","The Daily Gift","M3 16c2 0 2-2 4.5-2s2.5 2 4.5 2 2-2 4.5-2 2.5 2 4.5 2M12 3v8M8.5 6.5L12 3l3.5 3.5","#1f6f6b","#d7eeec"],["Forgiven","The Keys","M7.5 4a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM10 10l10 10M15 15l2.5-2.5M18 18l2.5-2.5","#5a4a8a","#e8e4f4"],["The Lord's Table","The Meal","M7 3h10v4a5 5 0 0 1-10 0zM12 12v6M8 21h8","#8b2f3c","#f6e0e3"],["Given for You","The Welcome","M4 11a8 5 0 0 1 16 0v8H4zM8 11v3M12 11v3M16 11v3","#8a5a14","#f5e6cc"],["Fed and Sent","The Sending","M4 12h13M13 6l6 6-6 6","#3e6b3f","#dceedc"]],WSS=["water-and-word","drowned-and-raised","forgiven-out-loud","the-lords-table","given-for-you","fed-and-sent"];
+var PR=[["Our Father","The Invitation","M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z","#8b3a62","#f7e4ee"],["God's Name","The Name","M4 5h16v11H9l-5 4z","#3d4f8f","#e5e9f7"],["Kingdom and Will","The Garden Prayer","M12 21v-9M12 12c0-4 3-7 7-7 0 4-3 7-7 7zM12 14c0-3-2-5-5-5 0 3 2 5 5 5","#3f7a4a","#e0f0e3"],["Daily Bread","The Provider","M4 11a8 5 0 0 1 16 0v8H4zM8 11v3M12 11v3M16 11v3","#9a6a1c","#f8ecd5"],["Forgive Us","The Mercy","M4 12a8 8 0 0 1 14-5l2-2v6h-6l2-2a5 5 0 0 0-9 3M20 12a8 8 0 0 1-14 5l-2 2v-6h6l-2 2a5 5 0 0 0 9-3","#2f7473","#dcefee"],["Deliver Us","The Shield","M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z","#4a5d78","#e4e9f0"],["Amen","The Yes","M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12l3 3 5-6","#8a6a1c","#faf3e2"]];var PRS=["our-father","gods-name","kingdom-and-will","daily-bread","forgive-us","deliver-us","amen"];
+var CH=[["Two thousand years","The long story","M3 21h18M5 21V10l7-5 7 5v11M10 21v-5h4v5","#3c4854","#dce3e8"],["The church year","The seasons","M4 5h16v16H4zM4 9h16M9 3v4M15 3v4","#3e6b3f","#dceedc"],["Leaders","The callings","M8 21V8a4 4 0 0 1 8 0v1","#2e4c74","#dce4f0"],["Women of faith","The witnesses","M12 3l2.5 5.5L20 9l-4.5 4 1.2 6L12 16l-4.7 3 1.2-6L4 9l5.5-.5z","#5b2a54","#f3ecf2"],["The Messiah","The promise","M3 18h18M4 18l-1-10 5 4 4-7 4 7 5-4-1 10","#7a5c14","#faf3e2"],["The Bible for everyone","The translators","M4 4h7a3 3 0 0 1 3 3v13a3 3 0 0 0-3-3H4zM20 4h-7a3 3 0 0 0-3 3v13a3 3 0 0 1 3-3h7z","#1f6f6b","#d7eeec"],["Why we confirm","The yes","M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z","#2a6f97","#dbeaf3"],["Thanksgiving","The gratitude","M12 21V8M12 8c-3 0-4-3-4-5 3 0 4 2 4 5zM12 8c3 0 4-3 4-5-3 0-4 2-4 5zM12 14c-3 0-4-3-4-5 3 0 4 2 4 5zM12 14c3 0 4-3 4-5-3 0-4 2-4 5z","#8a4f14","#f5dfc0"],["Christmas","The birth","M12 2v5M12 17v5M2 12h5M17 12h5M5 5l3.5 3.5M15.5 15.5L19 19M5 19l3.5-3.5M15.5 8.5L19 5","#a52a33","#f5d9d9"],["Lutherans in America","The newcomers","M3 17l2 4h14l2-4zM12 3v14M12 5l6 8H12M6 17l1-4h5","#5a4a8a","#e8e4f4"],["Around the world","The worldwide family","M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3.5 9h17M3.5 15h17M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18","#1f6f6b","#d7eeec"],["Sorry and together","The repair","M3 17h18M5 17v-4a7 7 0 0 1 14 0v4M9 17v-3M15 17v-3","#8a4f14","#f5dfc0"]];
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+  var uid=0;
+  function seal(name,sub,acc,soft,iconHtml,got){
+    uid++;var top=name.toUpperCase(),fs=top.length<=12?11:Math.max(7.5,Math.floor(11*12/top.length));
+    return '<div class="pp-seal"><svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="pa'+uid+'" d="M 18 60 A 42 42 0 0 1 102 60"/><path id="pb'+uid+'" d="M 23 60 A 37 37 0 0 0 97 60"/></defs>'+
+      '<circle cx="60" cy="60" r="56" fill="'+(got?soft:"#fff")+'" stroke="'+(got?acc:"#d9d2c8")+'" stroke-width="3" '+(got?'':'stroke-dasharray="5 5"')+'/>'+
+      (got?'<circle cx="60" cy="60" r="49" fill="none" stroke="'+acc+'" stroke-width="1" stroke-dasharray="2 3"/><text font-size="'+fs+'" font-weight="700" letter-spacing="1.5" fill="'+acc+'" font-family="Atkinson Hyperlegible,sans-serif"><textPath href="#pa'+uid+'" startOffset="50%" text-anchor="middle">'+esc(top)+'</textPath></text><text font-size="7.5" font-weight="700" letter-spacing="1.2" fill="'+acc+'" font-family="Atkinson Hyperlegible,sans-serif"><textPath href="#pb'+uid+'" startOffset="50%" text-anchor="middle">'+esc(sub.toUpperCase())+'</textPath></text>':'')+
+      '</svg><span class="ic">'+iconHtml+'</span></div>';
+  }
+  function shareBtn(slug,name){return '<button type="button" class="pp-share" data-slug="'+slug+'" data-name="'+esc(name)+'">Show a friend</button>';}
+  document.addEventListener("click",function(e){var b=e.target.closest(".pp-share");if(!b)return;var url="https://luthersworld.com/stamp/"+b.dataset.slug,name=b.dataset.name;
+    var fin=b.dataset.finished==="1";var data=fin?{title:"Finished: "+name,text:"I collected all 71 stamps on Luther's World.",url:url}:{title:"Stamped: "+name,text:"I collected the "+name+" stamp on Luther's World.",url:url};
+    if(navigator.share){navigator.share(data).catch(function(){});}
+    else if(navigator.clipboard){navigator.clipboard.writeText(data.text+" "+url).then(function(){b.textContent="Link copied";setTimeout(function(){b.textContent="Show a friend";},2000);});}
+    else{window.open(url,"_blank");}
+  });
+  function pathIcon(d,color){return '<svg viewBox="0 0 24 24" fill="none" stroke="'+color+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>';}
+
+  var active=LW.active();
+  var av=document.getElementById("ppAv");av.style.background=LW.AVATARS[active.avatar].c;if(/^Player \d+$/.test(active.name||"")){av.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>';}else av.textContent=(active.name||"?").charAt(0).toUpperCase();
+  document.getElementById("ppTitle").textContent=/^Player \d+$/.test(active.name)?"Your Passport":active.name+"'s Passport";
+
+  /* Luther's Trail */
+  var grid=document.getElementById("ppGrid"),trail=0;
+  keys.forEach(function(key){var w=WORLDS[key],got=LW.earned(key);if(got)trail++;
+    var a=document.createElement("div");a.className="pp-stamp "+(got?"got":"locked");
+    a.style.setProperty("--s-acc",w.acc);
+    a.innerHTML='<a class="pp-link" href="worlds/'+key+'.html">'+seal(w.name,w.archetype||"",w.acc,w.accSoft,w.icon||"",got)+'<div class="pp-arch">'+(got?esc(w.name):"Not stamped yet")+'</div><div class="pp-char">'+esc(got?(w.archetype||""):w.name)+'</div><div class="pp-cta">'+(got?"Play again":"Start &rsaquo;")+'</div></a>'+(got?shareBtn(key==="churchyear"?"church-year":key,w.name):"");
+    grid.appendChild(a);});
+  document.getElementById("cntTrail").innerHTML=trail===keys.length?'Complete · <a href="certificate.html?book=trail">Certificate</a>':trail+" of "+keys.length;
+
+  /* Learn the Faith books, stored by the same player */
+  var comp={};try{comp=JSON.parse(localStorage.getItem(COMP_KEY)||"{}")||{};}catch(e){}
+  var me=(comp.people||{})[active.id]||{};var pg=me.prog||{};
+  function book(list,store,elId,cntId,route){var el=document.getElementById(elId),c=0;
+    list.forEach(function(s,i){var n=i+1,got=!!(pg[store]&&pg[store][n]&&pg[store][n].stamped);if(got)c++;
+      var a=document.createElement("div");a.className="pp-stamp "+(got?"got":"locked");
+      a.style.setProperty("--s-acc",s[3]);
+      a.innerHTML='<a class="pp-link" href="confirmation.html#/'+route+'/'+n+'">'+seal(s[0],s[1],s[3],s[4],pathIcon(s[2],s[3]),got)+'<div class="pp-arch">'+(got?esc(s[0]):"Not stamped yet")+'</div><div class="pp-char">'+esc(got?s[1]:s[0])+'</div><div class="pp-cta">'+(got?"Visit again":"Start &rsaquo;")+'</div></a>'+(got?shareBtn((store==="stops"?CPS:store==="prayer"?PRS:store==="washed"?WSS:store==="ten"?TWS:store==="risen"?RSS:store==="story"?BSS:store==="worship"?WGS:store==="sent"?SNS:CHS)[i],s[0]):"");
+      el.appendChild(a);});
+    document.getElementById(cntId).innerHTML=c===list.length?'Complete · <a href="certificate.html?book='+(store==="stops"?"creed":store==="prayer"?"prayer":store==="washed"?"washed":store==="ten"?"ten":store==="risen"?"risen":store==="story"?"story":store==="worship"?"worship":store==="sent"?"sent":"church")+'">Certificate</a>':c+" of "+list.length;return c;}
+  var bs=book(BS,"story","ppStory","cntStory","story"),cp=book(CP,"stops","ppCreed","cntCreed","stop"),tw=book(TW,"ten","ppTen","cntTen","ten"),pr=book(PR,"prayer","ppPrayer","cntPrayer","prayer"),ws=book(WS,"washed","ppWashed","cntWashed","washed"),rs=book(RS,"risen","ppRisen","cntRisen","risen"),wg=book(WG,"worship","ppWorship","cntWorship","worship"),cs=book(SN,"sent","ppSent","cntSent","sent"),ch=book(CH,"church","ppChurch","cntChurch","church");
+  var total=keys.length+CP.length+TW.length+PR.length+WS.length+RS.length+BS.length+WG.length+SN.length+CH.length,earned=trail+cp+tw+pr+ws+rs+bs+wg+cs+ch;
+  document.getElementById("ppCount").textContent=earned+" of "+total+" stamps";
+  var note=document.getElementById("ppNote");
+  if(earned===0)note.textContent="Your passport is empty for now. Finish any stop, in any book, and its stamp appears here.";
+  else if(earned<total)note.textContent=(total-earned)+" stamps still to collect, in any order.";
+  else{note.style.display="none";document.getElementById("ppWin").classList.add("show");}
+
+  /* explore strip — link into each world's landing page */
+  var ex=document.getElementById("exploreGrid");
+  keys.forEach(function(key){
+    var w=WORLDS[key];
+    var c=document.createElement("a");
+    c.className="lw-stop"+(LW.earned(key)?" earned":"");
+    c.href="worlds/"+key+".html";
+    c.style.setProperty("--s-ico",w.accSoft||"");
+    c.innerHTML='<div class="lw-stoptop"><span class="lw-stopmotif">'+(w.icon||w.motif)+'</span><span class="lw-stoparch">'+(w.archetype||"")+'</span></div><span class="lw-stopname">'+w.name+'</span><span class="lw-stopline">'+w.flavor+'</span><div class="lw-stopfoot"><span class="lw-stopchev">\u203a</span></div>';
+    ex.appendChild(c);
+  });
+
+  /* ---------- save a copy / load a saved copy ----------
+     Everything lives in localStorage on this one device. These two
+     buttons let a family move progress to a new phone or tablet, or
+     keep a copy before clearing the browser. */
+  var msg=document.getElementById("backupMsg");
+  function showMsg(t){msg.textContent=t;clearTimeout(showMsg._t);showMsg._t=setTimeout(function(){msg.textContent=""},4000)}
+  document.getElementById("exportBtn").addEventListener("click",function(){
+    var data={lw:LW.export(),faith:localStorage.getItem(COMP_KEY)||"{}",savedAt:new Date().toISOString()};
+    var blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement("a");a.href=url;a.download="luthers-world-progress.json";document.body.appendChild(a);a.click();document.body.removeChild(a);
+    setTimeout(function(){URL.revokeObjectURL(url)},1000);
+    showMsg("Saved. Look for luthers-world-progress.json in your downloads.");
+  });
+  document.getElementById("importBtn").addEventListener("click",function(){document.getElementById("importFile").click()});
+  document.getElementById("importFile").addEventListener("change",function(e){
+    var file=e.target.files&&e.target.files[0];if(!file)return;
+    var reader=new FileReader();
+    reader.onload=function(){
+      try{
+        var data=JSON.parse(reader.result);
+        if(data.lw){if(!LW.import(data.lw))throw new Error("bad");if(data.faith)localStorage.setItem(COMP_KEY,data.faith);}
+        else{if(data.riders)localStorage.setItem("fp_riders",data.riders);if(data.passport)localStorage.setItem("fp_passport",data.passport);localStorage.removeItem("lw_v2");}
+        showMsg("Loaded. Reloading this page now.");
+        setTimeout(function(){location.reload()},900);
+      }catch(err){showMsg("That file didn't look right. Please pick the file you saved from this passport page.")}
+    };
+    reader.readAsText(file);
+    e.target.value="";
+  });
+})();
+</script>
+<script>if(typeof LWShell!=="undefined")LWShell.mount({page:"passport"});</script>
+</body>
+</html>
