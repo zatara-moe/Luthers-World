@@ -6,9 +6,9 @@
 <script>/* apply saved text size and theme before the first paint */(function(){try{var s=JSON.parse(localStorage.getItem("lw_v2")||"null"),p=s&&s.activePlayer,c=(p&&s.settings&&s.settings[p])||{},d=document.documentElement;d.style.fontSize={small:"100%",medium:"112.5%",large:"128%"}[c.textSize]||"112.5%";if(c.theme==="dark")d.setAttribute("data-theme","dark");}catch(e){}})();</script>
 <style>html{background:#faf8f5}html[data-theme="dark"]{background:#1b1519}</style>
 <title>Play: Free Bible and Luther Puzzles | Luther's World</title>
-<meta name="description" content="Free word searches, crosswords, and a verse memory game that follow Martin Luther's life and the Lutheran faith. No clock, no score, no signup.">
-<link rel="icon" href="favicon.svg?v=2026092537" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026092537">
+<meta name="description" content="Free word searches, crosswords, a verse memory game, a quiz board, and a letter-guessing puzzle that follow Martin Luther's life and the Lutheran faith. No clock, no score, no signup.">
+<link rel="icon" href="favicon.svg?v=2026092639" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026092639">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#5b2a54">
 <meta property="og:title" content="Play on Luther's World">
@@ -20,17 +20,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2026092537">
-<link rel="stylesheet" href="shell.css?v=2026092537">
-<link rel="stylesheet" href="buttons.css?v=2026092537">
+<link rel="stylesheet" href="styles.css?v=2026092639">
+<link rel="stylesheet" href="shell.css?v=2026092639">
+<link rel="stylesheet" href="buttons.css?v=2026092639">
 </head>
 <body>
-<script src="state.js?v=2026092537"></script>
-<script src="site-nav.js?v=2026092537"></script>
-<script src="shell.js?v=2026092537"></script>
+<script src="state.js?v=2026092639"></script>
+<script src="site-nav.js?v=2026092639"></script>
+<script src="shell.js?v=2026092639"></script>
 <script>if(typeof LWShell!=="undefined")LWShell.mount({page:"play"});</script>
-<script src="bottom-nav.js?v=2026092537"></script>
-<script src="catalog.js?v=2026092537"></script>
+<script src="bottom-nav.js?v=2026092639"></script>
+<script src="catalog.js?v=2026092639"></script>
 <main class="lw-main">
   <section class="lw-head">
     <p class="lw-eyebrow">Play</p>
@@ -38,7 +38,7 @@
     <p class="lw-sub">Every puzzle follows a stop on the trail. Finish one to earn that stop's stamp.</p>
   </section>
   <div id="hub"></div>
-  <noscript><p><a href="word-search.html">Word Search</a> · <a href="crossword.html">Crossword</a> · <a href="verse-fade.html">Verse Fade</a></p></noscript>
+  <noscript><p><a href="word-search.html">Word Search</a> · <a href="crossword.html">Crossword</a> · <a href="verse-fade.html">Verse Fade</a> · <a href="answer-board.html">Answer Board</a> · <a href="hidden-words.html">Hidden Words</a></p></noscript>
 </main>
 <script>lwRenderHub("play");</script>
 </body>

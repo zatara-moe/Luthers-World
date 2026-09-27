@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<script>/* apply saved text size and theme before the first paint */(function(){try{var s=JSON.parse(localStorage.getItem("lw_v2")||"null"),p=s&&s.activePlayer,c=(p&&s.settings&&s.settings[p])||{},d=document.documentElement;d.style.fontSize={small:"100%",medium:"112.5%",large:"128%"}[c.textSize]||"112.5%";if(c.theme==="dark")d.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<style>html{background:#faf8f5}html[data-theme="dark"]{background:#1b1519}</style>
+<title>Answer Board: A Free Bible and Catechism Quiz Game | Luther's World</title>
+<meta name="description" content="A free quiz board game on the Lutheran faith and Martin Luther's life. Open a door, read the clue, name the answer. Play alone, or as teams with a group.">
+<link rel="icon" href="favicon.svg?v=2026092639" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026092639">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#5b2a54">
+<meta property="og:title" content="Answer Board | Luther's World">
+<meta property="og:description" content="Open a door, read the clue, name the answer. A free quiz board on the faith and Luther's life, for one player or a whole group.">
+<meta property="og:url" content="https://luthersworld.com/answer-board">
+<meta property="og:image" content="https://luthersworld.com/og-home.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://luthersworld.com/answer-board">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=2026092639">
+<link rel="stylesheet" href="shell.css?v=2026092639">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Game","name":"Luther's World Answer Board","url":"https://luthersworld.com/answer-board","genre":"Quiz","isAccessibleForFree":true,"numberOfPlayers":{"@type":"QuantitativeValue","minValue":1,"maxValue":4},"description":"A free quiz board game on the Lutheran faith and Martin Luther's life. Each board is a book of lessons or a set of stops on Luther's Trail. Play alone, or as teams with a group.","about":[{"@type":"Person","name":"Martin Luther"},{"@type":"Thing","name":"Small Catechism"}],"isPartOf":{"@type":"WebSite","name":"Luther's World","url":"https://luthersworld.com/"}}
+</script>
+<style>
+/* ---------- picker ---------- */
+.ab-mode{background:var(--paper);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:16px;margin:18px 0 6px}
+.ab-mode h2{font-size:1rem;font-weight:700;margin-bottom:4px}
+.ab-mode p{font-size:.9rem;color:var(--ink2);line-height:1.5;margin-bottom:12px}
+.ab-teams{display:none;margin-top:14px}
+.ab-teams.show{display:block}
+.ab-teams label{display:block;font-size:.82rem;font-weight:700;color:var(--ink3);margin:12px 0 6px}
+.ab-names{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.ab-names input{font:inherit;font-size:.95rem;padding:10px 12px;border-radius:12px;border:1.5px solid var(--rule);background:var(--page);color:var(--ink);min-height:44px;width:100%}
+.ab-names input:focus{outline:2px solid var(--site-acc);outline-offset:1px}
+.ab-prog{font-size:.72rem;font-weight:700;color:var(--gold-deep);background:var(--gold-soft);border-radius:999px;padding:3px 9px;margin-right:auto}
+
+/* ---------- board ---------- */
+.ab-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:22px;flex-wrap:wrap}
+.ab-badge{font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--site-acc)}
+.ab-name{font-size:1.5rem;font-weight:700;letter-spacing:-.02em;margin:4px 0 2px;line-height:1.2}
+.ab-howto{font-size:.92rem;color:var(--ink2);margin-bottom:12px}
+.ab-bar{display:flex;align-items:center;gap:10px;margin:6px 0 14px}
+.ab-bar .track{flex:1;height:6px;background:var(--paper2);border-radius:6px;overflow:hidden}
+.ab-bar .fill{height:100%;width:0;background:var(--gold);border-radius:6px;transition:width .4s cubic-bezier(.3,.7,.4,1)}
+.ab-bar .pt{font-size:.82rem;font-weight:700;color:var(--ink2);white-space:nowrap}
+
+.ab-score{display:none;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.ab-score.show{display:flex}
+.ab-team{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;background:var(--paper);box-shadow:var(--shadow-sm);font-size:.9rem;font-weight:700;color:var(--ink2);border:2px solid transparent}
+.ab-team .dot{width:12px;height:12px;border-radius:50%;flex:none}
+.ab-team .n{font-variant-numeric:tabular-nums;color:var(--ink)}
+.ab-team.turn{border-color:var(--ink);color:var(--ink)}
+.ab-team.turn::after{content:"Your turn";font-size:.68rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink3)}
+
+/* phones: one strip per lesson, name on top, five doors across */
+.ab-grid{display:flex;flex-direction:column;gap:12px}
+.ab-col{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.ab-cat{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:12px;background:var(--cs);color:var(--cd);font-size:.86rem;font-weight:700;line-height:1.25}
+.ab-door{position:relative;min-height:54px;border:none;cursor:pointer;font:inherit;border-radius:22px 22px 8px 8px;background:var(--ca);color:#fff;font-size:1.25rem;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 -4px 0 rgba(0,0,0,.22);transition:transform .12s ease,box-shadow .12s ease;padding:4px 2px}
+.ab-door::after{content:"";position:absolute;right:11px;top:50%;width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.7)}
+.ab-door:hover{transform:translateY(-2px)}
+.ab-door:active{transform:translateY(1px);box-shadow:inset 0 -1px 0 rgba(0,0,0,.22)}
+.ab-door:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.ab-door.open{background:var(--paper);color:var(--ink2);box-shadow:inset 0 0 0 2px var(--rule);font-size:.7rem;font-weight:700;line-height:1.15;overflow-wrap:anywhere}
+.ab-door.open::after{display:none}
+.ab-door.open .w{display:none}
+.ab-door.open .mk{width:24px;height:24px;border-radius:50%;background:var(--gold-soft);color:var(--gold-deep);display:flex;align-items:center;justify-content:center;font-size:.85rem}
+.ab-door.open.team .mk{color:#fff;background:var(--tc)}
+.ab-door.open.missed .mk{background:var(--paper2);color:var(--ink4)}
+/* wider screens: the classic board, one column per lesson */
+@media(min-width:720px){
+  .ab-grid{display:grid;grid-template-columns:repeat(var(--cols,6),minmax(0,1fr));gap:8px;align-items:start}
+  .ab-col{display:flex;flex-direction:column;gap:8px}
+  .ab-cat{justify-content:center;text-align:center;align-items:flex-end;min-height:66px;padding:8px 6px;border-radius:12px 12px 6px 6px;font-size:.84rem;hyphens:auto;-webkit-hyphens:auto}
+  .ab-door{min-height:68px;font-size:1.5rem}
+  .ab-door::after{right:16%}
+  .ab-door.open{font-size:.78rem;flex-direction:column;gap:4px}
+  .ab-door.open .w{display:block}
+}
+.ab-tools{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px}
+
+/* ---------- clue panel ---------- */
+.ab-veil{position:fixed;inset:0;background:rgba(36,26,34,.45);display:none;align-items:flex-end;justify-content:center;z-index:60;padding:0}
+.ab-veil.show{display:flex}
+@media(min-width:620px){.ab-veil{align-items:center;padding:20px}}
+.ab-panel{background:var(--page);width:100%;max-width:560px;max-height:92vh;overflow-y:auto;border-radius:22px 22px 0 0;box-shadow:var(--shadow-md);padding:20px 18px 24px;animation:abUp .25s ease both}
+@media(min-width:620px){.ab-panel{border-radius:22px}}
+@keyframes abUp{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.ab-ptag{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--cd);background:var(--cs);border-radius:999px;padding:5px 12px}
+.ab-clue{font-family:var(--display);font-size:1.45rem;line-height:1.35;color:var(--ink);margin:14px 0 16px}
+.ab-who{font-size:.86rem;color:var(--ink3);margin:-6px 0 12px}
+.ab-opts{display:grid;gap:8px}
+@media(min-width:480px){.ab-opts{grid-template-columns:1fr 1fr}}
+.ab-opt{font:inherit;font-size:1.02rem;font-weight:700;text-align:left;min-height:52px;padding:12px 14px;border-radius:14px;border:2px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;transition:border-color .12s ease,background .12s ease}
+.ab-opt:hover{border-color:var(--ink4)}
+.ab-opt:focus-visible{outline:3px solid var(--site-acc);outline-offset:2px}
+.ab-opt.no{opacity:.55;border-style:dashed;cursor:default}
+.ab-opt.no::after{content:" · not this one";font-weight:400;font-size:.86rem;color:var(--ink3)}
+.ab-opt.yes{border-color:var(--gold);background:var(--gold-soft);color:var(--ink)}
+.ab-reveal{margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--gold-soft);border:1.5px solid var(--gold)}
+.ab-reveal .ans{display:block;font-size:1.25rem;font-weight:700;color:var(--ink);margin-bottom:4px;letter-spacing:.01em}
+.ab-reveal .why{font-size:.95rem;color:var(--ink2);line-height:1.5}
+.ab-reveal.soft{background:var(--paper2);border-color:var(--rule)}
+.ab-got{margin-top:14px}
+.ab-got p{font-size:.86rem;font-weight:700;color:var(--ink3);margin-bottom:8px}
+.ab-gotrow{display:flex;gap:8px;flex-wrap:wrap}
+.ab-gotbtn{font:inherit;font-weight:700;font-size:.95rem;min-height:48px;padding:10px 16px;border-radius:14px;border:2px solid var(--tc,var(--rule));background:var(--paper);color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:8px}
+.ab-gotbtn .dot{width:12px;height:12px;border-radius:50%;background:var(--tc)}
+.ab-gotbtn.none{border-color:var(--rule);color:var(--ink3)}
+.ab-pacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+
+.ab-toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--page);font-size:.92rem;font-weight:700;padding:12px 18px;border-radius:14px;box-shadow:var(--shadow-md);z-index:70;display:none;max-width:calc(100% - 32px);text-align:center}
+.ab-toast.show{display:block;animation:abUp .25s ease both}
+.ab-fx{position:fixed;inset:0;pointer-events:none;z-index:80}
+.hide{display:none!important}
+@media(prefers-reduced-motion:reduce){.ab-panel,.ab-toast.show{animation:none}.ab-door{transition:none}.ab-door:hover{transform:none}}
+</style>
+<link rel="stylesheet" href="buttons.css?v=2026092639">
+</head>
+<body>
+<script src="state.js?v=2026092639"></script>
+<script src="site-nav.js?v=2026092639"></script>
+<script src="shell.js?v=2026092639"></script>
+<script>if(typeof LWShell!=="undefined")LWShell.mount({page:"answer-board"});</script>
+<script src="bottom-nav.js?v=2026092639"></script>
+
+<main class="lw-main">
+  <!-- ======== PICK A BOARD ======== -->
+  <section id="pick">
+    <div class="lw-head">
+      <p class="lw-eyebrow">Answer Board</p>
+      <h1 class="lw-title">Open a door. Read the clue. Name the answer.</h1>
+      <p class="lw-sub">Each board is one book of lessons or a set of stops on Luther's Trail. Open every door to earn a stamp. There's no clock and no score.</p>
+    </div>
+
+    <div class="ab-mode">
+      <h2>Who's playing?</h2>
+      <p>Playing with a class or at the table? Teams take turns picking a door, and the board keeps count of the doors each team opens.</p>
+      <div class="seg" id="modeSeg" role="group" aria-label="Who's playing">
+        <button type="button" data-mode="solo">Just me</button>
+        <button type="button" data-mode="group">A group, in teams</button>
+      </div>
+      <div class="ab-teams" id="teamBox">
+        <label id="teamCountLbl">How many teams?</label>
+        <div class="seg" id="teamSeg" role="group" aria-labelledby="teamCountLbl">
+          <button type="button" data-n="2">2</button>
+          <button type="button" data-n="3">3</button>
+          <button type="button" data-n="4">4</button>
+        </div>
+        <label>Team names (optional)</label>
+        <div class="ab-names" id="teamNames"></div>
+      </div>
+    </div>
+
+    <div id="boards"></div>
+  </section>
+
+  <!-- ======== THE BOARD ======== -->
+  <section id="play" class="hide">
+    <div class="ab-top">
+      <span class="ab-badge">Answer Board</span>
+      <button class="tool-btn" id="soundBtn" type="button" aria-label="Turn sound on or off">&#128266; Sound</button>
+    </div>
+    <h1 class="ab-name" id="boardName"></h1>
+    <p class="ab-howto" id="howto"></p>
+    <div class="ab-bar"><div class="track"><div class="fill" id="barFill"></div></div><span class="pt" id="barText"></span></div>
+    <div class="ab-score" id="score" aria-live="polite"></div>
+    <div class="ab-grid" id="grid"></div>
+
+    <div class="done" id="done">
+      <p class="eyebrow" id="doneEyebrow">Board complete</p>
+      <p class="dline" id="dline"></p>
+      <div class="done-actions"><button class="next-btn" id="againBtn" type="button">Play another board</button><a class="btn-secondary" href="play.html">Back to Play</a></div>
+    </div>
+
+    <div class="ab-tools">
+      <button class="btn-secondary" id="backBtn" type="button">&larr; All boards</button>
+      <button class="btn-secondary" id="resetBtn" type="button">Start this board over</button>
+    </div>
+  </section>
+
+  <noscript><p>The Answer Board needs JavaScript turned on. You can also play the <a href="word-search.html">Word Search</a> or print a <a href="printable.html">handout</a>.</p></noscript>
+</main>
+
+<!-- ======== CLUE PANEL ======== -->
+<div class="ab-veil" id="veil">
+  <div class="ab-panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="clueText">
+    <span class="ab-ptag" id="ptag"></span>
+    <p class="ab-clue" id="clueText" tabindex="-1"></p>
+    <p class="ab-who" id="who"></p>
+    <div id="pbody"></div>
+    <div class="ab-pacts" id="pacts"></div>
+  </div>
+</div>
+<div class="ab-toast" id="toast" role="status" aria-live="polite"></div>
+<canvas class="ab-fx" id="fx" aria-hidden="true"></canvas>
+<p class="sr-only" id="live" aria-live="polite"></p>
+
+<script src="worlds.js?v=2026092639"></script>
+<script src="engine.js?v=2026092639"></script>
+<script src="catalog.js?v=2026092639"></script>
+<script src="answer-board-data.js?v=2026092639"></script>
+<script>
+/* ============================================================
+   ANSWER BOARD
+   Boards come from two places, so there is nothing to write here:
+   - Book boards: each lesson's key terms (answer, clue, why), from
+     answer-board-data.js, which the build makes from confirmation.html.
+   - Luther's Trail: the clues in worlds.js.
+   A column is one lesson (or one trail stop). Doors go from 1 to 5,
+   easier to harder. Solo play has no score. Group mode counts the
+   doors each team opens, nothing more.
+   ============================================================ */
+(function () {
+  var TEAM_COLORS = ["#2e6ca4", "#b8452f", "#3e7b45", "#7a4ea3"];
+  var ROWS = 5;
+  /* which Passport stamp each book's board earns */
+  var BOOK_STAMP = { creed: "catechism", ten: "catechism", prayer: "catechism", washed: "catechism", sent: "catechism",
+    story: "scripture", risen: "scripture", worship: "churchyear", church: "churchyear" };
+  var BOOKS = typeof AB_BOOKS !== "undefined" ? AB_BOOKS : [];
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); };
+  var KEEP_CAPS = { ELCA: 1 };
+  var nice = function (w) { w = String(w); return KEEP_CAPS[w] ? w : w.charAt(0) + w.slice(1).toLowerCase(); };
+  var hasLW = typeof LW !== "undefined";
+
+  /* ---------- group settings (per player, on this device) ---------- */
+  var group = (hasLW && LW.get("answerBoardGroup")) || { on: false, n: 2, names: [] };
+  function saveGroup() { if (hasLW) LW.set("answerBoardGroup", group); }
+  function teamName(i) { return (group.names[i] || "").trim() || "Team " + (i + 1); }
+
+  /* ---------- the list of boards ---------- */
+  function bookMeta(id) {
+    var out = null;
+    if (typeof LW_CATALOG === "undefined") return out;
+    LW_CATALOG.learn.forEach(function (s) { (s.groups || []).forEach(function (g) { g.items.forEach(function (it) { if (it.id === id) out = it; }); }); });
+    return out;
+  }
+  function boardList() {
+    var list = [{ id: "trail", kind: "trail", title: "Luther's Trail", line: "Six stops from Luther's life and faith, picked fresh each time.", color: ["#5b2a54", "#f3ecf2"] }];
+    var order = ["creed", "ten", "prayer", "washed", "story", "risen", "worship", "sent", "church"];
+    order.forEach(function (id) {
+      var b = BOOKS.filter(function (x) { return x.id === id; })[0];
+      if (!b || !b.cols.length) return;
+      var m = bookMeta(id) || {}, color = m.color || ["#5b2a54", "#f3ecf2"];
+      if (b.cols.length > 7) {
+        var half = Math.ceil(b.cols.length / 2);
+        list.push({ id: "book-" + id + "-1", kind: "book", book: id, title: b.title + ", part 1", line: "Chapters 1 to " + half + ".", cols: b.cols.slice(0, half), color: color });
+        list.push({ id: "book-" + id + "-2", kind: "book", book: id, title: b.title + ", part 2", line: "Chapters " + (half + 1) + " to " + b.cols.length + ".", cols: b.cols.slice(half), color: color });
+      } else {
+        list.push({ id: "book-" + id, kind: "book", book: id, title: b.title, line: m.line || "", cols: b.cols, color: color });
+      }
+    });
+    return list;
+  }
+  var LIST = boardList();
+
+  /* ---------- building a board (seeded, so it looks the same when you come back) ---------- */
+  function shuffle(arr, rnd) { var a = arr.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  /* easier first: clues that name the answer, then fill-in-the-blank, then shorter answers */
+  function ease(it) { var c = it.c.toUpperCase(), s = 0; if (c.indexOf(it.a) > -1) s -= 100; if (it.c.indexOf("___") > -1) s -= 50; return s + it.a.length; }
+  function pickRows(items, rnd) { return shuffle(items, rnd).slice(0, ROWS).sort(function (x, y) { return ease(x) - ease(y); }); }
+
+  function build(def, seed) {
+    var rnd = mulberry32(seed), cols = [];
+    if (def.kind === "trail") {
+      var keys = shuffle(Object.keys(WORLDS).filter(function (k) { return Object.keys(WORLDS[k].clues || {}).length >= ROWS; }), rnd).slice(0, 6);
+      keys.forEach(function (k) {
+        var w = WORLDS[k];
+        var items = Object.keys(w.clues).map(function (a) { return { a: a, c: w.clues[a], w: "", t: "" }; });
+        cols.push({ name: w.name, world: k, acc: w.acc, deep: w.accDeep, soft: w.accSoft, pool: w.pool.slice(), all: items, rows: pickRows(items, rnd) });
+      });
+    } else {
+      def.cols.forEach(function (c) {
+        cols.push({ name: c.name, acc: c.acc, deep: c.deep, soft: c.soft, all: c.items, rows: pickRows(c.items, rnd) });
+      });
+    }
+    /* answer choices: three other answers, same kind of word when possible */
+    var bookAll = [];
+    cols.forEach(function (c) { bookAll = bookAll.concat(c.all); });
+    cols.forEach(function (c) {
+      c.rows.forEach(function (it) {
+        var near = def.kind === "trail" ? c.all.map(function (x) { return x.a; })
+          : bookAll.filter(function (x) { return x.t === it.t; }).map(function (x) { return x.a; });
+        var far = def.kind === "trail" ? c.pool : bookAll.map(function (x) { return x.a; });
+        var seen = {}; seen[it.a] = 1; var picks = [];
+        shuffle(near, rnd).concat(shuffle(far, rnd)).forEach(function (a) { if (picks.length < 3 && !seen[a]) { seen[a] = 1; picks.push(a); } });
+        it.opts = shuffle(picks.concat([it.a]), rnd);
+      });
+    });
+    return cols;
+  }
+
+  /* ---------- state for the board being played ---------- */
+  var def = null, cols = null, st = null, cur = null;
+  function saveKey(id) { return id; }
+  function load(id) { return hasLW ? LW.getSave("answerboard", saveKey(id)) : null; }
+  function persist() { if (hasLW && def) LW.setSave("answerboard", saveKey(def.id), st); }
+  function total() { var n = 0; cols.forEach(function (c) { n += c.rows.length; }); return n; }
+  function openCount() { return Object.keys(st.open).length; }
+
+  /* ---------- picker ---------- */
+  function paintMode() {
+    document.querySelectorAll("#modeSeg button").forEach(function (b) {
+      var on = (b.dataset.mode === "group") === !!group.on; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
+    });
+    document.querySelectorAll("#teamSeg button").forEach(function (b) {
+      var on = parseInt(b.dataset.n, 10) === group.n; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
+    });
+    $("teamBox").classList.toggle("show", !!group.on);
+    var box = $("teamNames"), html = "";
+    for (var i = 0; i < group.n; i++) html += '<input type="text" maxlength="18" data-i="' + i + '" aria-label="Name for team ' + (i + 1) + '" placeholder="Team ' + (i + 1) + '" value="' + esc(group.names[i] || "") + '">';
+    box.innerHTML = html;
+    box.querySelectorAll("input").forEach(function (inp) {
+      inp.addEventListener("input", function () { group.names[+inp.dataset.i] = inp.value; saveGroup(); });
+    });
+  }
+  $("modeSeg").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; group.on = b.dataset.mode === "group"; saveGroup(); paintMode(); });
+  $("teamSeg").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; group.n = parseInt(b.dataset.n, 10); saveGroup(); paintMode(); });
+
+  var DOOR_ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V8a6 6 0 0 1 12 0v13"/><path d="M4 21h16"/><circle cx="14.5" cy="14" r=".6" fill="currentColor"/></svg>';
+  function renderPicker() {
+    var html = '<div class="lw-sec"><div><h2>Pick a board</h2><span class="lw-secsub">Start anywhere. Your open doors are saved on this device.</span></div></div><div class="lw-trail">';
+    LIST.forEach(function (b) {
+      var sv = load(b.id), prog = "";
+      if (sv && sv.open) { var n = Object.keys(sv.open).length; if (n) prog = '<span class="ab-prog">' + (sv.done ? "Finished" : n + " doors open") + "</span>"; }
+      var count = b.kind === "trail" ? "6 stops · 30 doors" : b.cols.length + " lessons";
+      html += '<a class="lw-stop" href="?board=' + encodeURIComponent(b.id) + '" data-board="' + esc(b.id) + '" style="--s-ico:' + b.color[1] + ';color:var(--ink)">' +
+        '<div class="lw-stoptop"><span class="lw-stopmotif" style="color:' + b.color[0] + '">' + DOOR_ICO + '</span><span class="lw-stoparch">' + esc(count) + '</span></div>' +
+        '<span class="lw-stopname">' + esc(b.title) + '</span><span class="lw-stopline">' + esc(b.line) + '</span>' +
+        '<div class="lw-stopfoot">' + prog + '<span class="lw-stopchev">&#8250;</span></div></a>';
+    });
+    $("boards").innerHTML = html + "</div>";
+  }
+  $("boards").addEventListener("click", function (e) {
+    var a = e.target.closest("[data-board]"); if (!a) return; e.preventDefault(); start(a.dataset.board, true);
+  });
+
+  /* ---------- starting a board ---------- */
+  function start(id, push) {
+    def = LIST.filter(function (b) { return b.id === id; })[0];
+    if (!def) { showPicker(false); return; }
+    var sv = load(id);
+    if (sv && sv.seed && sv.open) st = sv;
+    else st = { seed: (Math.random() * 4294967296) >>> 0, open: {}, group: null, turn: 0, done: false };
+    /* group settings are fixed when a board starts, so switching mid-game can't scramble the count */
+    if (!openCountRaw(st)) st.group = group.on ? { n: group.n, names: [0, 1, 2, 3].slice(0, group.n).map(teamName) } : null;
+    cols = build(def, st.seed);
+    persist();
+    if (push && history.pushState) history.pushState({ b: id }, "", "?board=" + encodeURIComponent(id));
+    $("pick").classList.add("hide"); $("play").classList.remove("hide");
+    $("done").classList.remove("show"); var m = document.getElementById("lwMoment"); if (m) m.remove();
+    $("boardName").textContent = def.title;
+    $("howto").textContent = st.group
+      ? "Teams take turns. Pick a door, read the clue out loud, and let the team answer before you show it."
+      : "Pick any door. Numbers go from easier to harder. If you miss, just try another answer.";
+    renderBoard();
+    window.scrollTo(0, 0);
+    if (st.done) finish(true);
+  }
+  function openCountRaw(s) { return s && s.open ? Object.keys(s.open).length : 0; }
+
+  function showPicker(push) {
+    def = null; cols = null; st = null;
+    $("play").classList.add("hide"); $("pick").classList.remove("hide");
+    if (push && history.pushState) history.pushState({}, "", location.pathname);
+    renderPicker(); paintMode(); window.scrollTo(0, 0);
+  }
+
+  /* ---------- drawing the board ---------- */
+  function renderBoard() {
+    var grid = $("grid"), html = "";
+    grid.style.setProperty("--cols", cols.length);
+    cols.forEach(function (c, ci) {
+      html += '<div class="ab-col" role="group" aria-label="' + esc(c.name) + '"><div class="ab-cat" style="--cs:' + c.soft + ';--cd:' + c.deep + '">' + esc(c.name) + '</div>';
+      c.rows.forEach(function (it, r) {
+        var k = ci + "-" + r, o = st.open[k];
+        if (o === undefined) {
+          html += '<button type="button" class="ab-door" data-k="' + k + '" style="--ca:' + c.acc + '" aria-label="' + esc(c.name) + ', door ' + (r + 1) + '">' + (r + 1) + '</button>';
+        } else {
+          var cls = "ab-door open", mk = "&#10003;", tc = "";
+          if (typeof o === "number") { cls += " team"; tc = ";--tc:" + TEAM_COLORS[o]; mk = String(o + 1); }
+          if (o === "x") { cls += " missed"; mk = "&ndash;"; }
+          html += '<button type="button" class="' + cls + '" data-k="' + k + '" style="--ca:' + c.acc + tc + '" aria-label="' + esc(c.name) + ', door ' + (r + 1) + ', open: ' + esc(nice(it.a)) + '"><span class="mk" aria-hidden="true">' + mk + '</span><span class="w">' + esc(nice(it.a)) + '</span></button>';
+        }
+      });
+      html += "</div>";
+    });
+    grid.innerHTML = html;
+    paintBar(); paintScore();
+  }
+  function paintBar() {
+    var n = openCount(), t = total();
+    $("barFill").style.width = (t ? n / t * 100 : 0) + "%";
+    $("barText").textContent = n + " of " + t + " doors open";
+  }
+  function tallies() {
+    var t = [0, 0, 0, 0];
+    Object.keys(st.open).forEach(function (k) { var o = st.open[k]; if (typeof o === "number") t[o]++; });
+    return t;
+  }
+  function paintScore() {
+    var box = $("score");
+    if (!st.group) { box.classList.remove("show"); box.innerHTML = ""; return; }
+    var t = tallies(), html = "";
+    for (var i = 0; i < st.group.n; i++) {
+      html += '<div class="ab-team' + (i === st.turn && !st.done ? " turn" : "") + '"><span class="dot" style="background:' + TEAM_COLORS[i] + '"></span>' + esc(st.group.names[i]) + ' <span class="n">' + t[i] + '</span></div>';
+    }
+    box.innerHTML = html; box.classList.add("show");
+  }
+  $("grid").addEventListener("click", function (e) {
+    var b = e.target.closest(".ab-door"); if (!b) return;
+    var p = b.dataset.k.split("-"); openClue(+p[0], +p[1], b);
+  });
+
+  /* ---------- the clue panel ---------- */
+  var lastDoor = null;
+  function openClue(ci, r, btn) {
+    var c = cols[ci], it = c.rows[r], k = ci + "-" + r;
+    lastDoor = ci + "-" + r;
+    cur = { ci: ci, r: r, k: k, it: it, c: c, missed: 0, solved: st.open[k] !== undefined };
+    var tag = $("ptag");
+    tag.style.setProperty("--cs", c.soft); tag.style.setProperty("--cd", c.deep);
+    tag.textContent = c.name + " · door " + (r + 1);
+    $("clueText").textContent = it.c;
+    $("who").textContent = st.group && !cur.solved ? st.group.names[st.turn] + ", this one is yours." : "";
+    if (cur.solved) showAnswer(true);
+    else if (st.group) paintGroupAsk();
+    else paintChoices();
+    $("veil").classList.add("show");
+    document.body.style.overflow = "hidden";
+    setTimeout(function () { $("clueText").focus(); }, 30);
+  }
+  function closeClue() {
+    $("veil").classList.remove("show"); document.body.style.overflow = "";
+    cur = null;
+    var d = lastDoor && document.querySelector('.ab-door[data-k="' + lastDoor + '"]'); if (d) d.focus();
+  }
+  function paintChoices() {
+    var html = '<div class="ab-opts" role="group" aria-label="Pick the answer">';
+    cur.it.opts.forEach(function (a) { html += '<button type="button" class="ab-opt" data-a="' + esc(a) + '">' + esc(nice(a)) + '</button>'; });
+    $("pbody").innerHTML = html + "</div>";
+    $("pacts").innerHTML = '<button type="button" class="btn-secondary" data-act="close">Back to the board</button>';
+  }
+  function paintGroupAsk() {
+    $("pbody").innerHTML = "";
+    $("pacts").innerHTML = '<button type="button" class="btn-primary" data-act="show">Show the answer</button><button type="button" class="btn-secondary" data-act="close">Not yet, go back</button>';
+  }
+  function whyHtml(it) {
+    var why = it.w || "";
+    return '<div class="ab-reveal"><span class="ans">' + esc(nice(it.a)) + '</span>' + (why ? '<span class="why">' + esc(why) + '</span>' : "") + "</div>";
+  }
+  function showAnswer(already) {
+    var body = whyHtml(cur.it);
+    if (already) {
+      $("pbody").innerHTML = body;
+      $("pacts").innerHTML = '<button type="button" class="btn-primary" data-act="close">Back to the board</button>';
+      return;
+    }
+    if (st.group) {
+      var g = '<div class="ab-got"><p>Who got it?</p><div class="ab-gotrow">';
+      for (var i = 0; i < st.group.n; i++) g += '<button type="button" class="ab-gotbtn" data-team="' + i + '" style="--tc:' + TEAM_COLORS[i] + '"><span class="dot"></span>' + esc(st.group.names[i]) + "</button>";
+      g += '<button type="button" class="ab-gotbtn none" data-team="x">No one this time</button></div></div>';
+      $("pbody").innerHTML = body + g;
+      $("pacts").innerHTML = "";
+    }
+  }
+  $("panel").addEventListener("click", function (e) {
+    var t = e.target.closest("button"); if (!t || !cur) return;
+    if (t.dataset.act === "close") { closeClue(); return; }
+    if (t.dataset.act === "show") { showAnswer(false); var f = $("pbody").querySelector(".ab-gotbtn"); if (f) f.focus(); return; }
+    if (t.dataset.team !== undefined) { markOpen(t.dataset.team === "x" ? "x" : +t.dataset.team); return; }
+    if (t.classList.contains("ab-opt") && !t.classList.contains("no") && !cur.solved) {
+      if (t.dataset.a === cur.it.a) {
+        cur.solved = true;
+        t.classList.add("yes");
+        $("pbody").querySelectorAll(".ab-opt").forEach(function (o) { o.disabled = true; });
+        $("pbody").insertAdjacentHTML("beforeend", whyHtml(cur.it));
+        $("pacts").innerHTML = '<button type="button" class="btn-primary" data-act="close">Back to the board</button>';
+        if (typeof fpSoundFound === "function") fpSoundFound();
+        $("live").textContent = "That's it. " + nice(cur.it.a) + ".";
+        markOpen("s", true);
+        $("pacts").querySelector("button").focus();
+      } else {
+        cur.missed++;
+        t.classList.add("no"); t.setAttribute("aria-disabled", "true");
+        if (typeof fpSoundOops === "function") fpSoundOops();
+        $("live").textContent = "Not this one. Try another.";
+      }
+    }
+  });
+  $("veil").addEventListener("click", function (e) { if (e.target === $("veil")) closeClue(); });
+  document.addEventListener("keydown", function (e) {
+    if (!$("veil").classList.contains("show")) return;
+    if (e.key === "Escape") { closeClue(); return; }
+    if (e.key === "Tab") { /* keep focus inside the panel */
+      var f = [].slice.call($("panel").querySelectorAll("button:not([disabled]),[tabindex='-1']")); if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  /* ---------- opening a door ---------- */
+  var toastT = null;
+  function toast(msg) { var t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove("show"); }, 2600); }
+  function markOpen(val, keepPanel) {
+    st.open[cur.k] = val;
+    if (st.group) {
+      if (typeof val === "number" && typeof fpSoundFound === "function") fpSoundFound();
+      st.turn = (st.turn + 1) % st.group.n;
+    }
+    var ci = cur.ci, c = cur.c;
+    persist();
+    renderBoard();
+    /* a finished trail column stamps that stop */
+    if (def.kind === "trail" && c.world) {
+      var full = c.rows.every(function (_, r) { return st.open[ci + "-" + r] !== undefined; });
+      if (full && typeof fpStamp === "function" && hasLW && !LW.playedGame(c.world, "answerboard")) {
+        LW.stamp(c.world, "answerboard");
+        st.stamped = st.stamped || []; st.stamped.push(c.world); persist();
+        if (openCount() < total()) toast(c.name + " stamp added to your Passport.");
+      }
+    }
+    if (!keepPanel) closeClue();
+    if (openCount() >= total()) setTimeout(function () { if (cur) closeClue(); finish(false); }, keepPanel ? 900 : 250);
+  }
+
+  /* ---------- finishing ---------- */
+  var field = typeof ParticleField === "function" ? ParticleField($("fx")) : null;
+  function finish(quiet) {
+    st.done = true; persist(); paintScore();
+    var stampWorld = null, justStamped = false;
+    if (def.kind === "book") {
+      stampWorld = BOOK_STAMP[def.book] || "catechism";
+      if (hasLW && !quiet) justStamped = LW.stamp(stampWorld, "answerboard");
+    } else if (st.stamped && st.stamped.length) {
+      stampWorld = st.stamped[st.stamped.length - 1]; justStamped = !quiet;
+    }
+    var w = stampWorld && typeof WORLDS !== "undefined" ? WORLDS[stampWorld] : null;
+    var line;
+    if (st.group) {
+      var t = tallies(), parts = [];
+      for (var i = 0; i < st.group.n; i++) parts.push(st.group.names[i] + " opened " + t[i]);
+      line = "Every door is open. " + parts.join(", ") + ".";
+    } else {
+      line = "Every door is open. You worked through " + total() + " clues from " + def.title + ".";
+    }
+    if (justStamped && w) line = w.name + " is now in your Passport. " + line;
+    $("doneEyebrow").textContent = justStamped ? "Board complete. Stamp added!" : "Board complete";
+    $("dline").textContent = line;
+    $("done").classList.add("show");
+    if (w && window.LWStampMoment) LWStampMoment(stampWorld);
+    if (!quiet) {
+      if (typeof fpSoundDone === "function") fpSoundDone();
+      if (field) { field.confetti(["#c99a2e", "#5b2a54", "#f5efe0", "#e9c46a"]); }
+      setTimeout(function () { $("done").scrollIntoView({ behavior: "smooth", block: "center" }); }, 200);
+    }
+  }
+
+  /* ---------- buttons ---------- */
+  $("backBtn").addEventListener("click", function () { showPicker(true); });
+  $("againBtn").addEventListener("click", function () {
+    if (def && def.kind === "trail") { resetBoard(); return; }
+    showPicker(true);
+  });
+  function resetBoard() {
+    if (!def) return;
+    if (hasLW) LW.setSave("answerboard", def.id, null);
+    start(def.id, false);
+  }
+  $("resetBtn").addEventListener("click", function () {
+    var b = $("resetBtn");
+    if (b.dataset.sure) { delete b.dataset.sure; b.textContent = "Start this board over"; resetBoard(); return; }
+    b.dataset.sure = "1"; b.textContent = "Tap again to close every door";
+    setTimeout(function () { delete b.dataset.sure; b.textContent = "Start this board over"; }, 3500);
+  });
+  (function sound() {
+    var sb = $("soundBtn");
+    function paint() { var on = typeof fpSoundOn === "function" ? fpSoundOn() : true; sb.innerHTML = (on ? "&#128266;" : "&#128263;") + " Sound"; sb.setAttribute("aria-pressed", on); }
+    sb.addEventListener("click", function () { if (typeof fpSoundToggle === "function") fpSoundToggle(); paint(); });
+    paint();
+  })();
+  window.addEventListener("popstate", route);
+
+  function route() {
+    var id = new URLSearchParams(location.search).get("board");
+    if (id && LIST.some(function (b) { return b.id === id; })) start(id, false);
+    else showPicker(false);
+  }
+  route();
+})();
+</script>
+<script src="stamp-moment.js?v=2026092639"></script>
+</body>
+</html>

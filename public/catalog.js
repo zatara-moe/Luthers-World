@@ -47,7 +47,9 @@ var LW_CATALOG = {
       items: [
         { title: "Word Search", count: "Three levels", line: "Find hidden words from Luther's life, the catechism, the church year, and Bible stories.", href: "word-search.html", icon: "search" },
         { title: "Crossword", count: "Check and reveal help", line: "Every clue teaches a piece of Luther's story.", href: "crossword.html", icon: "grid" },
-        { title: "Verse Fade", count: "Memory game", line: "Say a passage again and again as the words fade, until it's yours.", href: "verse-fade.html", icon: "fade" }
+        { title: "Verse Fade", count: "Memory game", line: "Say a passage again and again as the words fade, until it's yours.", href: "verse-fade.html", icon: "fade" },
+        { title: "Answer Board", count: "Solo or teams", line: "Open a door, read the clue, name the answer. Play alone, or as teams with a group.", href: "answer-board.html", icon: "door" },
+        { title: "Hidden Words", count: "Solo or teams", line: "Guess letters to reveal church words, the Commandments, and lines from Luther's life. Teams can spin the wheel.", href: "hidden-words.html", icon: "tiles" }
       ] }
   ],
 
@@ -82,7 +84,9 @@ var LW_ICONS = {
   compass: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z",
   people: "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-1a6 6 0 0 1 12 0v1M17 11a3 3 0 1 0 0-6M22 21v-1a5 5 0 0 0-4-4.9",
   print: "M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z",
-  info: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v6M12 7.5v.5"
+  info: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v6M12 7.5v.5",
+  door: "M6 21V8a6 6 0 0 1 12 0v13M4 21h16M14.5 14h.01",
+  tiles: "M3 7h5v10H3zM9.5 7h5v10h-5zM16 7h5v10h-5z"
 };
 
 /* Draws a hub into #hub. Uses the same card styles as the home page trail. */

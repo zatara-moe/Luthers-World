@@ -118,3 +118,21 @@ export function summary(text: string, max = 158) {
   if (out.trim()) return out.trim();
   return t.slice(0, t.lastIndexOf(" ", max - 1)).replace(/[,;:]$/, "") + "…";
 }
+
+// Answer Board: every lesson's key terms (answer, clue, why), grouped by book
+// and stop. Read from the same lesson files, so the game never drifts from
+// the lessons. Served to the game as /answer-board-data.js.
+export type BoardItem = { a: string; t: string; c: string; w: string };
+export type BoardCol = { name: string; slug: string; acc: string; deep: string; soft: string; items: BoardItem[] };
+export function boardBank(): { id: string; title: string; cols: BoardCol[] }[] {
+  const ctx = load("en");
+  return Object.values<any>(ctx.BOOKS).map((b) => ({
+    id: b.id, title: b.title,
+    cols: b.list.map((x: any) => ({
+      name: x.short || x.place, slug: x.slug, acc: x.acc, deep: x.deep, soft: x.soft,
+      items: Object.entries<any>(x.terms || {})
+        .filter(([, v]) => v && v.clue)
+        .map(([k, v]) => ({ a: k, t: v.type || "", c: v.clue, w: v.why || "" })),
+    })).filter((c: BoardCol) => c.items.length >= 3),
+  }));
+}

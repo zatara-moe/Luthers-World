@@ -17,7 +17,7 @@ var LW_NAV = [
     match: /(^|\/)(learn|start|study|verse-fade|confirmation|words|empieza|palabras)(\.html)?$|\/(worlds|learn|aprende)\// },
   { id: "play", label: "Play", href: "play.html",
     icon: "M6 12h4M8 10v4M15 11h.01M18 13h.01M7 6h10a5 5 0 0 1 5 5v1a5 5 0 0 1-9 3h-2a5 5 0 0 1-9-3v-1a5 5 0 0 1 5-5z",
-    match: /(^|\/)(play|word-search|crossword)(\.html)?$/ },
+    match: /(^|\/)(play|word-search|crossword|answer-board|hidden-words)(\.html)?$/ },
   { id: "passport", label: "Passport", href: "passport.html",
     icon: "M12 4a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM8.5 13.5L7 21l5-3 5 3-1.5-7.5",
     match: /(^|\/)(passport|certificate)(\.html)?$/ },

@@ -2,6 +2,53 @@
 
 Newest first.
 
+WHAT'S NEW (September 26, 2026, parts 38 and 39): TWO NEW GAMES
+================================================================
+One update for GitHub Desktop. It includes both parts.
+
+PART 38: ANSWER BOARD (a quiz board, like the TV game shows)
+ - Each board has five to seven columns. A column is one lesson, or one
+   stop on Luther's Trail. Each column has five doors, from easier (1)
+   to harder (5). Open a door, read the clue, name the answer.
+ - 11 boards: Luther's Trail (six stops picked fresh each game), one
+   for each book in Learn the Faith, and two for How the Church Got Here.
+ - The clues are each lesson's key words, and every answer shows the
+   lesson's short "why" line.
+ - Alone: four answers to pick from. A wrong pick greys out. Try again.
+ - Group: 2 to 4 teams take turns. The leader reads the clue, taps
+   "Show the answer," then "Who got it?" The board counts doors opened.
+ - Stamps: a finished trail column stamps that stop. A finished book
+   board stamps The Catechism, Bible Stories, or The Church Year.
+
+PART 39: HIDDEN WORDS (a letter-guessing puzzle, like the wheel show)
+ - Guess letters to reveal a hidden word or line. Every puzzle has a hint.
+ - Six topics: Church Words, Old Words, Say It by Heart (the
+   Commandments, the Creed, and lines from Luther's life), Luther's
+   Trail, Lesson Words, and The Bible and Luther. Over 600 puzzles.
+ - Alone: pick a topic (or spin the wheel). Five puzzles a round.
+   Wrong letters cost nothing. "Show me a letter" helps when stuck.
+ - Group: six puzzles. Each one starts with a spin of the topic wheel.
+   A team keeps guessing while it finds letters, and a wrong letter
+   passes the turn. The leader taps "[Team] said it" when a team
+   calls out the answer. The game counts puzzles solved.
+ - No money, no "bankrupt," and no losing a turn's points.
+ - Stamps: finishing a round stamps every stop its puzzles came from.
+
+BOTH GAMES
+ - No clock when playing alone. Progress saves on this device, per player.
+ - Team names are shared between the two games.
+ - Nothing to maintain: the puzzles come from the lessons, Church
+   Words, the memory passages, and the trail clues the site already
+   has. Fix a word there and the games update by themselves.
+ - Play page: two new cards. Guides > For group leaders now points to both.
+ - Added to the sitemap and llms.txt.
+
+AFTER YOU PUBLISH (5 minutes)
+ - On your phone: Play > Answer Board, open a door. Then Play >
+   Hidden Words, guess a few letters. Then try "A group, in teams"
+   in each and spin the wheel once.
+ - In Google Search Console, submit sitemap.xml again.
+
 WHAT'S NEW (September 25, 2026, part 37): LANGUAGE SWITCH IN THE HEADER
 ======================================================================
 - Every page now has an Español / English button in the header, next
