@@ -1,7 +1,7 @@
 // Learn the Faith lessons, read straight from the app's own files at build
 // time. The app (public/confirmation.html) stays the one place lessons are
 // written; these pages are built from the same words, so they never drift.
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import vm from "node:vm";
 
@@ -99,6 +99,13 @@ export function spanishCreedBook(): Book {
     }),
     appHref: "confirmation.html?lang=es#/creed-path",
   };
+}
+
+// The share image for a lesson or book page (1200x630): its own card in
+// public/og/, or the stamp picture if a new lesson doesn't have one yet.
+export function shareImage(site: string, ogPath: string, fallback: string) {
+  return existsSync(join(process.cwd(), "public/og", ogPath + ".jpg"))
+    ? `${site}/og/${ogPath}.jpg` : `${site}/stamp/img/${fallback}.jpg`;
 }
 
 // The finished-book share image for each book (1200x630).

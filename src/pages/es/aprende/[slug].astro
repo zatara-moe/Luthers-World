@@ -3,7 +3,7 @@
 import Page from "../../../layouts/Page.astro";
 import Lesson from "../../../components/Lesson.astro";
 import BookIndex from "../../../components/BookIndex.astro";
-import { spanishCreedBook, bookImage, summary, type Book, type Stop } from "../../../lib/lessons";
+import { spanishCreedBook, bookImage, shareImage, summary, type Book, type Stop } from "../../../lib/lessons";
 import { lessonLd, bookLd } from "../../../lib/lesson-seo";
 import { SITE } from "../../../lib/site";
 
@@ -31,14 +31,14 @@ if (stop) {
   canonical = `${SITE}/es/aprende/${stop.slug}`;
   title = `${stop.question} | ${book.title} | Luther's World`;
   description = summary(stop.hook);
-  image = `${SITE}/stamp/img/${stop.enSlug}.jpg`;
+  image = shareImage(SITE, `aprende/${stop.slug}`, stop.enSlug);
   jsonld = lessonLd(book, stop, canonical, bookUrl, image, description, "es", "Aprende la fe", learnUrl);
   alternates = { en: `${SITE}/learn/${stop.enSlug}`, es: canonical };
 } else {
   canonical = bookUrl;
   title = `${book.title} | Aprende la fe | Luther's World`;
   description = summary(book.line);
-  image = `${SITE}/stamp/img/${bookImage(book.home)}.jpg`;
+  image = shareImage(SITE, `aprende/${book.home}`, bookImage(book.home));
   jsonld = bookLd(book, canonical, "es", (s) => `${SITE}/es/aprende/${s.slug}`, "Aprende la fe", learnUrl);
   alternates = { en: `${SITE}/learn/creed-path`, es: canonical };
 }

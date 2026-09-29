@@ -2,6 +2,55 @@
 
 Newest first.
 
+WHAT'S NEW (September 28, 2026, part 40): SHARE LINKS THAT LOOK PROFESSIONAL
+============================================================================
+Includes parts 38 and 39 below. If those aren't published yet, this one
+update has all three.
+
+WHAT A SHARED LINK SHOWS NOW
+When someone pastes a Luther's World link into a text, email, Facebook,
+WhatsApp, Slack, or X, it shows a picture, a title, and a short line.
+Before this update:
+ - 31 pages all showed the same home-page picture, so a crossword, a
+   parent guide, and Wittenberg all looked identical.
+ - Every lesson and book page showed its STAMP picture, which says
+   "Stamp collected" and "Finished: ..." even when a leader was just
+   sharing the lesson.
+ - The Certificate and Printable pages showed no preview at all.
+ - Most pages were missing the picture description (for screen
+   readers) and the tags X and some apps use.
+
+NOW
+ - 106 new share pictures, in the same style as the home and stamp
+   pictures (same fonts, colors, and Luther rose):
+     * each game and study tool (Word Search, Crossword, Memorize,
+       Study, Answer Board, Hidden Words) with its own illustration
+     * each guide (Parents, Leaders, What to Expect, Printables,
+       Church Words, Start here, Passport, Certificate, About)
+     * each of the 11 trail stops, with its seal and "Play this stop"
+     * every lesson and book, with its seal, "Stop 3 of 7", and
+       "Start this stop"
+     * Spanish pictures for the Spanish pages
+ - Stamp share pages keep their "Stamp collected" pictures. That is
+   the right picture when someone is showing off a stamp.
+ - Cleaner titles in previews, for example "Study the Catechism"
+   instead of "Study", and "Why do we call God Father when we pray?
+   · Teach Us to Pray" instead of the same line with "| Luther's World"
+   tacked on (the preview already shows the site name).
+ - Every page now has the full set of share tags, with a picture
+   description and the right language (English or Spanish).
+ - The Passport's "I collected all the stamps" message now uses the
+   real stamp count instead of a fixed number.
+ - New lessons still get a picture automatically: until one is made
+   for them, they use their stamp picture.
+
+AFTER YOU PUBLISH (optional, 5 minutes)
+Apps remember old previews for a while. To refresh them right away:
+ - Facebook: developers.facebook.com/tools/debug, paste a link,
+   click "Scrape Again."
+ - LinkedIn: linkedin.com/post-inspector, paste a link.
+ - Texts and X update on their own within a day or so.
+
 WHAT'S NEW (September 26, 2026, parts 38 and 39): TWO NEW GAMES
 ================================================================
 One update for GitHub Desktop. It includes both parts.

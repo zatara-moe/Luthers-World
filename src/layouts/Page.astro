@@ -10,6 +10,9 @@ interface Props {
 }
 const { title, description, canonical, image = `${SITE}/og-learn.jpg`, lang = "en", root, alternates, jsonld, page = "learn" } = Astro.props;
 const v = `?v=${VERSION}`;
+// what a shared link shows: the page's own name, without the site name (the card shows that already)
+const shareTitle = title.replace(/\s*[|·]\s*Luther's World$/, "").replace(/ \| /g, " · ");
+const imageAlt = `${shareTitle}, from Luther's World.`;
 const ld = jsonld ? JSON.stringify(jsonld).replace(/</g, "\\u003c") : "";
 const mount = `if(typeof LWShell!=="undefined")LWShell.mount({page:"${page}",base:"${root}"});`;
 ---
@@ -33,13 +36,19 @@ const mount = `if(typeof LWShell!=="undefined")LWShell.mount({page:"${page}",bas
 {alternates && <link rel="alternate" hreflang="x-default" href={alternates.en}>}
 <meta property="og:site_name" content="Luther's World">
 <meta property="og:type" content="article">
-<meta property="og:title" content={title}>
+<meta property="og:locale" content={lang === "es" ? "es_US" : "en_US"}>
+<meta property="og:title" content={shareTitle}>
 <meta property="og:description" content={description}>
 <meta property="og:url" content={canonical}>
 <meta property="og:image" content={image}>
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content={imageAlt}>
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={shareTitle}>
+<meta name="twitter:description" content={description}>
+<meta name="twitter:image" content={image}>
+<meta name="twitter:image:alt" content={imageAlt}>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href={FONTS} rel="stylesheet">
