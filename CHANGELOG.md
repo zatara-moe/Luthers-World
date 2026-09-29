@@ -34,6 +34,11 @@ NOW
    the home page pointing between languages.
  - Confirmation.html (Learn the Faith) now shows the same footer as
    the rest of the site, hidden when a page is printed.
+ - "Hope for Americans" in the footer now links out to
+   hopeforamericans.net (opens in a new tab) instead of looping back
+   to this site's own About page. It was pointing at About on every
+   page before this fix, not just the ones that were missing a
+   footer.
 
 WHAT'S NEW (September 28, 2026, part 40): SHARE LINKS THAT LOOK PROFESSIONAL
 ============================================================================
