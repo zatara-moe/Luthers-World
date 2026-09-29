@@ -2,6 +2,39 @@
 
 Newest first.
 
+WHAT'S NEW (September 28, 2026, part 41): ONE FOOTER, EVERYWHERE
+==================================================================
+A page-by-page audit of the footer (the "Freely given, like grace." line
+at the bottom of every page).
+
+BEFORE THIS UPDATE
+ - 10 pages had no footer at all: Answer Board, Hidden Words, Confirmation
+   (Learn the Faith), Certificate, Guides, Learn, Play, Parents, Start
+   here, and the Spanish "Empieza" page.
+ - All 11 trail-stop pages (Wittenberg, Worms, Wartburg, etc.) had no
+   footer.
+ - The pages that did have one used three different wordings: some said
+   "Made with care by volunteers," some said "A Hope for Americans
+   project," and only the home page said both.
+ - The Spanish home page linked to the English site; nothing linked
+   back the other way, and no other page linked between languages at
+   all.
+
+NOW
+ - Every page on the site has the same footer: the "Freely given, like
+   grace." line, then "A Hope for Americans project, made with care by
+   volunteers." (Spanish pages: "Dado gratis, como la gracia." / "Un
+   proyecto de Hope for Americans, hecho con cariño por voluntarios.")
+ - Passport keeps its extra "Your passport is saved on this device
+   only" line; Printable's footer stays hidden when the page prints.
+ - The home page and Spanish home page now link to each other.
+ - Every Learn the Faith lesson and book that has both an English and
+   a Spanish version now links straight to its twin in the footer
+   ("Leer esto en español" / "Read this in English"), instead of only
+   the home page pointing between languages.
+ - Confirmation.html (Learn the Faith) now shows the same footer as
+   the rest of the site, hidden when a page is printed.
+
 WHAT'S NEW (September 28, 2026, part 40): SHARE LINKS THAT LOOK PROFESSIONAL
 ============================================================================
 Includes parts 38 and 39 below. If those aren't published yet, this one
