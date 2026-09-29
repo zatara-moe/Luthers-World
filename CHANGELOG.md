@@ -2,6 +2,40 @@
 
 Newest first.
 
+WHAT'S NEW (September 29, 2026, part 42): NAVIGATION AND MOBILE REVIEW
+========================================================================
+Checked every page's navigation on real phone widths (320px through
+812px) and desktop (up to 1280px), not just in theory.
+
+WHAT WAS ALREADY RIGHT
+ - The header menu (Home, Learn, Play, Passport, Guides) never squeezes.
+   On phone it hands off entirely to the bottom icon bar with five equal
+   tabs; on tablet and up it's the underline row across the top. Checked
+   at 320px, 375px, 820px, and 1280px, plus the in-between sizes right at
+   the handoff point (880px, 900px, 1000px) where a squeeze would most
+   likely show up. All clean.
+ - Learn the Faith (confirmation.html) uses the same menu and the same
+   handoff point, even though it's built separately from the rest of the
+   site, so it matches everywhere it was checked, including with a
+   player name, saved lines, and the language switch all showing in the
+   header at once.
+
+WHAT WAS FOUND AND FIXED
+ - Study the Catechism's two row-of-buttons pickers ("Match meanings /
+   Order the events / Law or Gospel / Key terms by stop" and the eight
+   book buttons under it) were set to scroll sideways on a phone instead
+   of wrapping. In practice this cut words off at the edge of the screen
+   ("Order the ev...") with no visual hint that there was more to the
+   right, and the mode-picker row hid its scrollbar entirely, so there
+   was nothing to suggest you could swipe. Fixed: both rows now wrap
+   onto as many lines as they need, at every screen size, so every
+   button is fully readable without a sideways swipe. Checked at 320px
+   and 375px.
+ - This was the only place on the site using that sideways-scroll
+   pattern for a menu; the crossword grid and the printable word-search
+   grid also scroll sideways, but that's expected for a wide puzzle
+   grid, not a navigation menu, so those were left as they were.
+
 WHAT'S NEW (September 28, 2026, part 41): ONE FOOTER, EVERYWHERE
 ==================================================================
 A page-by-page audit of the footer (the "Freely given, like grace." line

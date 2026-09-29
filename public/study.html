@@ -109,11 +109,8 @@
    The detailed cards still live at the foot of the page for browsing,
    but the choice itself belongs above the exercise, not below it. ── */
 .chip-wrap{position:relative;margin:2px 0 16px}
-.chip-strip{display:flex;gap:7px;overflow-x:auto;scroll-snap-type:x proximity;
-  padding:4px 2px 8px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
-.chip-strip::-webkit-scrollbar{height:5px}
-.chip-strip::-webkit-scrollbar-thumb{background:var(--rule);border-radius:9px}
-.chip{flex:none;scroll-snap-align:start;display:inline-flex;align-items:center;gap:6px;
+.chip-strip{display:flex;flex-wrap:wrap;gap:7px;overflow-x:visible;padding:4px 2px 8px}
+.chip{flex:none;display:inline-flex;align-items:center;gap:6px;
   font-family:var(--body-btn);font-weight:600;font-size:.84rem;background:var(--paper);border:none;color:var(--ink2);
   padding:9px 13px;border-radius:999px;cursor:pointer;min-height:40px;white-space:nowrap;
   box-shadow:var(--shadow-btn);text-decoration:none;transition:box-shadow .15s,background .15s,color .15s}
@@ -123,7 +120,6 @@
 .chip.on .tick{color:#fff}
 .chip .cnum{font-size:.72rem;color:var(--ink4)}
 .chip.on .cnum{color:rgba(255,255,255,.75)}
-@media(min-width:900px){.chip-strip{flex-wrap:wrap;overflow-x:visible}}
 
 .part-grid{display:grid;gap:11px}
 @media(min-width:600px){.part-grid{grid-template-columns:1fr 1fr}}
@@ -266,10 +262,9 @@
 @media (prefers-reduced-motion: reduce){.tm-fill,.tm-choice{transition:none}}
 .tm-word{font-weight:700;letter-spacing:.03em}
 
-.ex-tabs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:14px 0 2px}
-.ex-tabs::-webkit-scrollbar{display:none}
+.ex-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 2px}
 .ex-age{font-size:.84rem;color:var(--ink3);margin:0 0 12px}
-.ex-tab{flex:none;scroll-snap-align:start;font-family:var(--body-btn);font-weight:600;font-size:.92rem;background:var(--paper);border:none;color:var(--ink2);
+.ex-tab{flex:none;font-family:var(--body-btn);font-weight:600;font-size:.92rem;background:var(--paper);border:none;color:var(--ink2);
   box-shadow:var(--shadow-btn);transition:box-shadow .15s ease,transform .1s ease,background .15s,color .15s;
   padding:10px 16px;border-radius:var(--radius-sm);cursor:pointer;min-height:46px}
 .ex-tab:hover{background:var(--paper2);color:var(--ink);box-shadow:var(--shadow-btn-hover);transform:translateY(-1px)}
