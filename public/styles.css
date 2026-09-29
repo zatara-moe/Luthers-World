@@ -245,8 +245,7 @@ body.lw-has-tabbar{padding-bottom:76px}
 .sec-head h2{font-family:var(--display);font-size:1.4rem;font-weight:600;margin-bottom:3px}
 .sec-head p,.sec-head .hint{font-size:.95rem;color:var(--ink2)}
 
-@media(max-width:560px){.col{padding:0 14px}.tb-top{padding:12px 14px 8px;flex-wrap:wrap;row-gap:2px}.tb-brand{flex:1 0 100%}.tb-side{margin-left:auto}.tb-nav{padding:0 14px;gap:16px}}
-@media(max-width:400px){.tb-tag{display:none}}
+@media(max-width:600px){.col{padding:0 14px}.tb-top{padding:10px 14px 8px;gap:10px}.tb-brand svg{width:30px;height:30px}.tb-tag{display:none}.tb-nm{font-size:1.08rem}.tb-side{gap:6px}.tb-nav{padding:0 14px;gap:16px}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .done.show{animation:none}
