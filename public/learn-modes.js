@@ -4,7 +4,7 @@
    (text size, theme, sound), so they follow each person on a
    shared device:
    - focus:    one thing at a time, extras tucked away, break cards
-   - easy:     more space in text, one simple font, Listen buttons
+   - easy:     more space in text, one simple font, no italics
    - together: for a grown-up and a younger learner side by side
    They can be combined. They change how pages look and behave,
    never what the lessons teach. Each page also sets the matching
@@ -15,12 +15,12 @@ var LWModes = (function () {
   var KEYS = ["focus", "easy", "together"];
   var INFO = {
     focus: { t: "Focus", d: "One thing at a time. Extras stay tucked away until you want them, and you get a break card when you finish a stop." },
-    easy: { t: "Easy reading", d: "More space between letters, words, and lines, one simple font, and Listen buttons for stories." },
+    easy: { t: "Easy reading", d: "More space between letters, words, and lines, one simple font, and no italics." },
     together: { t: "Read together", d: "For a grown-up and a younger learner side by side: questions to talk about in each lesson, drawing instead of typing, and gentler puzzles." }
   };
   var INFO_ES = {
     focus: { t: "Enfoque", d: "Una cosa a la vez. Lo extra queda guardado hasta que lo quieras, y al terminar cada parada hay una pausa." },
-    easy: { t: "Lectura fácil", d: "Más espacio entre letras, palabras y líneas, un solo tipo de letra y botones para escuchar las historias." },
+    easy: { t: "Lectura fácil", d: "Más espacio entre letras, palabras y líneas, un solo tipo de letra y nada de cursiva." },
     together: { t: "Leer juntos", d: "Para un adulto y un niño lado a lado: preguntas para conversar en cada lección, dibujar en vez de escribir y rompecabezas más sencillos." }
   };
   function isEs() { return (typeof LW_LANG !== "undefined" && LW_LANG === "es") || document.documentElement.lang === "es"; }

@@ -32,7 +32,6 @@ export function buildGlossaryPage(o: Opts): string {
     url: o.pageUrl,
   });
   const w = dom.window as any;
-  w.speechSynthesis = {}; // show the Listen buttons, as most browsers do
   // lwSlug from lang.js (the rest of lang.js runs in the visitor's browser only)
   const slugFn = read("public/lang.js").match(/function lwSlug\([\s\S]*?\n\}/);
   if (slugFn) w.eval(slugFn[0]);

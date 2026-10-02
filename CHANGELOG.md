@@ -2,6 +2,52 @@
 
 Newest first.
 
+WHAT'S NEW (October 1, 2026, part 49): NO READ-ALOUD, AND A SCREEN-SIZE REVIEW
+==============================================================================
+Includes parts 43 to 48.
+
+READ-ALOUD REMOVED
+Device voices sound robotic, so every read-aloud feature is gone:
+ - The Listen buttons in lessons (readings, articles, the hook, key terms,
+   writing prompts, the creed and prayer builders, the parent guide's
+   "Listen to the reading together").
+ - Listen on Church Words (English and Spanish) and in tap-to-explain.
+ - The read-the-clue button in Study.
+ - The "Listen to the story" button on trail stops (added in part 47).
+ - Leader and parent tips that said "Tap Listen" now say to read it, take
+   turns, or ask a volunteer (English and Spanish).
+ - Easy reading now promises spacing, one simple font, and no italics.
+ - Not affected: the "Say" answer mode, which uses the device keyboard's
+   own dictation so learners can speak their answers. Nothing is recorded.
+
+SCREEN-SIZE REVIEW
+Checked 26 pages plus 10 lesson-app screens at six sizes: 320 and 390
+(phones), 768 and 1024 (tablets), 1280 and 1440 (desktops). Looked for
+sideways scrolling, anything spilling off the screen, tiny text, small
+tap targets, and script errors.
+
+FIXED
+ - Lesson app on small phones (320px): the Type/Pick/Say/Draw buttons and
+   the text-size buttons in Settings pushed the page sideways. They now
+   fit.
+ - Lesson steps on desktop ran about 110 characters a line. They now sit
+   in a centered 760px column. The library and other app pages keep the
+   full width.
+ - Word search on laptops and tablets: the board filled the whole width,
+   so the bottom rows were off screen. It now sizes to the screen height
+   and fits on tablets and larger desktops; on smaller laptops it needs
+   a short scroll instead of a long one.
+ - Header buttons on phones (your name, Español, settings, and the app's
+   name button) were 32px tall. They're now 40px, easier to tap.
+ - A button left alone in a two-button row now fills the row.
+
+ALREADY RIGHT
+ - No sideways scrolling or overflow on any page at any size.
+ - No text smaller than 12px.
+ - Grids go from one column on phones to two on tablets and three on wide
+   screens. The menu switches from the bottom bar to the top row.
+ - Asset version ?v=2026100149.
+
 WHAT'S NEW (October 1, 2026, part 48): STORY OR HISTORY?
 =========================================================
 Includes parts 43 to 47.

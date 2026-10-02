@@ -22,25 +22,6 @@
       });
     });
   }
-  /* Listen: reads the stop's story aloud with the device's own voice */
-  function addListen() {
-    var story = document.querySelector(".wd-story");
-    if (!story || !("speechSynthesis" in window) || document.querySelector(".ins-listen")) return;
-    var b = document.createElement("button");
-    b.type = "button"; b.className = "btn-secondary ins-listen"; b.setAttribute("aria-pressed", "false");
-    b.textContent = "Listen to the story";
-    b.onclick = function () {
-      var on = b.getAttribute("aria-pressed") === "true";
-      speechSynthesis.cancel();
-      if (on) { b.setAttribute("aria-pressed", "false"); b.textContent = "Listen to the story"; return; }
-      var u = new SpeechSynthesisUtterance(story.innerText);
-      u.rate = 0.95;
-      u.onend = function () { b.setAttribute("aria-pressed", "false"); b.textContent = "Listen to the story"; };
-      speechSynthesis.speak(u);
-      b.setAttribute("aria-pressed", "true"); b.textContent = "Stop listening";
-    };
-    story.parentNode.insertBefore(b, story.nextSibling);
-  }
   /* Focus: one "show more" button stands in for the extras */
   function addShowMore() {
     var anchor = document.querySelector(".wd-games") || document.querySelector(".wd-story");
@@ -59,7 +40,7 @@
   }
   function init() {
     Array.prototype.forEach.call(document.querySelectorAll("[data-turn]"), wire);
-    addListen(); addShowMore(); together();
+    addShowMore(); together();
     document.addEventListener("lw-modes", together);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

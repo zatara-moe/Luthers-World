@@ -120,7 +120,7 @@ var LWGloss = (function () {
     note.className = "lwg-note";
     note.id = id;
     note.setAttribute("role", "status");
-    var canSpeak = "speechSynthesis" in window;
+    var canSpeak = false; /* Read-aloud removed in part 49: device voices sound robotic. */
     note.innerHTML =
       '<b class="lwg-t">' + esc(e.t) + '</b>' +
       '<span>' + esc(e.m) + '</span>' +

@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script src="lang.js?v=2026100148"></script>
-<script src="site-nav.js?v=2026100148"></script>
-<script src="learn-modes.js?v=2026100148"></script>
-<script src="glossary-data.js?v=2026100148"></script>
-<script src="lesson-insights.js?v=2026100148"></script>
-<script>if(LW_LANG==="es")document.write('<script src="es/glossary-es.js?v=2026100148"><\/script>');</script>
+<script src="lang.js?v=2026100149"></script>
+<script src="site-nav.js?v=2026100149"></script>
+<script src="learn-modes.js?v=2026100149"></script>
+<script src="glossary-data.js?v=2026100149"></script>
+<script src="lesson-insights.js?v=2026100149"></script>
+<script>if(LW_LANG==="es")document.write('<script src="es/glossary-es.js?v=2026100149"><\/script>');</script>
 <script>/* apply saved text size and theme before the first paint */(function(){try{var s=JSON.parse(localStorage.getItem("lw_v2")||"null"),p=s&&s.activePlayer,c=(p&&s.settings&&s.settings[p])||{},d=document.documentElement;d.style.fontSize={small:"16px",medium:"18px",large:"20.5px"}[c.textSize]||"18px";if(c.theme==="dark")d.setAttribute("data-theme","dark");["focus","easy","together"].forEach(function(k){if(c[k])d.classList.add("lw-"+k);});}catch(e){}})();</script>
 <style>html{background:#faf8f5}html[data-theme="dark"]{background:#1b1519}@view-transition{navigation:auto}</style>
 <title>Learn the Faith · Luther's World</title>
@@ -68,7 +68,7 @@ img,svg{max-width:100%}
 .brand-nm{display:block;font-family:var(--serif);font-weight:600;font-size:1.2rem;line-height:1.25}
 .brand-tag{display:block;font-size:.7rem;letter-spacing:.04em;text-transform:uppercase;color:var(--ink3);margin-top:1px}
 .tb-r{display:flex;gap:8px;align-items:center}
-.pill.lw-langsw{min-height:36px;padding:0 14px;text-decoration:none;color:var(--ink)}.lw-langsw .s{display:none}@media(max-width:600px){.lw-langsw .l{display:none}.lw-langsw .s{display:inline}.lw-langsw{padding:0 11px;height:32px;min-height:32px}}
+.pill.lw-langsw{min-height:40px;padding:0 14px;text-decoration:none;color:var(--ink)}.lw-langsw .s{display:none}@media(max-width:600px){.lw-langsw .l{display:none}.lw-langsw .s{display:inline}.lw-langsw{padding:0 11px;height:32px;min-height:32px}}
 .pill{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px 0 6px;border:none;border-radius:999px;background:var(--paper);box-shadow:var(--shadow-btn);font-weight:700;font-size:.85rem;cursor:pointer}
 .av{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;flex:none}
 .pocket{position:relative;width:44px;height:44px;border-radius:50%;background:var(--paper);box-shadow:var(--shadow-btn);display:flex;align-items:center;justify-content:center;color:var(--plum);border:none;cursor:pointer;text-decoration:none}
@@ -110,7 +110,7 @@ h2{font-size:1.25rem;font-weight:700;line-height:1.3;letter-spacing:-.01em}
 .glass:hover{transform:translateY(-1px)}
 .glass:active{box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 1px 1px color-mix(in srgb,var(--acc-deep) 45%,transparent);transform:translateY(2px) scale(.99)}
 .seg{display:grid;gap:6px}
-.seg button{min-height:46px;border-radius:var(--r-sm);border:none;background:var(--paper);box-shadow:var(--shadow-btn);font-weight:700;font-size:.9rem;cursor:pointer;color:var(--ink2);transition:box-shadow .15s ease,transform .1s ease,background .15s,color .15s}
+.seg button{min-width:0;padding:4px;line-height:1.2;overflow-wrap:break-word;min-height:46px;border-radius:var(--r-sm);border:none;background:var(--paper);box-shadow:var(--shadow-btn);font-weight:700;font-size:.9rem;cursor:pointer;color:var(--ink2);transition:box-shadow .15s ease,transform .1s ease,background .15s,color .15s}
 .seg button:hover:not([aria-pressed="true"]){background:var(--paper2);color:var(--ink);box-shadow:0 2px 4px rgba(36,26,34,.08),0 6px 14px rgba(36,26,34,.10);transform:translateY(-1px)}
 .seg button[aria-pressed="true"]{background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 74%,white 26%) 0%,var(--acc) 55%,var(--acc-deep) 100%);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 2px 3px color-mix(in srgb,var(--acc-deep) 45%,transparent),0 4px 9px color-mix(in srgb,var(--acc-deep) 32%,transparent)}
 .seg button[aria-pressed="true"]:hover{transform:translateY(-1px)}
@@ -166,6 +166,9 @@ input:focus,textarea:focus{border-color:var(--acc);outline:none}
 .ins-lit li{background:var(--paper2);border-radius:12px;padding:10px 12px;line-height:1.55}
 .ins-lit b{display:block;margin-bottom:3px}
 .ins-lit span{color:var(--ink2)}
+/* Lesson steps read best in a narrower column on wide screens (part 49) */
+@media(min-width:900px){body.lw-step main{max-width:760px}}
+.grid2>:only-child{grid-column:1/-1}
 /* How I learn best (part 47) */
 html.lw-easy body{letter-spacing:.03em;word-spacing:.14em}
 html.lw-easy p,html.lw-easy li,html.lw-easy dd,html.lw-easy .sub,html.lw-easy .small{line-height:1.85}
@@ -267,7 +270,7 @@ h1.serif,h2.serif{font-family:var(--sans)}
 .tb-moremenu{position:absolute;right:14px;top:58px;z-index:60;background:var(--paper);border:1px solid var(--rule);border-radius:var(--r);box-shadow:var(--shadow-lift);padding:6px;min-width:170px;display:flex;flex-direction:column}
 .tb-moremenu a{display:block;padding:10px 12px;border-radius:var(--r-sm);font-size:.92rem;font-weight:600;color:var(--ink2);text-decoration:none;min-height:44px}
 .tb-moremenu a:hover{background:var(--paper2);color:var(--ink)}
-@media(max-width:600px){.brand-tag{display:none}.brand svg{width:30px;height:30px}.brand-nm{font-size:1.08rem}.tb-r{gap:6px}.pill[data-a="menu"]{width:32px;min-height:32px;padding:0;justify-content:center;overflow:hidden;font-size:0}.pill[data-a="menu"] .av{width:28px;height:28px;font-size:.75rem}.pocket{width:32px;height:32px}.pocket svg{width:16px;height:16px}.pocket .n{top:-3px;right:-3px;min-width:17px;height:17px;font-size:.6rem}}
+@media(max-width:600px){.brand-tag{display:none}.brand svg{width:30px;height:30px}.brand-nm{font-size:1.08rem}.tb-r{gap:6px}.pill[data-a="menu"]{width:40px;min-height:40px;padding:0;justify-content:center;overflow:hidden;font-size:0}.pill[data-a="menu"] .av{width:28px;height:28px;font-size:.75rem}.pocket{width:32px;height:32px}.pocket svg{width:16px;height:16px}.pocket .n{top:-3px;right:-3px;min-width:17px;height:17px;font-size:.6rem}}
 @media(max-width:559px){.tb-in{min-height:52px}}
 @media(min-width:560px){.tb-in{padding:14px 20px 10px}}
 @media(min-width:900px){.tb-more,.tb-moremenu{display:none}}
@@ -294,7 +297,7 @@ body.plainfont .serif,body.plainfont .verse,body.plainfont h1.serif{font-family:
 .foot a{color:var(--ink2);font-weight:600;border-bottom:none;opacity:.8}
 .foot a:hover{color:var(--ink);opacity:1}
 </style>
-<link rel="stylesheet" href="buttons.css?v=2026100148">
+<link rel="stylesheet" href="buttons.css?v=2026100149">
 </head>
 <body>
 <div id="app" aria-live="polite"><header class="tb noprint"><div class="tb-in"><a class="brand" href="index.html"><svg width="38" height="38" viewBox="0 0 280 280" aria-hidden="true"><g transform="translate(140 140)"><circle r="128" fill="#5b2a54"/><circle r="119" fill="#5b2a54"/><path d="M0,-62 C-9,-80 -8,-98 0,-112 C8,-98 9,-80 0,-62Z" fill="#c99a2e" transform="rotate(36)"/><path d="M0,-62 C-9,-80 -8,-98 0,-112 C8,-98 9,-80 0,-62Z" fill="#c99a2e" transform="rotate(108)"/><path d="M0,-62 C-9,-80 -8,-98 0,-112 C8,-98 9,-80 0,-62Z" fill="#c99a2e" transform="rotate(180)"/><path d="M0,-62 C-9,-80 -8,-98 0,-112 C8,-98 9,-80 0,-62Z" fill="#c99a2e" transform="rotate(252)"/><path d="M0,-62 C-9,-80 -8,-98 0,-112 C8,-98 9,-80 0,-62Z" fill="#c99a2e" transform="rotate(324)"/><path d="M0,0 C-30,-18 -54,-58 -42,-88 C-34,-106 -12,-108 0,-97 C12,-108 34,-106 42,-88 C54,-58 30,-18 0,0Z" fill="#fffdf8" stroke="#5b2a54" stroke-width="2.5" stroke-linejoin="round" transform="rotate(0)"/><path d="M0,0 C-30,-18 -54,-58 -42,-88 C-34,-106 -12,-108 0,-97 C12,-108 34,-106 42,-88 C54,-58 30,-18 0,0Z" fill="#fffdf8" stroke="#5b2a54" stroke-width="2.5" stroke-linejoin="round" transform="rotate(72)"/><path d="M0,0 C-30,-18 -54,-58 -42,-88 C-34,-106 -12,-108 0,-97 C12,-108 34,-106 42,-88 C54,-58 30,-18 0,0Z" fill="#fffdf8" stroke="#5b2a54" stroke-width="2.5" stroke-linejoin="round" transform="rotate(144)"/><path d="M0,0 C-30,-18 -54,-58 -42,-88 C-34,-106 -12,-108 0,-97 C12,-108 34,-106 42,-88 C54,-58 30,-18 0,0Z" fill="#fffdf8" stroke="#5b2a54" stroke-width="2.5" stroke-linejoin="round" transform="rotate(216)"/><path d="M0,0 C-30,-18 -54,-58 -42,-88 C-34,-106 -12,-108 0,-97 C12,-108 34,-106 42,-88 C54,-58 30,-18 0,0Z" fill="#fffdf8" stroke="#5b2a54" stroke-width="2.5" stroke-linejoin="round" transform="rotate(288)"/><circle r="44" fill="#fffdf8"/><path d="M0,30 C-30,8 -42,-8 -42,-22 C-42,-38 -29,-47 -16,-47 C-7,-47 -2,-42 0,-37 C2,-42 7,-47 16,-47 C29,-47 42,-38 42,-22 C42,-8 30,8 0,30Z" fill="#a3262e" transform="translate(0 6) scale(1.02)"/><path d="M-5.5,-40 h11 v14 h16 v11 h-16 v34 h-11 v-34 h-16 v-11 h16Z" fill="#231b20" transform="translate(0 4)"/></g></svg><span><span class="brand-nm">Luther's World</span><span class="brand-tag">Walk the story. Learn the faith.</span></span></a><div class="tb-r"></div></div><nav class="sitenav" aria-label="Luther's World"><a href="index.html">Home</a><a href="learn.html" class="on" aria-current="page">Learn</a><a href="play.html">Play</a><a href="passport.html">Passport</a><a href="guides.html">Guides</a></nav></header><nav class="tabbar noprint" aria-label="Main navigation"><a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Home</a><a href="learn.html" class="on" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7a3 3 0 0 1 3 3v13a3 3 0 0 0-3-3H4zM20 4h-7a3 3 0 0 0-3 3v13a3 3 0 0 1 3-3h7z"/></svg>Learn</a><a href="play.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01M7 6h10a5 5 0 0 1 5 5v1a5 5 0 0 1-9 3h-2a5 5 0 0 1-9-3v-1a5 5 0 0 1 5-5z"/></svg>Play</a><a href="passport.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM8.5 13.5L7 21l5-3 5 3-1.5-7.5"/></svg>Passport</a><a href="guides.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z"/></svg>Guides</a></nav></div>
@@ -1007,7 +1010,7 @@ var STOPS = [
   leader:{
     pray:"“God of all generations, your people have always said your words together. Open our ears and our hearts today, so we can hear what we believe. Amen.”",
     open:{say:"Think of a slogan everyone knows. A sports brand, a restaurant, a song.",ask:"Why do some words stick with us for years?",tip:"Go first if it's quiet. Pick something funny."},
-    read:{say:"God's people have been saying these words for many centuries. Let's read them.",ask:"Who wants to read the first card?",tip:"Nobody has to read aloud. The Listen button can read it."},
+    read:{say:"God's people have been saying these words for many centuries. Let's read them.",ask:"Who wants to read the first card?",tip:"Nobody has to read aloud. You can read it, or ask a volunteer."},
     talk:{say:"A creed is a slogan for faith, except it's true and it's ours. Luther would ask: what does this mean?",ask:"Which line of the Apostles' Creed would you keep if you could only keep one?",tip:"Write first, then share. Anyone can pass."},
     close:{say:"“God, thank you for words that are older than all of us. Go with us this week. Amen.”",ask:"Before we pray: what one line are you keeping?",tip:"Remind students about this week's go and do."}
   }
@@ -1111,7 +1114,7 @@ var STOPS = [
   leader:{
     pray:"“Lord Jesus, you asked your friends who they thought you were. Open our minds and our mouths today, so we can answer honestly. Amen.”",
     open:{say:"Think of someone everyone describes differently. A coach, a musician, a teacher.",ask:"What would three different people say about them?",tip:"If it goes quiet, go first. Pick someone funny."},
-    read:{say:"Jesus asked his friends the same kind of question, in a city full of other gods.",ask:"Who wants to read the first card?",tip:"Nobody has to read aloud. Tap Listen."},
+    read:{say:"Jesus asked his friends the same kind of question, in a city full of other gods.",ask:"Who wants to read the first card?",tip:"Nobody has to read aloud. You can read it for the group."},
     talk:{say:"People had lots of answers about Jesus. Peter had one too. Luther would ask: what does this mean?",ask:"Who do you say Jesus is? What does that mean for your week?",tip:"Write first, then share. Anyone can pass."},
     close:{say:"“God, thank you for every question we asked today. Go with us this week. Amen.”",ask:"Before we pray: what one line are you keeping?",tip:"Remind students about this week's go and do."}
   }
@@ -1164,7 +1167,7 @@ var STOPS = [
   leader:{
     pray:"“Come, Holy Spirit. Fill this room the way you filled that house in Jerusalem, and give us courage to speak. Amen.”",
     open:{say:"Think of a time you were nervous to speak up.",ask:"What helped you find the words?",tip:"Share your own story first. Keep it short."},
-    read:{say:"Jesus promised a helper. Then one morning in Jerusalem, it happened.",ask:"Who wants to read the first card?",tip:"Nobody has to read aloud. Tap Listen."},
+    read:{say:"Jesus promised a helper. Then one morning in Jerusalem, it happened.",ask:"Who wants to read the first card?",tip:"Nobody has to read aloud. You can read it for the group."},
     talk:{say:"The third part of the creed is about the Holy Spirit. Luther would ask: what does this mean?",ask:"Where have you seen the Spirit bring people together?",tip:"Write first, then share. Anyone can pass."},
     close:{say:"“Spirit of God, go with us this week. Give us words when we need them. Amen.”",ask:"Before we pray: what one line are you keeping?",tip:"Next week students write their own creed. Remind them to bring their pocket lines."}
   }
@@ -1190,7 +1193,7 @@ var STOPS = [
   leader:{
     pray:"“God, you called each of us by name at baptism. Today help us find our own words to answer you. Amen.”",
     open:{say:"Most creeds have three parts: Creator, Savior, Spirit.",ask:"Which part do you already know what you want to say?",tip:"Some students will want the three-part shape, some won't. Both are fine."},
-    read:{say:"Here's the Nicene Creed, the one said by Christians all over the world.",ask:"Which line feels most like yours?",tip:"Tap Listen if no one wants to read aloud."},
+    read:{say:"Here's the Nicene Creed, the one said by Christians all over the world.",ask:"Which line feels most like yours?",tip:"If no one wants to read aloud, read it yourself."},
     talk:{say:"Now open your pocket. Everything you saved is waiting.",ask:"What's one line you'll keep in your creed, and why?",tip:"Let quiet students write the whole time. Sharing can wait."},
     close:{say:"“God, thank you for every word written today. Bless each creed, and bless the one who wrote it. Amen.”",ask:"Who will share their draft with a mentor or leader this week?",tip:"Have each learner show their draft to a mentor or leader first. If your congregation shares creeds in worship, they can share it there too."}
   }
@@ -1260,7 +1263,7 @@ var CHAPTERS=[
   leader:{
     pray:"“God of the ages, your church has carried the good news for two thousand years. Help us see our place in the story. Amen.”",
     open:{say:"Think of the oldest thing in your house.",ask:"How did it get passed down to you?",tip:"Share your own first. Something small and funny works."},
-    read:{say:"Tonight we cover two thousand years in about eight minutes.",ask:"Which moment would you have wanted to see?",tip:"Take turns reading one paragraph each, or tap Listen."},
+    read:{say:"Tonight we cover two thousand years in about eight minutes.",ask:"Which moment would you have wanted to see?",tip:"Take turns reading one paragraph each, or read it yourself."},
     talk:{say:"Every generation added a chapter. Luther would ask: what does this mean?",ask:"What would you want our congregation's chapter to be about?",tip:"Write first, then share. Anyone can pass."},
     close:{say:"“Thank you for everyone who carried the faith to us. Make us good carriers too. Amen.”",ask:"Before we pray: what's one date you'll remember?",tip:"This week's go and do: find out when your congregation was founded."}
   }
@@ -1368,7 +1371,7 @@ var CHAPTERS=[
   leader:{
     pray:"“God, thank you for the women who carried your good news from the very first Easter morning. Amen.”",
     open:{say:"Think of a woman who taught you something important.",ask:"What did she teach you?",tip:"Grandmothers, teachers, and coaches all count."},
-    read:{say:"From Miriam to our own church, women have always led in faith.",ask:"Which story was new to you?",tip:"Take turns reading, or tap Listen."},
+    read:{say:"From Miriam to our own church, women have always led in faith.",ask:"Which story was new to you?",tip:"Take turns reading, or read it yourself."},
     talk:{say:"Jesus sent Mary Magdalene to share the news first. Luther would ask: what does this mean?",ask:"Which woman of faith would you like to thank, and why?",tip:"Write first, then share. Anyone can pass."},
     close:{say:"“Thank you for every witness who told us you are risen. Make us witnesses too. Amen.”",ask:"Before we pray: whose story will you remember?",tip:"This week's go and do: ask a woman how she came to faith."}
   }
@@ -1404,7 +1407,7 @@ var CHAPTERS=[
   leader:{
     pray:"“Jesus, promised one, you came as a servant. Open our eyes to see you today. Amen.”",
     open:{say:"Imagine the perfect superhero.",ask:"What powers would they have?",tip:"Then ask: what if the hero's power was serving others?"},
-    read:{say:"God's people waited centuries for a promised king.",ask:"What surprised you about how he came?",tip:"Tap Listen for the Isaiah reading."},
+    read:{say:"God's people waited centuries for a promised king.",ask:"What surprised you about how he came?",tip:"Read the Isaiah passage aloud, or ask a volunteer."},
     talk:{say:"Jesus wasn't the Messiah anyone expected. Luther would ask: what does this mean?",ask:"What kind of king do people need today?",tip:"Write first, then share. Anyone can pass."},
     close:{say:"“Prince of Peace, rule in our hearts this week. Amen.”",ask:"Before we pray: what line will you keep?",tip:"This week's go and do: listen to the Hallelujah chorus."}
   }
@@ -1647,7 +1650,7 @@ var PRAYER=[
   share:"Tell them about a time the Lord's Prayer helped you, even if you prayed it without thinking."},
  leader:{pray:"“Our Father, you want to hear from us. Teach us to pray, the way you taught your friends. Amen.”",
   open:{say:"Think of someone you can text anything, even something silly.",ask:"What makes them easy to talk to?",tip:"Some students have hard relationships with their fathers, or none. Say plainly that God is the good parent this prayer describes."},
-  read:{say:"Jesus' friends asked him how to pray. Here's what he told them.",ask:"Why do you think Jesus said not to pile up words?",tip:"Tap Listen for each reading. Nobody has to read aloud."},
+  read:{say:"Jesus' friends asked him how to pray. Here's what he told them.",ask:"Why do you think Jesus said not to pile up words?",tip:"Nobody has to read aloud. Ask a volunteer, or read each one yourself."},
   talk:{say:"Luther said this opening invites us to ask God boldly, the way children ask a parent.",ask:"If you knew God was listening, what would you ask for?",tip:"Write first, then share. Anyone can pass."},
   close:{say:"Pray the Lord's Prayer together, slowly.",ask:"Before we pray: which word will you listen for?",tip:"This week's go and do: pray it once a day."}}},
 
@@ -1744,7 +1747,7 @@ var PRAYER=[
   share:"Tell them about a time someone shared with you when you needed it."},
  leader:{pray:"“Lord God, you feed the whole world. Give us what we need today, and make us thankful. Amen.”",
   open:{say:"Name your favorite food, and who taught you to like it.",ask:"Who's the best cook you know?",tip:"Food questions warm up any group. Keep in mind that some students may not always have enough at home."},
-  read:{say:"God feeds Israel in the desert, one morning at a time.",ask:"Why do you think the leftovers spoiled?",tip:"Tap Listen for each reading."},
+  read:{say:"God feeds Israel in the desert, one morning at a time.",ask:"Why do you think the leftovers spoiled?",tip:"Ask a volunteer to read each one, or read them yourself."},
   talk:{say:"Luther's list of daily bread includes clothes, family, weather, and good neighbors.",ask:"What's on your list of daily bread?",tip:"Write first, then share. Anyone can pass."},
   close:{say:"Pray the table prayer from Memorize together, or the Lord's Prayer.",ask:"Before we pray: who will you thank this week?",tip:"This week's go and do: grace at every meal."}}},
 
@@ -1841,7 +1844,7 @@ var PRAYER=[
   share:"Pray out loud for them, by name, in your own words."},
  leader:{pray:"“Father, thank you for hearing us. Help us trust that you do. Amen.”",
   open:{say:"Say Amen like you're bored. Now say it like you just won something.",ask:"Which one sounds like yes?",tip:"Silly on purpose. It sticks."},
-  read:{say:"Amen means yes. Paul says every promise of God is yes in Jesus.",ask:"Which promise of God do you want to say yes to?",tip:"Tap Listen for each reading."},
+  read:{say:"Amen means yes. Paul says every promise of God is yes in Jesus.",ask:"Which promise of God do you want to say yes to?",tip:"Ask a volunteer to read each one, or read them yourself."},
   talk:{say:"Now everyone writes a short prayer in the shape Jesus taught.",ask:"Who wants to read one line of theirs?",tip:"Nobody has to share. Offer to pray students' prayers at church, without names."},
   close:{say:"Pray the Lord's Prayer together, and end with a loud Amen.",ask:"Before we pray: what line will you keep?",tip:"This week's go and do: pray your own prayer every night."}}}
 ];
@@ -1926,7 +1929,7 @@ var WASHED=[
   share:"Tell them the date of their baptism, or yours, and who was there."},
  leader:{pray:"“God, you called each of us by name. Open our ears to your promise today. Amen.”",
   open:{say:"Name three things you did with water today.",ask:"Which one would you call holy?",tip:"Laugh a little. Then say: today we find out how plain water can carry God's promise."},
-  read:{say:"Jesus was baptized. Then he sent his friends to baptize everyone.",ask:"What did the voice from heaven say?",tip:"Tap Listen for each reading. Nobody has to read aloud."},
+  read:{say:"Jesus was baptized. Then he sent his friends to baptize everyone.",ask:"What did the voice from heaven say?",tip:"Nobody has to read aloud. Ask a volunteer, or read each one yourself."},
   talk:{say:"Luther said the water alone can't do it. God's word in the water does. Luther would ask: what does this mean?",ask:"What does it mean to belong to God?",tip:"Some students may not be baptized. Say plainly that they are welcome, and that they can ask a pastor or leader about Baptism anytime."},
   close:{say:"“Thank you for claiming us by name. Help us remember whose we are. Amen.”",ask:"Before we pray: what line will you keep?",tip:"This week's go and do: find the font."}}},
 
@@ -1992,7 +1995,7 @@ var WASHED=[
   share:"Tell about a time someone forgave you, and how it felt."},
  leader:{pray:"“God, you are faithful and you forgive. Give us honest hearts and light spirits today. Amen.”",
   open:{say:"Think of a backpack full of rocks.",ask:"What does it feel like to set it down?",tip:"Keep it light. No one shares their sins here."},
-  read:{say:"John says God forgives when we confess. Jesus gave his friends the work of forgiving.",ask:"What did Jesus say first, when his friends had let him down?",tip:"Tap Listen for each reading."},
+  read:{say:"John says God forgives when we confess. Jesus gave his friends the work of forgiving.",ask:"What did Jesus say first, when his friends had let him down?",tip:"Ask a volunteer to read each one, or read them yourself."},
   talk:{say:"Luther said confession has two parts, and forgiveness is the one that matters most. Luther would ask: what does this mean?",ask:"Why might it help to hear forgiveness out loud?",tip:"Never ask students to name sins. If a student tells you someone is hurting them, that is not a confession to keep. Follow your church's child safety policy and report it."},
   close:{say:"Lead a short confession and forgiveness together. Then say together: “In Jesus' name, we are forgiven.”",ask:"Before we pray: what line will you keep?",tip:"This week's go and do: listen for the forgiveness on Sunday."}}},
 
@@ -2058,7 +2061,7 @@ var WASHED=[
   share:"Tell what you remember about the first time you received communion."},
  leader:{pray:"“Jesus, you welcome everyone to your table. Make us a welcoming people. Amen.”",
   open:{say:"Think of a time you were new and didn't know what to do.",ask:"What helped you?",tip:"Everyone has a story like this. It makes the practical part feel normal."},
-  read:{say:"Jesus ate with people nobody wanted to eat with.",ask:"Who does Jesus say needs a doctor?",tip:"Tap Listen for each reading."},
+  read:{say:"Jesus ate with people nobody wanted to eat with.",ask:"Who does Jesus say needs a doctor?",tip:"Ask a volunteer to read each one, or read them yourself."},
   talk:{say:"Luther said the one who trusts “for you” is worthy. Luther would ask: what does this mean?",ask:"What would help you feel ready?",tip:"Walk through what happens at your church's table. If you can, practice with unconsecrated bread and juice, and show where gluten-free bread and juice are served, if your church offers them."},
   close:{say:"“Thank you for your table. Help us make room at ours. Amen.”",ask:"Before we pray: what line will you keep?",tip:"This week's go and do: ask one question about communion."}}},
 
@@ -2091,7 +2094,7 @@ var WASHED=[
   share:"Tell about a time you felt sent to help someone."},
  leader:{pray:"“Risen Jesus, you walk with us, open the Scriptures, and feed us. Send us out today. Amen.”",
   open:{say:"Think about your morning routine.",ask:"What would be missing if you skipped one part?",tip:"Then point out that worship has a routine too, on purpose."},
-  read:{say:"Two friends of Jesus met him on the road and didn't recognize him until he broke the bread.",ask:"When did they finally know it was Jesus?",tip:"Tap Listen for each reading. Bring a bulletin to find the four parts."},
+  read:{say:"Two friends of Jesus met him on the road and didn't recognize him until he broke the bread.",ask:"When did they finally know it was Jesus?",tip:"Ask a volunteer to read each one, or read them yourself. Bring a bulletin to find the four parts."},
   talk:{say:"Gathering, Word, Meal, Sending. Luther would ask: what does this mean?",ask:"Where is God sending you this week?",tip:"Hand out bulletins and let students label the four parts."},
   close:{say:"“Go in peace. Serve the Lord.” Have everyone answer: “Thanks be to God!”",ask:"Before we go: what line will you keep?",tip:"Congratulate the group on finishing the book. Each learner can print a certificate."}}}
 ];
@@ -2159,7 +2162,7 @@ var TEN=[
   share:"Tell about something you trusted that let you down, and how God held you up."},
  leader:{pray:"“God who set your people free, help us trust you above everything today. Amen.”",
   open:{say:"Name something you'd be really upset to lose.",ask:"What makes it so important?",tip:"Everyone answers something. Keep it light. You're just getting hearts on the table."},
-  read:{say:"Before God gave any commandments, God said who God is.",ask:"What does God remind the people of first?",tip:"Tap Listen for each reading. Nobody has to read aloud."},
+  read:{say:"Before God gave any commandments, God said who God is.",ask:"What does God remind the people of first?",tip:"Nobody has to read aloud. Ask a volunteer, or read each one yourself."},
   talk:{say:"Luther said a god is whatever you hang your heart on. Luther would ask: what does this mean?",ask:"What do people today trust more than God?",tip:"Don't shame screens or sports. The point is what we trust most, not what we enjoy."},
   close:{say:"“God, you set us free. Be first in our hearts this week. Amen.”",ask:"Before we pray: what line will you keep?",tip:"This week's go and do: notice what you reach for first."}}},
 
@@ -2192,7 +2195,7 @@ var TEN=[
   share:"Tell about a Sunday or a day of rest you remember from growing up."},
  leader:{pray:"“Holy God, we call on your name. Teach us to use it with love, and to rest in you. Amen.”",
   open:{say:"Think of how many times you hear “Oh my God” in a day.",ask:"Does it mean anything when people say it?",tip:"No lecture. You're noticing, not scolding."},
-  read:{say:"God gave rest to everyone, even the animals.",ask:"Who does God include in the day of rest?",tip:"Tap Listen for each reading."},
+  read:{say:"God gave rest to everyone, even the animals.",ask:"Who does God include in the day of rest?",tip:"Ask a volunteer to read each one, or read them yourself."},
   talk:{say:"Luther said to use God's name to pray, praise, and give thanks, and to gladly hear God's word. Luther would ask: what does this mean?",ask:"What helps you really rest?",tip:"Many students are overscheduled. Rest can be good news for them."},
   close:{say:"“Thank you for your name and your rest. Help us use both well. Amen.”",ask:"Before we pray: what line will you keep?",tip:"This week's go and do: one real hour of rest."}}},
 
@@ -2225,7 +2228,7 @@ var TEN=[
   share:"Tell about someone who cared for you when you were young, and what they did."},
  leader:{pray:"“God, you give us people to care for us, and neighbors to care for. Help us honor and help. Amen.”",
   open:{say:"Name someone, not a parent, who has looked out for you.",ask:"What did they do?",tip:"Some students have hard home situations. Widening to caregivers helps everyone answer."},
-  read:{say:"Paul talks to children and to parents. Jesus talks about anger.",ask:"What does Jesus say to do before bringing a gift?",tip:"Tap Listen for each reading."},
+  read:{say:"Paul talks to children and to parents. Jesus talks about anger.",ask:"What does Jesus say to do before bringing a gift?",tip:"Ask a volunteer to read each one, or read them yourself."},
   talk:{say:"Luther said honor, and help your neighbor in every need. Luther would ask: what does this mean?",ask:"What's one way to help someone who's hurting?",tip:"Say it plainly: honoring parents never means keeping a secret about being hurt. If a student tells you they are being harmed, or talks about hurting themselves, do not promise to keep it secret. Tell a pastor or your church's safety contact right away, follow your church's child safety policy, and follow your state's mandated reporting law."},
   close:{say:"“Thank you for everyone who cares for us. Make us people who help. Amen.”",ask:"Before we pray: what line will you keep?",tip:"This week's go and do: thank a caregiver out loud."}},help:true},
 
@@ -2258,7 +2261,7 @@ var TEN=[
   share:"Tell about a promise someone kept to you, and what it meant."},
  leader:{pray:"“God, you made our bodies good and give us everything we have. Teach us respect and generosity. Amen.”",
   open:{say:"Name something you worked hard for.",ask:"How would you feel if someone just took it?",tip:"Start with belongings. It makes the whole stop feel safer to talk about."},
-  read:{say:"Paul says your body is a home for the Holy Spirit, and honest work lets you share.",ask:"What does Paul say honest work gives you?",tip:"Tap Listen for each reading."},
+  read:{say:"Paul says your body is a home for the Holy Spirit, and honest work lets you share.",ask:"What does Paul say honest work gives you?",tip:"Ask a volunteer to read each one, or read them yourself."},
   talk:{say:"Luther said to honor others in words and actions, and to help protect what they have. Luther would ask: what does this mean?",ask:"How do people take from each other without taking things?",tip:"Keep this age-appropriate and follow your congregation's guidelines. Never ask students about their own experiences. Some students have divorced, single, or foster parents. Never suggest their family is less loved by God. If a student tells you someone touched them or pressured them in an unsafe way, do not promise to keep it secret. Tell a pastor or your church's safety contact right away, follow your church's child safety policy, and follow your state's mandated reporting law."},
   close:{say:"“Thank you for every good gift. Make us people who protect and share. Amen.”",ask:"Before we pray: what line will you keep?",tip:"This week's go and do: give something away."}},help:true},
 
@@ -2291,7 +2294,7 @@ var TEN=[
   share:"Tell about a time someone defended you, or you wish someone had."},
  leader:{pray:"“God, you spoke and made the world good. Let our words build others up today. Amen.”",
   open:{say:"Play a quick round of telephone.",ask:"How did the message change?",tip:"It's silly, and it makes the point about rumors in thirty seconds."},
-  read:{say:"James and Paul both talk about what comes out of our mouths.",ask:"What does James compare the tongue to?",tip:"Tap Listen for each reading."},
+  read:{say:"James and Paul both talk about what comes out of our mouths.",ask:"What does James compare the tongue to?",tip:"Ask a volunteer to read each one, or read them yourself."},
   talk:{say:"Luther said to defend your neighbor and assume the best. Luther would ask: what does this mean?",ask:"What could you say when a rumor starts?",tip:"Don't discuss real rumors about real students. Keep examples made up."},
   close:{say:"“Guard our words, and use them to build up our neighbors. Amen.”",ask:"Before we pray: what line will you keep?",tip:"This week's go and do: say something good about someone who isn't there."}}},
 
@@ -2324,7 +2327,7 @@ var TEN=[
   share:"Tell about a time you learned you already had enough."},
  leader:{pray:"“God, you give us everything we need, and you forgive us when we want more. Set us free to love. Amen.”",
   open:{say:"Hold up a mirror if you have one.",ask:"What can a mirror do, and what can't it do?",tip:"It shows the smudge but can't clean it. Lutherans use that picture for the Law."},
-  read:{say:"Paul says everyone falls short, and everyone is made right as a gift.",ask:"What is the whole law summed up in?",tip:"Tap Listen for each reading."},
+  read:{say:"Paul says everyone falls short, and everyone is made right as a gift.",ask:"What is the whole law summed up in?",tip:"Ask a volunteer to read each one, or read them yourself."},
   talk:{say:"The Law shows us our need. Jesus meets it. Now we're free to love. Luther would ask: what does this mean?",ask:"Which commandment feels most like a gift now?",tip:"If students feel crushed by the commandments, go straight to Romans 3:24. The gift comes first and last."},
   close:{say:"“Thank you for your commandments, and for Jesus, who keeps them for us. Send us out free to love. Amen.”",ask:"Before we pray: what line will you keep?",tip:"Congratulate the group on finishing the book. Each learner can print a certificate."}}}
 ];
@@ -2395,7 +2398,7 @@ var RISEN=[
   share:"Tell about a Palm Sunday or Easter you remember from growing up."},
  leader:{pray:"“Jesus, humble king, we welcome you. Save us, please. Amen.”",
   open:{say:"Think of a parade you've seen.",ask:"Who usually rides at the front, and how?",tip:"Big trucks, horses, floats. Then set up the surprise: a donkey."},
-  read:{say:"Jesus rides into Jerusalem, just as the prophet said.",ask:"What did the crowd shout?",tip:"Tap Listen for each reading. If you have palms, hand them out."},
+  read:{say:"Jesus rides into Jerusalem, just as the prophet said.",ask:"What did the crowd shout?",tip:"Ask a volunteer to read each one, or read them yourself. If you have palms, hand them out."},
   talk:{say:"Hosanna means “save us.” Luther would ask: what does this mean?",ask:"What would people want Jesus to fix today?",tip:"Write first, then share. Anyone can pass."},
   close:{say:"“Hosanna! Blessed is the one who comes in the name of the Lord. Amen.”",ask:"Before we pray: what line will you keep?",tip:"This week's go and do: listen for Hosanna."}}},
 
@@ -2428,7 +2431,7 @@ var RISEN=[
   share:"Tell about a time someone served you in a way you didn't expect."},
  leader:{pray:"“Jesus, you knelt and served your friends. Teach us to love one another. Amen.”",
   open:{say:"Name the least favorite job in your home.",ask:"Who usually ends up doing it?",tip:"Keep it light. It sets up the surprise of a teacher washing feet."},
-  read:{say:"Jesus washes his friends' feet, then gives them a new commandment.",ask:"How will people know we follow Jesus?",tip:"Tap Listen for each reading. If your church washes hands on Maundy Thursday, describe it."},
+  read:{say:"Jesus washes his friends' feet, then gives them a new commandment.",ask:"How will people know we follow Jesus?",tip:"Ask a volunteer to read each one, or read them yourself. If your church washes hands on Maundy Thursday, describe it."},
   talk:{say:"Love one another as I have loved you. Luther would ask: what does this mean?",ask:"What's an ordinary way to serve someone this week?",tip:"Some students may not want anyone touching their feet or hands. Never pressure. Watching or talking about it is enough. Follow your congregation's child safety policy. Adults should never wash a student's feet one on one."},
   close:{say:"“Thank you for serving us and feeding us. Send us to serve. Amen.”",ask:"Before we pray: what line will you keep?",tip:"This week's go and do: one unseen job."}}},
 
@@ -2494,7 +2497,7 @@ var RISEN=[
   share:"Tell about someone you miss, and something you remember about them."},
  leader:{pray:"“God, you are with us in the dark. Hold everyone here who is grieving. Amen.”",
   open:{say:"Think about the longest wait of your life.",ask:"What made it feel so long?",tip:"Waiting rooms, a phone call, test results. Keep it general."},
-  read:{say:"Jesus is laid in a tomb, and his friends wait.",ask:"What did the women do on the Sabbath?",tip:"Tap Listen for each reading."},
+  read:{say:"Jesus is laid in a tomb, and his friends wait.",ask:"What did the women do on the Sabbath?",tip:"Ask a volunteer to read each one, or read them yourself."},
   talk:{say:"The creed says Jesus descended to the dead. There's nowhere God can't reach. Luther would ask: what does this mean?",ask:"What helps you when you're waiting for something hard to be over?",tip:"Some students are grieving. Let them pass. If a student seems stuck in deep sadness or talks about wanting to die, stay with them, tell their parents and a pastor, leader, or other trusted adult right away, and call or text 988 together. If they are in danger right now, call 911. Follow your congregation's child safety policy."},
   close:{say:"Pray Luther's evening blessing together, slowly.",ask:"Before we pray: what line will you keep?",tip:"This week's go and do: five quiet minutes."}},help:true},
 
@@ -2527,7 +2530,7 @@ var RISEN=[
   share:"Tell about an Easter morning you remember."},
  leader:{pray:"“Christ is risen! He is risen indeed! Alleluia! Thank you, Jesus. Amen.”",
   open:{say:"Practice the Easter greeting: “Christ is risen!” “He is risen indeed! Alleluia!”",ask:"How loud can we say it?",tip:"Do it twice. The second time is always louder."},
-  read:{say:"Three women go to the tomb and find it empty.",ask:"What did the young man tell them?",tip:"Tap Listen for each reading."},
+  read:{say:"Three women go to the tomb and find it empty.",ask:"What did the young man tell them?",tip:"Ask a volunteer to read each one, or read them yourself."},
   talk:{say:"Christ has been raised, the first of many. Luther would ask: what does this mean?",ask:"What would you tell someone about Easter in one sentence?",tip:"Some students will doubt. That's honest. The first witnesses were shaking and afraid too."},
   close:{say:"End with the greeting one more time, as loud as you like.",ask:"Before we pray: what line will you keep?",tip:"This week's go and do: say the Easter greeting to someone."}}},
 
@@ -2560,7 +2563,7 @@ var RISEN=[
   share:"Tell about someone who has died, and what you hope for them."},
  leader:{pray:"“Risen Jesus, you come back for doubters and bring hope to the grieving. Come to us today. Amen.”",
   open:{say:"Name something you didn't believe until you saw it.",ask:"What finally convinced you?",tip:"Magic tricks, a friend's story, a sports comeback. It sets up Thomas."},
-  read:{say:"Thomas doubts, and Paul writes about hope for people who have died.",ask:"What did Thomas say when he saw Jesus?",tip:"Tap Listen for each reading."},
+  read:{say:"Thomas doubts, and Paul writes about hope for people who have died.",ask:"What did Thomas say when he saw Jesus?",tip:"Ask a volunteer to read each one, or read them yourself."},
   talk:{say:"Because Jesus lives, death isn't the end. Luther would ask: what does this mean?",ask:"What question would you ask Jesus?",tip:"Death questions come up here. Answer simply and honestly, and it's okay to say “I don't know, but I trust God.” If a student is grieving hard, tell their parents and a pastor, leader, or other trusted adult. Students may ask about a pet, a relative who didn't believe, or someone who died by suicide. Say plainly: God's love is bigger than we know, and we can trust that person to God. Share 988 if anyone seems at risk."},
   close:{say:"“Christ is risen!” “He is risen indeed! Alleluia!”",ask:"Before we go: what line will you keep?",tip:"Congratulate the group on finishing the book. Each learner can print a certificate."}}}
 ];
@@ -2631,7 +2634,7 @@ var STORY=[
   share:"Tell about a time someone came looking for you when you needed it."},
  leader:{pray:"“Creator God, you made everything good, and you come looking for us. Open our Bibles and our hearts. Amen.”",
   open:{say:"Hold up a Bible.",ask:"Is this one book or many?",tip:"Let them guess, then open the table of contents together."},
-  read:{say:"After the first people turn away, God comes walking in the garden.",ask:"What question does God ask?",tip:"Tap Listen for each reading. Nobody has to read aloud."},
+  read:{say:"After the first people turn away, God comes walking in the garden.",ask:"What question does God ask?",tip:"Nobody has to read aloud. Ask a volunteer, or read each one yourself."},
   talk:{say:"From the first pages, God keeps coming to find people. Luther would ask: what does this mean?",ask:"Why did God come looking?",tip:"If science questions come up, welcome them. Genesis tells who and why. Science explores how. Many Lutherans hold both."},
   close:{say:"“Thank you for finding us when we hide. Amen.”",ask:"Before we pray: what line will you keep?",tip:"This week's go and do: count the books."}}},
 
@@ -2664,7 +2667,7 @@ var STORY=[
   share:"Tell about a time God kept a promise to you, or a time you're still waiting."},
  leader:{pray:"“God of Abraham and Sarah, you keep your promises. Help us trust you. Amen.”",
   open:{say:"Name the biggest number you can think of.",ask:"Could you count that high?",tip:"It sets up the stars."},
-  read:{say:"God calls Abram, then shows him the stars.",ask:"Who does God say will be blessed through Abram?",tip:"Tap Listen for each reading."},
+  read:{say:"God calls Abram, then shows him the stars.",ask:"Who does God say will be blessed through Abram?",tip:"Ask a volunteer to read each one, or read them yourself."},
   talk:{say:"Abraham trusted God's promise, and God counted it as righteousness. Luther would ask: what does this mean?",ask:"What makes it hard to trust a promise?",tip:"This is justification by faith in its oldest form. Say it simply: God makes us right, and we trust it."},
   close:{say:"“Thank you for a promise big enough for the whole world. Amen.”",ask:"Before we pray: what line will you keep?",tip:"This week's go and do: look at the stars."}}},
 
@@ -2697,7 +2700,7 @@ var STORY=[
   share:"Tell about a time you felt rescued, by God or by someone else."},
  leader:{pray:"“God who made a path through the sea, lead us today. Amen.”",
   open:{say:"Think of a time you felt stuck with no way out.",ask:"What finally helped?",tip:"Keep it light. Stuck in traffic counts."},
-  read:{say:"God opens the sea, and Moses explains why God chose Israel.",ask:"Why does Moses say God chose them?",tip:"Tap Listen for each reading."},
+  read:{say:"God opens the sea, and Moses explains why God chose Israel.",ask:"Why does Moses say God chose them?",tip:"Ask a volunteer to read each one, or read them yourself."},
   talk:{say:"God chose them out of love and made a way through the water. Luther would ask: what does this mean?",ask:"What do people need rescue from today?",tip:"Speak of the Jewish people with respect. Israel is still God's people, and Christians did not replace them. Paul says so in Romans 11:1–2 and 11:29. If Passover comes up, describe it with respect, and don't act out a Seder in class."},
   close:{say:"“Thank you for rescuing your people, and for rescuing us. Amen.”",ask:"Before we pray: what line will you keep?",tip:"This week's go and do: notice one way you're free."}}},
 
@@ -2730,7 +2733,7 @@ var STORY=[
   share:"Tell about a time you felt far from home or far from God, and what brought comfort."},
  leader:{pray:"“God of David and the prophets, speak your word to us, and comfort us. Amen.”",
   open:{say:"Name a leader, real or from a story, who did great things and also made big mistakes.",ask:"How do we remember people like that?",tip:"Keep examples general or fictional. Avoid current politics."},
-  read:{say:"God makes a promise to David, and later speaks comfort to people in exile.",ask:"What does God tell the prophet to do?",tip:"Tap Listen for each reading."},
+  read:{say:"God makes a promise to David, and later speaks comfort to people in exile.",ask:"What does God tell the prophet to do?",tip:"Ask a volunteer to read each one, or read them yourself."},
   talk:{say:"Kings failed, but God's promise didn't. Luther would ask: what does this mean?",ask:"What would a prophet talk about today?",tip:"Let students name concerns without turning it into a debate. The prophets' focus on the poor and the stranger is a safe guide."},
   close:{say:"“Thy kingdom come. Amen.”",ask:"Before we pray: what line will you keep?",tip:"This week's go and do: read one psalm."}}},
 
@@ -2763,7 +2766,7 @@ var STORY=[
   share:"Tell about a Bible verse that has meant a lot to you, and why."},
  leader:{pray:"“Jesus, Word made flesh, open the Scriptures to us the way you did for your friends. Amen.”",
   open:{say:"Show a picture of a manger scene.",ask:"What's the most important thing in the picture?",tip:"It's not the straw. That sets up Luther's image."},
-  read:{say:"John calls Jesus the Word. Luke shows Jesus explaining the Scriptures.",ask:"Where did Jesus start explaining?",tip:"Tap Listen for each reading."},
+  read:{say:"John calls Jesus the Word. Luke shows Jesus explaining the Scriptures.",ask:"Where did Jesus start explaining?",tip:"Ask a volunteer to read each one, or read them yourself."},
   talk:{say:"Luther said the Bible is the manger that holds Christ. Luther would ask: what does this mean?",ask:"What helps you understand a hard passage?",tip:"Model saying “I don't know, let's look.” It shows students that questions belong in Bible reading. Doubts are welcome here too."},
   close:{say:"“Thank you for coming to live among us. Help us find you in your word. Amen.”",ask:"Before we pray: what line will you keep?",tip:"This week's go and do: read one Gospel chapter."}}},
 
@@ -2796,7 +2799,7 @@ var STORY=[
   share:"Tell about someone who was a witness to you, who told you about God."},
  leader:{pray:"“God of the whole story, from beginning to end, thank you for writing us in. Amen.”",
   open:{say:"Think of a book or show with a great ending.",ask:"Does knowing the ending change how you watch the middle?",tip:"It sets up living in the middle chapters."},
-  read:{say:"Jesus sends his friends out, and Revelation shows how it ends.",ask:"What does God say at the end?",tip:"Tap Listen for each reading."},
+  read:{say:"Jesus sends his friends out, and Revelation shows how it ends.",ask:"What does God say at the end?",tip:"Ask a volunteer to read each one, or read them yourself."},
   talk:{say:"We're living in the middle chapters, and we know the ending. Luther would ask: what does this mean?",ask:"What do you hope God makes new?",tip:"Revelation can scare some students. Keep the focus on its promise: no more tears."},
   close:{say:"“See, I am making all things new. Thank you, God. Amen.”",ask:"Before we go: what line will you keep?",tip:"Congratulate the group on finishing the book. Each learner can print a certificate."}}}
 ];
@@ -2869,7 +2872,7 @@ var SENT=[
   share:"Tell about a time you saw ordinary work as something sacred."},
  leader:{pray:"\"God, you call us into church and into the world. Help us see your work in ours. Amen.\"",
   open:{say:"Think about the last five things you did this week, in order.",ask:"Which one on that list do you think God was most interested in?",tip:"Accept every answer. Then say: Luther thought God was interested in all of them."},
-  read:{say:"Paul says to work as though working for God. Peter says every believer is a priest.",ask:"If you're already a priest, what does that mean for Monday morning?",tip:"Tap Listen for each reading. Let the question sit."},
+  read:{say:"Paul says to work as though working for God. Peter says every believer is a priest.",ask:"If you're already a priest, what does that mean for Monday morning?",tip:"Ask a volunteer to read each one, or read them yourself. Let the question sit."},
   talk:{say:"Luther said your calling is what you do at church and everywhere else. Luther would ask: what does this mean?",ask:"Which of your everyday roles feels most like a calling?",tip:"Write first, then share. Some students carry significant responsibilities at home. Affirm that."},
   close:{say:"\"Thank you for calling us to ordinary holy work. Help us see you in it this week. Amen.\"",ask:"Before we pray: what line will you keep?",tip:"This week's go and do: name someone you served without being asked."}}},
 
@@ -2935,7 +2938,7 @@ var SENT=[
   share:"Tell about a time you gave something away and felt richer for it."},
  leader:{pray:"\"God, you provide richly and daily. Teach us to hold what we have with open hands. Amen.\"",
   open:{say:"Think of the last thing you gave away that cost you something.",ask:"What made you decide to do it?",tip:"Share yours first. This is not a guilt warm-up. It's a curiosity question."},
-  read:{say:"Jesus says not to worry about what you'll eat or wear. Paul says give cheerfully.",ask:"What's the difference between giving because you have to and giving because you want to?",tip:"Tap Listen for each reading. Let them sit with the difference."},
+  read:{say:"Jesus says not to worry about what you'll eat or wear. Paul says give cheerfully.",ask:"What's the difference between giving because you have to and giving because you want to?",tip:"Ask a volunteer to read each one, or read them yourself. Let them sit with the difference."},
   talk:{say:"Luther said God gives us everything we have, every day. Luther would ask: what does this mean?",ask:"Which is harder to give: time, money, or attention?",tip:"Write first, then share. No wrong answer. This is about honesty, not performance."},
   close:{say:"\"Thank you for giving us more than we earned. Help us pass it on. Amen.\"",ask:"Before we pray: what line will you keep?",tip:"This week's go and do: give something away that costs you something."}}},
 
@@ -2968,7 +2971,7 @@ var SENT=[
   share:"Tell about a place in nature that has meant something to your family."},
  leader:{pray:"\"God who made it all, open our eyes to the world you made and called good. Amen.\"",
   open:{say:"Think of the best time you've ever spent outside.",ask:"What made it feel like more than just being outside?",tip:"Let the stories come. Then connect: that feeling has a theological name. It's called creation."},
-  read:{say:"God made everything and called it very good. Psalm 24 says the earth is the Lord's.",ask:"If the earth is God's, what does that make us?",tip:"Tap Listen for each reading. Let the question sit."},
+  read:{say:"God made everything and called it very good. Psalm 24 says the earth is the Lord's.",ask:"If the earth is God's, what does that make us?",tip:"Ask a volunteer to read each one, or read them yourself. Let the question sit."},
   talk:{say:"Luther said God has made me and all creatures. Luther would ask: what does this mean?",ask:"What part of creation makes you feel closest to God?",tip:"Write first. Some students will have never thought about this theologically. The answer doesn't have to be religious-sounding."},
   close:{say:"\"Thank you for the world you made and called good. Help us tend what is yours. Amen.\"",ask:"Before we pray: what line will you keep?",tip:"This week's go and do: ten minutes outside, no phone."}}},
 
@@ -3001,7 +3004,7 @@ var SENT=[
   share:"Tell about a time someone of a different faith taught you something about your own."},
  leader:{pray:"\"God, you are not far from anyone. Help us be near the people you've put near us. Amen.\"",
   open:{say:"Think of someone you know well who is very different from you.",ask:"What do you actually know about what they believe about the big things?",tip:"Keep it curious, not critical. The point is to notice how little we often actually know about the people around us."},
-  read:{say:"Paul found common ground before he shared his own faith. Jesus said to love people who don't love you first.",ask:"What's the difference between Paul's approach and just telling people they're wrong?",tip:"Tap Listen for each reading."},
+  read:{say:"Paul found common ground before he shared his own faith. Jesus said to love people who don't love you first.",ask:"What's the difference between Paul's approach and just telling people they're wrong?",tip:"Ask a volunteer to read each one, or read them yourself."},
   talk:{say:"Luther said to put the best construction on what your neighbor does. Luther would ask: what does this mean?",ask:"What's the hardest part of talking with someone who believes differently?",tip:"Write first. Don't let this become a theology debate. It's about how we live together."},
   close:{say:"\"Thank you for every neighbor you have given us. Help us be the kind of neighbor who listens first. Amen.\"",ask:"Before we pray: what line will you keep?",tip:"This week's go and do: ask one question to understand, not to win."}}},
 
@@ -3034,7 +3037,7 @@ var SENT=[
   share:"Tell about how your family has marked the death of someone you loved."},
  leader:{pray:"\"God, you hold the living and the dead. Help us trust you today. Amen.\"",
   open:{say:"Think of someone who has died that you want to remember.",ask:"What's one thing about them you want to keep?",tip:"Go gently. Some students may have recent losses. Give permission to pass."},
-  read:{say:"Jesus said he is the resurrection and the life. Paul says death is swallowed up in victory.",ask:"What does victory over death mean if people still die?",tip:"Tap Listen for each reading. The tension is real and worth sitting in."},
+  read:{say:"Jesus said he is the resurrection and the life. Paul says death is swallowed up in victory.",ask:"What does victory over death mean if people still die?",tip:"Ask a volunteer to read each one, or read them yourself. The tension is real and worth sitting in."},
   talk:{say:"Luther ended every article of the Creed with: this is most certainly true. Luther would ask: what does this mean?",ask:"What question about death would you most want answered?",tip:"Write first. Some students will have deep questions. None of the questions are wrong. Your job is to hold the questions with them, not answer them away."},
   close:{say:"\"Thank you for the promise that your last word is resurrection. Amen.\"",ask:"Before we pray: what line will you keep?",tip:"Congratulate the group on finishing the book. Each learner can print a certificate."}}}
 
@@ -3415,7 +3418,7 @@ Object.assign(LOOK,{
 var TRAIL_KT=[{"key": "eisleben", "name": "Eisleben", "open": "God who knows us by name, thank you for this table and everyone at it. Amen.", "qs": [{"ask": "Martin Luther was baptized the day after he was born, and named for that day's saint, Martin. Do you know the story of your name?", "help": "Listen for", "text": "Any story counts. Names connect us to people and to God's promise at baptism."}, {"ask": "His father, a miner, wanted him to become a lawyer. What do people expect of you, and what do you hope for?", "help": "If they shrug", "text": "Share one hope you have for them that has nothing to do with grades or jobs."}, {"ask": "What does this mean for us this week?", "help": "Why this question", "text": "It builds on Luther's catechism question, “What does this mean?” It turns a story into something you live."}], "share": "Tell the story of their baptism, or how you chose their name."}, {"key": "erfurt", "name": "Erfurt", "open": "God, help us be honest with each other tonight. Amen.", "qs": [{"ask": "Caught in a terrible storm, Luther promised to become a monk. Have you ever made a promise because you were scared?", "help": "Listen for", "text": "Fear-promises are very human. It opens a door to talk about God's promises, which don't depend on ours."}, {"ask": "For years Luther worried he could never be good enough for God. What would you tell him?", "help": "If they say “try harder”", "text": "Luther tried that. What finally helped was learning that God's love is a gift, not a grade."}, {"ask": "What does this mean for us this week?", "help": "Why this question", "text": "Luther's own question. Maybe: we don't have to earn love in this family either."}], "share": "Tell about a time you felt you weren't good enough, and someone showed you grace."}, {"key": "wittenberg", "name": "Wittenberg", "open": "God of truth, give us courage and kindness tonight. Amen.", "qs": [{"ask": "Luther wrote ninety-five points for debate because he thought something in the church was wrong. When is it right to speak up?", "help": "Listen for", "text": "Speaking up for someone else, or about something unfair. Honor their examples."}, {"ask": "Is arguing to win different from arguing to fix something?", "help": "If they're not sure", "text": "Luther wanted to reform the church he loved, not to leave it or destroy it."}, {"ask": "What does this mean for us this week?", "help": "Why this question", "text": "It turns history into a choice: where could we speak up, kindly and clearly?"}], "share": "Tell about a time you spoke up, or wish you had."}, {"key": "worms", "name": "Worms", "open": "God, steady us when we feel pressure. Amen.", "qs": [{"ask": "At Worms, powerful people told Luther to take back what he had written. He said his conscience was held captive by the Word of God. Have you ever been pressured to take back something you believed?", "help": "Listen for", "text": "Peer pressure, online pressure, team pressure. All count."}, {"ask": "What helps you stand firm and still be kind?", "help": "If they're stuck", "text": "Friends who share your values, prayer, knowing what you believe before the pressure comes."}, {"ask": "What does this mean for us this week?", "help": "Why this question", "text": "Luther's question turns courage into something small and practical."}], "share": "Tell about a time you stood firm, or a time you gave in and what you learned."}, {"key": "wartburg", "name": "Wartburg", "open": "God who speaks, thank you for your word in our own language. Amen.", "qs": [{"ask": "Hiding in a castle, Luther put the New Testament into German so everyone could read it. Why does it matter to read the Bible in your own language?", "help": "Listen for", "text": "So you can understand it yourself instead of being told what it says."}, {"ask": "Luther was stuck in hiding and used the time to make something lasting. What would you make with unexpected time?", "help": "If they say “nothing”", "text": "That's honest. Ask what they'd make if they could make anything."}, {"ask": "What does this mean for us this week?", "help": "Why this question", "text": "Maybe: read one verse together, in words you both understand."}], "share": "Show them your Bible and a verse you love."}, {"key": "katharina", "name": "Katharina's House", "open": "God, thank you for everyone who makes our home work. Amen.", "qs": [{"ask": "Katharina von Bora escaped a convent, married Luther, and ran a busy house full of students and guests, plus a farm and a brewery. Who makes our home work, and do we thank them?", "help": "Listen for", "text": "Name the invisible work: cooking, driving, fixing, remembering."}, {"ask": "Luther jokingly called her “my lord Katie.” What makes a good partnership, in a family or a friendship?", "help": "If they giggle", "text": "Good. Then ask: what's one thing a good friend does that you want to do too?"}, {"ask": "What does this mean for us this week?", "help": "Why this question", "text": "Maybe: each person thanks someone at home for something specific."}], "share": "Tell about someone who ran things quietly and well in your family."}, {"key": "coburg", "name": "Coburg", "open": "God, our mighty fortress, be our strength tonight. Amen.", "qs": [{"ask": "Luther wrote “A Mighty Fortress Is Our God” from Psalm 46, for the whole congregation to sing. What song helps you when you're worried?", "help": "Listen for", "text": "Any song. Music is one of the ways God comforts people."}, {"ask": "Why might it matter that the whole church sings, and not the choir alone?", "help": "If they're not sure", "text": "Luther believed faith belongs to everyone. Singing together says: this is ours."}, {"ask": "What does this mean for us this week?", "help": "Why this question", "text": "Maybe: sing or play one song together, even badly."}], "share": "Tell about a hymn or song that has carried you through something."}, {"key": "augsburg", "name": "Augsburg", "open": "God, help us say clearly what we believe. Amen.", "qs": [{"ask": "In 1530 Luther's friend Philip Melanchthon wrote down what Lutherans believe, and it was read aloud to the emperor. Why might it help to write down what you believe?", "help": "Listen for", "text": "It helps you remember. It helps others understand. And it helps you talk kindly with people who disagree."}, {"ask": "Melanchthon was careful and gentle. Luther was bold. Which one are you more like?", "help": "If they pick one fast", "text": "Ask what's good about the other kind of person too. Both were needed."}, {"ask": "What does this mean for us this week?", "help": "Why this question", "text": "Maybe: each person finishes the sentence “One thing I believe is…”"}], "share": "Finish that sentence yourself first."}, {"key": "catechism", "name": "The Catechism", "open": "God, bless the learning that happens at this table. Amen.", "qs": [{"ask": "Luther wrote the Small Catechism so parents could teach faith at home, around a table like this one. What's something you learned at home that stuck?", "help": "Listen for", "text": "Recipes, sayings, habits. Home is often where faith is learned too."}, {"ask": "Pick one commandment together. What does it look like at school or online?", "help": "If they choose “do not steal”", "text": "Ask about taking credit, or someone's time. Luther's explanations often show what a commandment protects."}, {"ask": "What does this mean?", "help": "Why this question", "text": "Luther asks this again and again in the catechism. Now it's your family's question too."}], "share": "Tell what you remember from your own confirmation or first lessons in faith."}, {"key": "churchyear", "name": "The Church Year", "open": "God of every season, thank you for this time together. Amen.", "qs": [{"ask": "The church has its own calendar with colors for each season. Which season is your favorite, and why?", "help": "Listen for", "text": "Christmas is common. Ask what they'd miss if it disappeared."}, {"ask": "What color is the church right now? What does that season mean?", "help": "If they don't know", "text": "Look it up together, or check on Sunday. Green means growing."}, {"ask": "What does this mean for us this week?", "help": "Why this question", "text": "Maybe: mark the season at home with a candle, a color, or a prayer."}], "share": "Tell about a church season or tradition from your childhood."}, {"key": "scripture", "name": "Bible Stories", "open": "God, thank you for the stories that have been told for so long. Amen.", "qs": [{"ask": "What's a Bible story you remember from when you were little?", "help": "Listen for", "text": "Noah, David, Jonah, the Christmas story. Ask what they remember about it."}, {"ask": "Which person in the Bible would you want to have lunch with, and what would you ask?", "help": "If they're stuck", "text": "Offer yours first. Peter and Mary Magdalene are good conversation starters."}, {"ask": "What does this mean for us this week?", "help": "Why this question", "text": "Stories become ours when we ask what they mean for us."}], "share": "Tell which Bible story has meant the most to you, and why."}];
 
 </script>
-<script>if(LW_LANG==="es")document.write('<script src="es/books-es.js?v=2026100148"><\/script>');</script>
+<script>if(LW_LANG==="es")document.write('<script src="es/books-es.js?v=2026100149"><\/script>');</script>
 <script>
 /* ================================================================
    THE CREED PATH · app
@@ -3487,9 +3490,9 @@ function helpNote(){var es=isEs();return '<div class="note soft stack" role="not
   '<div class="row" style="flex-wrap:wrap;gap:8px"><a class="btn" href="tel:988">'+(es?'Llamar al 988':'Call 988')+'</a><a class="btn" href="sms:988">'+(es?'Texto al 988':'Text 988')+'</a><a class="btn" href="tel:18004224453">'+(es?'Llamar a Childhelp':'Call Childhelp')+'</a></div></div>';}
 function setAcc(st){var r=document.documentElement.style;if(st){r.setProperty("--acc",st.acc);r.setProperty("--acc-deep",st.deep);r.setProperty("--acc-soft",st.soft);}else{r.setProperty("--acc","#5b2a54");r.setProperty("--acc-deep","#3f2247");r.setProperty("--acc-soft","#f3ecf2");}}
 function roleColor(r){return r==="parent"?["var(--green-soft)","var(--green-deep)"]:r==="leader"?["var(--blue-soft)","var(--blue-deep)"]:["var(--plum-soft)","var(--plum)"];}
-function speak(t){try{if(!("speechSynthesis" in window))return false;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.rate=.92;if(typeof lwVoiceLang==="function")u.lang=lwVoiceLang();u.onend=function(){UI.speaking=false;var b=document.querySelector("[data-a=speak][aria-pressed=true]");if(b)b.setAttribute("aria-pressed","false");};speechSynthesis.speak(u);return true;}catch(e){return false;}}
+function speak(t){return false;try{if(!("speechSynthesis" in window))return false;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.rate=.92;if(typeof lwVoiceLang==="function")u.lang=lwVoiceLang();u.onend=function(){UI.speaking=false;var b=document.querySelector("[data-a=speak][aria-pressed=true]");if(b)b.setAttribute("aria-pressed","false");};speechSynthesis.speak(u);return true;}catch(e){return false;}}
 function hush(){try{speechSynthesis.cancel();}catch(e){}UI.speaking=false;}
-var canSpeak=("speechSynthesis" in window);
+var canSpeak=false;/* Read-aloud removed in part 49: device voices sound robotic. */
 function toast(msg){var old=document.querySelector(".toast");if(old)old.remove();var t=document.createElement("div");t.className="toast";t.setAttribute("role","status");t.textContent=msg;document.body.appendChild(t);setTimeout(function(){t.remove();},1700);}
 function tone(f,d,v){if(S.settings.calm)return;if(hasLW()&&LW.get("sound")===false)return;try{var c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=f;g.gain.setValueAtTime(v,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d);o.start();o.stop(c.currentTime+d);}catch(e){}}
 function rng(seed){var s=seed>>>0||1;return function(){s=(s*1103515245+12345)>>>0;return s/4294967296;};}
@@ -4037,7 +4040,7 @@ function vParentHome(){
   var books=pBookPicker(CUR.id);
   var pills=books+'<div class="chips">'+CUR.list.map(function(s){return '<button class="chip" data-a="pstop" data-n="'+s.n+'" aria-pressed="'+(s.n===sel)+'">'+s.n+'. '+esc((s.short||s.place).replace(", AD 325","").replace("Jerusalem at ",""))+'</button>';}).join("")+'</div>';
   var qs=st.parent.qs.map(function(q,i){return '<div class="card stack"><div class="row"><span class="av" style="background:var(--green);color:#fff">'+(i+1)+'</span><span class="kick" style="color:var(--green-deep)">'+(i===2?"Luther's question":"Ask")+'</span></div><p class="serif" style="font-size:1.18rem;line-height:1.4">'+esc(q.ask)+'</p><div class="note soft" style="padding:10px 12px"><span class="kick" style="color:var(--ink3)">'+esc(q.help)+'</span><br>'+esc(q.text)+'</div></div>';}).join("");
-  var handoff=students.length?'<div class="card stack" style="gap:8px"><b>Their turn?</b><span class="small">Hand over the device and switch to their own lessons and games. Switch back any time with the name button at the top.</span><div class="row" style="flex-wrap:wrap;gap:8px">'+students.map(function(q){return '<button class="glass" data-a="switch" data-id="'+q.id+'">Switch to '+esc(q.name)+' ›</button>';}).join("")+'</div><details><summary class="small" style="cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center">Doing it together with a younger child?</summary><ul class="small" style="margin:4px 0 0;padding-left:20px;line-height:1.6"><li>After you switch, turn on <b>Read together</b> (menu, then Reading and sound). Lessons add a short prayer to start and questions to talk about at the end, and answers start on Draw.</li><li>Sit side by side and tap <b>Listen</b> on each part, so nobody has to read alone.</li><li>When a question asks for an answer, pick <b>Draw</b> or <b>Pick</b> instead of typing.</li><li>For a game, try a <a href="word-search.html?world=scripture&amp;level=gentle">Bible Stories word search</a> on <b>Gentle</b>: six words, across and down only.</li><li>Then use the three questions below at the table.</li></ul></details></div>':'';
+  var handoff=students.length?'<div class="card stack" style="gap:8px"><b>Their turn?</b><span class="small">Hand over the device and switch to their own lessons and games. Switch back any time with the name button at the top.</span><div class="row" style="flex-wrap:wrap;gap:8px">'+students.map(function(q){return '<button class="glass" data-a="switch" data-id="'+q.id+'">Switch to '+esc(q.name)+' ›</button>';}).join("")+'</div><details><summary class="small" style="cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center">Doing it together with a younger child?</summary><ul class="small" style="margin:4px 0 0;padding-left:20px;line-height:1.6"><li>After you switch, turn on <b>Read together</b> (menu, then Reading and sound). Lessons add a short prayer to start and questions to talk about at the end, and answers start on Draw.</li><li>Sit side by side and read it aloud together, taking turns with each part.</li><li>When a question asks for an answer, pick <b>Draw</b> or <b>Pick</b> instead of typing.</li><li>For a game, try a <a href="word-search.html?world=scripture&amp;level=gentle">Bible Stories word search</a> on <b>Gentle</b>: six words, across and down only.</li><li>Then use the three questions below at the table.</li></ul></details></div>':'';
   return topbar("Parent guide")+'<main><div class="stack" style="gap:6px"><span class="kick" style="color:var(--green-deep)">The Kitchen Table</span><h1>About ten minutes. You don\'t need the answers.</h1><p class="sub">Just ask, listen, and share one thing of your own.</p></div>'+handoff+progHtml+pills+
    '<h2>'+CUR.unit+' '+st.n+': '+esc(st.place)+'</h2><div class="note soft stack" style="gap:4px"><span class="kick" style="color:var(--green-deep)">Start with one line</span><p class="serif" style="font-size:1.1rem">“'+esc(st.parent.open)+'”</p></div>'+
    (st.readings.length&&canSpeak?'<button class="btn" data-a="speak" data-t="'+esc(st.readings.map(function(r){return scripText(r);}).join(" "))+'" aria-pressed="false">'+svg(I.speak,18)+'Listen to the reading together</button>':'')+qs+
@@ -4125,6 +4128,7 @@ function render(){
   var ts=hasLW()?({small:"s",medium:"m",large:"l"})[LW.get("textSize")]||"m":S.settings.size;S.settings.size=ts;
   var fsv=ts==="s"?"16px":ts==="l"?"20.5px":"18px";document.documentElement.style.setProperty("--fs",fsv);document.documentElement.style.fontSize=fsv;
   if(typeof LWModes!=="undefined")LWModes.apply();
+  var rr=route();document.body.classList.toggle("lw-step",rr.length>=3&&/^\d+$/.test(rr[1]||""));
   document.body.classList.toggle("plainfont",!!S.settings.plain||(typeof LWModes!=="undefined"&&LWModes.on("easy")));
   document.body.classList.toggle("calm",!!S.settings.calm||(typeof LWModes!=="undefined"&&LWModes.on("focus")));
   sync();

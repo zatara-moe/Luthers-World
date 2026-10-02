@@ -387,7 +387,6 @@ var LW_ES_UI = {
     "Which book?": "¿Qué libro?",
     "Start with one line": "Empieza con una frase",
     "Start with one line:": "Empieza con una frase:",
-    "Listen to the reading together": "Escuchen la lectura en familia",
     "Print this card": "Imprimir esta tarjeta",
     "We talked about it": "Ya lo conversamos",
     "Open this stop": "Abrir esta parada",
