@@ -13,6 +13,12 @@ var LW_CATALOG = {
         { title: "Start here", count: "8 short steps", line: "Who God is, who Jesus is, Easter, prayer, and what happens at church. No background needed.", href: "start.html", icon: "compass" },
         { title: "En español", count: "El Camino del Credo y más", line: "The Creed Path, the Start here steps, and Church Words in Spanish, with the Creed and catechism translated from Luther's German.", href: "es/index.html", icon: "book" }
       ] },
+    { id: "ways", title: "Other ways in", sub: "See the whole story at a glance, follow a short themed path, or start from how you feel today.",
+      items: [
+        { title: "The timeline", count: "Drawn to scale", line: "Luther's life, two thousand years of the church, and the Bible's big story. Tap any part to go deeper.", href: "timeline.html", icon: "timeline" },
+        { title: "Reading paths", count: "6 themed paths", line: "Who is Jesus? Getting ready for communion. When life is hard. A few stops at a time, across books and the trail.", href: "paths.html", icon: "path" },
+        { title: "How are you feeling?", count: "Start where you are", line: "Anxious, lonely, guilty, thankful? Pick a feeling and find lessons, prayers, and stories that speak to it.", href: "feelings.html", icon: "heart" }
+      ] },
     { id: "faith", title: "Learn the Faith", sub: "Short, step-by-step books for confirmation and beyond. Keep a Bible nearby.",
       groups: [
         { title: "The basics of the faith", items: [
@@ -35,7 +41,7 @@ var LW_CATALOG = {
     { id: "practice", title: "Study and practice", sub: "Short sessions for learning the catechism and Bible words by heart.",
       items: [
         { title: "Study the Catechism", count: "Match, order, sort", line: "Match each part of the Small Catechism to Luther's explanation, put his life in order, and sort Law and Gospel.", href: "study.html", icon: "study" },
-        { title: "Memorize", count: "Words fade each round", line: "The Commandments, the Creed, the Lord's Prayer, and more. The words fade a little each time until you know them.", href: "verse-fade.html", icon: "fade" },
+        { title: "Memorize", count: "Three ways to practice", line: "The Commandments, the Creed, the Lord's Prayer, and more. Practice with fading words, first letters, or putting the pieces in order.", href: "verse-fade.html", icon: "fade" },
         { title: "Daily practice", count: "A few minutes", line: "A quick round of Bible skills, church words, and verses.", href: "confirmation.html#/practice", icon: "spark" },
         { title: "Church Words", count: "Plain meanings", line: "Old words, picture words, and worship words explained plainly: what they mean, and what they don't.", href: "words.html", icon: "info" },
         { title: "Browse by topic", count: "Find a stop", line: "Look up a stop by what you want to learn about.", href: "confirmation.html#/topics", icon: "search" }
@@ -48,6 +54,7 @@ var LW_CATALOG = {
         { title: "Word Search", count: "Three levels", line: "Find hidden words from Luther's life, the catechism, the church year, and Bible stories.", href: "word-search.html", icon: "search" },
         { title: "Crossword", count: "Check and reveal help", line: "Every clue teaches a piece of Luther's story.", href: "crossword.html", icon: "grid" },
         { title: "Verse Fade", count: "Memory game", line: "Say a passage again and again as the words fade, until it's yours.", href: "verse-fade.html", icon: "fade" },
+        { title: "Story or History?", count: "Myth or fact", line: "Did Luther really hammer the theses to the door? Tap Story or History, then see what historians know.", href: "story-or-history.html", icon: "split" },
         { title: "Answer Board", count: "Solo or teams", line: "Open a door, read the clue, name the answer. Play alone, or as teams with a group.", href: "answer-board.html", icon: "door" },
         { title: "Hidden Words", count: "Solo or teams", line: "Guess letters to reveal church words, the Commandments, and lines from Luther's life. Teams can spin the wheel.", href: "hidden-words.html", icon: "tiles" }
       ] }
@@ -86,7 +93,11 @@ var LW_ICONS = {
   print: "M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z",
   info: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v6M12 7.5v.5",
   door: "M6 21V8a6 6 0 0 1 12 0v13M4 21h16M14.5 14h.01",
-  tiles: "M3 7h5v10H3zM9.5 7h5v10h-5zM16 7h5v10h-5z"
+  tiles: "M3 7h5v10H3zM9.5 7h5v10h-5zM16 7h5v10h-5z",
+  timeline: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2",
+  split: "M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V15M12 18h.01",
+  path: "M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 17h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6",
+  heart: "M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"
 };
 
 /* Draws a hub into #hub. Uses the same card styles as the home page trail. */

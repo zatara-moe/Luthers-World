@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>/* apply saved text size and theme before the first paint */(function(){try{var s=JSON.parse(localStorage.getItem("lw_v2")||"null"),p=s&&s.activePlayer,c=(p&&s.settings&&s.settings[p])||{},d=document.documentElement;d.style.fontSize={small:"100%",medium:"112.5%",large:"128%"}[c.textSize]||"112.5%";if(c.theme==="dark")d.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<script>/* apply saved text size and theme before the first paint */(function(){try{var s=JSON.parse(localStorage.getItem("lw_v2")||"null"),p=s&&s.activePlayer,c=(p&&s.settings&&s.settings[p])||{},d=document.documentElement;d.style.fontSize={small:"100%",medium:"112.5%",large:"128%"}[c.textSize]||"112.5%";if(c.theme==="dark")d.setAttribute("data-theme","dark");["focus","easy","together"].forEach(function(k){if(c[k])d.classList.add("lw-"+k);});}catch(e){}})();</script>
 <style>html{background:#faf8f5}html[data-theme="dark"]{background:#1b1519}</style>
 <title>What to Expect at Church: Worship, Communion, Baptism | Luther's World</title>
 <meta name="description" content="Step-by-step picture guides for a Lutheran worship service, communion, baptism, confirmation day, and a funeral, plus church words that don't mean what they sound like. Free, calm, and easy to read.">
@@ -22,16 +22,16 @@
 <meta name="twitter:description" content="Know what's coming before you walk in: worship, communion, baptism, confirmation day, and church words explained plainly.">
 <meta name="twitter:image" content="https://luthersworld.com/og/expect.jpg">
 <meta name="twitter:image:alt" content="What to Expect at Church Worship, communion, baptism, confirmation, and funerals, step by step.">
-<link rel="icon" href="favicon.svg?v=2026092840" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026092840">
+<link rel="icon" href="favicon.svg?v=2026100148" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026100148">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#5b2a54">
 <link rel="canonical" href="https://luthersworld.com/expect">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2026092840">
-<link rel="stylesheet" href="shell.css?v=2026092840">
+<link rel="stylesheet" href="styles.css?v=2026100148">
+<link rel="stylesheet" href="shell.css?v=2026100148">
 <style>
 .prose{padding:30px 0 0}
 .prose h1{font-size:1.85rem;font-weight:700;margin-bottom:8px;line-height:1.25}
@@ -61,14 +61,15 @@ ol.steps p{margin:0;font-size:1.02rem;line-height:1.6;color:var(--ink2)}
 .printbtn{margin:8px 0 0}
 @media print{.jump,.printbtn,.lw-nav,.bottom-nav{display:none!important}ol.steps>li,.words div{box-shadow:none;border:1px solid #ccc;break-inside:avoid}}
 </style>
-<link rel="stylesheet" href="buttons.css?v=2026092840">
+<link rel="stylesheet" href="buttons.css?v=2026100148">
 </head>
 <body>
-<script src="state.js?v=2026092840"></script>
-<script src="site-nav.js?v=2026092840"></script>
-<script src="shell.js?v=2026092840"></script>
+<script src="state.js?v=2026100148"></script>
+<script src="learn-modes.js?v=2026100148"></script>
+<script src="site-nav.js?v=2026100148"></script>
+<script src="shell.js?v=2026100148"></script>
 <script>if(typeof LWShell!=="undefined")LWShell.mount({page:"expect"});</script>
-<script src="bottom-nav.js?v=2026092840"></script>
+<script src="bottom-nav.js?v=2026100148"></script>
 <main class="col lw-main">
   <article class="prose">
     <p class="lw-eyebrow">What to expect</p>
@@ -190,7 +191,7 @@ ol.steps p{margin:0;font-size:1.02rem;line-height:1.6;color:var(--ink2)}
       <div><b>Offering</b><span>Gifts people give to support the church and help others. You never have to give to belong.</span></div>
     </div>
     <p><a href="words.html" style="font-weight:700">See all the church words, with search and read-aloud &rsaquo;</a></p>
-    <script src="glossary-data.js?v=2026092840"></script>
+    <script src="glossary-data.js?v=2026100148"></script>
     <script>(function(){var box=document.getElementById("expectWords");if(!box||typeof lwGlossFind!=="function")return;
       function esc(x){return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
       var html=box.dataset.terms.split("|").map(function(t){var e=lwGlossFind(t);if(!e)return "";
@@ -218,7 +219,7 @@ ol.steps p{margin:0;font-size:1.02rem;line-height:1.6;color:var(--ink2)}
   </footer>
 </main>
 
-<script src="engine.js?v=2026092840"></script>
+<script src="engine.js?v=2026100148"></script>
 <script>(function(){try{var s=JSON.parse(localStorage.getItem("lw_v2")||"null");if(s&&s.activePlayer){var t=(s.settings[s.activePlayer]||{}).theme;if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
 </body>
 </html>

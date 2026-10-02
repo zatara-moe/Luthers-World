@@ -7,12 +7,16 @@ Luther's World teaches from Martin Luther's Small Catechism: the Ten Commandment
 ## Learn the faith
 - [Learn the Faith](https://luthersworld.com/confirmation): Books of short stops on the creeds, the Commandments, the Lord's Prayer, Baptism and Communion, Easter, the Bible, and the church's story. For confirmation, new members, young adults, and anyone curious.
 - [New to faith? Start here](https://luthersworld.com/start): Eight short steps through who God is, who Jesus is, Easter, prayer, and what happens at church. No background needed.
+- [Timeline](https://luthersworld.com/timeline): Martin Luther's life (1483 to 1546), two thousand years of the church, and the Bible's big story, each drawn to scale, with key moments, people, and links to short lessons.
+- [Reading paths](https://luthersworld.com/paths): Six short themed paths across lessons and Luther's Trail: Who is Jesus?, getting ready for confirmation, getting ready for communion, Luther's big discovery (grace), when life is hard, and Christmas. A path is finished when every stop is stamped.
+- [How are you feeling?](https://luthersworld.com/feelings): Pick a feeling (anxious, afraid, lonely, grieving, angry, guilty, not good enough, unsure about God, thankful) and find lessons, prayers, and stories from Luther's life that speak to it.
 - [Church words in plain language](https://luthersworld.com/words): More than 120 church words explained plainly, such as hallowed, Lamb of God, Trinity, grace, and Advent, with notes on what each word does not mean.
 - [What to expect at church](https://luthersworld.com/expect): Step-by-step guides to a Lutheran worship service, Communion, Baptism, confirmation day, and a funeral.
 - [Study the Small Catechism](https://luthersworld.com/study): Match each part of the Small Catechism to its meaning, put Luther's life in order, and sort statements as Law or Gospel.
 - [Memorize the catechism](https://luthersworld.com/verse-fade): Learn the Ten Commandments, the Creed, the Lord's Prayer, the daily prayers, and Luther's words on Baptism and Communion by heart.
 
 ## Learn the Faith books (each lesson has its own page)
+Catechism lessons (The Creed Path, Teach Us to Pray, Ten Words, Washed and Fed) also explain key phrases from Luther's Small Catechism in plain words ("What does this mean?") and answer common literal questions ("Taking it literally").
 - [The Creed Path](https://luthersworld.com/learn/creed-path): The Apostles' and Nicene Creeds, part by part.
 - [Ten Words](https://luthersworld.com/learn/ten-words): The Ten Commandments.
 - [Teach Us to Pray](https://luthersworld.com/learn/teach-us-to-pray): The Lord's Prayer, one line at a time.
@@ -24,6 +28,7 @@ Luther's World teaches from Martin Luther's Small Catechism: the Ten Commandment
 - [How the Church Got Here](https://luthersworld.com/learn/church-book): Two thousand years of church history.
 
 ## Luther's Trail (Martin Luther's life)
+Each stop has a scene card (who, where, when), the story, a clearly labeled "imagine the scene" moment, and fold-outs: what life was like back then, common myths compared with what historians know, plain answers for words people take too literally, how people felt, and a private reflection question.
 - [Eisleben](https://luthersworld.com/worlds/eisleben): Where Luther was born in 1483 and died in 1546.
 - [Erfurt](https://luthersworld.com/worlds/erfurt): The thunderstorm vow that sent a law student into the monastery.
 - [Wittenberg](https://luthersworld.com/worlds/wittenberg): The Ninety-Five Theses, 1517.
@@ -37,6 +42,7 @@ Luther's World teaches from Martin Luther's Small Catechism: the Ten Commandment
 - [Bible Stories](https://luthersworld.com/worlds/scripture): Old Testament stories from Noah to Daniel.
 
 ## Play
+- [Story or History?](https://luthersworld.com/story-or-history): A game about Martin Luther myths and facts. Did he hammer the Ninety-Five Theses to the door? Throw an inkpot at the devil? Tap Story or History for 31 statements and see what historians know.
 - [Word search puzzles](https://luthersworld.com/word-search): Free word searches on Luther's life, the Small Catechism, the church year, and Bible stories.
 - [Crossword puzzles](https://luthersworld.com/crossword): Free crosswords where every clue teaches part of Luther's story.
 - [Answer Board](https://luthersworld.com/answer-board): A free quiz board game on the key words of every lesson and every stop on Luther's Trail, for one player or teams in a classroom.

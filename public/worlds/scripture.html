@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<script>/* apply saved text size and theme before the first paint */(function(){try{var s=JSON.parse(localStorage.getItem("lw_v2")||"null"),p=s&&s.activePlayer,c=(p&&s.settings&&s.settings[p])||{},d=document.documentElement;d.style.fontSize={small:"100%",medium:"112.5%",large:"128%"}[c.textSize]||"112.5%";if(c.theme==="dark")d.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<script>/* apply saved text size and theme before the first paint */(function(){try{var s=JSON.parse(localStorage.getItem("lw_v2")||"null"),p=s&&s.activePlayer,c=(p&&s.settings&&s.settings[p])||{},d=document.documentElement;d.style.fontSize={small:"100%",medium:"112.5%",large:"128%"}[c.textSize]||"112.5%";if(c.theme==="dark")d.setAttribute("data-theme","dark");["focus","easy","together"].forEach(function(k){if(c[k])d.classList.add("lw-"+k);});}catch(e){}})();</script>
 <style>html{background:#faf8f5}html[data-theme="dark"]{background:#1b1519}</style>
 <title>Bible Stories | Old Stories, Gently Told | Luther's World</title>
 <meta name="description" content="The Old Testament stories at the heart of Christian teaching for children and adults alike, from Noah to Daniel.">
@@ -22,16 +22,16 @@
 <meta name="twitter:description" content="The Old Testament stories at the heart of Christian teaching for children and adults alike, from Noah to Daniel.">
 <meta name="twitter:image" content="https://luthersworld.com/og/trail-scripture.jpg">
 <meta name="twitter:image:alt" content="Bible Stories Stories every generation retells.">
-<link rel="icon" href="../favicon.svg?v=2026092840" type="image/svg+xml">
-<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2026092840">
+<link rel="icon" href="../favicon.svg?v=2026100148" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2026100148">
 <link rel="manifest" href="../manifest.json">
 <meta name="theme-color" content="#5b2a54">
 <link rel="canonical" href="https://luthersworld.com/worlds/scripture">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css?v=2026092840">
-<link rel="stylesheet" href="../shell.css?v=2026092840">
+<link rel="stylesheet" href="../styles.css?v=2026100148">
+<link rel="stylesheet" href="../shell.css?v=2026100148">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"CreativeWork","name":"Bible Stories","alternateName":"The Faithful","description":"The Old Testament stories at the heart of Christian teaching for children and adults alike, from Noah to Daniel.","url":"https://luthersworld.com/worlds/scripture","about":{"@type":"Person","name":"Martin Luther"},"isPartOf":{"@type":"WebSite","name":"Luther's World","url":"https://luthersworld.com/"}}
 </script>
@@ -55,14 +55,15 @@ body{background:#FFFCF4}
 .wd-navlink{font-size:.92rem;font-weight:700;color:var(--site-acc);text-decoration:none;display:flex;align-items:center;gap:5px}
 .wd-navlink:hover{opacity:.8}
 </style>
-<link rel="stylesheet" href="../buttons.css?v=2026092840">
+<link rel="stylesheet" href="../buttons.css?v=2026100148">
 </head>
 <body>
-<script src="../state.js?v=2026092840"></script>
-<script src="../site-nav.js?v=2026092840"></script>
-<script src="../shell.js?v=2026092840"></script>
+<script src="../state.js?v=2026100148"></script>
+<script src="../learn-modes.js?v=2026100148"></script>
+<script src="../site-nav.js?v=2026100148"></script>
+<script src="../shell.js?v=2026100148"></script>
 <script>if(typeof LWShell!=="undefined")LWShell.mount({page:"home",base:"../"});</script>
-<script src="../bottom-nav.js?v=2026092840"></script>
+<script src="../bottom-nav.js?v=2026100148"></script>
 <main class="lw-main">
 <div class="col wd-wrap">
   <section class="wd-hero">
@@ -73,10 +74,60 @@ body{background:#FFFCF4}
     <div id="stampSlot"></div>
   </section>
 
+<!-- insights:scene -->
+  <section class="ins-scene" aria-labelledby="scene-h">
+    <h2 class="ins-kicker" id="scene-h">Scene card</h2>
+    <dl>
+      <div><dt>Who's here</dt><dd><ul class="ins-cast"><li><b>Noah.</b> <span>Built the ark and trusted God&#x27;s promise.</span></li><li><b>Joseph.</b> <span>Sold by his brothers, then saved them in a famine.</span></li><li><b>Moses.</b> <span>Led God&#x27;s people out of slavery in Egypt.</span></li><li><b>David.</b> <span>A shepherd who faced a giant.</span></li><li><b>Jonah.</b> <span>A prophet who ran from God.</span></li><li><b>Daniel.</b> <span>Prayed even when it was against the law.</span></li></ul></dd></div>
+      <div><dt>Where</dt><dd>Across the Bible lands: Egypt, Israel, Babylon, and the city of Nineveh.</dd></div>
+      <div><dt>When</dt><dd>The stories span well over a thousand years before Jesus.</dd></div>
+    </dl>
+    <a class="ins-tl" href="../timeline.html#bible"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>See it on the timeline</a>
+  </section>
+<!-- /insights:scene -->
   <section class="wd-story">
     <p>Luther believed the Bible belonged to ordinary people, in their own language. Most people could not read Latin, so he wanted a Bible they could understand. Families have long learned the faith through a few Old Testament stories. Think of Noah and the ark, and Moses leading his people out of Egypt. Think of David and Goliath, Joseph and his coat, Jonah and the big fish, and Daniel with the lions.</p>
     <p>They aren't Luther's stories. Most are thousands of years older than he was. But Luther wanted every family to know them, and he filled his own prayer book with Bible pictures for children. Old stories, told gently, passed down from one generation to the next.</p>
   </section>
+<!-- insights:imagine -->
+  <aside class="ins-imagine" aria-label="Imagine the scene. Imagination, not history.">
+    <span class="ins-ilabel">Imagine the scene <em>(imagination, not history)</em></span>
+    <p>Picture a family around a table in 1529, passing a little prayer book from hand to hand. Most of them can&#x27;t read well. But they can point at the pictures and tell the stories to each other.</p>
+  </aside>
+<!-- /insights:imagine -->
+<!-- insights:stories -->
+  <section class="wd-games" aria-labelledby="sbs-h">
+    <div class="sec-head"><h2 id="sbs-h">Read them scene by scene</h2><p class="hint">Each story retold in plain language, one short scene at a time, on Free Scripture, our sister site. Keep your own Bible open beside it.</p></div>
+    <ul class="ins-stories"><li><a href="https://freescripture.org/stories/noahs-ark/" rel="noopener"><b>Noah&#x27;s Ark</b><span>Genesis 6 to 9</span></a></li><li><a href="https://freescripture.org/stories/joseph-and-his-brothers/" rel="noopener"><b>Joseph and His Brothers</b><span>Genesis 37 to 50</span></a></li><li><a href="https://freescripture.org/stories/crossing-the-red-sea/" rel="noopener"><b>Crossing the Red Sea</b><span>Exodus 13 to 15</span></a></li><li><a href="https://freescripture.org/stories/david-and-goliath/" rel="noopener"><b>David and Goliath</b><span>1 Samuel 17</span></a></li><li><a href="https://freescripture.org/stories/jonah/" rel="noopener"><b>Jonah</b><span>Jonah 1 to 4</span></a></li><li><a href="https://freescripture.org/stories/daniel-in-the-lions-den/" rel="noopener"><b>Daniel in the Lions&#x27; Den</b><span>Daniel 6</span></a></li></ul>
+  </section>
+<!-- /insights:stories -->
+<!-- insights:deep -->
+  <section class="ins-deep" aria-labelledby="deep-h">
+    <div class="sec-head"><h2 id="deep-h">Go deeper</h2><p class="hint">Open any of these. Skip the ones you don't need.</p></div>
+    <div class="lw-acc">
+      <details>
+        <summary><span><h3 class="lw-acc-q">Your turn</h3><span class="lw-acc-sub">A quick question just for you</span></span></summary>
+        <div class="lw-acc-body"><div class="ins-turn" data-turn><p class="ins-prompt">Which old story do you know best?</p><div class="ins-chips" role="group" aria-label="Pick one"><button type="button" class="ins-chip" data-i="0" aria-pressed="false">Noah</button><button type="button" class="ins-chip" data-i="1" aria-pressed="false">Moses and the sea</button><button type="button" class="ins-chip" data-i="2" aria-pressed="false">David and Goliath</button><button type="button" class="ins-chip" data-i="3" aria-pressed="false">Jonah</button></div><div aria-live="polite"><p class="ins-reply" data-r="0" hidden>Read it scene by scene, then look up Genesis 6 to 9 in your own Bible. <a href="https://freescripture.org/stories/noahs-ark/" rel="noopener">Read it now &rsaquo;</a></p><p class="ins-reply" data-r="1" hidden>Read it scene by scene, then look up Exodus 14 in your own Bible. <a href="https://freescripture.org/stories/crossing-the-red-sea/" rel="noopener">Read it now &rsaquo;</a></p><p class="ins-reply" data-r="2" hidden>Read it scene by scene, then look up 1 Samuel 17 in your own Bible. <a href="https://freescripture.org/stories/david-and-goliath/" rel="noopener">Read it now &rsaquo;</a></p><p class="ins-reply" data-r="3" hidden>Read it scene by scene, then look up the book of Jonah in your own Bible. <a href="https://freescripture.org/stories/jonah/" rel="noopener">Read it now &rsaquo;</a></p></div><p class="ins-private">Nothing you pick is saved or shared. If something here feels heavy, talk with a pastor, leader, or other trusted adult.</p></div></div>
+      </details>
+      <details>
+        <summary><span><h3 class="lw-acc-q">Back then</h3><span class="lw-acc-sub">What life was like at the time</span></span></summary>
+        <div class="lw-acc-body"><p>Luther&#x27;s 1529 prayer book included fifty Bible pictures, made for children and for adults who couldn&#x27;t read well.</p><p>Luther translated the Old Testament too. His full German Bible came out in 1534.</p></div>
+      </details>
+      <details>
+        <summary><span><h3 class="lw-acc-q">Story or history?</h3><span class="lw-acc-sub">Things people often get wrong</span></span></summary>
+        <div class="lw-acc-body"><ul class="ins-pairs"><li><span class="ins-q"><span class="ins-tag">You might have heard</span>Jonah was swallowed by a whale.</span><span class="ins-a"><span class="ins-tag">What we know</span>The book of Jonah says “a large fish.” It doesn&#x27;t say what kind. Some older English Bibles use “whale” when Jesus retells the story in Matthew.</span></li><li><span class="ins-q"><span class="ins-tag">You might have heard</span>Joseph had a rainbow coat.</span><span class="ins-a"><span class="ins-tag">What we know</span>The Hebrew words are hard to translate. Many Bibles today say a long robe with sleeves.</span></li></ul><p style="margin-top:12px"><a class="btn-secondary" href="../story-or-history.html?stop=scripture">Play Story or History?</a></p></div>
+      </details>
+      <details>
+        <summary><span><h3 class="lw-acc-q">Taking it literally</h3><span class="lw-acc-sub">Words that can trip you up</span></span></summary>
+        <div class="lw-acc-body"><ul class="ins-pairs"><li><span class="ins-q">How tall was Goliath?</span><span class="ins-a">Old copies of 1 Samuel give different numbers. Some say nearly ten feet, others nearly seven. Either way, he was huge.</span></li><li><span class="ins-q">Did the whole story of Noah happen in forty days?</span><span class="ins-a">No. It rained forty days, but Noah&#x27;s family was on the ark for about a year.</span></li></ul></div>
+      </details>
+      <details>
+        <summary><span><h3 class="lw-acc-q">How people felt</h3><span class="lw-acc-sub">The feelings behind the story</span></span></summary>
+        <div class="lw-acc-body"><table class="ins-felt"><thead><tr><th>Who</th><th>Felt</th><th>Why</th></tr></thead><tbody><tr><td>Joseph</td><td>Betrayed, then forgiving</td><td>He told his brothers, “Do not be afraid.”</td></tr><tr><td>Moses</td><td>Afraid to speak</td><td>He told God he wasn&#x27;t good with words.</td></tr><tr><td>Jonah</td><td>Angry</td><td>He was upset that God forgave his enemies.</td></tr></tbody></table></div>
+      </details>
+    </div>
+  </section>
+<!-- /insights:deep -->
 
   <section class="wd-games">
     <div class="sec-head"><h2>Play this stop</h2><p class="hint">Same story, three ways to learn it.</p></div>
@@ -125,8 +176,8 @@ body{background:#FFFCF4}
   </footer>
 </main>
 
-<script src="../worlds.js?v=2026092840"></script>
-<script src="../engine.js?v=2026092840"></script>
+<script src="../worlds.js?v=2026100148"></script>
+<script src="../engine.js?v=2026100148"></script>
 <script>
 (function(){
   if(typeof LWShell!=="undefined") LWShell.mount({page:"home",base:"../"});
@@ -135,5 +186,6 @@ body{background:#FFFCF4}
   }
 })();
 </script>
+<script src="../insights.js?v=2026100148"></script>
 </body>
 </html>

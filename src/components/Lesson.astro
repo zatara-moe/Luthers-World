@@ -30,6 +30,20 @@ const unit = book.unit === "Chapter" || book.unit === "Capítulo" ? t.chapter : 
   <div class="note-box">{stop.creed.lines.map((l) => <p>{l}</p>)}</div>
 </>)}
 
+{stop.mean.length > 0 && (<>
+  <h2>{t.mean}</h2>
+  <ul>
+    {stop.mean.map((m) => <li><strong>“{m[0]}”</strong> {m[1]}</li>)}
+  </ul>
+</>)}
+
+{stop.literal.length > 0 && (<>
+  <h2>{t.literal}</h2>
+  <ul>
+    {stop.literal.map((q) => <li><strong>{q[0]}</strong> {q[1]}</li>)}
+  </ul>
+</>)}
+
 {stop.terms.length > 0 && (<>
   <h2>{t.terms}</h2>
   <ul>

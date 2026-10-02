@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<script>/* apply saved text size and theme before the first paint */(function(){try{var s=JSON.parse(localStorage.getItem("lw_v2")||"null"),p=s&&s.activePlayer,c=(p&&s.settings&&s.settings[p])||{},d=document.documentElement;d.style.fontSize={small:"100%",medium:"112.5%",large:"128%"}[c.textSize]||"112.5%";if(c.theme==="dark")d.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<script>/* apply saved text size and theme before the first paint */(function(){try{var s=JSON.parse(localStorage.getItem("lw_v2")||"null"),p=s&&s.activePlayer,c=(p&&s.settings&&s.settings[p])||{},d=document.documentElement;d.style.fontSize={small:"100%",medium:"112.5%",large:"128%"}[c.textSize]||"112.5%";if(c.theme==="dark")d.setAttribute("data-theme","dark");["focus","easy","together"].forEach(function(k){if(c[k])d.classList.add("lw-"+k);});}catch(e){}})();</script>
 <style>html{background:#faf8f5}html[data-theme="dark"]{background:#1b1519}</style>
 <title>The Small Catechism | Luther's Plain-Spoken Guide to the Faith | Luther's World</title>
 <meta name="description" content="Why Martin Luther wrote the Small Catechism in 1529, and the Six Chief Parts every household was meant to learn.">
@@ -22,16 +22,16 @@
 <meta name="twitter:description" content="Why Martin Luther wrote the Small Catechism in 1529, and the Six Chief Parts every household was meant to learn.">
 <meta name="twitter:image" content="https://luthersworld.com/og/trail-catechism.jpg">
 <meta name="twitter:image:alt" content="The Catechism Faith explained at the kitchen table.">
-<link rel="icon" href="../favicon.svg?v=2026092840" type="image/svg+xml">
-<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2026092840">
+<link rel="icon" href="../favicon.svg?v=2026100148" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2026100148">
 <link rel="manifest" href="../manifest.json">
 <meta name="theme-color" content="#5b2a54">
 <link rel="canonical" href="https://luthersworld.com/worlds/catechism">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css?v=2026092840">
-<link rel="stylesheet" href="../shell.css?v=2026092840">
+<link rel="stylesheet" href="../styles.css?v=2026100148">
+<link rel="stylesheet" href="../shell.css?v=2026100148">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"CreativeWork","name":"The Catechism","alternateName":"The Plain Teacher","description":"Why Martin Luther wrote the Small Catechism in 1529, and the Six Chief Parts every household was meant to learn.","url":"https://luthersworld.com/worlds/catechism","about":{"@type":"Person","name":"Martin Luther"},"isPartOf":{"@type":"WebSite","name":"Luther's World","url":"https://luthersworld.com/"}}
 </script>
@@ -55,14 +55,15 @@ body{background:#F6FBF9}
 .wd-navlink{font-size:.92rem;font-weight:700;color:var(--site-acc);text-decoration:none;display:flex;align-items:center;gap:5px}
 .wd-navlink:hover{opacity:.8}
 </style>
-<link rel="stylesheet" href="../buttons.css?v=2026092840">
+<link rel="stylesheet" href="../buttons.css?v=2026100148">
 </head>
 <body>
-<script src="../state.js?v=2026092840"></script>
-<script src="../site-nav.js?v=2026092840"></script>
-<script src="../shell.js?v=2026092840"></script>
+<script src="../state.js?v=2026100148"></script>
+<script src="../learn-modes.js?v=2026100148"></script>
+<script src="../site-nav.js?v=2026100148"></script>
+<script src="../shell.js?v=2026100148"></script>
 <script>if(typeof LWShell!=="undefined")LWShell.mount({page:"home",base:"../"});</script>
-<script src="../bottom-nav.js?v=2026092840"></script>
+<script src="../bottom-nav.js?v=2026100148"></script>
 <main class="lw-main">
 <div class="col wd-wrap">
   <section class="wd-hero">
@@ -73,10 +74,54 @@ body{background:#F6FBF9}
     <div id="stampSlot"></div>
   </section>
 
+<!-- insights:scene -->
+  <section class="ins-scene" aria-labelledby="scene-h">
+    <h2 class="ins-kicker" id="scene-h">Scene card</h2>
+    <dl>
+      <div><dt>Who's here</dt><dd><ul class="ins-cast"><li><b>Martin Luther.</b> <span>A pastor and teacher, upset by what he found.</span></li><li><b>Village pastors.</b> <span>Some knew very little about the faith they were supposed to teach.</span></li><li><b>Parents.</b> <span>Luther wanted the head of each house to teach the faith at home.</span></li><li><b>Children and helpers.</b> <span>The people Luther pictured learning it around the table.</span></li></ul></dd></div>
+      <div><dt>Where</dt><dd>Villages all across Saxony. Luther wrote it at home in Wittenberg.</dd></div>
+      <div><dt>When</dt><dd>Church visits in 1527 and 1528. The Small Catechism came out in 1529.</dd></div>
+    </dl>
+    <a class="ins-tl" href="../timeline.html#luther-teacher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>See it on the timeline</a>
+  </section>
+<!-- /insights:scene -->
   <section class="wd-story">
     <p>In 1528, Luther and his friends visited churches across Saxony. They wanted to see what ordinary people had learned. What they found upset him. Some pastors couldn't explain the basics of the faith, and their people knew even less. So in 1529 Luther wrote the Small Catechism. It was a short, plain guide meant to be taught at home as well as in church.</p>
     <p>It covers six main parts: the Ten Commandments, the Apostles' Creed, the Lord's Prayer, Baptism, Confession, and the Lord's Supper. It also has prayers for morning, evening, and meals. His method was simple. He quoted a teaching, then explained it plainly enough for any parent to teach at the kitchen table.</p>
   </section>
+<!-- insights:imagine -->
+  <aside class="ins-imagine" aria-label="Imagine the scene. Imagination, not history.">
+    <span class="ins-ilabel">Imagine the scene <em>(imagination, not history)</em></span>
+    <p>Picture a farmhouse kitchen after supper. A parent unrolls a large printed sheet and reads one commandment aloud. A child repeats it. Then the parent asks the question printed underneath: “What does this mean?”</p>
+  </aside>
+<!-- /insights:imagine -->
+<!-- insights:deep -->
+  <section class="ins-deep" aria-labelledby="deep-h">
+    <div class="sec-head"><h2 id="deep-h">Go deeper</h2><p class="hint">Open any of these. Skip the ones you don't need.</p></div>
+    <div class="lw-acc">
+      <details>
+        <summary><span><h3 class="lw-acc-q">Your turn</h3><span class="lw-acc-sub">A quick question just for you</span></span></summary>
+        <div class="lw-acc-body"><div class="ins-turn" data-turn><p class="ins-prompt">Luther wanted faith taught at home. Who first taught you something about God?</p><div class="ins-chips" role="group" aria-label="Pick one"><button type="button" class="ins-chip" data-i="0" aria-pressed="false">A parent or grandparent</button><button type="button" class="ins-chip" data-i="1" aria-pressed="false">Someone at church</button><button type="button" class="ins-chip" data-i="2" aria-pressed="false">I&#x27;m learning it now, here</button><button type="button" class="ins-chip" data-i="3" aria-pressed="false">No one yet</button></div><div aria-live="polite"><p class="ins-reply" data-r="0" hidden>That&#x27;s exactly what Luther hoped for. Maybe ask them what they remember learning.</p><p class="ins-reply" data-r="1" hidden>A teacher, pastor, or leader. Luther&#x27;s catechism was meant for them too.</p><p class="ins-reply" data-r="2" hidden>Welcome. You&#x27;re doing what Luther wanted: learning one plain step at a time.</p><p class="ins-reply" data-r="3" hidden>Then start with the Creed Path or Start here. No background needed.</p></div><p class="ins-private">Nothing you pick is saved or shared. If something here feels heavy, talk with a pastor, leader, or other trusted adult.</p></div></div>
+      </details>
+      <details>
+        <summary><span><h3 class="lw-acc-q">Back then</h3><span class="lw-acc-sub">What life was like at the time</span></span></summary>
+        <div class="lw-acc-body"><p>The Small Catechism was first printed as large posters to hang on the wall, then as a little book.</p><p>Each part begins with a line like “As the head of the family should teach them.” Luther expected faith to be taught at home.</p><p>He also wrote a Large Catechism for pastors and adults who wanted to go deeper.</p></div>
+      </details>
+      <details>
+        <summary><span><h3 class="lw-acc-q">Story or history?</h3><span class="lw-acc-sub">Things people often get wrong</span></span></summary>
+        <div class="lw-acc-body"><ul class="ins-pairs"><li><span class="ins-q"><span class="ins-tag">You might have heard</span>The catechism is only for kids.</span><span class="ins-a"><span class="ins-tag">What we know</span>Luther said he prayed through it every day himself, like a child learning it for the first time.</span></li><li><span class="ins-q"><span class="ins-tag">You might have heard</span>Catechism means a test.</span><span class="ins-a"><span class="ins-tag">What we know</span>It comes from a Greek word for teaching out loud, so the words echo back.</span></li></ul><p style="margin-top:12px"><a class="btn-secondary" href="../story-or-history.html?stop=catechism">Play Story or History?</a></p></div>
+      </details>
+      <details>
+        <summary><span><h3 class="lw-acc-q">Taking it literally</h3><span class="lw-acc-sub">Words that can trip you up</span></span></summary>
+        <div class="lw-acc-body"><ul class="ins-pairs"><li><span class="ins-q">“What does this mean?” Didn&#x27;t Luther understand his own book?</span><span class="ins-a">It&#x27;s a teacher&#x27;s question. He asks it so you learn to explain each part in your own plain words.</span></li><li><span class="ins-q">“Daily bread.” Is that only bread?</span><span class="ins-a">No. Luther said it means everything we need for life: food, a home, family, good friends, good weather, and more.</span></li></ul></div>
+      </details>
+      <details>
+        <summary><span><h3 class="lw-acc-q">How people felt</h3><span class="lw-acc-sub">The feelings behind the story</span></span></summary>
+        <div class="lw-acc-body"><table class="ins-felt"><thead><tr><th>Who</th><th>Felt</th><th>Why</th></tr></thead><tbody><tr><td>Luther</td><td>Alarmed and sad</td><td>He saw how little people had been taught.</td></tr><tr><td>Some pastors</td><td>Embarrassed</td><td>They had never been trained well themselves.</td></tr><tr><td>Families</td><td>Unsure, then more confident</td><td>A short, plain guide made teaching possible.</td></tr></tbody></table></div>
+      </details>
+    </div>
+  </section>
+<!-- /insights:deep -->
 
   <section class="wd-games">
     <div class="sec-head"><h2>Play this stop</h2><p class="hint">Same story, three ways to learn it.</p></div>
@@ -125,8 +170,8 @@ body{background:#F6FBF9}
   </footer>
 </main>
 
-<script src="../worlds.js?v=2026092840"></script>
-<script src="../engine.js?v=2026092840"></script>
+<script src="../worlds.js?v=2026100148"></script>
+<script src="../engine.js?v=2026100148"></script>
 <script>
 (function(){
   if(typeof LWShell!=="undefined") LWShell.mount({page:"home",base:"../"});
@@ -135,5 +180,6 @@ body{background:#F6FBF9}
   }
 })();
 </script>
+<script src="../insights.js?v=2026100148"></script>
 </body>
 </html>

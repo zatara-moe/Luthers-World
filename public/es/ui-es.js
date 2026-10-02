@@ -298,6 +298,8 @@ var LW_ES_UI = {
     "Curious about the church's story": "Curiosidad por la historia de la iglesia",
     "Two thousand years of history and traditions, one chapter at a time.": "Dos mil años de historia y tradiciones, un capítulo a la vez.",
     "Just a few minutes a day": "Solo unos minutos al día",
+"Reading paths": "Rutas de lectura",
+"Short themed paths across books and the trail: Who is Jesus?, getting ready for communion, when life is hard, and more.": "Rutas cortas por temas, entre libros y la ruta de Lutero: ¿Quién es Jesús?, prepararse para la Santa Cena, cuando la vida es difícil y más.",
     "Short practice with Bible skills, words, and verses.": "Práctica corta para manejar la Biblia, con palabras y versículos.",
     "Warm up: books of the Bible": "Para calentar: libros de la Biblia",
     "What you learn anywhere on Luther's World shows up here to practice.": "Lo que aprendes en cualquier parte de Luther's World aparece aquí para practicar.",

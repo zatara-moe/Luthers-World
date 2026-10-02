@@ -22,7 +22,7 @@ const mount = `if(typeof LWShell!=="undefined")LWShell.mount({page:"${page}",bas
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 {lang === "es" && <script is:inline src={`${root}lang.js${v}`}></script>}
-<script is:inline>/* apply saved text size and theme before the first paint */(function(){try{var s=JSON.parse(localStorage.getItem("lw_v2")||"null"),p=s&&s.activePlayer,c=(p&&s.settings&&s.settings[p])||{},d=document.documentElement;d.style.fontSize={small:"100%",medium:"112.5%",large:"128%"}[c.textSize]||"112.5%";if(c.theme==="dark")d.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<script is:inline>/* apply saved text size and theme before the first paint */(function(){try{var s=JSON.parse(localStorage.getItem("lw_v2")||"null"),p=s&&s.activePlayer,c=(p&&s.settings&&s.settings[p])||{},d=document.documentElement;d.style.fontSize={small:"100%",medium:"112.5%",large:"128%"}[c.textSize]||"112.5%";if(c.theme==="dark")d.setAttribute("data-theme","dark");["focus","easy","together"].forEach(function(k){if(c[k])d.classList.add("lw-"+k);});}catch(e){}})();</script>
 <style is:inline>html{background:#faf8f5}html[data-theme="dark"]{background:#1b1519}</style>
 <title>{title}</title>
 <meta name="description" content={description}>
@@ -92,6 +92,7 @@ const mount = `if(typeof LWShell!=="undefined")LWShell.mount({page:"${page}",bas
 </head>
 <body>
 <script is:inline src={`${root}state.js${v}`}></script>
+<script is:inline src={`${root}learn-modes.js${v}`}></script>
 <script is:inline src={`${root}site-nav.js${v}`}></script>
 <script is:inline src={`${root}shell.js${v}`}></script>
 <script is:inline set:html={mount}></script>

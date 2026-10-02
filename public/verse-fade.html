@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<script>/* apply saved text size and theme before the first paint */(function(){try{var s=JSON.parse(localStorage.getItem("lw_v2")||"null"),p=s&&s.activePlayer,c=(p&&s.settings&&s.settings[p])||{},d=document.documentElement;d.style.fontSize={small:"100%",medium:"112.5%",large:"128%"}[c.textSize]||"112.5%";if(c.theme==="dark")d.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<script>/* apply saved text size and theme before the first paint */(function(){try{var s=JSON.parse(localStorage.getItem("lw_v2")||"null"),p=s&&s.activePlayer,c=(p&&s.settings&&s.settings[p])||{},d=document.documentElement;d.style.fontSize={small:"100%",medium:"112.5%",large:"128%"}[c.textSize]||"112.5%";if(c.theme==="dark")d.setAttribute("data-theme","dark");["focus","easy","together"].forEach(function(k){if(c[k])d.classList.add("lw-"+k);});}catch(e){}})();</script>
 <style>html{background:#faf8f5}html[data-theme="dark"]{background:#1b1519}</style>
 <title>Memorize: Learn the Catechism by Heart | Luther's World</title>
 <meta name="description" content="Learn the Ten Commandments, the Daily Prayers, the Creed, the Lord's Prayer, and Luther's words on Baptism and Communion by heart. The words fade a little each round until you can say them on your own. No clock, no score, given freely.">
@@ -22,16 +22,16 @@
 <meta name="twitter:description" content="Learn the catechism by heart, one fading word at a time. Free, for confirmation classes and anyone who wants the words to stay.">
 <meta name="twitter:image" content="https://luthersworld.com/og/memorize.jpg">
 <meta name="twitter:image:alt" content="Learn it by heart. The Commandments, the Creed, and the Lord's Prayer, one fading word at a time.">
-<link rel="icon" href="favicon.svg?v=2026092840" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026092840">
+<link rel="icon" href="favicon.svg?v=2026100148" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026100148">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#5b2a54">
 <link rel="canonical" href="https://luthersworld.com/verse-fade">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2026092840">
-<link rel="stylesheet" href="shell.css?v=2026092840">
+<link rel="stylesheet" href="styles.css?v=2026100148">
+<link rel="stylesheet" href="shell.css?v=2026100148">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":["WebPage","LearningResource"],"name":"Memorize the Catechism","url":"https://luthersworld.com/verse-fade","isAccessibleForFree":true,"learningResourceType":"Interactive Exercise","educationalUse":"Memorization practice","description":"Learn the Ten Commandments, Daily Prayers, Creed, and Lord's Prayer by heart as the words fade a little each round.","about":[{"@type":"Person","name":"Martin Luther"},{"@type":"Thing","name":"Small Catechism"}],"isPartOf":{"@type":"WebSite","name":"Luther's World","url":"https://luthersworld.com/"}}
 </script>
@@ -100,6 +100,27 @@
 .vf-ptext{font-size:.84rem;font-weight:700;color:var(--ink2);white-space:nowrap}
 .vf-stagelabel{font-size:.86rem;color:var(--ink3);margin-bottom:10px}
 .vf-controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+/* practice modes */
+.vf-modes{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 2px}
+.vf-modes-l{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin-right:2px}
+.vf-modes button{font-family:var(--body-btn);font-weight:600;font-size:.9rem;background:var(--paper);border:none;color:var(--ink2);padding:9px 14px;border-radius:999px;min-height:44px;cursor:pointer;box-shadow:var(--shadow-btn)}
+.vf-modes button[aria-pressed="true"]{background:var(--site-acc);color:#fff}
+html[data-theme="dark"] .vf-modes button[aria-pressed="true"]{background:#7a3d70}
+.vf-modes button:focus-visible{outline:3px solid var(--site-acc);outline-offset:2px}
+.vf-letter{cursor:pointer;border-radius:4px}
+.vf-letter:hover{background:var(--site-acc-soft)}
+.vf-letter .vf-rest{color:transparent;box-shadow:inset 0 -2px 0 var(--ink4)}
+.vf-letter.shown .vf-rest{color:var(--ink);box-shadow:inset 0 -2px 0 var(--gold);background:var(--gold-soft)}
+.vf-letter:focus-visible{outline:3px solid var(--site-acc);outline-offset:2px}
+.vf-orderhint{color:var(--ink4);font-style:italic}
+.vf-deck{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding-top:14px;border-top:1px dashed var(--rule)}
+.vf-deck[hidden]{display:none}
+.vf-piece{font-family:var(--body);font-size:1rem;line-height:1.4;text-align:left;background:var(--paper);color:var(--ink);border:none;border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;box-shadow:var(--shadow-btn)}
+.vf-piece:hover{box-shadow:var(--shadow-btn-hover)}
+.vf-piece:focus-visible{outline:3px solid var(--site-acc);outline-offset:2px}
+.vf-piece.nope{animation:vfnope .35s ease}
+@keyframes vfnope{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media(prefers-reduced-motion:reduce){.vf-piece.nope{animation:none;box-shadow:0 0 0 2px var(--ink4)}}
 .vf-btn{font-family:var(--body-btn);font-weight:600;font-size:.95rem;background:var(--paper);border:none;color:var(--ink2);
   padding:12px 20px;border-radius:var(--radius-sm);cursor:pointer;min-height:48px;
   box-shadow:var(--shadow-btn);transition:box-shadow .15s ease,transform .1s ease,background .15s,color .15s}
@@ -132,14 +153,15 @@
   .pass-card:hover,.set-tab:hover,.vf-btn:hover{transform:none}
 }
 </style>
-<link rel="stylesheet" href="buttons.css?v=2026092840">
+<link rel="stylesheet" href="buttons.css?v=2026100148">
 </head>
 <body>
-<script src="state.js?v=2026092840"></script>
-<script src="site-nav.js?v=2026092840"></script>
-<script src="shell.js?v=2026092840"></script>
+<script src="state.js?v=2026100148"></script>
+<script src="learn-modes.js?v=2026100148"></script>
+<script src="site-nav.js?v=2026100148"></script>
+<script src="shell.js?v=2026100148"></script>
 <script>if(typeof LWShell!=="undefined")LWShell.mount({page:"memorize"});</script>
-<script src="bottom-nav.js?v=2026092840"></script>
+<script src="bottom-nav.js?v=2026100148"></script>
 <script>setTimeout(function(){var m=document.querySelector("main.lw-building");if(m)m.classList.remove("lw-building");},1200);</script>
 
 <main class="col lw-main lw-building">
@@ -149,7 +171,7 @@
       <span class="pa-badge" id="pageBadge">Memorize</span>
       <span class="pa-meta" id="paMeta">The words fade as you go</span>
     </div>
-    <p class="vf-intro">Read it, then watch it disappear a little at a time. Tap any blank if you need a peek.</p>
+    <p class="vf-intro">Read it, then watch it disappear a little at a time. Tap any blank if you need a peek. Once you open a passage, you can also practice with first letters or by putting the pieces in order.</p>
 
     <!-- picker -->
     <div id="pickView">
@@ -162,6 +184,12 @@
     <!-- player -->
     <div id="playView" style="display:none">
       <button class="back-link" id="backBtn" type="button">&lsaquo; All passages</button>
+      <div class="vf-modes" id="vfModes" role="group" aria-label="How to practice">
+        <span class="vf-modes-l">Practice by</span>
+        <button type="button" data-mode="fade" aria-pressed="true">Fading words</button>
+        <button type="button" data-mode="letters" aria-pressed="false">First letters</button>
+        <button type="button" data-mode="order" aria-pressed="false">Putting it in order</button>
+      </div>
       <div class="vf-prog">
         <div class="vf-track"><div class="vf-fill" id="vfFill" style="width:0%"></div></div>
         <span class="vf-ptext" id="vfPtext">Step 1 of 5</span>
@@ -171,6 +199,7 @@
         <p class="vf-lead" id="vfLead"></p>
         <p class="vf-srcnote" id="vfSrcNote" style="display:none"></p>
         <p class="vf-text" id="vfText"></p>
+        <div class="vf-deck" id="vfDeck" hidden aria-label="Pieces to put in order"></div>
         <p class="lwg-hint" id="vfGlossHint" hidden>Tap a dotted word to see what it means.</p>
       </div>
       <div class="vf-controls">
@@ -205,14 +234,14 @@
   </footer>
 </main>
 
-<script src="worlds.js?v=2026092840"></script>
+<script src="worlds.js?v=2026100148"></script>
 <script>if(typeof LW!=="undefined"){var _t=LW.get("theme");if(_t==="dark")document.documentElement.setAttribute("data-theme","dark");}</script>
-<script src="engine.js?v=2026092840"></script>
-<script src="review.js?v=2026092840"></script>
-<script src="memorize-data.js?v=2026092840"></script>
-<script src="glossary-data.js?v=2026092840"></script>
-<script src="gloss-tap.js?v=2026092840"></script>
-<script src="verse-fade.js?v=2026092840"></script>
+<script src="engine.js?v=2026100148"></script>
+<script src="review.js?v=2026100148"></script>
+<script src="memorize-data.js?v=2026100148"></script>
+<script src="glossary-data.js?v=2026100148"></script>
+<script src="gloss-tap.js?v=2026100148"></script>
+<script src="verse-fade.js?v=2026100148"></script>
 <script>if(typeof LWShell!=="undefined")LWShell.mount({page:"memorize"});</script>
 <script>/* first render is done: show the content */(function(){var m=document.querySelector("main.lw-building");if(m)m.classList.remove("lw-building");})();</script>
 <noscript><style>.lw-building{visibility:visible}</style></noscript>

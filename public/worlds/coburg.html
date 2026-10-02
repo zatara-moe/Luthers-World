@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<script>/* apply saved text size and theme before the first paint */(function(){try{var s=JSON.parse(localStorage.getItem("lw_v2")||"null"),p=s&&s.activePlayer,c=(p&&s.settings&&s.settings[p])||{},d=document.documentElement;d.style.fontSize={small:"100%",medium:"112.5%",large:"128%"}[c.textSize]||"112.5%";if(c.theme==="dark")d.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<script>/* apply saved text size and theme before the first paint */(function(){try{var s=JSON.parse(localStorage.getItem("lw_v2")||"null"),p=s&&s.activePlayer,c=(p&&s.settings&&s.settings[p])||{},d=document.documentElement;d.style.fontSize={small:"100%",medium:"112.5%",large:"128%"}[c.textSize]||"112.5%";if(c.theme==="dark")d.setAttribute("data-theme","dark");["focus","easy","together"].forEach(function(k){if(c[k])d.classList.add("lw-"+k);});}catch(e){}})();</script>
 <style>html{background:#faf8f5}html[data-theme="dark"]{background:#1b1519}</style>
 <title>Coburg | A Mighty Fortress Is Our God | Luther's World</title>
 <meta name="description" content="Coburg Castle, where Martin Luther waited out the Diet of Augsburg, a year or two after writing his most famous hymn.">
@@ -22,16 +22,16 @@
 <meta name="twitter:description" content="Coburg Castle, where Martin Luther waited out the Diet of Augsburg, a year or two after writing his most famous hymn.">
 <meta name="twitter:image" content="https://luthersworld.com/og/trail-coburg.jpg">
 <meta name="twitter:image:alt" content="Coburg A mighty fortress.">
-<link rel="icon" href="../favicon.svg?v=2026092840" type="image/svg+xml">
-<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2026092840">
+<link rel="icon" href="../favicon.svg?v=2026100148" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2026100148">
 <link rel="manifest" href="../manifest.json">
 <meta name="theme-color" content="#5b2a54">
 <link rel="canonical" href="https://luthersworld.com/worlds/coburg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css?v=2026092840">
-<link rel="stylesheet" href="../shell.css?v=2026092840">
+<link rel="stylesheet" href="../styles.css?v=2026100148">
+<link rel="stylesheet" href="../shell.css?v=2026100148">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"CreativeWork","name":"Coburg","alternateName":"The Singing Reformer","description":"Coburg Castle, where Martin Luther waited out the Diet of Augsburg, a year or two after writing his most famous hymn.","url":"https://luthersworld.com/worlds/coburg","about":{"@type":"Person","name":"Martin Luther"},"isPartOf":{"@type":"WebSite","name":"Luther's World","url":"https://luthersworld.com/"}}
 </script>
@@ -55,14 +55,15 @@ body{background:#FAF8FD}
 .wd-navlink{font-size:.92rem;font-weight:700;color:var(--site-acc);text-decoration:none;display:flex;align-items:center;gap:5px}
 .wd-navlink:hover{opacity:.8}
 </style>
-<link rel="stylesheet" href="../buttons.css?v=2026092840">
+<link rel="stylesheet" href="../buttons.css?v=2026100148">
 </head>
 <body>
-<script src="../state.js?v=2026092840"></script>
-<script src="../site-nav.js?v=2026092840"></script>
-<script src="../shell.js?v=2026092840"></script>
+<script src="../state.js?v=2026100148"></script>
+<script src="../learn-modes.js?v=2026100148"></script>
+<script src="../site-nav.js?v=2026100148"></script>
+<script src="../shell.js?v=2026100148"></script>
 <script>if(typeof LWShell!=="undefined")LWShell.mount({page:"home",base:"../"});</script>
-<script src="../bottom-nav.js?v=2026092840"></script>
+<script src="../bottom-nav.js?v=2026100148"></script>
 <main class="lw-main">
 <div class="col wd-wrap">
   <section class="wd-hero">
@@ -73,10 +74,54 @@ body{background:#FAF8FD}
     <div id="stampSlot"></div>
   </section>
 
+<!-- insights:scene -->
+  <section class="ins-scene" aria-labelledby="scene-h">
+    <h2 class="ins-kicker" id="scene-h">Scene card</h2>
+    <dl>
+      <div><dt>Who's here</dt><dd><ul class="ins-cast"><li><b>Martin Luther.</b> <span>46 years old, still an outlaw, and stuck.</span></li><li><b>Philipp Melanchthon.</b> <span>His friend, speaking for the Lutherans at Augsburg.</span></li><li><b>Veit Dietrich.</b> <span>A young helper who stayed with Luther and heard him pray out loud.</span></li><li><b>Hans Luther.</b> <span>Luther&#x27;s father, who died while Luther was at Coburg.</span></li></ul></dd></div>
+      <div><dt>Where</dt><dd>Coburg Castle, a fortress on a hill at the southern edge of Saxony&#x27;s lands, as close to Augsburg as Luther could safely go.</dd></div>
+      <div><dt>When</dt><dd>April to October 1530. “A Mighty Fortress” was written a few years earlier.</dd></div>
+    </dl>
+    <a class="ins-tl" href="../timeline.html#luther-teacher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>See it on the timeline</a>
+  </section>
+<!-- /insights:scene -->
   <section class="wd-story">
     <p>In 1530, Luther was still an outlaw. He couldn't travel to Augsburg, where his friends would explain their beliefs to the emperor. So he waited at Coburg Castle, as close as he could safely go. From there he sent letter after letter to his friend Philipp Melanchthon, who spoke for the Lutherans in his place.</p>
     <p>A short time before, Luther had written the hymn “A Mighty Fortress Is Our God,” based on Psalm 46. He wanted the whole congregation to sing, so he wrote hymns plain enough for everyone. It's still one of the best-known hymns of the Reformation.</p>
   </section>
+<!-- insights:imagine -->
+  <aside class="ins-imagine" aria-label="Imagine the scene. Imagination, not history.">
+    <span class="ins-ilabel">Imagine the scene <em>(imagination, not history)</em></span>
+    <p>Picture a high stone window. Outside, crows and jackdaws squabble in the trees all day. Luther watches them and writes a joke letter home saying the birds are holding their own Diet, with lots of noise and nothing decided.</p>
+  </aside>
+<!-- /insights:imagine -->
+<!-- insights:deep -->
+  <section class="ins-deep" aria-labelledby="deep-h">
+    <div class="sec-head"><h2 id="deep-h">Go deeper</h2><p class="hint">Open any of these. Skip the ones you don't need.</p></div>
+    <div class="lw-acc">
+      <details>
+        <summary><span><h3 class="lw-acc-q">Your turn</h3><span class="lw-acc-sub">A quick question just for you</span></span></summary>
+        <div class="lw-acc-body"><div class="ins-turn" data-turn><p class="ins-prompt">Luther couldn&#x27;t be in the room where it happened, so he wrote letters and prayed. When have you helped from the sidelines?</p><div class="ins-chips" role="group" aria-label="Pick one"><button type="button" class="ins-chip" data-i="0" aria-pressed="false">Cheering someone on</button><button type="button" class="ins-chip" data-i="1" aria-pressed="false">Praying for someone</button><button type="button" class="ins-chip" data-i="2" aria-pressed="false">Doing a job nobody saw</button><button type="button" class="ins-chip" data-i="3" aria-pressed="false">I&#x27;d rather be in the room</button></div><div aria-live="polite"><p class="ins-reply" data-r="0" hidden>That counts. Luther&#x27;s letters kept his friend going.</p><p class="ins-reply" data-r="1" hidden>Luther did a lot of that at Coburg. Praying for someone is real help.</p><p class="ins-reply" data-r="2" hidden>Luther would call that a holy calling, even if no one noticed.</p><p class="ins-reply" data-r="3" hidden>Luther felt the same way. Sometimes we still have a part to play from far away.</p></div><p class="ins-private">Nothing you pick is saved or shared. If something here feels heavy, talk with a pastor, leader, or other trusted adult.</p></div></div>
+      </details>
+      <details>
+        <summary><span><h3 class="lw-acc-q">Back then</h3><span class="lw-acc-sub">What life was like at the time</span></span></summary>
+        <div class="lw-acc-body"><p>Before the Reformation, most church singing was done by the choir, in Latin. The people mostly listened.</p><p>Luther wrote dozens of hymns in German, plain enough for everyone to sing together.</p><p>Letters between Coburg and Augsburg traveled by rider and took days. Luther often waited and worried.</p></div>
+      </details>
+      <details>
+        <summary><span><h3 class="lw-acc-q">Story or history?</h3><span class="lw-acc-sub">Things people often get wrong</span></span></summary>
+        <div class="lw-acc-body"><ul class="ins-pairs"><li><span class="ins-q"><span class="ins-tag">You might have heard</span>Luther used tavern songs for his hymn tunes.</span><span class="ins-a"><span class="ins-tag">What we know</span>That&#x27;s a popular myth. Many think it comes from a mix-up of “bar form,” a pattern in music, with bars where people drink. Most of his tunes were new or came from older church songs. At least one borrowed a folk tune at first.</span></li><li><span class="ins-q"><span class="ins-tag">You might have heard</span>“A Mighty Fortress” was written at Coburg.</span><span class="ins-a"><span class="ins-tag">What we know</span>It was written a few years earlier. People connect it with Coburg because it fits Luther&#x27;s mood while he waited there.</span></li></ul><p style="margin-top:12px"><a class="btn-secondary" href="../story-or-history.html?stop=coburg">Play Story or History?</a></p></div>
+      </details>
+      <details>
+        <summary><span><h3 class="lw-acc-q">Taking it literally</h3><span class="lw-acc-sub">Words that can trip you up</span></span></summary>
+        <div class="lw-acc-body"><ul class="ins-pairs"><li><span class="ins-q">Is God a castle?</span><span class="ins-a">It&#x27;s a picture. Psalm 46 calls God our refuge and strength. A fortress was the safest place people knew.</span></li><li><span class="ins-q">Who is the “old evil foe” in the hymn?</span><span class="ins-a">The devil, the enemy of God and of us. The hymn says that enemy can&#x27;t win in the end.</span></li></ul></div>
+      </details>
+      <details>
+        <summary><span><h3 class="lw-acc-q">How people felt</h3><span class="lw-acc-sub">The feelings behind the story</span></span></summary>
+        <div class="lw-acc-body"><table class="ins-felt"><thead><tr><th>Who</th><th>Felt</th><th>Why</th></tr></thead><tbody><tr><td>Luther</td><td>Frustrated, then grieving</td><td>He couldn&#x27;t be at Augsburg, and his father died while he waited.</td></tr><tr><td>Melanchthon</td><td>Nervous</td><td>He carried a huge job without his friend in the room.</td></tr><tr><td>Veit Dietrich</td><td>Moved</td><td>He heard Luther pray loudly and boldly, like talking to a father.</td></tr></tbody></table></div>
+      </details>
+    </div>
+  </section>
+<!-- /insights:deep -->
 
   <section class="wd-games">
     <div class="sec-head"><h2>Play this stop</h2><p class="hint">Same story, three ways to learn it.</p></div>
@@ -125,8 +170,8 @@ body{background:#FAF8FD}
   </footer>
 </main>
 
-<script src="../worlds.js?v=2026092840"></script>
-<script src="../engine.js?v=2026092840"></script>
+<script src="../worlds.js?v=2026100148"></script>
+<script src="../engine.js?v=2026100148"></script>
 <script>
 (function(){
   if(typeof LWShell!=="undefined") LWShell.mount({page:"home",base:"../"});
@@ -135,5 +180,6 @@ body{background:#FAF8FD}
   }
 })();
 </script>
+<script src="../insights.js?v=2026100148"></script>
 </body>
 </html>

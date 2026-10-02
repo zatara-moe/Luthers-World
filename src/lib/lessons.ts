@@ -14,6 +14,7 @@ export type Stop = {
   n: number; slug: string; question: string; hook: string; share: string;
   place: string; article: string[]; readings: Reading[];
   creed: { name: string; lines: string[] } | null; terms: Term[];
+  mean: [string, string][]; literal: [string, string][];
   appHref: string;
 };
 export type Book = {
@@ -51,6 +52,13 @@ function load(lang: "en" | "es") {
   return ctx;
 }
 
+// "What does this mean?" and "Taking it literally" boxes (English only for now)
+const INSIGHTS: Record<string, { mean: [string, string][]; literal: [string, string][] }> = (() => {
+  const ctx: any = {}; vm.createContext(ctx);
+  vm.runInContext(read("public/lesson-insights.js"), ctx);
+  return ctx.LESSON_INSIGHTS || {};
+})();
+
 const catalog = (() => {
   const ctx: any = {}; vm.createContext(ctx);
   vm.runInContext(read("public/catalog.js"), ctx);
@@ -61,6 +69,7 @@ const catalog = (() => {
 })();
 
 function toStop(x: any, route: string, query: string): Stop {
+  const ins = query ? null : INSIGHTS[x.slug];
   return {
     n: x.n, slug: x.slug, question: x.question, hook: x.hook, share: x.share,
     place: x.short || x.place,
@@ -68,6 +77,8 @@ function toStop(x: any, route: string, query: string): Stop {
     readings: (x.readings || []).map((r: any) => ({ ref: r.ref, sum: r.sum })),
     creed: x.creed ? { name: x.creed.name, lines: [...x.creed.lines] } : null,
     terms: terms(x.terms),
+    mean: ins ? ins.mean.map((m) => [m[0], m[1]] as [string, string]) : [],
+    literal: ins ? ins.literal.map((m) => [m[0], m[1]] as [string, string]) : [],
     appHref: `confirmation.html${query}#/${route}/${x.n}/hook`,
   };
 }

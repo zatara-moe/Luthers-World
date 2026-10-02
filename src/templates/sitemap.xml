@@ -190,6 +190,30 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://luthersworld.com/start"/>
   </url>
   <url>
+    <loc>https://luthersworld.com/timeline</loc>
+    <lastmod>2026-10-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://luthersworld.com/paths</loc>
+    <lastmod>2026-10-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://luthersworld.com/story-or-history</loc>
+    <lastmod>2026-10-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://luthersworld.com/feelings</loc>
+    <lastmod>2026-10-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://luthersworld.com/es</loc>
     <lastmod>2026-09-25</lastmod>
     <changefreq>monthly</changefreq>

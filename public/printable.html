@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>/* apply saved text size and theme before the first paint */(function(){try{var s=JSON.parse(localStorage.getItem("lw_v2")||"null"),p=s&&s.activePlayer,c=(p&&s.settings&&s.settings[p])||{},d=document.documentElement;d.style.fontSize={small:"100%",medium:"112.5%",large:"128%"}[c.textSize]||"112.5%";if(c.theme==="dark")d.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<script>/* apply saved text size and theme before the first paint */(function(){try{var s=JSON.parse(localStorage.getItem("lw_v2")||"null"),p=s&&s.activePlayer,c=(p&&s.settings&&s.settings[p])||{},d=document.documentElement;d.style.fontSize={small:"100%",medium:"112.5%",large:"128%"}[c.textSize]||"112.5%";if(c.theme==="dark")d.setAttribute("data-theme","dark");["focus","easy","together"].forEach(function(k){if(c[k])d.classList.add("lw-"+k);});}catch(e){}})();</script>
 <style>html{background:#faf8f5}html[data-theme="dark"]{background:#1b1519}@media screen{.ws-grid,.key-grid{max-width:100%;overflow-x:auto}}
 </style>
 <title>Printable Unit Sheet | Luther's World</title>
@@ -24,12 +24,12 @@
 <meta name="twitter:image" content="https://luthersworld.com/og/printable.jpg">
 <meta name="twitter:image:alt" content="Printable Handouts A word search, key terms, and a memory passage for every stop, with an answer key.">
 <meta name="robots" content="noindex">
-<link rel="icon" href="favicon.svg?v=2026092840" type="image/svg+xml">
+<link rel="icon" href="favicon.svg?v=2026100148" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2026092840">
-<link rel="stylesheet" href="shell.css?v=2026092840">
+<link rel="stylesheet" href="styles.css?v=2026100148">
+<link rel="stylesheet" href="shell.css?v=2026100148">
 <style>
 /* ── screen chrome, hidden when printing ── */
 .pr-bar{padding:28px 0 6px;margin:0 0 6px}
@@ -111,14 +111,15 @@
   a{text-decoration:none;color:#000}
 }
 </style>
-<link rel="stylesheet" href="buttons.css?v=2026092840">
+<link rel="stylesheet" href="buttons.css?v=2026100148">
 </head>
 <body>
-<script src="state.js?v=2026092840"></script>
-<script src="site-nav.js?v=2026092840"></script>
-<script src="shell.js?v=2026092840"></script>
+<script src="state.js?v=2026100148"></script>
+<script src="learn-modes.js?v=2026100148"></script>
+<script src="site-nav.js?v=2026100148"></script>
+<script src="shell.js?v=2026100148"></script>
 <script>if(typeof LWShell!=="undefined")LWShell.mount({page:"leader"});</script>
-<script src="bottom-nav.js?v=2026092840"></script>
+<script src="bottom-nav.js?v=2026100148"></script>
 <script>setTimeout(function(){var m=document.querySelector("main.lw-building");if(m)m.classList.remove("lw-building");},1200);</script>
 <main class="col lw-main lw-building">
   <div class="pr-bar noprint">
@@ -141,8 +142,8 @@
   </footer>
 </main>
 
-<script src="worlds.js?v=2026092840"></script>
-<script src="memorize-data.js?v=2026092840"></script>
+<script src="worlds.js?v=2026100148"></script>
+<script src="memorize-data.js?v=2026100148"></script>
 <script>
 /* ============================================================
    PRINTABLE UNIT SHEET

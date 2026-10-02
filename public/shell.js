@@ -130,6 +130,25 @@ var LWShell = (function () {
     head.appendChild(x);
     panel.appendChild(head);
 
+    /* How I learn best: three switches that follow this player everywhere */
+    if (typeof LWModes !== "undefined") {
+      var lh = el("div", "lw-lhead", '<b>How I learn best</b><span>Turn on any that help. You can mix them.</span>');
+      panel.appendChild(lh);
+      LWModes.KEYS.forEach(function (k) {
+        var info = LWModes.INFO[k];
+        var row = el("div", "lw-srow lw-lrow", '<span class="lw-ltext"><span class="lw-slabel">' + info.t + '</span><span class="lw-ldesc">' + info.d + '</span></span>');
+        var b = el("button", "lw-toggle");
+        b.type = "button";
+        b.setAttribute("aria-label", info.t);
+        function paint() { var on = LWModes.on(k); b.textContent = on ? "On" : "Off"; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); }
+        b.onclick = function () { LWModes.set(k, !LWModes.on(k)); paint(); };
+        paint();
+        row.appendChild(b);
+        panel.appendChild(row);
+      });
+      panel.appendChild(el("div", "lw-lsep"));
+    }
+
     var sRow = el("div", "lw-srow", '<span class="lw-slabel">Sound</span>');
     var sBtn = el("button", "lw-toggle");
     function paintSound() {

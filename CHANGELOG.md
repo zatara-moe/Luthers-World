@@ -2,6 +2,296 @@
 
 Newest first.
 
+WHAT'S NEW (October 1, 2026, part 48): STORY OR HISTORY?
+=========================================================
+Includes parts 43 to 47.
+
+NEW GAME (luthersworld.com/story-or-history)
+ - 31 statements about Luther's life and the Bible stories. Tap Story
+   (a legend, tradition, or mix-up) or History (it really happened).
+ - Every answer gets a short, kind explanation and a link to the trail
+   stop. Right: "Good eye. That one's a story." Wrong: "Close, but that
+   one's a story." No score and no clock.
+ - Rounds of 8, drawn so you don't see repeats until you've seen most of
+   them. "Play another round" at the end.
+ - Each trail stop's "Story or history?" fold-out now has a "Play Story or
+   History?" button that starts the game with that stop's statements.
+ - "All the answers" at the bottom lists every statement with what we
+   know, for leaders and parents (and for search engines).
+ - On the Play hub, in llms.txt and the sitemap, with its own share
+   picture. Works with Focus, Easy reading, and dark mode.
+
+ACCURACY
+An independent reviewer checked every statement. Changes, also made on
+the matching trail stops:
+ - The Ninety-Five Theses and the church door: historians still debate
+   it. Melanchthon first told that part after Luther died. The game asks
+   whether historians are sure, which they aren't.
+ - Jonah: "The book of Jonah says a large fish." Some older English
+   Bibles say "whale" when Jesus retells it in Matthew.
+ - Eisleben: the quarrel Luther came home to settle was among the counts
+   who ruled the area.
+ - Wartburg: "armed riders," not "masked."
+ - "Bar form" is called a likely source of the tavern-song myth, not a
+   proven one.
+ - Asset version ?v=2026100148.
+
+WHAT'S NEW (October 1, 2026, part 47): HOW I LEARN BEST
+========================================================
+Includes parts 43 to 46.
+
+One set of lessons for everyone, shown the way each person learns best.
+Three switches, saved per player like text size and theme, so a parent
+and child on one tablet each keep their own. Mix and match. They change
+how pages look and behave, never what the lessons teach, and they never
+name a diagnosis.
+
+FOCUS (helps with ADHD and anyone easily overloaded)
+ - Lessons: the first step says "One step at a time. Take a break
+   whenever you like," instead of listing every step and minute. The
+   optional "What does this mean?" and "Taking it literally" boxes stay
+   hidden. Animations are turned down.
+ - After a stamp: "Nice work. This is a good place for a break."
+ - Trail stops: the story and puzzles show, and "Imagine the scene," the
+   Go deeper section, and the Kitchen Table guide wait behind one "Show
+   more about this stop" button.
+
+EASY READING (helps with dyslexia and low vision)
+ - More space between letters, words, and lines everywhere. One simple
+   font (headings too). No italics.
+ - Trail stops get a "Listen to the story" button (now on for everyone).
+ - Memorize opens on First letters.
+
+READ TOGETHER (a grown-up and a younger learner side by side)
+ - Lessons start with "Start together" and a short prayer to say out
+   loud, and end with "Talk about it together": two Kitchen Table
+   questions and something for the grown-up to share.
+ - Answers start on Draw instead of Type.
+ - Trail stops open the Kitchen Table guide and "Your turn" right away.
+ - Word search starts on Gentle (unless a level was already chosen).
+ - The parent guide's "Doing it together" tip now points to this switch.
+
+WHERE TO FIND THEM
+ - The settings button (sun icon) on every page: "How I learn best" is
+   at the top.
+ - In Learn the Faith: menu, then Reading and sound.
+ - A "Make it work for you" card on a new learner's first visit, with
+   one tap per switch.
+ - Spanish labels: Enfoque, Lectura fácil, Leer juntos. Also translated
+   in this release: Reading paths and "More ways to start."
+
+CHECKED
+ - Each switch on a phone in the site pages, the lesson app, Memorize,
+   and word search. Classes are set before the page paints, so nothing
+   jumps. English and Spanish. No script errors.
+ - Earlier fixes re-tested: parent sign-up, reading paths, lesson boxes.
+ - Asset version ?v=2026100147.
+
+WHAT'S NEW (October 1, 2026, part 46): FIRST-TIME USER FIXES
+=============================================================
+Includes parts 43, 44, and 45.
+
+Walked through the site on a phone, starting with no saved progress,
+three times: as a 9th grader, as a parent, and as that parent's younger
+child sharing the device.
+
+WHAT WORKED WELL (NO CHANGE)
+ - A lesson's seven steps: clear question, no-pressure guess, a game with
+   no score, four ways to answer (Type, Pick, Say, Draw), and a stamp.
+ - Word search difficulty levels, Kitchen Table guides, Passport.
+
+FIXED
+ - Parent sign-up bug: typing a name and then tapping Student, Parent,
+   or Leader erased the name and showed "Enter a name first." The name
+   now stays.
+ - After a parent signs up, "Add someone else" now starts on Student
+   (the next person is usually their child). Before, it started on
+   Parent.
+ - New "Their turn?" card at the top of the parent guide: one tap
+   switches the device to the child's own lessons and games. It also has
+   a short "Doing it together with a younger child?" tip: tap Listen,
+   answer with Draw or Pick, and try the Bible Stories word search on
+   Gentle.
+ - Word search links can open at a set difficulty (?level=gentle), so
+   that tip opens straight to the six-word grid.
+ - Too many choices right after sign-up: "What brings you here?" showed
+   twelve options before anything else. It now shows four (Preparing for
+   confirmation, New to faith, The Bible start to finish, Reading paths)
+   with "More ways to start (8)" one tap away.
+ - Home: the main "Learn the Faith" card is shorter and no longer
+   mentions parents and group leaders, so a teen reads it as theirs.
+   A separate line under it points parents, mentors, and leaders to the
+   guides.
+
+CHECKED
+ - Sign-up, a full first lesson start to stamp, parent sign-up, adding a
+   child, switching to the child, and the Gentle word search link.
+ - No script errors. Asset version ?v=2026100146.
+
+WHAT'S NEW (October 1, 2026, part 45): HELP CARDS NAME THE RIGHT LINE
+=====================================================================
+Includes parts 43 and 44.
+
+DECISION
+988 is the line for hopelessness and thoughts of self-harm. A child being
+hurt by someone needs a line built for that, so every help card now names
+both, each for its own job, plus 911 for danger right now:
+ - If someone is hurting you: Childhelp, call or text 1-800-422-4453, any
+   time (Spanish spoken). "Being hurt is never your fault."
+ - If you feel hopeless or think about hurting yourself: call or text 988.
+ - If you're in danger right now: call 911.
+ - A short note says these numbers are for the U.S.
+
+WHERE
+ - The "Carrying something heavy?" card in the six lessons that show it
+   (Forgive Us, Deliver Us, Forgiven Out Loud, Home and Life, Bodies and
+   Belongings, Waiting in the Dark). Adds a "Call Childhelp" button.
+ - That card now has a Spanish version too. Before this, Spanish mode
+   showed it in English. For Spanish, it adds "marca 988 y luego el 2."
+ - The help section on How are you feeling?
+ - The "What if my parent is hurting me?" answer in Home and Life.
+ - For group leaders: the safeguarding note now names Childhelp for
+   talking through suspected abuse and how to report it in your state.
+
+NOT CHANGED
+ - Page widths. Checked against freescripture.org: its reading column is
+   about 34em (roughly 65 characters a line) at 17px text. Luther's World
+   reading text is already capped at 66 to 68 characters a line at 18px,
+   which is better for dyslexia and low vision. Hub pages stay at 960px.
+ - Asset version stays ?v=2026100144.
+
+WHAT'S NEW (October 1, 2026, part 44): WHAT DOES THIS MEAN?, AND READING PATHS
+=================================================================================
+Includes part 43. If part 43 isn't published yet, this one upload has both.
+
+NEW IN 24 CATECHISM LESSONS
+(The Creed Path, Teach Us to Pray, Ten Words, Washed and Fed)
+ - "What does this mean?" Luther asked it about every line, so now the
+   lessons do too. Key phrases from the catechism text, quoted exactly,
+   each beside a plain, everyday meaning. A script confirmed every quote
+   matches the words the lesson already shows.
+ - "Taking it literally." Short, plain answers for words that trip
+   people up: "Does God have hands?", "Is baptism water magic?", "What's
+   a trespass?", "Is Amen like The End?", "Do I have to be good enough to
+   take communion?"
+ - Both are fold-outs in the Read step, closed until opened, and they
+   stay open when the page refreshes after you save a line.
+ - Also on each lesson's public page (luthersworld.com/learn/...), so
+   search engines and AI search can find them.
+ - English only for now. Spanish lessons look exactly as before.
+ - Written to the standing rules: never assumes the reader is baptized,
+   describes rather than prescribes where congregations differ (private
+   confession, age of first communion), and the Sixth Commandment stays
+   light. The "What if my parent is hurting me?" answer says it's never
+   their fault and points to a trusted adult, 911, and 988.
+
+NEW: READING PATHS (luthersworld.com/paths)
+ - Six short, themed paths built from stops that already exist, across
+   books and Luther's Trail:
+     * Who is Jesus? (5 stops)
+     * Getting ready for confirmation (6)
+     * Getting ready for communion (5)
+     * Luther's big discovery: grace (5, including three trail stops)
+     * When life is hard (5)
+     * Christmas (4)
+ - Progress comes from the stamps you already collect, so nothing new is
+   saved. The page shows a check on each stamped stop, a progress bar,
+   and a "Continue" button that goes to your next stop.
+ - Finish every stop and the path is yours: a "Path finished" seal on the
+   paths page and a new "Reading paths" section in your Passport. Path
+   seals are a bonus and don't change the 71-stamp total.
+ - Find it on the Learn hub ("Other ways in") and in the "What brings you
+   here?" list in Learn the Faith. Added to the sitemap and llms.txt, with
+   its own share picture.
+
+CHECKED
+ - The lesson app on a phone: boxes show in English, are hidden in
+   Spanish, and cause no script errors.
+ - Paths tested with sample progress: a finished path, a path partway
+   done, and untouched paths ("Start" instead of "Continue").
+ - Light and dark mode. Every link on the site resolves.
+ - An independent reviewer checked the theology, Bible references, and
+   wording. Fixes applied: Jesus "became human" (he didn't start then),
+   real-presence wording that follows Luther, no assumption the reader
+   is baptized, safer wording about forgiveness and abuse, and two
+   banned "not only" phrases.
+ - Asset version ?v=2026100144.
+
+WHAT'S NEW (October 1, 2026, part 43): TIMELINE, GO DEEPER, AND MORE WAYS IN
+==============================================================================
+Ideas borrowed from Free Scripture's design (its scene cards, timeline,
+and "insight" boxes), rebuilt for Luther's World. Nothing that was
+already here was removed. Every addition is a new layer you can open
+or skip, so the site works for a 12-year-old, a newcomer, and a group
+leader on the same page.
+
+NEW: THE TIMELINE (luthersworld.com/timeline)
+ - Three lines, each drawn to scale: Luther's life (1483 to 1546), the
+   church from Pentecost to today, and the Bible's big story.
+ - Tap any part of a line, or the colored buttons under it, to jump to
+   that part: key moments with dates, the people, a "big idea," and
+   links to the lessons and trail stops that cover it.
+ - Dotted stretches mark long, quiet periods. Faded stretches mark dates
+   nobody knows. Gold dots mark turning points. Early Bible dates are
+   labeled as estimates that scholars don't agree on.
+ - Trail stops you've stamped show a check mark on the timeline.
+ - Bible parts link to the matching Big Story stop and to scene-by-scene
+   retellings on Free Scripture (our sister site).
+
+NEW ON ALL 11 TRAIL STOPS
+ - Scene card: who's here, where, and when, before the story starts.
+   Helpful for anyone who likes to know the cast first.
+ - Imagine the scene: one short moment, clearly labeled "imagination,
+   not history."
+ - Go deeper (all closed until you open them):
+     * Your turn: a private question with tap-to-answer choices. Each
+       choice gets its own short reply. Nothing is saved or shared.
+     * Back then: what life was like at the time.
+     * Story or history?: common myths next to what historians know
+       (the hammer and nails, the fish barrels, the inkpot, "Here I
+       stand").
+     * Taking it literally: plain answers for words that trip people up
+       ("Was Luther on a diet?" "Is God a castle?").
+     * How people felt: the feelings behind the story.
+ - "See it on the timeline" link on every stop.
+ - Bible Stories stop: links to six stories retold scene by scene.
+
+NEW: HOW ARE YOU FEELING? (luthersworld.com/feelings)
+ - Nine feelings (anxious, afraid, lonely, sad or grieving, angry,
+   guilty, not good enough, unsure about God, thankful). Each opens a
+   short word of comfort and three or four lessons, prayers, or trail
+   stops that already exist on the site.
+ - An "It's really bad right now" tile goes straight to the 988 help
+   card, and every feeling has a "tell a trusted adult" line.
+
+MEMORIZE: THREE WAYS TO PRACTICE
+ - Fading words (the original), plus two new ways:
+     * First letters: every word shows only its first letter.
+     * Putting it in order: tap the phrases in the right order. A wrong
+       tap just wiggles. No score, no clock.
+ - Finishing any way counts the same, and the passage joins your review
+   schedule. Reviews still use the full fade.
+
+WHERE TO FIND THE NEW PAGES
+ - Home: two small buttons under "Start here."
+ - Learn hub: a new "Other ways in" shelf.
+ - The menu stays at five items. The new pages light up "Learn."
+ - Added to the sitemap, llms.txt (for AI search), and new share
+   pictures for both pages.
+
+CHECKED
+ - Phone (320px, 390px) and desktop (1280px), light and dark mode. No
+   sideways scrolling and no script errors.
+ - Every link on the site resolves. All 13 Free Scripture links were
+   checked live.
+ - Wording rules: no em dashes, no "not just," "not only," or
+   "journey," and nothing date-bound.
+ - An independent reviewer fact-checked every date and claim. Fixes
+   applied: Goliath's height, Luther's hymn tunes, German Bibles before
+   Luther, the Apocrypha note between the testaments, and softer wording
+   where history isn't certain.
+ - Asset version ?v=2026100143.
+
 WHAT'S NEW (September 29, 2026, part 42): NAVIGATION AND MOBILE REVIEW
 ========================================================================
 Checked every page's navigation on real phone widths (320px through

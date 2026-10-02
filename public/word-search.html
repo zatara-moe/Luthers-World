@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<script>/* apply saved text size and theme before the first paint */(function(){try{var s=JSON.parse(localStorage.getItem("lw_v2")||"null"),p=s&&s.activePlayer,c=(p&&s.settings&&s.settings[p])||{},d=document.documentElement;d.style.fontSize={small:"100%",medium:"112.5%",large:"128%"}[c.textSize]||"112.5%";if(c.theme==="dark")d.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<script>/* apply saved text size and theme before the first paint */(function(){try{var s=JSON.parse(localStorage.getItem("lw_v2")||"null"),p=s&&s.activePlayer,c=(p&&s.settings&&s.settings[p])||{},d=document.documentElement;d.style.fontSize={small:"100%",medium:"112.5%",large:"128%"}[c.textSize]||"112.5%";if(c.theme==="dark")d.setAttribute("data-theme","dark");["focus","easy","together"].forEach(function(k){if(c[k])d.classList.add("lw-"+k);});}catch(e){}})();</script>
 <style>html{background:#faf8f5}html[data-theme="dark"]{background:#1b1519}</style>
 <title>Free Word Search Puzzles About Martin Luther | Luther's World</title>
 <meta name="description" content="Play free word search puzzles that follow Martin Luther's life, the Small Catechism, the church year, and Bible stories. Three difficulty levels, big clear text, unlimited puzzles.">
@@ -22,16 +22,16 @@
 <meta name="twitter:description" content="Word search puzzles that follow Martin Luther's life and faith. Free, unlimited, accessible.">
 <meta name="twitter:image" content="https://luthersworld.com/og/word-search.jpg">
 <meta name="twitter:image:alt" content="Word Search Find the names and words from Luther's life, the catechism, and Bible stories.">
-<link rel="icon" href="favicon.svg?v=2026092840" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026092840">
+<link rel="icon" href="favicon.svg?v=2026100148" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026100148">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#5b2a54">
 <link rel="canonical" href="https://luthersworld.com/word-search">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2026092840">
-<link rel="stylesheet" href="shell.css?v=2026092840">
+<link rel="stylesheet" href="styles.css?v=2026100148">
+<link rel="stylesheet" href="shell.css?v=2026100148">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Game","name":"Luther's World Word Search","url":"https://luthersworld.com/word-search","genre":"Word Search Puzzle","isAccessibleForFree":true,"description":"Free word search puzzles that follow Martin Luther's life, the Small Catechism, the church year, and Bible stories, across eleven puzzle worlds and three difficulty levels.","about":{"@type":"Person","name":"Martin Luther"},"isPartOf":{"@type":"WebSite","name":"Luther's World","url":"https://luthersworld.com/"}}
 </script>
@@ -91,14 +91,15 @@
 @media(max-width:600px){.col{padding-bottom:120px}.bank.sticky{position:fixed;bottom:0;left:0;right:0;z-index:10;margin:0;padding:10px 14px;background:var(--paper);border-top:1px solid var(--rule);border-bottom:none;box-shadow:0 -6px 16px rgba(40,30,10,.12);max-height:32vh;overflow-y:auto}}
 @media(prefers-reduced-motion:reduce){.cell{transition:background .01s}.cell.sealing{animation:none;background:var(--found);color:var(--found-ink);box-shadow:inset 0 0 0 1.5px var(--acc)}.word-flash.show{animation:none}.prog .fill{transition:none}}
 </style>
-<link rel="stylesheet" href="buttons.css?v=2026092840">
+<link rel="stylesheet" href="buttons.css?v=2026100148">
 </head>
 <body>
-<script src="state.js?v=2026092840"></script>
-<script src="site-nav.js?v=2026092840"></script>
-<script src="shell.js?v=2026092840"></script>
+<script src="state.js?v=2026100148"></script>
+<script src="learn-modes.js?v=2026100148"></script>
+<script src="site-nav.js?v=2026100148"></script>
+<script src="shell.js?v=2026100148"></script>
 <script>if(typeof LWShell!=="undefined")LWShell.mount({page:"wordsearch"});</script>
-<script src="bottom-nav.js?v=2026092840"></script>
+<script src="bottom-nav.js?v=2026100148"></script>
 <main class="col lw-main">
   <h1 class="sr-only">Free Word Search Puzzles About Martin Luther's Life</h1>
   <div class="puzzle-area">
@@ -158,8 +159,8 @@
   </footer>
 </main>
 
-<script src="worlds.js?v=2026092840"></script>
-<script src="engine.js?v=2026092840"></script>
+<script src="worlds.js?v=2026100148"></script>
+<script src="engine.js?v=2026100148"></script>
 <script>if(typeof LW!=="undefined"){var _t=LW.get("theme");if(_t==="dark")document.documentElement.setAttribute("data-theme","dark");}</script>
 <script>
 var DIFF={gentle:{size:9,count:6,dirs:[[1,0],[0,1]],fill:"uniform",maxLen:7},classic:{size:12,count:10,dirs:[[1,0],[0,1],[1,1],[1,-1]],fill:"smart",maxLen:9},challenge:{size:15,count:16,dirs:[[1,0],[0,1],[1,1],[1,-1],[-1,0],[0,-1],[-1,-1],[-1,1]],fill:"smart",maxLen:99}};
@@ -173,6 +174,10 @@ var world=(params.get("world")&&WORLDS[params.get("world")])?params.get("world")
 var diff="classic",fm=0.54,counters={};
 var pendingFound=null,pendingKey=null;
 try{var sv=JSON.parse(localStorage.getItem("fp_ws")||"{}");if(sv.d&&DIFF[sv.d])diff=sv.d;if(sv.f)fm=sv.f;if(sv.c)counters=sv.c;if(!params.get("world")&&sv.w&&WORLDS[sv.w])world=sv.w;if(sv.fnd&&sv.fndKey){pendingFound=sv.fnd;pendingKey=sv.fndKey}}catch(e){}
+/* ?level=gentle (or classic, challenge) opens at that difficulty, for links from parent guides */
+/* Read together starts on Gentle unless this player already picked a level */
+try{if(typeof LWModes!=="undefined"&&LWModes.on("together")&&!(JSON.parse(localStorage.getItem("fp_ws")||"{}").d))diff="gentle";}catch(e){}
+if(params.get("level")&&DIFF[params.get("level")])diff=params.get("level");
 function puzzleKey(){return world+"|"+diff+"|"+(counters[world]||1)}
 function save(){try{localStorage.setItem("fp_ws",JSON.stringify({w:world,d:diff,f:fm,c:counters,fnd:Array.from(found),fndKey:puzzleKey()}))}catch(e){}}
 function safeReplaceState(url){try{history.replaceState(null,"",url)}catch(e){}}
@@ -258,7 +263,7 @@ function buildWorldCards(){var el=document.getElementById("worldGrid");el.innerH
 setActive("diffSeg","diff",diff);setActive("sizeSeg","size",fm.toFixed(2));showDiffAge();
 skin();buildWorldCards();build();
 </script>
-<script src="stamp-moment.js?v=2026092840"></script>
+<script src="stamp-moment.js?v=2026100148"></script>
 <script>if(typeof LWShell!=="undefined")LWShell.mount({page:"wordsearch"});</script>
 </body>
 </html>
