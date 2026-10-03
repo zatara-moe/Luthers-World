@@ -392,3 +392,10 @@ html.lw-focus.lw-showall .lw-showmore { display: none; }
 .wd-expect { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin: 12px 0 0; max-width: 52ch; font-size: .88rem; color: var(--ink2); line-height: 1.5; }
 .wd-x-m { font-weight: 700; color: var(--ink3); }
 .wd-x-h { background: var(--gold-soft); border-radius: 10px; padding: 6px 12px; }
+
+/* ---------- About: sister sites (part 51) ---------- */
+.ab-sis { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 10px; }
+.ab-sis a { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; background: var(--paper); border-radius: var(--radius-sm); box-shadow: var(--shadow-sm); text-decoration: none; border-bottom: none; color: var(--ink); }
+.ab-sis a:hover { box-shadow: var(--shadow-md); }
+.ab-sis b { font-weight: 700; color: var(--acc-deep); }
+.ab-sis span { font-weight: 400; font-size: .92rem; color: var(--ink2); line-height: 1.5; }

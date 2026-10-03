@@ -2,6 +2,25 @@
 
 Newest first.
 
+WHAT'S NEW (October 3, 2026, part 51): SISTER SITES IN ONE PLACE
+================================================================
+Links to other sites on every page made Luther's World feel like a blog
+instead of an app. Rule from now on: links to sister sites appear where
+a grown-up is deciding something, or where they fit what you're doing,
+never in every footer.
+
+ - Removed the "Sister sites" line from every footer (added in part 50).
+ - About now has an "Our sister sites" section (about.html#sisters):
+   Free Scripture, FablePixels, and Digital Lutheran Church, one line
+   each. It replaces the single Digital Lutheran Church sentence.
+ - Kept, because they fit the moment: the "Play it with younger kids"
+   buttons on the Bible Stories stop, the younger-child card on For
+   parents, and the younger-child card on How are you feeling?
+ - llms.txt keeps its Sister sites section, for AI search.
+ - Added .gitignore (build output and installed packages).
+
+Asset version: 2026100151.
+
 WHAT'S NEW (October 3, 2026, part 50): FABLEPIXELS, OUR SISTER SITE
 ===================================================================
 FablePixels (fablepixels.com) is the Hope for Americans site of play-it-
