@@ -235,10 +235,14 @@ html[data-theme="dark"] .gw-item.hit{box-shadow:0 0 0 2.5px var(--site-acc-text,
 
 /* scene-by-scene story links (Bible Stories stop, timeline) */
 .ins-stories { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; max-width: 66ch; }
-.ins-stories a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; background: var(--paper); border-radius: var(--radius-sm); box-shadow: var(--shadow-sm); text-decoration: none; color: var(--ink); min-height: 48px; }
-.ins-stories a:hover { box-shadow: var(--shadow-md); }
+.ins-stories li { padding: 12px 16px; background: var(--paper); border-radius: var(--radius-sm); box-shadow: var(--shadow-sm); }
+.ins-sh { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 .ins-stories b { font-weight: 700; }
-.ins-stories span { font-size: .86rem; color: var(--ink3); }
+.ins-sh span { font-size: .86rem; color: var(--ink3); }
+.ins-sl { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.ins-sl a { display: inline-flex; flex-direction: column; justify-content: center; min-height: 44px; padding: 6px 12px; border: 1px solid var(--rule); border-radius: var(--radius-sm); text-decoration: none; color: var(--acc-deep); font-weight: 700; font-size: .92rem; line-height: 1.25; }
+.ins-sl a:hover { border-color: var(--ink3); }
+.ins-sl a span { font-weight: 400; font-size: .8rem; color: var(--ink3); }
 
 /* ---------- timeline ---------- */
 .tl-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 6px; }
@@ -379,3 +383,12 @@ html.lw-focus:not(.lw-showall):not(.lw-together) .wd-kitchen { display: none; }
 .lw-showmore { display: none; }
 html.lw-focus .lw-showmore { display: inline-flex; align-items: center; gap: 6px; margin: 18px 0 0; min-height: 44px; }
 html.lw-focus.lw-showall .lw-showmore { display: none; }
+
+/* ---------- sister-site hand-off (part 50) ---------- */
+.lw-sib { margin: 28px 0 8px; padding: 18px 20px; background: var(--paper); border-radius: var(--radius-sm); box-shadow: var(--shadow-sm); max-width: 66ch; }
+.lw-sib h2 { font-size: var(--t-h3, 1.2rem); margin: 0 0 6px; }
+.lw-sib p { margin: 0; color: var(--ink2); line-height: 1.6; }
+.lw-sib-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.wd-expect { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin: 12px 0 0; max-width: 52ch; font-size: .88rem; color: var(--ink2); line-height: 1.5; }
+.wd-x-m { font-weight: 700; color: var(--ink3); }
+.wd-x-h { background: var(--gold-soft); border-radius: 10px; padding: 6px 12px; }

@@ -2,6 +2,53 @@
 
 Newest first.
 
+WHAT'S NEW (October 3, 2026, part 50): FABLEPIXELS, OUR SISTER SITE
+===================================================================
+FablePixels (fablepixels.com) is the Hope for Americans site of play-it-
+yourself Bible stories for kids about 4 to 12. Luther's World now points
+younger brothers and sisters there, and borrows three of its best ideas.
+
+LINKS TO FABLEPIXELS
+ - Bible Stories stop: each story now offers "Read it scene by scene"
+   (Free Scripture) and, where there is one, "Play it with younger kids"
+   (FablePixels): Noah, Joseph, David, Jonah, and Daniel.
+ - For parents (Kitchen Table): a new "A younger child at the table too?"
+   card links to FablePixels' First steps path and its story list.
+ - How are you feeling?: a new card for helping a younger child links to
+   the FablePixels feelings page.
+ - Every footer (English and Spanish, including lessons) now lists the
+   sister sites: Free Scripture, FablePixels, and Digital Lutheran Church.
+   llms.txt has a new Sister sites section.
+
+NEW GAME: PUT IT IN ORDER (in-order.html, under Play)
+Adapted from FablePixels' story-order game, with text cards instead of
+pictures and no voice. Nine sets: Luther's early years, Luther's later
+years, the six chief parts of the Small Catechism, the seven petitions of
+the Lord's Prayer, the church year, Lent to Easter, Old Testament stories,
+the first five books of the Bible, and the Gospels and Acts. Tap a card to
+fill the next place; when every place is full, the right ones lock in
+green. Hints, Start over, no score, no clock. Finished sets show "Done"
+for that player. ?set=church-year opens a set directly. New share image
+og/in-order.jpg; added to the Play hub, sitemap, and llms.txt.
+
+WHAT TO EXPECT ON EVERY TRAIL STOP
+Borrowed from FablePixels' "What to expect" card. Under each stop's name:
+about how long it takes to read, and a plain heads-up where a stop has a
+death, danger, or a sad part (Eisleben, Worms, Coburg, Katharina's House,
+Bible Stories).
+
+IN SEASON ON HOME
+Borrowed from FablePixels' seasonal stories. Around the big days, the
+seasonal stop takes the place of "Today's stop" (a half-finished puzzle
+still comes first):
+ - October 17 to 31: Reformation Day, Wittenberg
+ - November 9 to 11: Luther's birthday, Eisleben
+ - Advent, Christmas (to January 6), Lent, Holy Week, Easter week: the
+   Church Year (Easter is worked out for each year)
+ - June 23 to 25: the Augsburg Confession, Augsburg
+
+Asset version: 2026100150.
+
 WHAT'S NEW (October 1, 2026, part 49): NO READ-ALOUD, AND A SCREEN-SIZE REVIEW
 ==============================================================================
 Includes parts 43 to 48.

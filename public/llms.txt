@@ -43,6 +43,7 @@ Each stop has a scene card (who, where, when), the story, a clearly labeled "ima
 
 ## Play
 - [Story or History?](https://luthersworld.com/story-or-history): A game about Martin Luther myths and facts. Did he hammer the Ninety-Five Theses to the door? Throw an inkpot at the devil? Tap Story or History for 31 statements and see what historians know.
+- [Put It in Order](https://luthersworld.com/in-order): A sequencing game with nine sets: Luther's early and later years, the six chief parts of the Small Catechism, the seven petitions of the Lord's Prayer, the church year, Lent to Easter, Old Testament stories, the first five books of the Bible, and the Gospels and Acts. Hints, no score, no clock.
 - [Word search puzzles](https://luthersworld.com/word-search): Free word searches on Luther's life, the Small Catechism, the church year, and Bible stories.
 - [Crossword puzzles](https://luthersworld.com/crossword): Free crosswords where every clue teaches part of Luther's story.
 - [Answer Board](https://luthersworld.com/answer-board): A free quiz board game on the key words of every lesson and every stop on Luther's Trail, for one player or teams in a classroom.
@@ -58,3 +59,9 @@ Each stop has a scene card (who, where, when), the story, a clearly labeled "ima
 - [Empieza aquí](https://luthersworld.com/es/empieza): Ocho pasos cortos para quien empieza en la fe.
 - [El Camino del Credo](https://luthersworld.com/es/aprende/el-camino-del-credo): Los credos, parte por parte, en español.
 - [Palabras de la iglesia](https://luthersworld.com/es/palabras): Más de cien palabras de la iglesia en palabras sencillas.
+
+## Sister sites
+
+- [Free Scripture](https://freescripture.org): The Bible in plain language, with stories retold scene by scene.
+- [FablePixels](https://fablepixels.com): Interactive Bible stories for kids about 4 to 12. Children choose what they would do, then see what really happened.
+- [Digital Lutheran Church](https://digitallutheranchurch.com)

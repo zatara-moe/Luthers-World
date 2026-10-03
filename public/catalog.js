@@ -55,6 +55,7 @@ var LW_CATALOG = {
         { title: "Crossword", count: "Check and reveal help", line: "Every clue teaches a piece of Luther's story.", href: "crossword.html", icon: "grid" },
         { title: "Verse Fade", count: "Memory game", line: "Say a passage again and again as the words fade, until it's yours.", href: "verse-fade.html", icon: "fade" },
         { title: "Story or History?", count: "Myth or fact", line: "Did Luther really hammer the theses to the door? Tap Story or History, then see what historians know.", href: "story-or-history.html", icon: "split" },
+        { title: "Put It in Order", count: "Nine sets", line: "Luther's life, the six parts of the catechism, the Lord's Prayer, the church year, and books of the Bible. Tap the cards in order.", href: "in-order.html", icon: "order" },
         { title: "Answer Board", count: "Solo or teams", line: "Open a door, read the clue, name the answer. Play alone, or as teams with a group.", href: "answer-board.html", icon: "door" },
         { title: "Hidden Words", count: "Solo or teams", line: "Guess letters to reveal church words, the Commandments, and lines from Luther's life. Teams can spin the wheel.", href: "hidden-words.html", icon: "tiles" }
       ] }
@@ -95,6 +96,7 @@ var LW_ICONS = {
   door: "M6 21V8a6 6 0 0 1 12 0v13M4 21h16M14.5 14h.01",
   tiles: "M3 7h5v10H3zM9.5 7h5v10h-5zM16 7h5v10h-5z",
   timeline: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2",
+  order: "M10 6h10M10 12h10M10 18h10M4 5l1.5-1V8M3.8 14.2a1.4 1.4 0 0 1 2.6.6c0 1-2.6 2-2.6 3.2h2.8",
   split: "M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V15M12 18h.01",
   path: "M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 17h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6",
   heart: "M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"

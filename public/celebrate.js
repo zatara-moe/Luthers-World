@@ -24,7 +24,7 @@ var LWCelebrate = (function () {
     overlay.innerHTML =
       '<div class="lw-cel-card">' +
         '<p class="lw-cel-eyebrow">Stop complete</p>' +
-        '<img class="lw-cel-rose" src="' + (window.LW_BASE || "") + 'luther-rose.png?v=2026100149" alt="The Luther Rose" width="150" height="150">' +
+        '<img class="lw-cel-rose" src="' + (window.LW_BASE || "") + 'luther-rose.png?v=2026100150" alt="The Luther Rose" width="150" height="150">' +
         '<p class="lw-cel-name" id="lwCelName"></p>' +
         '<p class="lw-cel-sub" id="lwCelSub"></p>' +
         '<button type="button" class="lw-cel-btn">Continue</button>' +
