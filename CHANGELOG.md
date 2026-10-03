@@ -2,6 +2,28 @@
 
 Newest first.
 
+WHAT'S NEW (October 3, 2026, part 52): ONE FAMILY, SENTENCE CASE
+================================================================
+Part of the Hope for Americans faith-family review (Digital Lutheran
+Church, FablePixels, Free Scripture, Luther's World, the hub). Keeps the
+part 51 rule: sister links only where a grown-up is deciding something.
+
+ - No more all-caps labels. Every small label ("For parents", "The basics
+   of the faith", "Welcome, Mo!") is now sentence case at a readable size
+   (at least .85rem), with the wide letter spacing removed. Capitals hide
+   word shapes that dyslexic readers rely on. The certificate and the
+   stamp artwork keep their capitals on purpose.
+ - What to expect: one line under the introduction points parents to
+   Digital Lutheran Church's minute-by-minute Sunday guide.
+ - Start here: one line offers the short answers first ("Six questions
+   people ask first", on Digital Lutheran Church).
+ - About > Our sister sites: now in order of age, with the same words the
+   other family sites use. FablePixels: ages 4 to 12. Luther's World:
+   ages 10 and up. Free Scripture: any age. Digital Lutheran Church: pray,
+   and get ready for Sunday. Hope for Americans is linked.
+
+Asset version: 2026100352.
+
 WHAT'S NEW (October 3, 2026, part 51): SISTER SITES IN ONE PLACE
 ================================================================
 Links to other sites on every page made Luther's World feel like a blog
@@ -19,7 +41,7 @@ never in every footer.
  - llms.txt keeps its Sister sites section, for AI search.
  - Added .gitignore (build output and installed packages).
 
-Asset version: 2026100151.
+Asset version: 2026100352.
 
 WHAT'S NEW (October 3, 2026, part 50): FABLEPIXELS, OUR SISTER SITE
 ===================================================================

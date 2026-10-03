@@ -102,7 +102,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .tb-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
 .tb-name{display:flex;flex-direction:column;line-height:1.25}
 .tb-nm{font-family:var(--display);font-size:1.2rem;font-weight:600;color:var(--ink)}
-.tb-tag{font-size:.7rem;color:var(--ink3);letter-spacing:.04em;text-transform:uppercase;margin-top:1px}
+.tb-tag{font-size:.85rem;color:var(--ink3);letter-spacing:0;text-transform:none;margin-top:1px}
 
 /* ── mobile: the old link row hands off to the bottom tab bar,
    and "More" carries the two low-frequency destinations ── */
@@ -219,7 +219,7 @@ body.lw-has-tabbar{padding-bottom:76px}
 .tool-btn.primary:active{box-shadow:var(--shadow-glass-press);transform:translateY(2px) scale(.99)}
 
 /* ── game label — quiet, like Gerah's .promo-eyebrow ───────────── */
-.pa-badge{font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--site-acc)}
+.pa-badge{font-size:.85rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--site-acc)}
 
 /* ── completion banner ─────────────────────────────────────────── */
 .done{display:none;margin:18px 0;text-align:center;padding:22px 18px;border-radius:var(--radius-md);background:var(--paper);border:none;box-shadow:var(--shadow-md)}
@@ -293,8 +293,8 @@ html body .pp-hero .sub{margin:0 0 4px;max-width:var(--measure)}
 
 /* 2. eyebrow: one style, always site purple */
 html body .lw-eyebrow, html body .lg-eyebrow, html body .pa-badge, html body .wd-arch{
-  font-family:var(--body);font-size:var(--t-eyebrow);font-weight:700;letter-spacing:.08em;
-  text-transform:uppercase;color:var(--site-acc);margin:0 0 8px}
+  font-family:var(--body);font-size:var(--t-eyebrow);font-weight:700;letter-spacing:0;
+  text-transform:none;color:var(--site-acc);margin:0 0 8px}
 
 /* 3. page title (h1): one size, one face */
 html body .lw-title, html body .lg-hero h1, html body .prose h1, html body .pp-hero h1,

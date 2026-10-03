@@ -22,16 +22,16 @@
 <meta name="twitter:description" content="Word search puzzles that follow Martin Luther's life and faith. Free, unlimited, accessible.">
 <meta name="twitter:image" content="https://luthersworld.com/og/word-search.jpg">
 <meta name="twitter:image:alt" content="Word Search Find the names and words from Luther's life, the catechism, and Bible stories.">
-<link rel="icon" href="favicon.svg?v=2026100151" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026100151">
+<link rel="icon" href="favicon.svg?v=2026100352" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026100352">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#5b2a54">
 <link rel="canonical" href="https://luthersworld.com/word-search">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2026100151">
-<link rel="stylesheet" href="shell.css?v=2026100151">
+<link rel="stylesheet" href="styles.css?v=2026100352">
+<link rel="stylesheet" href="shell.css?v=2026100352">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Game","name":"Luther's World Word Search","url":"https://luthersworld.com/word-search","genre":"Word Search Puzzle","isAccessibleForFree":true,"description":"Free word search puzzles that follow Martin Luther's life, the Small Catechism, the church year, and Bible stories, across eleven puzzle worlds and three difficulty levels.","about":{"@type":"Person","name":"Martin Luther"},"isPartOf":{"@type":"WebSite","name":"Luther's World","url":"https://luthersworld.com/"}}
 </script>
@@ -44,14 +44,14 @@
 @media(min-width:600px){.puzzle-area .wrap{max-width:min(100%,max(380px,calc(100vh - 480px)))}}
 .ws-intro{font-size:1.05rem;line-height:1.65;color:var(--ink2);max-width:60ch;margin:6px 0 18px}
 .pa-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:20px}
-.pa-badge{font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--site-acc)}
+.pa-badge{font-size:.85rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--site-acc)}
 .pa-meta{font-size:.82rem;color:var(--ink3)}
 .pa-world{display:flex;align-items:center;gap:10px;margin:4px 0 2px}
 .pa-sil{width:34px;height:34px;flex-shrink:0;font-size:1.7rem;display:flex;align-items:center;justify-content:center}
 .pa-name{font-family:var(--body);font-size:1.75rem;font-weight:700;letter-spacing:-.02em;margin-top:4px}
 .pa-flavor{font-family:var(--body);font-size:.96rem;color:var(--acc-deep);margin-bottom:10px}
 .diff-row{display:flex;align-items:center;gap:8px;margin-bottom:2px;flex-wrap:wrap}
-.diff-row .dl{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.diff-row .dl{font-size:.85rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--ink3)}
 .diff-age{font-size:.84rem;color:var(--ink3);margin:0 0 12px}
 .bank{border-bottom:1px solid var(--rule);padding:0 0 8px;margin-bottom:8px}
 .bank-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px}
@@ -81,7 +81,7 @@
 .prog .pt{font-size:.86rem;font-weight:700;color:var(--acc-deep);white-space:nowrap}
 .bot-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
 .bot-left{display:flex;align-items:center;gap:8px;flex:1 0 auto}.bot-left .seg{flex-wrap:nowrap}
-.bot-left .sl{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.bot-left .sl{font-size:.85rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--ink3)}
 .bot-right{display:flex;align-items:center;gap:8px;margin-left:auto}
 .sb.s1{font-size:.76rem}.sb.s2{font-size:.9rem}.sb.s3{font-size:1.04rem}
 .new-btn{font-size:.82rem;padding:9px 18px;min-height:38px}
@@ -93,15 +93,15 @@
 @media(max-width:600px){.col{padding-bottom:120px}.bank.sticky{position:fixed;bottom:0;left:0;right:0;z-index:10;margin:0;padding:10px 14px;background:var(--paper);border-top:1px solid var(--rule);border-bottom:none;box-shadow:0 -6px 16px rgba(40,30,10,.12);max-height:32vh;overflow-y:auto}}
 @media(prefers-reduced-motion:reduce){.cell{transition:background .01s}.cell.sealing{animation:none;background:var(--found);color:var(--found-ink);box-shadow:inset 0 0 0 1.5px var(--acc)}.word-flash.show{animation:none}.prog .fill{transition:none}}
 </style>
-<link rel="stylesheet" href="buttons.css?v=2026100151">
+<link rel="stylesheet" href="buttons.css?v=2026100352">
 </head>
 <body>
-<script src="state.js?v=2026100151"></script>
-<script src="learn-modes.js?v=2026100151"></script>
-<script src="site-nav.js?v=2026100151"></script>
-<script src="shell.js?v=2026100151"></script>
+<script src="state.js?v=2026100352"></script>
+<script src="learn-modes.js?v=2026100352"></script>
+<script src="site-nav.js?v=2026100352"></script>
+<script src="shell.js?v=2026100352"></script>
 <script>if(typeof LWShell!=="undefined")LWShell.mount({page:"wordsearch"});</script>
-<script src="bottom-nav.js?v=2026100151"></script>
+<script src="bottom-nav.js?v=2026100352"></script>
 <main class="col lw-main">
   <h1 class="sr-only">Free Word Search Puzzles About Martin Luther's Life</h1>
   <div class="puzzle-area">
@@ -161,8 +161,8 @@
   </footer>
 </main>
 
-<script src="worlds.js?v=2026100151"></script>
-<script src="engine.js?v=2026100151"></script>
+<script src="worlds.js?v=2026100352"></script>
+<script src="engine.js?v=2026100352"></script>
 <script>if(typeof LW!=="undefined"){var _t=LW.get("theme");if(_t==="dark")document.documentElement.setAttribute("data-theme","dark");}</script>
 <script>
 var DIFF={gentle:{size:9,count:6,dirs:[[1,0],[0,1]],fill:"uniform",maxLen:7},classic:{size:12,count:10,dirs:[[1,0],[0,1],[1,1],[1,-1]],fill:"smart",maxLen:9},challenge:{size:15,count:16,dirs:[[1,0],[0,1],[1,1],[1,-1],[-1,0],[0,-1],[-1,-1],[-1,1]],fill:"smart",maxLen:99}};
@@ -265,7 +265,7 @@ function buildWorldCards(){var el=document.getElementById("worldGrid");el.innerH
 setActive("diffSeg","diff",diff);setActive("sizeSeg","size",fm.toFixed(2));showDiffAge();
 skin();buildWorldCards();build();
 </script>
-<script src="stamp-moment.js?v=2026100151"></script>
+<script src="stamp-moment.js?v=2026100352"></script>
 <script>if(typeof LWShell!=="undefined")LWShell.mount({page:"wordsearch"});</script>
 </body>
 </html>

@@ -22,16 +22,16 @@
 <meta name="twitter:description" content="Crosswords where every clue teaches a story. Free, accessible, unlimited.">
 <meta name="twitter:image" content="https://luthersworld.com/og/crossword.jpg">
 <meta name="twitter:image:alt" content="Crossword Every clue teaches a piece of Luther's story.">
-<link rel="icon" href="favicon.svg?v=2026100151" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026100151">
+<link rel="icon" href="favicon.svg?v=2026100352" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026100352">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#5b2a54">
 <link rel="canonical" href="https://luthersworld.com/crossword">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2026100151">
-<link rel="stylesheet" href="shell.css?v=2026100151">
+<link rel="stylesheet" href="styles.css?v=2026100352">
+<link rel="stylesheet" href="shell.css?v=2026100352">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Game","name":"Luther's World Crossword","url":"https://luthersworld.com/crossword","genre":"Crossword Puzzle","isAccessibleForFree":true,"description":"Free crossword puzzles where every clue teaches a piece of Martin Luther's story, across eleven puzzle worlds with check and reveal helpers.","about":{"@type":"Person","name":"Martin Luther"},"isPartOf":{"@type":"WebSite","name":"Luther's World","url":"https://luthersworld.com/"}}
 </script>
@@ -41,7 +41,7 @@
 <style>
 .puzzle-area{padding:22px 0 0}
 .pa-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:20px}
-.pa-badge{font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--site-acc)}
+.pa-badge{font-size:.85rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--site-acc)}
 .pa-meta{font-size:.82rem;color:var(--ink3)}
 .pa-world{display:flex;align-items:center;gap:10px;margin:4px 0 2px}
 .pa-sil{width:34px;height:34px;flex-shrink:0;font-size:1.7rem;display:flex;align-items:center;justify-content:center}
@@ -64,7 +64,7 @@
 .xc{position:relative;width:var(--cell,34px);height:var(--cell,34px);background:var(--paper);
   display:flex;align-items:center;justify-content:center;
   font-weight:700;font-size:calc(var(--cell,34px)*.5);color:var(--ink);
-  cursor:pointer;border:1px solid var(--ink3);text-transform:uppercase;margin:-0.5px}
+  cursor:pointer;border:1px solid var(--ink3);text-transform:none;margin:-0.5px}
 .xc.block{background:transparent;cursor:default;border:none;margin:0}
 .xc.active{background:var(--acc-soft);box-shadow:inset 0 0 0 2px var(--acc);z-index:2;border-color:var(--acc)}
 .xc.inword{background:var(--acc-soft)}
@@ -79,7 +79,7 @@
 /* current clue bar */
 .clue-bar{position:sticky;bottom:0;z-index:40;background:var(--acc-soft);border:1px solid var(--acc);border-radius:var(--radius-sm);
   padding:12px 14px;margin:0 0 14px;display:flex;align-items:center;gap:12px}
-.clue-bar .cb-dir{font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--acc-deep);flex-shrink:0;min-width:42px}
+.clue-bar .cb-dir{font-size:.85rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--acc-deep);flex-shrink:0;min-width:42px}
 .clue-bar .cb-text{font-family:var(--body);font-size:1.15rem;font-weight:400;color:var(--ink);flex:1;line-height:1.3}
 .clue-bar .cb-text .cb-n{font-weight:700;color:var(--acc-deep);font-family:var(--body);font-size:.95rem;margin-right:3px}
 .clue-bar .cb-nav{background:var(--paper);border:none;color:var(--acc-deep);width:34px;height:34px;border-radius:var(--radius-sm);
@@ -108,7 +108,7 @@
 /* clue lists */
 .clues-cols{display:grid;grid-template-columns:1fr;gap:18px;margin-top:18px;border-top:1px solid var(--rule);padding-top:16px}
 @media(min-width:560px){.clues-cols{grid-template-columns:1fr 1fr}}
-.clue-group h3{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px}
+.clue-group h3{font-size:.85rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--ink3);margin-bottom:8px}
 .clue-item{display:flex;gap:8px;padding:5px 6px;border-radius:var(--radius-sm);cursor:pointer;font-size:.9rem;line-height:1.35}
 .clue-item:hover{background:var(--paper2)}
 .clue-item.active{background:var(--acc-soft)}
@@ -119,7 +119,7 @@
 .done{display:none;margin:16px 0;text-align:center;padding:var(--radius-md) 16px;border-radius:var(--radius-md);background:var(--paper);border:none;box-shadow:var(--shadow-sm)}
 .done.show{display:block;animation:fade .5s ease}
 @keyframes fade{from{opacity:0}to{opacity:1}}
-.done .eyebrow{font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--acc-deep);opacity:.8;margin-bottom:5px}
+.done .eyebrow{font-size:.85rem;letter-spacing:0;text-transform:none;font-weight:700;color:var(--acc-deep);opacity:.8;margin-bottom:5px}
 .done .dline{font-family:var(--display);font-size:1.35rem;color:var(--ink);max-width:30ch;line-height:1.4;margin:0 auto 12px}
 .done .next-btn{font-family:var(--body-btn);font-weight:600;font-size:.9rem;background:var(--grad-acc);color:#fff;border:none;padding:10px 22px;border-radius:var(--radius-sm);cursor:pointer;
   box-shadow:var(--shadow-btn-acc);transition:box-shadow .15s ease,transform .1s ease,background .15s}
@@ -133,15 +133,15 @@
 @media(max-width:560px){.col{padding:0 12px}.clue-bar{padding:9px 11px;gap:8px}.clue-bar .cb-text{font-size:.92rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body{transition:none}.done.show{animation:none}}
 </style>
-<link rel="stylesheet" href="buttons.css?v=2026100151">
+<link rel="stylesheet" href="buttons.css?v=2026100352">
 </head>
 <body>
-<script src="state.js?v=2026100151"></script>
-<script src="learn-modes.js?v=2026100151"></script>
-<script src="site-nav.js?v=2026100151"></script>
-<script src="shell.js?v=2026100151"></script>
+<script src="state.js?v=2026100352"></script>
+<script src="learn-modes.js?v=2026100352"></script>
+<script src="site-nav.js?v=2026100352"></script>
+<script src="shell.js?v=2026100352"></script>
 <script>if(typeof LWShell!=="undefined")LWShell.mount({page:"crossword"});</script>
-<script src="bottom-nav.js?v=2026100151"></script>
+<script src="bottom-nav.js?v=2026100352"></script>
 
 <main class="col lw-main">
   <h1 class="sr-only">Free Crossword Puzzles About Martin Luther's Life</h1>
@@ -238,8 +238,8 @@
   </footer>
 </main>
 
-<script src="worlds.js?v=2026100151"></script>
-<script src="engine.js?v=2026100151"></script>
+<script src="worlds.js?v=2026100352"></script>
+<script src="engine.js?v=2026100352"></script>
 <script>if(typeof LW!=="undefined"){var _t=LW.get("theme");if(_t==="dark")document.documentElement.setAttribute("data-theme","dark");}</script>
 <script>
 
@@ -658,7 +658,7 @@ skinWorld();
 buildWorldCards();
 build();
 </script>
-<script src="stamp-moment.js?v=2026100151"></script>
+<script src="stamp-moment.js?v=2026100352"></script>
 <script>if(typeof LWShell!=="undefined")LWShell.mount({page:"crossword"});</script>
 </body>
 </html>

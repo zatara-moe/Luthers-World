@@ -22,16 +22,16 @@
 <meta name="twitter:description" content="Open a door, read the clue, name the answer. A free quiz board on the faith and Luther's life, for one player or a whole group.">
 <meta name="twitter:image" content="https://luthersworld.com/og/answer-board.jpg">
 <meta name="twitter:image:alt" content="Open a door. Name the answer. A quiz board on every lesson and every trail stop. Play alone or as teams.">
-<link rel="icon" href="favicon.svg?v=2026100151" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026100151">
+<link rel="icon" href="favicon.svg?v=2026100352" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026100352">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#5b2a54">
 <link rel="canonical" href="https://luthersworld.com/answer-board">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2026100151">
-<link rel="stylesheet" href="shell.css?v=2026100151">
+<link rel="stylesheet" href="styles.css?v=2026100352">
+<link rel="stylesheet" href="shell.css?v=2026100352">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Game","name":"Luther's World Answer Board","url":"https://luthersworld.com/answer-board","genre":"Quiz","isAccessibleForFree":true,"numberOfPlayers":{"@type":"QuantitativeValue","minValue":1,"maxValue":4},"description":"A free quiz board game on the Lutheran faith and Martin Luther's life. Each board is a book of lessons or a set of stops on Luther's Trail. Play alone, or as teams with a group.","about":[{"@type":"Person","name":"Martin Luther"},{"@type":"Thing","name":"Small Catechism"}],"isPartOf":{"@type":"WebSite","name":"Luther's World","url":"https://luthersworld.com/"}}
 </script>
@@ -50,7 +50,7 @@
 
 /* ---------- board ---------- */
 .ab-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:22px;flex-wrap:wrap}
-.ab-badge{font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--site-acc)}
+.ab-badge{font-size:.85rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--site-acc)}
 .ab-name{font-size:1.5rem;font-weight:700;letter-spacing:-.02em;margin:4px 0 2px;line-height:1.2}
 .ab-howto{font-size:.92rem;color:var(--ink2);margin-bottom:12px}
 .ab-bar{display:flex;align-items:center;gap:10px;margin:6px 0 14px}
@@ -64,7 +64,7 @@
 .ab-team .dot{width:12px;height:12px;border-radius:50%;flex:none}
 .ab-team .n{font-variant-numeric:tabular-nums;color:var(--ink)}
 .ab-team.turn{border-color:var(--ink);color:var(--ink)}
-.ab-team.turn::after{content:"Your turn";font-size:.68rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink3)}
+.ab-team.turn::after{content:"Your turn";font-size:.85rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--ink3)}
 
 /* phones: one strip per lesson, name on top, five doors across */
 .ab-grid{display:flex;flex-direction:column;gap:12px}
@@ -100,7 +100,7 @@
 .ab-panel{background:var(--page);width:100%;max-width:560px;max-height:92vh;overflow-y:auto;border-radius:22px 22px 0 0;box-shadow:var(--shadow-md);padding:20px 18px 24px;animation:abUp .25s ease both}
 @media(min-width:620px){.ab-panel{border-radius:22px}}
 @keyframes abUp{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
-.ab-ptag{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--cd);background:var(--cs);border-radius:999px;padding:5px 12px}
+.ab-ptag{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--cd);background:var(--cs);border-radius:999px;padding:5px 12px}
 .ab-clue{font-family:var(--display);font-size:1.45rem;line-height:1.35;color:var(--ink);margin:14px 0 16px}
 .ab-who{font-size:.86rem;color:var(--ink3);margin:-6px 0 12px}
 .ab-opts{display:grid;gap:8px}
@@ -129,15 +129,15 @@
 .hide{display:none!important}
 @media(prefers-reduced-motion:reduce){.ab-panel,.ab-toast.show{animation:none}.ab-door{transition:none}.ab-door:hover{transform:none}}
 </style>
-<link rel="stylesheet" href="buttons.css?v=2026100151">
+<link rel="stylesheet" href="buttons.css?v=2026100352">
 </head>
 <body>
-<script src="state.js?v=2026100151"></script>
-<script src="learn-modes.js?v=2026100151"></script>
-<script src="site-nav.js?v=2026100151"></script>
-<script src="shell.js?v=2026100151"></script>
+<script src="state.js?v=2026100352"></script>
+<script src="learn-modes.js?v=2026100352"></script>
+<script src="site-nav.js?v=2026100352"></script>
+<script src="shell.js?v=2026100352"></script>
 <script>if(typeof LWShell!=="undefined")LWShell.mount({page:"answer-board"});</script>
-<script src="bottom-nav.js?v=2026100151"></script>
+<script src="bottom-nav.js?v=2026100352"></script>
 
 <main class="lw-main">
   <!-- ======== PICK A BOARD ======== -->
@@ -215,10 +215,10 @@
 <canvas class="ab-fx" id="fx" aria-hidden="true"></canvas>
 <p class="sr-only" id="live" aria-live="polite"></p>
 
-<script src="worlds.js?v=2026100151"></script>
-<script src="engine.js?v=2026100151"></script>
-<script src="catalog.js?v=2026100151"></script>
-<script src="answer-board-data.js?v=2026100151"></script>
+<script src="worlds.js?v=2026100352"></script>
+<script src="engine.js?v=2026100352"></script>
+<script src="catalog.js?v=2026100352"></script>
+<script src="answer-board-data.js?v=2026100352"></script>
 <script>
 /* ============================================================
    ANSWER BOARD
@@ -610,6 +610,6 @@
   route();
 })();
 </script>
-<script src="stamp-moment.js?v=2026100151"></script>
+<script src="stamp-moment.js?v=2026100352"></script>
 </body>
 </html>
