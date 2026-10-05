@@ -17,14 +17,19 @@
 (function () {
   if (typeof MEM_PASSAGES === "undefined") { console.error("memorize-data.js did not load"); return; }
 
-  var STEPS = [0, 0.25, 0.5, 0.8, 1];
-  var STEP_LABEL = [
-    "Read it through. Nothing is hidden yet.",
-    "A few words are gone. Fill them in from memory.",
-    "Half of it is gone now.",
-    "Almost all of it. You are nearly reciting.",
-    "Every word. Say it from memory."
-  ];
+  /* level: gentle fades in seven small steps, classic in five, challenge in three */
+  var STEP_SETS = { gentle: [0, 0.15, 0.3, 0.45, 0.6, 0.8, 1], classic: [0, 0.25, 0.5, 0.8, 1], challenge: [0, 0.5, 1] };
+  var STEPS = STEP_SETS.classic;
+  function applyLevel() { var l = typeof fpLevel === "function" ? fpLevel("memorize") : "classic"; STEPS = STEP_SETS[l] || STEP_SETS.classic; }
+  applyLevel();
+  function stepLabel(i) {
+    var f = STEPS[i];
+    if (f === 0) return "Read it through. Nothing is hidden yet.";
+    if (f >= 1) return "Every word. Say it from memory.";
+    if (f < 0.35) return "A few words are gone. Fill them in from memory.";
+    if (f < 0.65) return "Half of it is gone now.";
+    return "Almost all of it. You are nearly reciting.";
+  }
 
   /* words that should be the last to disappear */
   var COMMON = {"the":1,"a":1,"an":1,"and":1,"or":1,"but":1,"of":1,"to":1,"in":1,"on":1,
@@ -173,6 +178,7 @@
     reviewing = false;
     clearReviewControls();
     passage = p;
+    applyLevel();
     words = p.text.split(/\s+/);
     order = fadeOrder(words);
     step = 0;
@@ -233,7 +239,7 @@
         srcNote.style.display = "none";
       }
     }
-    el("vfStageLabel").textContent = STEP_LABEL[step];
+    el("vfStageLabel").textContent = stepLabel(step);
     el("vfPtext").textContent = "Step " + (step + 1) + " of " + STEPS.length;
     el("vfFill").style.width = Math.round((step / (STEPS.length - 1)) * 100) + "%";
 
@@ -446,6 +452,8 @@
       ? "You went from reading it to saying it. We'll bring this one back tomorrow, then less and less often, so it stays."
       : "You went from reading it to saying it. Come back in a day or two and see if it stayed.";
     el("vfDone").classList.add("show");
+    if (window.LWShare) LWShare.render(el("vfDone"), { title: "Memorized · " + passage.name, grid: LWShare.SQ.yes.repeat(STEPS.length), url: "https://luthersworld.com/verse-fade", note: "One square for each step from reading it to saying it.", before: el("doneNext") });
+    if (typeof LWPractice !== "undefined") LWPractice.mark();
     el("vfDone").scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
@@ -554,11 +562,13 @@
 
   /* deep link: verse-fade.html?p=c1 */
   var params = new URLSearchParams(location.search);
-  var want = params.get("p");
+  var want = params.get("p"), wantSet = params.get("set");
+  if (wantSet && MEM_SETS.some(function (s) { return s.key === wantSet; })) currentSet = wantSet;
   renderTabs();
   renderGrid();
   if (want) {
     var hit = MEM_PASSAGES.filter(function (p) { return p.key === want; })[0];
     if (hit) { currentSet = hit.set; renderTabs(); renderGrid(); open(hit); }
   }
+  if (typeof fpLevelSeg === "function") fpLevelSeg(el("levelSeg"), "memorize", function () { applyLevel(); }, { gentle: "Seven small steps from reading it to saying it.", classic: "Five steps.", challenge: "Three steps: read it, half of it gone, then all of it." });
 })();

@@ -22,16 +22,16 @@
 <meta name="twitter:description" content="Crosswords where every clue teaches a story. Free, accessible, unlimited.">
 <meta name="twitter:image" content="https://luthersworld.com/og/crossword.jpg">
 <meta name="twitter:image:alt" content="Crossword Every clue teaches a piece of Luther's story.">
-<link rel="icon" href="favicon.svg?v=2026100352" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026100352">
+<link rel="icon" href="favicon.svg?v=2026100559" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026100559">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#5b2a54">
 <link rel="canonical" href="https://luthersworld.com/crossword">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2026100352">
-<link rel="stylesheet" href="shell.css?v=2026100352">
+<link rel="stylesheet" href="styles.css?v=2026100559">
+<link rel="stylesheet" href="shell.css?v=2026100559">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Game","name":"Luther's World Crossword","url":"https://luthersworld.com/crossword","genre":"Crossword Puzzle","isAccessibleForFree":true,"description":"Free crossword puzzles where every clue teaches a piece of Martin Luther's story, across eleven puzzle worlds with check and reveal helpers.","about":{"@type":"Person","name":"Martin Luther"},"isPartOf":{"@type":"WebSite","name":"Luther's World","url":"https://luthersworld.com/"}}
 </script>
@@ -133,15 +133,15 @@
 @media(max-width:560px){.col{padding:0 12px}.clue-bar{padding:9px 11px;gap:8px}.clue-bar .cb-text{font-size:.92rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body{transition:none}.done.show{animation:none}}
 </style>
-<link rel="stylesheet" href="buttons.css?v=2026100352">
+<link rel="stylesheet" href="buttons.css?v=2026100559">
 </head>
 <body>
-<script src="state.js?v=2026100352"></script>
-<script src="learn-modes.js?v=2026100352"></script>
-<script src="site-nav.js?v=2026100352"></script>
-<script src="shell.js?v=2026100352"></script>
+<script src="state.js?v=2026100559"></script>
+<script src="learn-modes.js?v=2026100559"></script>
+<script src="site-nav.js?v=2026100559"></script>
+<script src="shell.js?v=2026100559"></script>
 <script>if(typeof LWShell!=="undefined")LWShell.mount({page:"crossword"});</script>
-<script src="bottom-nav.js?v=2026100352"></script>
+<script src="bottom-nav.js?v=2026100559"></script>
 
 <main class="col lw-main">
   <h1 class="sr-only">Free Crossword Puzzles About Martin Luther's Life</h1>
@@ -238,8 +238,8 @@
   </footer>
 </main>
 
-<script src="worlds.js?v=2026100352"></script>
-<script src="engine.js?v=2026100352"></script>
+<script src="worlds.js?v=2026100559"></script>
+<script src="engine.js?v=2026100559"></script>
 <script>if(typeof LW!=="undefined"){var _t=LW.get("theme");if(_t==="dark")document.documentElement.setAttribute("data-theme","dark");}</script>
 <script>
 
@@ -340,9 +340,17 @@ var curDir="A",curNum=null,curCells=[];
 var revealedDate=Math.floor(Date.now()/86400000);
 var counters={};
 var pendingGrid=null,pendingGridKey=null;
-try{var sv=JSON.parse(localStorage.getItem("fpxw")||"{}");if(sv.size)cellSize=sv.size;if(sv.c)counters=sv.c;if(sv.g&&sv.gKey){pendingGrid=sv.g;pendingGridKey=sv.gKey}}catch(e){}
+/* preferences and half-finished grids live in the one store, per player (see engine.js) */
+var xwPrefs=typeof fpPrefs==="function"?fpPrefs("crossword",{}):{};
+var xwLegacy=typeof fpTakeLegacy==="function"?fpTakeLegacy("fpxw"):null;
+if(xwLegacy&&!xwPrefs.size){xwPrefs={size:xwLegacy.size,c:xwLegacy.c};var lw0=xwLegacy.gKey?String(xwLegacy.gKey).split("|")[0]:null;if(lw0&&xwLegacy.g&&typeof LW!=="undefined")LW.setSave(lw0,"crossword",{g:xwLegacy.g,gKey:xwLegacy.gKey,at:Date.now()});if(typeof fpSetPrefs==="function")fpSetPrefs("crossword",xwPrefs);}
+try{if(xwPrefs.size)cellSize=xwPrefs.size;if(xwPrefs.c)counters=xwPrefs.c;}catch(e){}
+function loadPendingGrid(){pendingGrid=null;pendingGridKey=null;if(typeof LW==="undefined")return;var sv=LW.getSave(world,"crossword");if(sv&&sv.g&&sv.gKey){pendingGrid=sv.g;pendingGridKey=sv.gKey}}
+loadPendingGrid();
 function xwKey(){return world+"|"+(counters[world]||1)}
-function saveState(){try{localStorage.setItem("fpxw",JSON.stringify({size:cellSize,c:counters,g:userGrid,gKey:xwKey()}))}catch(e){}}
+function gridHasLetters(){for(var r=0;r<userGrid.length;r++)for(var c=0;c<userGrid[r].length;c++)if(userGrid[r][c])return true;return false}
+function gridSolved(){if(!xword)return false;var all=xword.across.concat(xword.down);for(var i=0;i<all.length;i++){var cells=cellsFor(all[i]);for(var j=0;j<cells.length;j++)if(userGrid[cells[j].r][cells[j].c]!==all[i].word[j])return false}return true}
+function saveState(){try{if(typeof fpSetPrefs==="function")fpSetPrefs("crossword",{size:cellSize,c:counters});if(typeof LW==="undefined")return;if(gridHasLetters()&&!gridSolved())LW.setSave(world,"crossword",{g:userGrid,gKey:xwKey(),at:Date.now()});else LW.setSave(world,"crossword",null);}catch(e){}}
 
 var xwEl=document.getElementById("xw");
 var hiddenInput=document.getElementById("hiddenInput");
@@ -551,7 +559,9 @@ function checkSolved(){
     var eyebrowEl=document.getElementById("doneEyebrow");if(eyebrowEl)eyebrowEl.textContent=justStamped?"Crossword complete. Stamp added!":"Crossword complete";
     document.getElementById("dline").textContent=(justStamped?w.name+" is now in your Passport. ":"")+w.lines[Math.floor(Math.random()*w.lines.length)];if(window.LWStampMoment)setTimeout(function(){LWStampMoment(world);},30);
     var backEl=document.getElementById("backBtn");if(backEl){backEl.href="worlds/"+world+".html";backEl.textContent="Back to "+w.name}
-    document.getElementById("done").classList.add("show");
+    var doneBox=document.getElementById("done");doneBox.classList.add("show");
+    if(window.LWShare){var rows=[],n=all.length;for(var r=0;r<n;r+=5)rows.push(LWShare.SQ.yes.repeat(Math.min(5,n-r)));LWShare.render(doneBox,{title:"Crossword · "+w.name+" #"+counters[world],grid:rows.join("\n"),url:"https://luthersworld.com/crossword?world="+world,before:doneBox.querySelector(".done-actions")});}
+    saveState();
   }
 }
 
@@ -597,7 +607,7 @@ function buildWorldCards(){
     card.className="lw-stop"+(typeof LW!=="undefined"&&LW.earned(key)?" earned":"");
     card.style.setProperty("--s-ico",w.accSoft||"");
     card.innerHTML='<div class="lw-stoptop"><span class="lw-stopmotif">'+(w.icon||w.motif)+'</span><span class="lw-stoparch">'+(w.archetype||"")+'</span></div><span class="lw-stopname">'+w.name+'</span><span class="lw-stopline">'+w.flavor+'</span><div class="lw-stopfoot"><span class="lw-stopchev">\u203a</span></div>';
-    card.addEventListener("click",function(e){e.preventDefault();guarded(card,function(){world=key;counters[key]=counters[key]||1;skinWorld();build();window.scrollTo({top:0,behavior:"smooth"})})});
+    card.addEventListener("click",function(e){e.preventDefault();guarded(card,function(){world=key;counters[key]=counters[key]||1;loadPendingGrid();skinWorld();build();window.scrollTo({top:0,behavior:"smooth"})})});
     el.appendChild(card);
   });
 }
@@ -658,7 +668,8 @@ skinWorld();
 buildWorldCards();
 build();
 </script>
-<script src="stamp-moment.js?v=2026100352"></script>
+<script src="share-card.js?v=2026100559"></script>
+<script src="stamp-moment.js?v=2026100559"></script>
 <script>if(typeof LWShell!=="undefined")LWShell.mount({page:"crossword"});</script>
 </body>
 </html>

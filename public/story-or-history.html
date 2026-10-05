@@ -22,17 +22,17 @@
 <meta name="twitter:description" content="Inkpots, herring barrels, and hammer and nails. Which parts of Luther&#x27;s story really happened?">
 <meta name="twitter:image" content="https://luthersworld.com/og/story-or-history.jpg">
 <meta name="twitter:image:alt" content="Story or History? A Martin Luther myth game.">
-<link rel="icon" href="favicon.svg?v=2026100352" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026100352">
+<link rel="icon" href="favicon.svg?v=2026100559" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026100559">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#5b2a54">
 <link rel="canonical" href="https://luthersworld.com/story-or-history">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2026100352">
-<link rel="stylesheet" href="shell.css?v=2026100352">
-<link rel="stylesheet" href="buttons.css?v=2026100352">
+<link rel="stylesheet" href="styles.css?v=2026100559">
+<link rel="stylesheet" href="shell.css?v=2026100559">
+<link rel="stylesheet" href="buttons.css?v=2026100559">
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": ["WebPage", "LearningResource"], "name": "Story or History? A Martin Luther myth game", "url": "https://luthersworld.com/story-or-history", "isAccessibleForFree": true, "learningResourceType": "Game", "description": "Did Luther really hammer the Ninety-Five Theses to the church door? Tap Story or History for each statement about Martin Luther's life and the Bible, then see what historians know. No score, no clock.", "about": [{"@type": "Person", "name": "Martin Luther"}, {"@type": "Thing", "name": "Reformation"}], "isPartOf": {"@type": "WebSite", "name": "Luther's World", "url": "https://luthersworld.com/"}}
 </script>
@@ -60,6 +60,8 @@
 .sh-done h2{font-family:var(--display);font-size:1.4rem;font-weight:600;margin:0 0 8px}
 .sh-done p{color:var(--ink2);margin:0 0 16px;line-height:1.6}
 .sh-done .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.sh-done .lw-moment{margin:14px auto 6px}
+.sh-done .lw-share{text-align:center}
 .sh-tag{display:inline-block;font-size:.85rem;font-weight:700;letter-spacing:0;text-transform:none;border-radius:999px;padding:2px 8px;margin-left:4px;vertical-align:2px}
 .sh-story{background:#f5e3cc;color:#6e3c10}
 .sh-history{background:#dceedc;color:#274a28}
@@ -73,12 +75,12 @@ html[data-theme="dark"] .sh-fb a{color:#e3bddb}
 </style>
 </head>
 <body>
-<script src="state.js?v=2026100352"></script>
-<script src="learn-modes.js?v=2026100352"></script>
-<script src="site-nav.js?v=2026100352"></script>
-<script src="shell.js?v=2026100352"></script>
+<script src="state.js?v=2026100559"></script>
+<script src="learn-modes.js?v=2026100559"></script>
+<script src="site-nav.js?v=2026100559"></script>
+<script src="shell.js?v=2026100559"></script>
 <script>if(typeof LWShell!=="undefined")LWShell.mount({page:"story-or-history"});</script>
-<script src="bottom-nav.js?v=2026100352"></script>
+<script src="bottom-nav.js?v=2026100559"></script>
 <main class="lw-main">
   <section class="lw-head">
     <p class="lw-eyebrow">Play</p>
@@ -98,8 +100,10 @@ html[data-theme="dark"] .sh-fb a{color:#e3bddb}
     <p>A <a href="https://hopeforamericans.net" target="_blank" rel="noopener">Hope for Americans</a> project, made with care by volunteers.</p>
   </footer>
 </main>
-<script src="worlds.js?v=2026100352"></script>
-<script src="engine.js?v=2026100352"></script>
+<script src="worlds.js?v=2026100559"></script>
+<script src="engine.js?v=2026100559"></script>
+<script src="share-card.js?v=2026100559"></script>
+<script src="stamp-moment.js?v=2026100559"></script>
 <script>
 /* Story or History?  Rounds of 8. No score, no clock: each answer gets a short,
    kind explanation and a link to the trail stop. ?stop=erfurt puts that stop's
@@ -109,7 +113,13 @@ html[data-theme="dark"] .sh-fb a{color:#e3bddb}
   var es=function(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");};
   var want=new URLSearchParams(location.search).get("stop");
   var card=document.getElementById("shCard"),fill=document.getElementById("shFill"),pt=document.getElementById("shPtext");
-  var round=[],i=0,seen={};
+  var round=[],i=0,seen={},rightSet={},results=[],rounds=0;
+  /* what this player has seen, and which statements they have called correctly, is remembered per player.
+     A stop is stamped once every statement about that stop has been called right at least once. */
+  function loadSeen(){try{var sv=typeof LW!=="undefined"?LW.getSave("trail","storyhistory"):null;if(sv){seen=sv.seen||{};rightSet=sv.right||{};rounds=sv.rounds||0;}}catch(e){}}
+  function saveSeen(){try{if(typeof LW!=="undefined")LW.setSave("trail","storyhistory",{seen:seen,right:rightSet,rounds:rounds});}catch(e){}}
+  function stopTally(w){var all=0,got=0;CARDS.forEach(function(c,ix){if(c.w===w){all++;if(rightSet[ix])got++;}});return{all:all,got:got};}
+  loadSeen();
   function shuffle(a){for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=a[k];a[k]=a[j];a[j]=t;}return a;}
   function newRound(){
     var pool=CARDS.map(function(c,ix){return ix;}).filter(function(ix){return !seen[ix];});
@@ -117,7 +127,7 @@ html[data-theme="dark"] .sh-fb a{color:#e3bddb}
     var first=[];
     if(want){first=shuffle(pool.filter(function(ix){return CARDS[ix].w===want;}));want=null;}
     var rest=shuffle(pool.filter(function(ix){return first.indexOf(ix)<0;}));
-    round=first.concat(rest).slice(0,8);i=0;show();
+    round=first.concat(rest).slice(0,8);i=0;results=[];show();
   }
   function show(){
     var c=CARDS[round[i]];seen[round[i]]=1;
@@ -128,7 +138,8 @@ html[data-theme="dark"] .sh-fb a{color:#e3bddb}
     var f=card.querySelector(".sh-btn");if(f&&i>0)f.focus();
   }
   function answer(b,c){
-    var right=b.getAttribute("data-v")===c.a;
+    var isRight=b.getAttribute("data-v")===c.a;results.push(isRight);if(isRight)rightSet[round[i]]=1;saveSeen();
+    var right=isRight;
     [].forEach.call(card.querySelectorAll(".sh-btn"),function(x){x.disabled=true;});b.classList.add("picked");
     if(right&&typeof fpSoundFound==="function")fpSoundFound();
     var head=right?(c.a==="story"?"Good eye. That one's a story.":"Yes. That really happened."):(c.a==="story"?"Close, but that one's a story.":"Actually, that one really happened.");
@@ -137,8 +148,18 @@ html[data-theme="dark"] .sh-fb a{color:#e3bddb}
     var n=document.getElementById("shNext");n.onclick=function(){i++;if(i<round.length)show();else done();};n.focus();
   }
   function done(){
-    fill.style.width="100%";pt.textContent="Round done";
-    card.innerHTML='<div class="sh-done"><h2>Round done</h2><p>Every story about Luther started somewhere. Now you know which parts the records back up.</p><div class="row"><button class="btn-primary" id="shAgain">Play another round</button><a class="btn-secondary" href="index.html">Walk the trail</a></div></div>';
+    fill.style.width="100%";pt.textContent="Round done";rounds++;saveSeen();
+    /* a stop is stamped once every statement about it has been called right, across any number of rounds */
+    var touched={},fresh=[],partial=[];round.forEach(function(ix){touched[CARDS[ix].w]=1;});
+    Object.keys(touched).forEach(function(k){var t=stopTally(k);if(t.got===t.all){if(typeof fpStamp==="function"&&fpStamp(k,"storyhistory"))fresh.push(k);}else partial.push(WORLDS[k].name+" "+t.got+" of "+t.all);});
+    if(typeof LWPractice!=="undefined")LWPractice.mark();
+    if(typeof fpSoundDone==="function")fpSoundDone();
+    var line=fresh.length?(fresh.length===1?WORLDS[fresh[0]].name+" is now in your Passport.":fresh.map(function(k){return WORLDS[k].name;}).join(", ")+" are now in your Passport."):"Every story about Luther started somewhere. Now you know which parts the records back up.";
+    if(partial.length)line+=" A stop is stamped once you've called every statement about it right. So far: "+partial.join(", ")+".";
+    card.innerHTML='<div class="sh-done" id="done"><p class="lw-eyebrow" style="margin:0 0 4px">'+(fresh.length?"Round done. Stamp added!":"Round done")+'</p><h2>Round '+rounds+' done</h2><p>'+line+'</p><div class="done-actions row"><button class="btn-primary" id="shAgain">Play another round</button><a class="btn-secondary" href="index.html">Walk the trail</a></div></div>';
+    if(fresh.length&&window.LWStampMoment)LWStampMoment(fresh[0]);
+    var sq=results.map(function(r){return r?LWShare.SQ.yes:LWShare.SQ.no;});
+    if(window.LWShare)LWShare.render(document.getElementById("done"),{title:"Story or History? · Round "+rounds,grid:sq.slice(0,4).join("")+"\n"+sq.slice(4).join(""),url:"https://luthersworld.com/story-or-history",note:"Purple means you called it. White means the records surprised you.",before:document.querySelector("#done .done-actions")});
     document.getElementById("shAgain").onclick=newRound;document.getElementById("shAgain").focus();
   }
   newRound();

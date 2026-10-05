@@ -75,8 +75,41 @@ function todayLabel(){var d=new Date(),m=["Jan","Feb","Mar","Apr","May","Jun","J
    and one place progress is written.
    ============================================================ */
 function fpStamp(world, game) {
+  if (typeof LW === "undefined") return false;
+  /* true only the first time, so a game can say "Stamp added!" once and stay quiet on replays */
+  var fresh = LW.stamp(world, game);
+  if (typeof LWPractice !== "undefined") LWPractice.mark();
+  return fresh;
+}
+
+/* ============================================================
+   GAME PREFS + SAVES — per player, inside the one store.
+   Word Search and Crossword used to write their own global keys
+   (fp_ws, fpxw). Those saves belonged to everyone on the device
+   at once, never showed up in the Passport backup, and the home
+   page could not see them. Now a game keeps its small preferences
+   (difficulty, text size, puzzle counters) under LW settings and
+   its half-finished board under LW saves, with an "at" time so
+   "Pick up where you left off" can find it.
+   ============================================================ */
+function fpPrefs(game, fallback) {
+  if (typeof LW === "undefined") return fallback || {};
+  var p = LW.get("prefs_" + game);
+  return (p && typeof p === "object") ? p : (fallback || {});
+}
+function fpSetPrefs(game, prefs) {
   if (typeof LW === "undefined") return;
-  LW.stamp(world, game);
+  LW.set("prefs_" + game, prefs);
+}
+/* one-time pickup of an old global key: returns the parsed value once, then removes it */
+function fpTakeLegacy(key) {
+  try {
+    var raw = localStorage.getItem(key);
+    if (!raw) return null;
+    var v = JSON.parse(raw);
+    localStorage.removeItem(key);
+    return v;
+  } catch (e) { return null; }
 }
 function fpEarned(world) {
   if (typeof LW === "undefined") return false;
@@ -89,4 +122,48 @@ function fpPassport() {
 function fpActiveRider() {
   if (typeof LW === "undefined") return 0;
   return LW.activeId();
+}
+
+/* ============================================================
+   LEVEL — one Gentle / Classic / Challenge switch for every game,
+   saved per player and per game (prefs_<game>.level). Word Search
+   had this first; this makes the same three words mean the same
+   kind of thing everywhere:
+     gentle     more help on screen, smaller steps
+     classic    the game as designed
+     challenge  recall first, help hidden until asked for
+   fpLevel(game) reads it; fpLevelSeg(el, game, onChange, labels)
+   draws the switch into el.
+   ============================================================ */
+var FP_LEVELS = ["gentle", "classic", "challenge"];
+function fpLevel(game) {
+  var p = fpPrefs(game, {});
+  if (p.level && FP_LEVELS.indexOf(p.level) > -1) return p.level;
+  /* Read together starts gentle unless this player picked a level */
+  try { if (typeof LWModes !== "undefined" && LWModes.on("together")) return "gentle"; } catch (e) {}
+  return "classic";
+}
+function fpSetLevel(game, level) {
+  var p = fpPrefs(game, {}); p.level = level; fpSetPrefs(game, p);
+}
+function fpLevelSeg(el, game, onChange, labels) {
+  if (!el) return;
+  labels = labels || {};
+  var html = '<div class="diff-row fp-level"><span class="dl">Level</span><div class="seg" role="group" aria-label="Level">';
+  FP_LEVELS.forEach(function (l) {
+    html += '<button type="button" class="sb" data-level="' + l + '">' + (l.charAt(0).toUpperCase() + l.slice(1)) + '</button>';
+  });
+  html += '</div></div><p class="diff-age fp-level-note"></p>';
+  el.innerHTML = html;
+  function paint() {
+    var cur = fpLevel(game);
+    el.querySelectorAll("[data-level]").forEach(function (b) { var on = b.dataset.level === cur; b.classList.toggle("active", on); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+    var n = el.querySelector(".fp-level-note"); if (n) n.textContent = labels[cur] || "";
+  }
+  el.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-level]"); if (!b) return;
+    fpSetLevel(game, b.dataset.level); paint();
+    if (onChange) onChange(b.dataset.level);
+  });
+  paint();
 }

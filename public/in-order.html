@@ -22,17 +22,17 @@
 <meta name="twitter:description" content="Luther&#x27;s life, the catechism, the church year, and the books of the Bible. Tap the cards in the order they go.">
 <meta name="twitter:image" content="https://luthersworld.com/og/in-order.jpg">
 <meta name="twitter:image:alt" content="Put It in Order, a sequencing game from Luther&#x27;s World.">
-<link rel="icon" href="favicon.svg?v=2026100352" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026100352">
+<link rel="icon" href="favicon.svg?v=2026100559" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026100559">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#5b2a54">
 <link rel="canonical" href="https://luthersworld.com/in-order">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2026100352">
-<link rel="stylesheet" href="shell.css?v=2026100352">
-<link rel="stylesheet" href="buttons.css?v=2026100352">
+<link rel="stylesheet" href="styles.css?v=2026100559">
+<link rel="stylesheet" href="shell.css?v=2026100559">
+<link rel="stylesheet" href="buttons.css?v=2026100559">
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": ["WebPage", "LearningResource"], "name": "Put It in Order: Luther, the Catechism, and the Church Year", "url": "https://luthersworld.com/in-order", "isAccessibleForFree": true, "learningResourceType": "Game", "description": "Tap the cards in the right order: Luther's life, the six parts of the Small Catechism, the Lord's Prayer, the church year, Holy Week, and books of the Bible. Hints, no score, no clock.", "about": [{"@type": "Person", "name": "Martin Luther"}, {"@type": "Thing", "name": "Small Catechism"}, {"@type": "Thing", "name": "Liturgical year"}], "isPartOf": {"@type": "WebSite", "name": "Luther's World", "url": "https://luthersworld.com/"}}
 </script>
@@ -68,6 +68,8 @@ html[data-theme="dark"] .io-slot.ok{background:#1f3322;border-color:#7fbf83}
 .io-msg{margin-top:14px;border-radius:12px;padding:12px 16px;background:var(--gold-soft);line-height:1.6}
 .io-msg:empty{display:none}
 .io-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.io-done .lw-moment{margin:16px 0 4px}
+.io-done .lw-share{margin:14px 0 0;max-width:none}
 .io-all ol{margin:0;padding-left:22px;display:grid;gap:14px}
 .io-all ol ol{gap:2px;margin-top:4px}
 .io-all li span{color:var(--ink2)}
@@ -75,12 +77,12 @@ html.lw-focus .io-grid{grid-template-columns:1fr}
 </style>
 </head>
 <body>
-<script src="state.js?v=2026100352"></script>
-<script src="learn-modes.js?v=2026100352"></script>
-<script src="site-nav.js?v=2026100352"></script>
-<script src="shell.js?v=2026100352"></script>
+<script src="state.js?v=2026100559"></script>
+<script src="learn-modes.js?v=2026100559"></script>
+<script src="site-nav.js?v=2026100559"></script>
+<script src="shell.js?v=2026100559"></script>
 <script>if(typeof LWShell!=="undefined")LWShell.mount({page:"in-order"});</script>
-<script src="bottom-nav.js?v=2026100352"></script>
+<script src="bottom-nav.js?v=2026100559"></script>
 <main class="lw-main">
   <section class="lw-head">
     <p class="lw-eyebrow">Play</p>
@@ -97,8 +99,10 @@ html.lw-focus .io-grid{grid-template-columns:1fr}
     <p>A <a href="https://hopeforamericans.net" target="_blank" rel="noopener">Hope for Americans</a> project, made with care by volunteers.</p>
   </footer>
 </main>
-<script src="worlds.js?v=2026100352"></script>
-<script src="engine.js?v=2026100352"></script>
+<script src="worlds.js?v=2026100559"></script>
+<script src="engine.js?v=2026100559"></script>
+<script src="share-card.js?v=2026100559"></script>
+<script src="stamp-moment.js?v=2026100559"></script>
 <script>
 /* Put It in Order. Adapted from the FablePixels sequencing game for older
    learners: text cards instead of pictures, no voice. Tap a card to fill the
@@ -109,6 +113,8 @@ html.lw-focus .io-grid{grid-template-columns:1fr}
   var SETS=[{"id": "luther-early", "t": "Luther's early years", "k": "Luther's life", "d": "From a mining town to the emperor's court.", "href": "timeline.html#luther", "hl": "See it on the timeline", "items": [{"t": "Born in Eisleben", "n": "1483"}, {"t": "A lightning storm, and a vow to become a monk", "n": "July 1505, near Erfurt"}, {"t": "Mails the Ninety-Five Theses to his archbishop", "n": "October 31, 1517"}, {"t": "Stands before the emperor at Worms", "n": "April 1521"}, {"t": "His German New Testament is printed", "n": "September 1522, after months hidden at the Wartburg"}]}, {"id": "luther-later", "t": "Luther's later years", "k": "Luther's life", "d": "A family, a catechism, and a whole Bible in German.", "href": "timeline.html#luther", "hl": "See it on the timeline", "items": [{"t": "Marries Katharina von Bora", "n": "June 1525"}, {"t": "The Small Catechism is printed", "n": "1529"}, {"t": "The Augsburg Confession is read aloud to the emperor", "n": "June 25, 1530"}, {"t": "The whole Bible in Luther's German is printed", "n": "1534"}, {"t": "Dies in Eisleben, the town where he was born", "n": "February 1546"}]}, {"id": "catechism", "t": "The Small Catechism", "k": "Six chief parts", "d": "Luther's order for learning the faith at home.", "href": "worlds/catechism.html", "hl": "Visit the Catechism stop", "items": [{"t": "The Ten Commandments", "n": "What God asks of us"}, {"t": "The Apostles' Creed", "n": "What God gives us"}, {"t": "The Lord's Prayer", "n": "How we talk with God"}, {"t": "Holy Baptism", "n": "God's promise with water"}, {"t": "Confession", "n": "Hearing that we are forgiven"}, {"t": "The Sacrament of the Altar", "n": "Holy Communion"}]}, {"id": "lords-prayer", "t": "The Lord's Prayer", "k": "Seven petitions", "d": "The seven asks inside the prayer Jesus taught.", "href": "confirmation.html", "hl": "Learn it in the lessons", "items": [{"t": "Hallowed be Thy name", "n": "First petition"}, {"t": "Thy kingdom come", "n": "Second petition"}, {"t": "Thy will be done", "n": "Third petition"}, {"t": "Give us this day our daily bread", "n": "Fourth petition"}, {"t": "Forgive us our trespasses", "n": "Fifth petition"}, {"t": "Lead us not into temptation", "n": "Sixth petition"}, {"t": "Deliver us from evil", "n": "Seventh petition"}]}, {"id": "church-year", "t": "The church year", "k": "Seasons", "d": "The church tells the whole story of Jesus every year, starting in late November or early December.", "href": "worlds/churchyear.html", "hl": "Visit the Church Year stop", "items": [{"t": "Advent", "n": "Blue: waiting and getting ready"}, {"t": "Christmas", "n": "White: Jesus is born"}, {"t": "Epiphany", "n": "The wise men, then a green season"}, {"t": "Lent", "n": "Purple: forty days, not counting Sundays"}, {"t": "Easter", "n": "White: Christ is risen"}, {"t": "Pentecost", "n": "Red: the Holy Spirit comes"}]}, {"id": "holy-week", "t": "Lent to Easter", "k": "Holy Week", "d": "The most important days of the church year.", "href": "worlds/churchyear.html", "hl": "Visit the Church Year stop", "items": [{"t": "Ash Wednesday", "n": "Lent begins"}, {"t": "Palm Sunday", "n": "Jesus rides into Jerusalem"}, {"t": "Maundy Thursday", "n": "The Last Supper"}, {"t": "Good Friday", "n": "Jesus dies on the cross"}, {"t": "Easter Sunday", "n": "Jesus is risen"}]}, {"id": "bible-stories", "t": "Bible stories", "k": "Old Testament", "d": "Five stories, in the order they come in the Bible.", "href": "worlds/scripture.html", "hl": "Visit the Bible Stories stop", "items": [{"t": "Noah's Ark", "n": "Genesis 6 to 9"}, {"t": "Joseph and his brothers", "n": "Genesis 37 to 50"}, {"t": "Crossing the Red Sea", "n": "Exodus 14"}, {"t": "David and Goliath", "n": "1 Samuel 17"}, {"t": "Daniel in the lions' den", "n": "Daniel 6"}]}, {"id": "first-five", "t": "The first five books", "k": "Books of the Bible", "d": "The books of Moses, also called the Torah.", "href": "worlds/scripture.html", "hl": "Visit the Bible Stories stop", "items": [{"t": "Genesis", "n": "Beginnings"}, {"t": "Exodus", "n": "Out of Egypt"}, {"t": "Leviticus", "n": "Worship and holy living"}, {"t": "Numbers", "n": "Forty years in the wilderness"}, {"t": "Deuteronomy", "n": "Moses' last words"}]}, {"id": "gospels", "t": "The Gospels and Acts", "k": "Books of the Bible", "d": "The first five books of the New Testament.", "href": "worlds/scripture.html", "hl": "Visit the Bible Stories stop", "items": [{"t": "Matthew", "n": "Gospel"}, {"t": "Mark", "n": "Gospel, the shortest"}, {"t": "Luke", "n": "Gospel"}, {"t": "John", "n": "Gospel"}, {"t": "Acts", "n": "The church begins"}]}];
   var es=function(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");};
   var view=document.getElementById("ioView");
+  /* each set belongs to a stop on the trail; finishing it stamps that stop */
+  var STOP_FOR={"luther-early":"erfurt","luther-later":"katharina","catechism":"catechism","lords-prayer":"catechism","church-year":"churchyear","holy-week":"churchyear","bible-stories":"scripture","first-five":"scripture","gospels":"scripture"};
   function done(){try{return (typeof LW!=="undefined"&&LW.get&&LW.get("inorder"))||{};}catch(x){return {};}}
   function mark(id){try{if(typeof LW!=="undefined"&&LW.set){var d=done();d[id]=1;LW.set("inorder",d);}}catch(x){}}
   function shuffle(a){for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=a[k];a[k]=a[j];a[j]=t;}return a;}
@@ -123,7 +129,7 @@ html.lw-focus .io-grid{grid-template-columns:1fr}
   function play(id,push){
     var S=find(id);if(!S){picker();return;}
     if(push)try{history.pushState({set:id},"","?set="+id);}catch(x){}
-    var n=S.items.length,i,slots=[],locked=[],pile=[],hintFor=null,tries=0,msg="";
+    var n=S.items.length,i,slots=[],locked=[],pile=[],hintFor=null,tries=0,msg="",justStamped=false;
     for(i=0;i<n;i++){slots.push(null);locked.push(false);pile.push(i);}
     shuffle(pile);if(pile.every(function(v,k){return v===k;}))pile.reverse();
     function next(){for(var k=0;k<n;k++)if(slots[k]===null)return k;return -1;}
@@ -140,10 +146,15 @@ html.lw-focus .io-grid{grid-template-columns:1fr}
         '<ol class="io-slots" aria-label="Your order">'+sl+'</ol>'+
         (fin?'':'<div class="io-pile" role="group" aria-label="Cards to place">'+pl+'</div>')+
         '<div class="io-msg" id="ioMsg">'+msg+'</div>'+
-        '<div class="io-row">'+(fin?'<button class="btn-primary" id="ioMore">Try another set</button><a class="btn-secondary" href="'+S.href+'">'+es(S.hl)+'</a>':
-          '<button class="btn-secondary" id="ioHint"'+(pile.length?'':' disabled')+'>Give me a hint</button><button class="btn-secondary" id="ioClear">Start over</button>')+'</div></div>';
+        (fin?'<div id="done" class="io-done">':'')+
+        '<div class="io-row'+(fin?' done-actions':'')+'">'+(fin?'<button class="btn-primary" id="ioMore">Try another set</button><a class="btn-secondary" href="'+S.href+'">'+es(S.hl)+'</a>':
+          '<button class="btn-secondary" id="ioHint"'+(pile.length?'':' disabled')+'>Give me a hint</button><button class="btn-secondary" id="ioClear">Start over</button>')+'</div>'+(fin?'</div>':'')+'</div>';
       document.getElementById("ioBack").onclick=function(){try{history.pushState({},"",location.pathname);}catch(x){}picker();};
-      if(fin){document.getElementById("ioMore").onclick=function(){try{history.pushState({},"",location.pathname);}catch(x){}picker();};}
+      if(fin){document.getElementById("ioMore").onclick=function(){try{history.pushState({},"",location.pathname);}catch(x){}picker();};
+        var doneBox=document.getElementById("done");
+        if(justStamped&&window.LWStampMoment)LWStampMoment(STOP_FOR[S.id]);
+        if(window.LWShare)LWShare.render(doneBox,{title:"Put It in Order · "+S.t,grid:LWShare.SQ.yes.repeat(n),url:"https://luthersworld.com/in-order?set="+S.id,before:doneBox.querySelector(".done-actions")});
+      }
       else{
         document.getElementById("ioHint").onclick=hint;
         document.getElementById("ioClear").onclick=function(){for(var k=0;k<n;k++)if(!locked[k]&&slots[k]!==null){pile.push(slots[k]);slots[k]=null;}hintFor=null;msg="";draw("#ioHint");};
@@ -161,8 +172,9 @@ html.lw-focus .io-grid{grid-template-columns:1fr}
       for(var k=0;k<n;k++){if(locked[k])continue;if(slots[k]===k)locked[k]=true;else{pile.push(slots[k]);slots[k]=null;wrong++;}}
       hintFor=null;
       if(!wrong){
-        mark(S.id);if(typeof fpSoundFound==="function")fpSoundFound();
-        msg="<b>"+(tries===1?"All in order on the first try.":"All in order.")+"</b> Read down the list once more to help it stick.";
+        mark(S.id);if(typeof fpSoundDone==="function")fpSoundDone();
+        justStamped=typeof fpStamp==="function"&&STOP_FOR[S.id]?fpStamp(STOP_FOR[S.id],"inorder"):false;
+        msg="<b>"+(tries===1?"All in order on the first try.":"All in order.")+(justStamped?" Stamp added: "+es(WORLDS[STOP_FOR[S.id]].name)+" is now in your Passport.":"")+"</b> Read down the list once more to help it stick.";
         draw("#ioMore");
       }else{
         var right=locked.filter(Boolean).length;

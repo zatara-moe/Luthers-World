@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>/* apply saved text size and theme before the first paint */(function(){try{var s=JSON.parse(localStorage.getItem("lw_v2")||"null"),p=s&&s.activePlayer,c=(p&&s.settings&&s.settings[p])||{},d=document.documentElement;d.style.fontSize={small:"100%",medium:"112.5%",large:"128%"}[c.textSize]||"112.5%";if(c.theme==="dark")d.setAttribute("data-theme","dark");["focus","easy","together"].forEach(function(k){if(c[k])d.classList.add("lw-"+k);});}catch(e){}})();</script>
+<style>html{background:#faf8f5}html[data-theme="dark"]{background:#1b1519}</style>
+<title>Send a Link: Point Your Group to One Lesson or Game | Luther&#x27;s World</title>
+<meta name="description" content="For leaders, parents, and mentors. Pick a lesson, a game, or a puzzle set and get one link and a QR code that opens straight to it. No accounts, nothing to set up.">
+<meta property="og:site_name" content="Luther's World">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Send a link">
+<meta property="og:description" content="Pick a lesson or a game. Get a link and a QR code that opens straight to it.">
+<meta property="og:url" content="https://luthersworld.com/assign">
+<meta property="og:image" content="https://luthersworld.com/og/leader.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Send a link">
+<meta name="twitter:description" content="Pick a lesson or a game. Get a link and a QR code that opens straight to it.">
+<meta name="twitter:image" content="https://luthersworld.com/og/leader.jpg">
+<link rel="icon" href="favicon.svg?v=2026100559" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026100559">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#5b2a54">
+<link rel="canonical" href="https://luthersworld.com/assign">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=2026100559">
+<link rel="stylesheet" href="shell.css?v=2026100559">
+<link rel="stylesheet" href="buttons.css?v=2026100559">
+<style>
+.as-wrap{max-width:640px;margin:0 auto}
+.as-card{background:var(--paper);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:18px 16px;margin:14px 0}
+.as-card label{display:block;font-size:.85rem;font-weight:700;color:var(--ink3);margin:12px 0 6px}
+.as-card label:first-child{margin-top:0}
+.as-card select,.as-card input{font:inherit;font-size:1rem;padding:10px 12px;border-radius:12px;border:1.5px solid var(--rule);background:var(--page);color:var(--ink);min-height:48px;width:100%}
+.as-card select:focus,.as-card input:focus{outline:2px solid var(--site-acc);outline-offset:1px}
+.as-out{display:none}
+.as-out.show{display:block}
+.as-link{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92rem;background:var(--paper2);border-radius:12px;padding:12px 14px;word-break:break-all;line-height:1.5;margin:6px 0 10px}
+.as-qr{display:flex;justify-content:center;padding:14px;background:#fff;border-radius:14px;margin:12px auto;width:max-content;max-width:100%}
+.as-qr img,.as-qr canvas{display:block;max-width:100%;height:auto}
+.as-row{display:flex;gap:8px;flex-wrap:wrap}
+.as-what{font-size:.92rem;color:var(--ink2);line-height:1.55;margin:6px 0 0}
+.as-what b{color:var(--ink)}
+.as-print{display:none}
+@media print{
+  body *{visibility:hidden}
+  .as-print,.as-print *{visibility:visible}
+  .as-print{display:block;position:absolute;left:0;top:0;width:100%;font-family:Atkinson Hyperlegible,Arial,sans-serif;color:#000;text-align:center;padding-top:40px}
+  .as-print h1{font-size:26pt;margin:0 0 6px}
+  .as-print p{font-size:13pt;margin:4px 0}
+  .as-print .q{margin:22px auto}
+  .as-print .u{font-family:monospace;font-size:12pt;word-break:break-all}
+  .as-print .note{font-size:12pt;margin-top:18px;max-width:70%;margin-left:auto;margin-right:auto}
+}
+</style>
+</head>
+<body>
+<script src="state.js?v=2026100559"></script>
+<script src="learn-modes.js?v=2026100559"></script>
+<script src="site-nav.js?v=2026100559"></script>
+<script src="shell.js?v=2026100559"></script>
+<script>if(typeof LWShell!=="undefined")LWShell.mount({page:"assign"});</script>
+<script src="bottom-nav.js?v=2026100559"></script>
+<main class="lw-main">
+  <section class="lw-head">
+    <p class="lw-eyebrow">Guides · For leaders and parents</p>
+    <h1 class="lw-title">Send a link</h1>
+    <p class="lw-sub">Pick one lesson, game, or puzzle set. You get a link and a QR code that opens straight to it on any phone. No accounts, nothing for learners to set up. Put the QR on a slide, text the link, or print the card.</p>
+  </section>
+  <div class="as-wrap">
+    <div class="as-card">
+      <label for="asKind">What should it open?</label>
+      <select id="asKind"></select>
+      <div id="asOpts"></div>
+      <label for="asNote">A note to show them (optional)</label>
+      <input type="text" id="asNote" maxlength="80" placeholder="Do this before Wednesday. Bring one question.">
+    </div>
+    <div class="as-card as-out" id="asOut">
+      <label>The link</label>
+      <div class="as-link" id="asUrl"></div>
+      <div class="as-row"><button class="btn-primary" type="button" id="asCopy">Copy link</button><button class="btn-secondary" type="button" id="asShare">Share</button><a class="btn-secondary" id="asOpen" href="#" target="_blank" rel="noopener">Open it</a><button class="btn-secondary" type="button" id="asPrint">Print the card</button></div>
+      <label>The QR code</label>
+      <div class="as-qr" id="asQr"></div>
+      <p class="as-what" id="asWhat"></p>
+    </div>
+    <div class="lw-acc lw-acc-note" style="margin-top:18px"><details><summary><span><h2 class="lw-acc-q">How leaders use this</h2><span class="lw-acc-sub">Homework without a login, and a class that starts on the same page.</span></span></summary>
+    <div class="lw-acc-body">
+      <p>Luther's World never reports back who finished what; progress stays on each learner's own device. So "homework" here means: send everyone to the same stop, and start next week by asking what they kept. The Kitchen Table guides and the leader session plans both work from the same stop numbers.</p>
+      <p>Good uses: a lesson stop before class. Today's Four as a warm-up on the screen. A Word Search level that matches a learner. An Answer Board for the review night. Sunday Spotter texted to families on Saturday. The escape room for the lock-in.</p>
+      <p>The note you type travels inside the link, so the learner sees it at the top of the page. Keep it short and kind.</p>
+    </div></details></div>
+  </div>
+  <footer class="foot">
+    <p class="fline">Freely given, like grace.</p>
+    <p>A <a href="https://hopeforamericans.net" target="_blank" rel="noopener">Hope for Americans</a> project, made with care by volunteers.</p>
+  </footer>
+</main>
+<div class="as-print" id="asPrintArea" aria-hidden="true"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="worlds.js?v=2026100559"></script>
+<script src="memorize-data.js?v=2026100559"></script>
+<script>
+(function(){
+  var SITE="https://luthersworld.com/";
+  var es=function(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");};
+  var worldOpts=Object.keys(WORLDS).map(function(k){return {v:k,t:WORLDS[k].name};});
+  var BOOKS=[
+    {route:"stop",id:"creed",title:"The Creed Path",stops:["Nicaea","Creation","Caesarea Philippi","Jerusalem at Pentecost","Your Table"]},
+    {route:"ten",id:"ten",title:"Ten Words",stops:["No Other Gods","God's Name and God's Day","Home and Life","Bodies and Belongings","True Words","Free to Love"]},
+    {route:"prayer",id:"prayer",title:"Teach Us to Pray",stops:["Our Father","Hallowed Be Thy Name","Thy Kingdom Come","Daily Bread","Forgive Us","Lead Us, Deliver Us","Amen"]},
+    {route:"washed",id:"washed",title:"Washed and Fed",stops:["The Water and the Word","Drowned and Raised","Forgiven Out Loud","The Lord's Table","Given for You","Fed and Sent"]},
+    {route:"story",id:"story",title:"The Big Story",stops:["In the Beginning","A Promise to Abraham","Rescued and Led","Kings, Prophets, and Exile","God With Us","All Things New"]},
+    {route:"risen",id:"risen",title:"He Is Risen",stops:["Hosanna","Love One Another","The Cross","Waiting in the Dark","Christ Is Risen","Alive in Us"]},
+    {route:"worship",id:"worship",title:"When We Gather",stops:["The Shape","The Gathering","The Word","The Meal","The Sending","The Seasons"]},
+    {route:"sent",id:"sent",title:"Called and Sent",stops:["Holy Calling","The Neighbor","In Trust","The Earth","The Wider Table","The Promise Holds"]},
+    {route:"church",id:"church",title:"How the Church Got Here",stops:["Two thousand years","The church year","Leaders","Women of faith","The Messiah","The Bible for everyone","Why we confirm","Thanksgiving","Christmas","Lutherans in America","Around the world","Saying sorry, working together"]}
+  ];
+  var KINDS=[
+    {id:"lesson",t:"A lesson stop (Learn the Faith)",opts:[{k:"book",l:"Book",o:BOOKS.map(function(b){return {v:b.id,t:b.title};})},{k:"stop",l:"Stop",o:[]}],
+      url:function(o){var b=BOOKS.filter(function(x){return x.id===o.book;})[0];return "confirmation.html#/"+b.route+"/"+o.stop;},
+      what:function(o){var b=BOOKS.filter(function(x){return x.id===o.book;})[0];return "<b>"+es(b.title)+", "+(b.id==="church"?"chapter ":"stop ")+o.stop+": "+es(b.stops[o.stop-1])+".</b> About 20 minutes: Hook, Read, Play, Talk, Go, Keep. Their progress is saved on their device, and they can show you the stamp.";}},
+    {id:"today",t:"Today's Four (the daily puzzle)",opts:[],url:function(){return "today.html";},what:function(){return "<b>Today's Four.</b> The same sixteen words for everyone that day. Good as a warm-up on the big screen: let the room call out groups.";}},
+    {id:"ws",t:"Word Search",opts:[{k:"world",l:"Stop",o:worldOpts},{k:"level",l:"Level",o:[{v:"gentle",t:"Gentle (9 by 9, 6 words)"},{v:"classic",t:"Classic (12 by 12, 10 words)"},{v:"challenge",t:"Challenge (15 by 15, 16 words)"}]}],url:function(o){return "word-search.html?world="+o.world+"&level="+o.level;},what:function(o){return "<b>Word Search, "+es(WORLDS[o.world].name)+", "+o.level+".</b> Finishing one puzzle stamps the stop.";}},
+    {id:"xw",t:"Crossword",opts:[{k:"world",l:"Stop",o:worldOpts}],url:function(o){return "crossword.html?world="+o.world;},what:function(o){return "<b>Crossword, "+es(WORLDS[o.world].name)+".</b> Every clue teaches a piece of the story. Check and Reveal are there if they get stuck.";}},
+    {id:"ab",t:"Answer Board (quiz board, solo or teams)",opts:[{k:"board",l:"Board",o:[{v:"trail",t:"Luther's Trail (six random stops)"}].concat(BOOKS.map(function(b){return b.id==="church"?[{v:"book-church-1",t:b.title+", part 1"},{v:"book-church-2",t:b.title+", part 2"}]:[{v:"book-"+b.id,t:b.title}];}).reduce(function(a,b){return a.concat(b);},[]))}],url:function(o){return "answer-board.html?board="+o.board;},what:function(){return "<b>Answer Board.</b> On the page they pick solo or 2 to 4 teams. Good for a review night with one phone on the projector.";}},
+    {id:"hw",t:"Hidden Words (letter guessing, solo or teams)",opts:[{k:"deck",l:"Topic",o:[{v:"spin",t:"Spin the wheel (mixed)"},{v:"words",t:"Church Words"},{v:"old",t:"Old Words"},{v:"heart",t:"Say It by Heart"},{v:"trail",t:"Luther's Trail"},{v:"lessons",t:"Lesson Words"},{v:"bible",t:"The Bible and Luther"}]},{k:"teams",l:"Teams",o:[{v:"",t:"Solo (5 puzzles)"},{v:"2",t:"2 teams"},{v:"3",t:"3 teams"},{v:"4",t:"4 teams"}]}],url:function(o){return "hidden-words.html?deck="+o.deck+(o.teams?"&teams="+o.teams:"");},what:function(o){return "<b>Hidden Words.</b> "+(o.teams?"Opens straight into a "+o.teams+"-team round with the topic wheel.":"Five puzzles from the topic you picked.");}},
+    {id:"vf",t:"Memorize (Verse Fade)",opts:[{k:"set",l:"Set",o:MEM_SETS.map(function(s){return {v:s.key,t:s.name};})}],url:function(o){return "verse-fade.html?set="+o.set;},what:function(o){return "<b>Memorize.</b> Opens on the set you picked. Three ways to practice; finishing a passage starts its review schedule.";}},
+    {id:"study",t:"Study the Catechism",opts:[{k:"exercise",l:"Exercise",o:[{v:"match",t:"What Does This Mean? (match)"},{v:"order",t:"Order the Events"},{v:"lawgospel",t:"Law or Gospel?"},{v:"terms",t:"Key Terms by stop"}]}],url:function(o){return "study.html?exercise="+o.exercise;},what:function(){return "<b>Study.</b> Opens on the exercise you picked.";}},
+    {id:"soh",t:"Story or History?",opts:[{k:"stop",l:"Start with",o:[{v:"",t:"Any stop"}].concat(worldOpts)}],url:function(o){return "story-or-history.html"+(o.stop?"?stop="+o.stop:"");},what:function(){return "<b>Story or History?</b> Eight statements a round. A stop is stamped once every statement about it has been called right.";}},
+    {id:"io",t:"Put It in Order",opts:[{k:"set",l:"Set",o:[{v:"luther-early",t:"Luther's early years"},{v:"luther-later",t:"Luther's later years"},{v:"catechism",t:"The Small Catechism"},{v:"lords-prayer",t:"The Lord's Prayer"},{v:"church-year",t:"The church year"},{v:"holy-week",t:"Lent to Easter"},{v:"bible-stories",t:"Bible stories"},{v:"first-five",t:"The first five books"},{v:"gospels",t:"The Gospels and Acts"}]}],url:function(o){return "in-order.html?set="+o.set;},what:function(){return "<b>Put It in Order.</b> Opens on the set you picked, with hints.";}},
+    {id:"sketch",t:"Sketch the Word (draw and guess, for a group)",opts:[{k:"deck",l:"Deck",o:[{v:"spin",t:"Spin the wheel (mixed)"},{v:"luther",t:"Luther's life"},{v:"bible",t:"Bible stories"},{v:"church",t:"In church"},{v:"year",t:"The church year"},{v:"picture",t:"Picture words"}]}],url:function(o){return "sketch.html?deck="+o.deck;},what:function(){return "<b>Sketch the Word.</b> Opens the round straight away with the last team setup used on that phone.";}},
+    {id:"spot",t:"Sunday Spotter (worship bingo)",opts:[],url:function(){return "sunday-spotter.html";},what:function(){return "<b>Sunday Spotter.</b> Silent. Text it to families on Saturday night, and ask about one square on Sunday.";}},
+    {id:"unlock",t:"Unlock the Wartburg (escape room)",opts:[],url:function(){return "unlock.html";},what:function(){return "<b>Unlock the Wartburg.</b> Five locks, one phone per team, about 25 minutes. The page also prints a paper version with a gatekeeper's key.";}},
+    {id:"paths",t:"A reading path",opts:[],url:function(){return "paths.html";},what:function(){return "<b>Reading paths.</b> Six short themed paths. Let them pick one.";}}
+  ];
+  var kindSel=document.getElementById("asKind"),optsEl=document.getElementById("asOpts"),noteEl=document.getElementById("asNote"),out=document.getElementById("asOut");
+  kindSel.innerHTML=KINDS.map(function(k){return '<option value="'+k.id+'">'+es(k.t)+'</option>';}).join("");
+  var state={kind:"lesson",book:"creed",stop:1};
+  function kind(){return KINDS.filter(function(k){return k.id===state.kind;})[0];}
+  function drawOpts(){
+    var k=kind(),html="";
+    k.opts.forEach(function(o){
+      var opts=o.o;
+      if(k.id==="lesson"&&o.k==="stop"){var b=BOOKS.filter(function(x){return x.id===state.book;})[0];opts=b.stops.map(function(s,i){return {v:String(i+1),t:(i+1)+". "+s};});}
+      if(typeof state[o.k]==="undefined"||!opts.some(function(x){return String(x.v)===String(state[o.k]);}))state[o.k]=opts.length?opts[0].v:"";
+      html+='<label for="as_'+o.k+'">'+es(o.l)+'</label><select id="as_'+o.k+'" data-k="'+o.k+'">'+opts.map(function(x){return '<option value="'+es(x.v)+'"'+(String(x.v)===String(state[o.k])?' selected':'')+'>'+es(x.t)+'</option>';}).join("")+'</select>';
+    });
+    optsEl.innerHTML=html;
+    optsEl.querySelectorAll("select").forEach(function(s){s.onchange=function(){state[s.dataset.k]=s.value;if(s.dataset.k==="book")state.stop=1;drawOpts();};});
+    render();
+  }
+  var qr=null;
+  function render(){
+    var k=kind(),rel=k.url(state),note=noteEl.value.trim();
+    var url=SITE+rel;
+    if(note){url+=(rel.indexOf("#")>-1?(rel.indexOf("?")>-1?"&":"?"):(rel.indexOf("?")>-1?"&":"?"))+"note="+encodeURIComponent(note);
+      /* a hash route keeps its note before the hash so the page can read it */
+      if(rel.indexOf("#")>-1){var parts=rel.split("#");url=SITE+parts[0]+(parts[0].indexOf("?")>-1?"&":"?")+"note="+encodeURIComponent(note)+"#"+parts[1];}}
+    document.getElementById("asUrl").textContent=url;
+    document.getElementById("asOpen").href=url;
+    document.getElementById("asWhat").innerHTML=k.what(state)+(note?' They will see your note: <i>'+es(note)+'</i>':'');
+    var box=document.getElementById("asQr");box.innerHTML="";
+    try{if(window.QRCode)qr=new QRCode(box,{text:url,width:200,height:200,colorDark:"#241a22",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});else box.textContent="QR code needs an internet connection the first time.";}catch(e){box.textContent="";}
+    out.classList.add("show");
+    state.url=url;
+  }
+  kindSel.onchange=function(){state.kind=kindSel.value;drawOpts();};
+  noteEl.oninput=render;
+  document.getElementById("asCopy").onclick=function(){var b=this;function ok(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy link";},1800);}if(navigator.clipboard)navigator.clipboard.writeText(state.url).then(ok);else{var ta=document.createElement("textarea");ta.value=state.url;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(ta);}};
+  document.getElementById("asShare").onclick=function(){if(navigator.share)navigator.share({title:"Luther's World",text:(noteEl.value.trim()||"Open this on Luther's World:"),url:state.url}).catch(function(){});else document.getElementById("asCopy").click();};
+  document.getElementById("asPrint").onclick=function(){
+    var k=kind(),area=document.getElementById("asPrintArea");
+    area.innerHTML='<h1>Luther\'s World</h1><p>'+document.getElementById("asWhat").textContent.split(".")[0]+'.</p><div class="q" id="asPq"></div><p class="u">'+es(state.url)+'</p>'+(noteEl.value.trim()?'<p class="note">'+es(noteEl.value.trim())+'</p>':'')+'<p class="note">Point your phone camera at the code. No account needed. Free, no ads.</p>';
+    try{new QRCode(document.getElementById("asPq"),{text:state.url,width:320,height:320,colorDark:"#000000",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});}catch(e){}
+    setTimeout(function(){window.print();},300);
+  };
+  drawOpts();
+})();
+</script>
+</body>
+</html>

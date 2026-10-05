@@ -208,6 +208,72 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://luthersworld.com/today</loc>
+    <lastmod>2026-10-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://luthersworld.com/today"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://luthersworld.com/es/hoy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://luthersworld.com/today"/>
+  </url>
+  <url>
+    <loc>https://luthersworld.com/es/hoy</loc>
+    <lastmod>2026-10-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://luthersworld.com/today"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://luthersworld.com/es/hoy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://luthersworld.com/today"/>
+  </url>
+  <url>
+    <loc>https://luthersworld.com/sketch</loc>
+    <lastmod>2026-10-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://luthersworld.com/sketch"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://luthersworld.com/es/dibuja"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://luthersworld.com/sketch"/>
+  </url>
+  <url>
+    <loc>https://luthersworld.com/es/dibuja</loc>
+    <lastmod>2026-10-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://luthersworld.com/sketch"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://luthersworld.com/es/dibuja"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://luthersworld.com/sketch"/>
+  </url>
+  <url>
+    <loc>https://luthersworld.com/sunday-spotter</loc>
+    <lastmod>2026-10-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://luthersworld.com/sunday-spotter"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://luthersworld.com/es/domingo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://luthersworld.com/sunday-spotter"/>
+  </url>
+  <url>
+    <loc>https://luthersworld.com/es/domingo</loc>
+    <lastmod>2026-10-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://luthersworld.com/sunday-spotter"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://luthersworld.com/es/domingo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://luthersworld.com/sunday-spotter"/>
+  </url>
+  <url>
+    <loc>https://luthersworld.com/unlock</loc>
+    <lastmod>2026-10-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://luthersworld.com/assign</loc>
+    <lastmod>2026-10-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://luthersworld.com/story-or-history</loc>
     <lastmod>2026-10-01</lastmod>
     <changefreq>monthly</changefreq>

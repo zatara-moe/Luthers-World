@@ -42,14 +42,21 @@ Each stop has a scene card (who, where, when), the story, a clearly labeled "ima
 - [Bible Stories](https://luthersworld.com/worlds/scripture): Old Testament stories from Noah to Daniel.
 
 ## Play
+- [Today's Four](https://luthersworld.com/today): A daily puzzle. Sixteen church words, four hidden groups of four (for example the Gospels, the seasons of the church year, words in the Lord's Prayer, years in Luther's life). Sort them in four tries. The same puzzle for everyone each day, with an archive of the last week. Each solved group explains itself and links to a lesson. No score, no clock.
 - [Story or History?](https://luthersworld.com/story-or-history): A game about Martin Luther myths and facts. Did he hammer the Ninety-Five Theses to the door? Throw an inkpot at the devil? Tap Story or History for 31 statements and see what historians know.
-- [Put It in Order](https://luthersworld.com/in-order): A sequencing game with nine sets: Luther's early and later years, the six chief parts of the Small Catechism, the seven petitions of the Lord's Prayer, the church year, Lent to Easter, Old Testament stories, the first five books of the Bible, and the Gospels and Acts. Hints, no score, no clock.
+- [Put It in Order](https://luthersworld.com/in-order): A sequencing game with nine sets: Luther's early and later years, the six chief parts of the Small Catechism, the seven petitions of the Lord's Prayer, the church year, Lent to Easter, Old Testament stories, the first five books of the Bible, and the Gospels and Acts. Hints, no score, no clock. Finishing a set stamps the trail stop it belongs to.
 - [Word search puzzles](https://luthersworld.com/word-search): Free word searches on Luther's life, the Small Catechism, the church year, and Bible stories.
 - [Crossword puzzles](https://luthersworld.com/crossword): Free crosswords where every clue teaches part of Luther's story.
 - [Answer Board](https://luthersworld.com/answer-board): A free quiz board game on the key words of every lesson and every stop on Luther's Trail, for one player or teams in a classroom.
 - [Hidden Words](https://luthersworld.com/hidden-words): A free letter-guessing puzzle on church words, the Ten Commandments, the Creed, and Luther's life, for one player or teams with a spinning topic wheel.
 
+- [Sketch the Word](https://luthersworld.com/sketch): A draw-and-guess game for groups of 2 to 4 teams, or one group passing a phone. Five decks: Luther's life, Bible stories, things in church, the church year, and the Bible's picture words (shepherd, vine, door, rock). When a word is guessed, everyone sees what it means. Draw on the screen or on paper. No clock.
+- [Sunday Spotter](https://luthersworld.com/sunday-spotter): A silent worship bingo card. Sixteen things to watch and listen for in a Lutheran service (the Kyrie, standing for the Gospel, the sharing of the peace, the altar color, the blessing), each explained in plain words when tapped. A different card for every person. Printable, two cards per page, for a class.
+
+- [Unlock the Wartburg](https://luthersworld.com/unlock): An escape room about Luther in hiding in 1522. Five locks: put his early life in order, sort story from history about the castle, match castle words to meanings, rebuild a Small Catechism line, and decode a Caesar-shifted letter from Melanchthon. The five letters spell the password at the gate. Playable on a phone, or printed for a group with a gatekeeper's answer key. No clock.
+
 ## For families and group leaders
+- [Send a link](https://luthersworld.com/assign): For leaders and parents. Pick one lesson stop, game, or puzzle set and get a link and QR code that opens straight to it, with an optional note that shows at the top of the page. No accounts.
 - [Kitchen Table guides for parents](https://luthersworld.com/parents): A short prayer and three questions for every stop.
 - [Leader's guide](https://luthersworld.com/leader): Session plans, prayers, and answer keys for confirmation groups. Free to use and copy.
 - [About Luther's World](https://luthersworld.com/about): Who it is for and how it works.
@@ -59,6 +66,9 @@ Each stop has a scene card (who, where, when), the story, a clearly labeled "ima
 - [Empieza aquí](https://luthersworld.com/es/empieza): Ocho pasos cortos para quien empieza en la fe.
 - [El Camino del Credo](https://luthersworld.com/es/aprende/el-camino-del-credo): Los credos, parte por parte, en español.
 - [Palabras de la iglesia](https://luthersworld.com/es/palabras): Más de cien palabras de la iglesia en palabras sencillas.
+- [Las Cuatro de Hoy](https://luthersworld.com/es/hoy): El rompecabezas diario en español. El mismo rompecabezas del día que en inglés, con las palabras y explicaciones en español.
+- [Dibuja la Palabra](https://luthersworld.com/es/dibuja): El juego de dibujar y adivinar para grupos, con los cinco mazos en español.
+- [Detective del Domingo](https://luthersworld.com/es/domingo): El bingo silencioso del culto, con las 32 casillas y sus explicaciones en español.
 
 ## Sister sites
 

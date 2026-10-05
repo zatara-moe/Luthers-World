@@ -43,12 +43,17 @@ var LW_CATALOG = {
         { title: "Study the Catechism", count: "Match, order, sort", line: "Match each part of the Small Catechism to Luther's explanation, put his life in order, and sort Law and Gospel.", href: "study.html", icon: "study" },
         { title: "Memorize", count: "Three ways to practice", line: "The Commandments, the Creed, the Lord's Prayer, and more. Practice with fading words, first letters, or putting the pieces in order.", href: "verse-fade.html", icon: "fade" },
         { title: "Daily practice", count: "A few minutes", line: "A quick round of Bible skills, church words, and verses.", href: "confirmation.html#/practice", icon: "spark" },
+        { title: "Today's Four", count: "One puzzle a day", line: "Sort sixteen church words into four groups. A new one every day.", href: "today.html", icon: "four" },
         { title: "Church Words", count: "Plain meanings", line: "Old words, picture words, and worship words explained plainly: what they mean, and what they don't.", href: "words.html", icon: "info" },
         { title: "Browse by topic", count: "Find a stop", line: "Look up a stop by what you want to learn about.", href: "confirmation.html#/topics", icon: "search" }
       ] }
   ],
 
   play: [
+    { id: "daily", title: "One a day", sub: "A short puzzle, the same for everyone, new every morning.",
+      items: [
+        { title: "Today's Four", count: "New every day", line: "Sixteen church words, four hidden groups. Sort them in four tries, then see why each group belongs together.", href: "today.html", icon: "four" }
+      ] },
     { id: "games", title: "Puzzles", sub: "Free puzzles for every stop on the trail. No clock and no score.",
       items: [
         { title: "Word Search", count: "Three levels", line: "Find hidden words from Luther's life, the catechism, the church year, and Bible stories.", href: "word-search.html", icon: "search" },
@@ -58,6 +63,12 @@ var LW_CATALOG = {
         { title: "Put It in Order", count: "Nine sets", line: "Luther's life, the six parts of the catechism, the Lord's Prayer, the church year, and books of the Bible. Tap the cards in order.", href: "in-order.html", icon: "order" },
         { title: "Answer Board", count: "Solo or teams", line: "Open a door, read the clue, name the answer. Play alone, or as teams with a group.", href: "answer-board.html", icon: "door" },
         { title: "Hidden Words", count: "Solo or teams", line: "Guess letters to reveal church words, the Commandments, and lines from Luther's life. Teams can spin the wheel.", href: "hidden-words.html", icon: "tiles" }
+      ] },
+    { id: "together", title: "With a group, or at church", sub: "For youth groups, classes, and families. Nothing to set up.",
+      items: [
+        { title: "Sketch the Word", count: "2 to 4 teams", line: "One draws, the team guesses, and everyone sees what the word means. On the screen or on paper.", href: "sketch.html", icon: "pen" },
+        { title: "Sunday Spotter", count: "During worship", line: "Sixteen things to spot in a service. Tap when you see one and learn what it means. Silent, and printable.", href: "sunday-spotter.html", icon: "grid" },
+        { title: "Unlock the Wartburg", count: "Escape room", line: "Five locks, five puzzles, one password at the castle gate. On a phone, or printed for a lock-in.", href: "unlock.html", icon: "door" }
       ] }
   ],
 
@@ -71,8 +82,11 @@ var LW_CATALOG = {
     { id: "church", title: "At church", sub: "For group leaders, mentors, and teachers.",
       items: [
         { title: "For group leaders", count: "Session plans", line: "What each unit teaches, a plan for class time, and answer keys.", href: "leader.html", icon: "people" },
+        { title: "Send a link", count: "Link and QR code", line: "Point your group to one lesson stop, game, or puzzle set. No accounts, nothing to set up.", href: "assign.html", icon: "compass" },
         { title: "Using this with a group", count: "Setup and sharing", line: "Set up a group, share a link, and help learners at every level.", href: "confirmation.html#/kit", icon: "book" },
-        { title: "Printable handouts", count: "One page per stop", line: "A word search, key terms, and a memory passage, with an answer key.", href: "printable.html", icon: "print" }
+        { title: "Printable handouts", count: "One page per stop", line: "A word search, key terms, and a memory passage, with an answer key.", href: "printable.html", icon: "print" },
+        { title: "Sketch the Word", count: "A group game", line: "Draw-and-guess for a class or youth group. Every word comes with its meaning.", href: "sketch.html", icon: "pen" },
+        { title: "Sunday Spotter", count: "Worship bingo", line: "A silent card for the pew, or print two per page for a class.", href: "sunday-spotter.html", icon: "grid" }
       ] },
     { id: "about", title: "About", sub: "",
       items: [
@@ -86,6 +100,8 @@ var LW_ICONS = {
   study: "M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9",
   fade: "M4 7h16M4 12h11M4 17h6",
   spark: "M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6",
+  four: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
+  pen: "M12 19l7-7 3 3-7 7-3-3zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5zM2 2l7.586 7.586",
   search: "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-4.35-4.35",
   grid: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
   home: "M3 11l9-8 9 8M5 10v10h14V10",

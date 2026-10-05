@@ -22,16 +22,16 @@
 <meta name="twitter:description" content="Open a door, read the clue, name the answer. A free quiz board on the faith and Luther's life, for one player or a whole group.">
 <meta name="twitter:image" content="https://luthersworld.com/og/answer-board.jpg">
 <meta name="twitter:image:alt" content="Open a door. Name the answer. A quiz board on every lesson and every trail stop. Play alone or as teams.">
-<link rel="icon" href="favicon.svg?v=2026100352" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026100352">
+<link rel="icon" href="favicon.svg?v=2026100559" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026100559">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#5b2a54">
 <link rel="canonical" href="https://luthersworld.com/answer-board">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2026100352">
-<link rel="stylesheet" href="shell.css?v=2026100352">
+<link rel="stylesheet" href="styles.css?v=2026100559">
+<link rel="stylesheet" href="shell.css?v=2026100559">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Game","name":"Luther's World Answer Board","url":"https://luthersworld.com/answer-board","genre":"Quiz","isAccessibleForFree":true,"numberOfPlayers":{"@type":"QuantitativeValue","minValue":1,"maxValue":4},"description":"A free quiz board game on the Lutheran faith and Martin Luther's life. Each board is a book of lessons or a set of stops on Luther's Trail. Play alone, or as teams with a group.","about":[{"@type":"Person","name":"Martin Luther"},{"@type":"Thing","name":"Small Catechism"}],"isPartOf":{"@type":"WebSite","name":"Luther's World","url":"https://luthersworld.com/"}}
 </script>
@@ -104,6 +104,7 @@
 .ab-clue{font-family:var(--display);font-size:1.45rem;line-height:1.35;color:var(--ink);margin:14px 0 16px}
 .ab-who{font-size:.86rem;color:var(--ink3);margin:-6px 0 12px}
 .ab-opts{display:grid;gap:8px}
+.ab-think{font-size:1.05rem;font-weight:700;color:var(--ink2);text-align:center;padding:16px 8px}
 @media(min-width:480px){.ab-opts{grid-template-columns:1fr 1fr}}
 .ab-opt{font:inherit;font-size:1.02rem;font-weight:700;text-align:left;min-height:52px;padding:12px 14px;border-radius:14px;border:2px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;transition:border-color .12s ease,background .12s ease}
 .ab-opt:hover{border-color:var(--ink4)}
@@ -129,15 +130,15 @@
 .hide{display:none!important}
 @media(prefers-reduced-motion:reduce){.ab-panel,.ab-toast.show{animation:none}.ab-door{transition:none}.ab-door:hover{transform:none}}
 </style>
-<link rel="stylesheet" href="buttons.css?v=2026100352">
+<link rel="stylesheet" href="buttons.css?v=2026100559">
 </head>
 <body>
-<script src="state.js?v=2026100352"></script>
-<script src="learn-modes.js?v=2026100352"></script>
-<script src="site-nav.js?v=2026100352"></script>
-<script src="shell.js?v=2026100352"></script>
+<script src="state.js?v=2026100559"></script>
+<script src="learn-modes.js?v=2026100559"></script>
+<script src="site-nav.js?v=2026100559"></script>
+<script src="shell.js?v=2026100559"></script>
 <script>if(typeof LWShell!=="undefined")LWShell.mount({page:"answer-board"});</script>
-<script src="bottom-nav.js?v=2026100352"></script>
+<script src="bottom-nav.js?v=2026100559"></script>
 
 <main class="lw-main">
   <!-- ======== PICK A BOARD ======== -->
@@ -155,6 +156,7 @@
         <button type="button" data-mode="solo">Just me</button>
         <button type="button" data-mode="group">A group, in teams</button>
       </div>
+      <div id="levelSeg"></div>
       <div class="ab-teams" id="teamBox">
         <label id="teamCountLbl">How many teams?</label>
         <div class="seg" id="teamSeg" role="group" aria-labelledby="teamCountLbl">
@@ -215,10 +217,10 @@
 <canvas class="ab-fx" id="fx" aria-hidden="true"></canvas>
 <p class="sr-only" id="live" aria-live="polite"></p>
 
-<script src="worlds.js?v=2026100352"></script>
-<script src="engine.js?v=2026100352"></script>
-<script src="catalog.js?v=2026100352"></script>
-<script src="answer-board-data.js?v=2026100352"></script>
+<script src="worlds.js?v=2026100559"></script>
+<script src="engine.js?v=2026100559"></script>
+<script src="catalog.js?v=2026100559"></script>
+<script src="answer-board-data.js?v=2026100559"></script>
 <script>
 /* ============================================================
    ANSWER BOARD
@@ -455,9 +457,18 @@
     cur = null;
     var d = lastDoor && document.querySelector('.ab-door[data-k="' + lastDoor + '"]'); if (d) d.focus();
   }
-  function paintChoices() {
+  function paintChoices(revealed) {
+    /* level: gentle shows two choices, classic four, challenge asks you to say it first */
+    var lvl = typeof fpLevel === "function" ? fpLevel("answerboard") : "classic";
+    var opts = cur.it.opts;
+    if (lvl === "gentle") { var wrong = opts.filter(function (a) { return a !== cur.it.a; })[0]; opts = opts.indexOf(cur.it.a) < opts.indexOf(wrong) ? [cur.it.a, wrong] : [wrong, cur.it.a]; }
+    if (lvl === "challenge" && !revealed) {
+      $("pbody").innerHTML = '<p class="ab-think">Say the answer out loud first. Then check yourself.</p>';
+      $("pacts").innerHTML = '<button type="button" class="btn-primary" data-act="choices">Show the choices</button><button type="button" class="btn-secondary" data-act="close">Back to the board</button>';
+      return;
+    }
     var html = '<div class="ab-opts" role="group" aria-label="Pick the answer">';
-    cur.it.opts.forEach(function (a) { html += '<button type="button" class="ab-opt" data-a="' + esc(a) + '">' + esc(nice(a)) + '</button>'; });
+    opts.forEach(function (a) { html += '<button type="button" class="ab-opt" data-a="' + esc(a) + '">' + esc(nice(a)) + '</button>'; });
     $("pbody").innerHTML = html + "</div>";
     $("pacts").innerHTML = '<button type="button" class="btn-secondary" data-act="close">Back to the board</button>';
   }
@@ -487,6 +498,7 @@
   $("panel").addEventListener("click", function (e) {
     var t = e.target.closest("button"); if (!t || !cur) return;
     if (t.dataset.act === "close") { closeClue(); return; }
+    if (t.dataset.act === "choices") { paintChoices(true); var f0 = $("pbody").querySelector(".ab-opt"); if (f0) f0.focus(); return; }
     if (t.dataset.act === "show") { showAnswer(false); var f = $("pbody").querySelector(".ab-gotbtn"); if (f) f.focus(); return; }
     if (t.dataset.team !== undefined) { markOpen(t.dataset.team === "x" ? "x" : +t.dataset.team); return; }
     if (t.classList.contains("ab-opt") && !t.classList.contains("no") && !cur.solved) {
@@ -570,6 +582,7 @@
     $("dline").textContent = line;
     $("done").classList.add("show");
     if (w && window.LWStampMoment) LWStampMoment(stampWorld);
+    if (window.LWShare) { var rows = [], tn = total(); for (var r = 0; r < tn; r += 6) rows.push(LWShare.SQ.yes.repeat(Math.min(6, tn - r))); LWShare.render($("done"), { title: "Answer Board · " + def.title + (st.group ? ", " + st.group.n + " teams" : ""), grid: rows.join("\n"), url: "https://luthersworld.com/answer-board", before: $("done").querySelector(".done-actions") }); }
     if (!quiet) {
       if (typeof fpSoundDone === "function") fpSoundDone();
       if (field) { field.confetti(["#c99a2e", "#5b2a54", "#f5efe0", "#e9c46a"]); }
@@ -608,8 +621,10 @@
     else showPicker(false);
   }
   route();
+  if (typeof fpLevelSeg === "function") fpLevelSeg($("levelSeg"), "answerboard", null, { gentle: "Two choices behind each door, for solo play.", classic: "Four choices behind each door.", challenge: "Say the answer out loud first, then check yourself. Solo play only; teams already work this way." });
 })();
 </script>
-<script src="stamp-moment.js?v=2026100352"></script>
+<script src="share-card.js?v=2026100559"></script>
+<script src="stamp-moment.js?v=2026100559"></script>
 </body>
 </html>

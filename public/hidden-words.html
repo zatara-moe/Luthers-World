@@ -22,16 +22,16 @@
 <meta name="twitter:description" content="Guess letters to reveal church words, the Commandments, and lines from Luther's life. Play alone, or spin the wheel as teams.">
 <meta name="twitter:image" content="https://luthersworld.com/og/hidden-words.jpg">
 <meta name="twitter:image:alt" content="Guess the letters. Find the words. Church words, the Commandments, and lines from Luther's life. Teams can spin the wheel.">
-<link rel="icon" href="favicon.svg?v=2026100352" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026100352">
+<link rel="icon" href="favicon.svg?v=2026100559" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026100559">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#5b2a54">
 <link rel="canonical" href="https://luthersworld.com/hidden-words">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2026100352">
-<link rel="stylesheet" href="shell.css?v=2026100352">
+<link rel="stylesheet" href="styles.css?v=2026100559">
+<link rel="stylesheet" href="shell.css?v=2026100559">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Game","name":"Luther's World Hidden Words","url":"https://luthersworld.com/hidden-words","genre":"Word puzzle","isAccessibleForFree":true,"numberOfPlayers":{"@type":"QuantitativeValue","minValue":1,"maxValue":4},"description":"A free letter-guessing puzzle on church words, the Ten Commandments, the Creed, and Martin Luther's life. Play alone, or spin the wheel as teams.","about":[{"@type":"Person","name":"Martin Luther"},{"@type":"Thing","name":"Small Catechism"}],"isPartOf":{"@type":"WebSite","name":"Luther's World","url":"https://luthersworld.com/"}}
 </script>
@@ -108,15 +108,15 @@
 .hide{display:none!important}
 @media(prefers-reduced-motion:reduce){.hw-t.on{animation:none}.hw-wheel svg.w{transition:none}}
 </style>
-<link rel="stylesheet" href="buttons.css?v=2026100352">
+<link rel="stylesheet" href="buttons.css?v=2026100559">
 </head>
 <body>
-<script src="state.js?v=2026100352"></script>
-<script src="learn-modes.js?v=2026100352"></script>
-<script src="site-nav.js?v=2026100352"></script>
-<script src="shell.js?v=2026100352"></script>
+<script src="state.js?v=2026100559"></script>
+<script src="learn-modes.js?v=2026100559"></script>
+<script src="site-nav.js?v=2026100559"></script>
+<script src="shell.js?v=2026100559"></script>
 <script>if(typeof LWShell!=="undefined")LWShell.mount({page:"hidden-words"});</script>
-<script src="bottom-nav.js?v=2026100352"></script>
+<script src="bottom-nav.js?v=2026100559"></script>
 
 <main class="lw-main">
   <!-- ======== PICK ======== -->
@@ -138,6 +138,7 @@
         <button type="button" data-mode="solo">Just me</button>
         <button type="button" data-mode="group">A group, in teams</button>
       </div>
+      <div id="levelSeg"></div>
       <div class="hw-teams" id="teamBox">
         <label id="teamCountLbl">How many teams?</label>
         <div class="seg" id="teamSeg" role="group" aria-labelledby="teamCountLbl">
@@ -202,11 +203,11 @@
 <div class="hw-toast" id="toast" role="status" aria-live="polite"></div>
 <canvas class="hw-fx" id="fx" aria-hidden="true"></canvas>
 
-<script src="worlds.js?v=2026100352"></script>
-<script src="engine.js?v=2026100352"></script>
-<script src="glossary-data.js?v=2026100352"></script>
-<script src="memorize-data.js?v=2026100352"></script>
-<script src="answer-board-data.js?v=2026100352"></script>
+<script src="worlds.js?v=2026100559"></script>
+<script src="engine.js?v=2026100559"></script>
+<script src="glossary-data.js?v=2026100559"></script>
+<script src="memorize-data.js?v=2026100559"></script>
+<script src="answer-board-data.js?v=2026100559"></script>
 <script>
 /* ============================================================
    HIDDEN WORDS
@@ -457,7 +458,11 @@
     var p = cur(), d = deck(p.d) || DECKS[0];
     var tag = $("tag"); tag.style.setProperty("--cs", d.soft); tag.style.setProperty("--cd", d.color);
     tag.textContent = d.name + (p.from ? " · " + p.from : "");
-    $("hint").textContent = p.h;
+    var lvl = (!st.group && typeof fpLevel === "function") ? fpLevel("hiddenwords") : "classic";
+    /* gentle: the first letter is given before you start; challenge: the hint waits until you ask */
+    if (lvl === "gentle" && !st.solved && !st.guessed.length) { var first = letters(p.p)[0]; if (first) st.guessed.push(first); persist(); }
+    if (lvl === "challenge" && !st.solved && !st.hintShown) { $("hint").innerHTML = '<button type="button" class="btn-secondary" data-act="showhint">Show the hint</button>'; }
+    else $("hint").textContent = p.h;
     $("msg").textContent = st.group && !st.solved ? st.group.names[st.group.turn] + ", pick a letter." : "";
     renderPhrase(); renderKeys(); paintBar(); paintScore(); paintActs();
     $("keys").classList.toggle("hide", !!st.solved);
@@ -502,7 +507,8 @@
         '<button type="button" class="btn-secondary" data-act="pass">Pass to the next team</button>' +
         '<button type="button" class="btn-secondary" data-act="show">Show the answer</button>';
     } else {
-      html = '<button type="button" class="btn-secondary" data-act="letter">Show me a letter</button>';
+      var lv = typeof fpLevel === "function" ? fpLevel("hiddenwords") : "classic";
+      html = lv === "challenge" ? "" : '<button type="button" class="btn-secondary" data-act="letter">Show me a letter</button>';
     }
     $("acts").innerHTML = html;
   }
@@ -536,6 +542,7 @@
   $("acts").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
     var a = b.dataset.act;
+    if (a === "showhint") { st.hintShown = true; persist(); $("hint").textContent = cur().h; return; }
     if (a === "letter") {
       var left = letters(cur().p).filter(function (c) { return st.guessed.indexOf(c) < 0; });
       if (left.length) guess(left[Math.floor(Math.random() * left.length)]);
@@ -567,7 +574,7 @@
   }
   function next() {
     if (st.i + 1 >= st.len) { finish(false); return; }
-    st.i++; st.solved = false; st.guessed = []; st.lastWho = null;
+    st.i++; st.solved = false; st.guessed = []; st.lastWho = null; st.hintShown = false;
     if (st.group) st.group.turn = (st.i) % st.group.n; /* each puzzle, a different team starts */
     persist();
     if (st.spin && !st.list[st.i]) showWheel(); else showPuzzle();
@@ -601,6 +608,7 @@
     $("done").classList.add("show");
     var show = newly[newly.length - 1] || st.stamps.filter(function (w) { return typeof WORLDS !== "undefined" && WORLDS[w]; })[0];
     if (show && window.LWStampMoment) LWStampMoment(show);
+    if (window.LWShare) LWShare.render($("done"), { title: "Hidden Words · " + st.len + " puzzles" + (st.group ? ", " + st.group.n + " teams" : ""), grid: LWShare.SQ.yes.repeat(st.len), url: "https://luthersworld.com/hidden-words", before: $("done").querySelector(".done-actions") });
     if (!quiet) { if (field) field.confetti(["#c99a2e", "#5b2a54", "#f5efe0", "#e9c46a"]); }
   }
 
@@ -612,8 +620,19 @@
   })();
 
   showPicker();
+  /* deep link: hidden-words.html?deck=trail (or deck=spin), plus &teams=2..4 for group play */
+  (function () {
+    var q = new URLSearchParams(location.search), dk = q.get("deck"), teams = parseInt(q.get("teams"), 10);
+    if (!dk) return;
+    if (teams >= 2 && teams <= 4) { group.on = true; group.n = teams; saveGroup(); startRound({ spin: true, group: true }); return; }
+    if (dk === "spin") startRound({ spin: true });
+    else if (deck(dk)) startRound({ deck: dk });
+  })();
+  if (typeof fpLevelSeg === "function") fpLevelSeg($("levelSeg"), "hiddenwords", null, { gentle: "The first letter is filled in for you, for solo play.", classic: "A hint, and a letter when you ask for one.", challenge: "No free letters. The hint waits until you ask. Solo play only." });
+  $("hint").addEventListener("click", function (e) { var b = e.target.closest("[data-act='showhint']"); if (b) { st.hintShown = true; persist(); $("hint").textContent = cur().h; } });
 })();
 </script>
-<script src="stamp-moment.js?v=2026100352"></script>
+<script src="share-card.js?v=2026100559"></script>
+<script src="stamp-moment.js?v=2026100559"></script>
 </body>
 </html>

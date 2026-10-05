@@ -2,6 +2,328 @@
 
 Newest first.
 
+WHAT'S NEW (October 5, 2026, part 59): REVISIÓN DEL ESPAÑOL
+================================================================
+There is no Spanish-speaking Lutheran reader available to check the
+Spanish section, so the check is done the other way that works: a
+separate, independent pass that did not write the text, reading every
+Spanish file against the project's Spanish style guide (tú, neutral
+Latin American, 8th grade, "el Señor", no dashes, consistent church
+words, Lutheran accuracy, legends as tradition). Three reviewers, one
+per area, 60 findings, all applied. This is now the standing method
+for Spanish: write, then an independent review pass, then ship.
+
+Meaning and accuracy fixes (the ones that mattered)
+ - "Hechos en los primeros días" was a group name that read as the book
+   of Acts; now "Creados en los primeros días."
+ - "Santificado es la forma antigua" claimed the Spanish word is
+   archaic; it is not. Now "la palabra del Padrenuestro."
+ - "La mayoría de los luteranos bautizan a los niños" read as children
+   only; now "también bautizan a bebés y niños pequeños."
+ - "Hospital for sinners, not a museum for saints" was credited to
+   Luther; it is a common saying, now presented as one.
+ - "Jefe de la casa" for Luther's Hausvater; now "el padre o la madre
+   de familia."
+ - The hymnal entry named two publications; now it names none.
+ - Creed Path quiz note "Antes de Dios no existía nada" implied God had
+   a beginning; now "Aparte de Dios."
+ - "Ahogados y levantados" for Drowned and Raised; now "resucitados."
+ - Good Friday pun ("ese viernes es bueno") does not exist in Spanish;
+   now "por qué a ese viernes se le llama santo."
+ - Glossary: "Misa" and "La virgen María" no longer contrast with the
+   Roman Catholic Church inside the "what it does not mean" field;
+   "Justificación" no longer a calque; "Señor" note moved to meaning.
+
+Natural Spanish and consistency
+ - Spain-leaning game words replaced: "Comprobar" is "Revisar",
+   "fallos" are "errores"; "Rompecabezas n.º 1" instead of "#1".
+ - "pastor o pastora" everywhere, including square titles and the
+   parents' note. "Catalina de Bora", not "Catalina Lutero" or "Käthe".
+ - "presbiterio" is "al frente de la iglesia"; "santuario" is "templo";
+   "miembro mayor" is "una persona mayor"; "a la mala" is gone.
+ - Buttons in infinitive ("Leer el pasaje completo"), step names in
+   imperative; "Go" and "Go and do" are both "Ve y haz"; "Casi." for a
+   near miss instead of "Todavía no."; "Agregar nombre"; "perfil" for
+   player throughout; "Modo Familia"; "el Camino de Lutero" by name.
+ - Readers are not assumed to have a church or to have grown up in one
+   (two prompts reworded).
+ - Curly quotes throughout; "Bautismo", "Credo", "Última Cena"
+   capitalized; "Sión"; "Retractarse".
+
+Asset version: 2026100559. sw.js VERSION matches.
+
+WHAT'S NEW (October 5, 2026, part 58): LOS TRES JUEGOS NUEVOS, EN ESPAÑOL
+================================================================
+The Spanish section had fallen behind the English one by three games.
+Now it has them, the same way the rest of Spanish works on the site:
+pages under /es/, the header switch following the hreflang twin.
+
+New
+ - Las Cuatro de Hoy (es/hoy.html). The daily puzzle in Spanish. The
+   word bank (es/today-es.js) keeps the same 50 groups in the same
+   order as the English one, so a given day is the same puzzle in both
+   languages. Every explanation rewritten in Spanish, not machine
+   translated: tú, 8th grade, neutral Latin American, "el Señor."
+ - Dibuja la Palabra (es/dibuja.html). All five decks in Spanish
+   (es/sketch-es.js), with Spanish stop names on the stamp lines.
+ - Detective del Domingo (es/domingo.html). All 32 squares in Spanish
+   (es/spotter-es.js), including the printable cards and key.
+ - The Spanish home page has a "Para jugar" row with the three games,
+   and the "Qué hay en español" list names them.
+ - Shared labels in Spanish: Level / Gentle / Classic / Challenge,
+   the stamp moment ("Ver tu pasaporte", "Muéstraselo a alguien"), the
+   settings panel lines that were still English, and a few stop names.
+
+Under the hood
+ - The three games' logic moved out of their pages into today.js,
+   sketch.js, and spotter.js, each with a TXT dictionary. A page sets
+   window.LW_*_TXT before the script to change the language; the
+   English pages pass nothing. The Sunday Spotter squares moved to
+   spotter-data.js. Nothing changed for English players.
+ - Sitemap entries for the three pairs carry hreflang en/es/x-default.
+ - sw.js precaches the new files (88 now).
+
+Not yet in Spanish
+ - "What would you do?" in Ten Words and Called and Sent, and Luther's
+   choice on the Trail: those books and stops are still English only,
+   so the scenes will follow when they do.
+ - Unlock the Wartburg, Send a link, the trail stops, and the other
+   games. Next in line: Story or History? and Put It in Order, which
+   are data-driven and small.
+
+Asset version: 2026100558. sw.js VERSION matches.
+
+WHAT'S NEW (October 5, 2026, part 57): LEVELS, LEARNING BY HEART, AND
+OFFLINE
+================================================================
+The last items on the engagement review. Quieter than a new game, and
+the ones that make the rest hold up in a real church basement.
+
+New
+ - Works offline (sw.js). Once someone has opened the site, every page,
+   puzzle, lesson, and trail stop keeps working with no signal. The
+   worker saves 78 files on first visit, serves pages network-first so
+   a new release shows up at once, and serves scripts and styles from
+   the saved copy while refreshing in the background. Nothing from
+   other sites is cached. Progress was never in this cache, so clearing
+   it never touches a Passport. It does not install on a Vercel preview
+   URL, so checking a preview never pins a phone to it. About now says
+   how to add the site to a home screen.
+   RELEASE RULE: VERSION at the top of sw.js must match the asset
+   version (?v=) of the release, and vercel.json now serves sw.js with
+   no-cache so phones pick up each new worker.
+ - Learning by heart (mastery.js). The review schedule used to be
+   invisible until a banner appeared. Now Study, Memorize, and the
+   Passport show every set in review with a three-part bar: learning,
+   familiar, by heart, and when each set comes back around. No
+   percentages, no grades.
+ - Levels. One Gentle / Classic / Challenge switch, the same words as
+   Word Search, saved per player and per game:
+   - Answer Board (solo): gentle shows two choices behind each door,
+     classic four, challenge asks you to say the answer out loud before
+     the choices appear.
+   - Hidden Words (solo): gentle fills in the first letter, classic is
+     as before, challenge hides the hint until asked and removes "Show
+     me a letter."
+   - Memorize: gentle fades in seven small steps, classic five,
+     challenge three.
+   Read together still starts everything gentle unless the player has
+   picked a level.
+
+Decisions
+ - Levels never change what is taught, only how much help is on
+   screen. Team modes ignore levels; the room is the level.
+ - "By heart" means recalled three times on schedule. It is a bar, not
+   a badge, so nobody is told they failed a passage.
+
+Asset version: 2026100557.
+
+WHAT'S NEW (October 5, 2026, part 56): UNLOCK THE WARTBURG, AND SEND A LINK
+================================================================
+The escape room from the engagement review, and the leader tool that
+Blooket and Gimkit teachers would miss most: one link that opens straight
+to one activity.
+
+New
+ - Unlock the Wartburg (unlock.html). Spring 1522: you carry a letter to
+   a man hiding under a false name, and the gatekeeper wants proof you
+   are a friend. Five locks, in any order: put five moments of Luther's
+   life in order; sort six castle rumors into story or history; match
+   six Wartburg words to their meanings; rebuild Luther's explanation of
+   the First Commandment from scrambled words; decode a Caesar-shifted
+   letter from Melanchthon and work out the year (1522). Each lock gives
+   a letter; the gate wants them in order: GEORG, Knight George in
+   German. GEORGE gets a kind nudge. Finishing stamps the Wartburg.
+   Progress is saved per player. "Print the group version" prints the
+   five puzzles on paper with a separate gatekeeper's key. No clock.
+ - Send a link (assign.html), on Guides and the leader page. Pick one
+   thing: a lesson stop (every book, every stop), Today's Four, a Word
+   Search stop and level, a Crossword, an Answer Board, a Hidden Words
+   topic with 2 to 4 teams, a Memorize set, a Study exercise, Story or
+   History from one stop, a Put It in Order set, a Sketch deck, Sunday
+   Spotter, the escape room, or the reading paths. You get the link, a
+   QR code, Copy, Share, Open, and a printable card. An optional note
+   travels inside the link and shows at the top of the page they land
+   on ("Do this before Wednesday").
+ - New deep links to make that work: hidden-words.html?deck=trail (or
+   spin) and &teams=3; verse-fade.html?set=creed. Every page now shows a
+   ?note= banner under the header, including Learn the Faith.
+
+Decisions
+ - No reporting back. Luther's World still cannot tell a leader who
+   finished. The page says so and suggests starting the next session by
+   asking what people kept.
+ - The escape room's "wrong" answers teach: 1521 gets "that is the year
+   of Worms, the letter says the year after."
+
+Asset version: 2026100556.
+
+WHAT'S NEW (October 5, 2026, part 55): WHAT WOULD YOU DO?
+================================================================
+Choice moments, from the engagement review. The newest confirmation
+curricula are built on student choice; so is FablePixels, our sister
+site for younger kids. This is the teen version: a real situation, three
+things you might do, an honest look at what follows, and then what the
+catechism says. No wrong tap, no score, nothing saved.
+
+New
+ - What would you do? in every stop of Ten Words and Called and Sent
+   (twelve scenes). It opens the Talk step, before the discussion
+   question. Scenes are ordinary: tryout results, a rumor, a found
+   earbud, the new kid at lunch, birthday money, a friend whose
+   grandfather died. Each choice gets two or three plain sentences on
+   what likely follows, written without shaming any of the three. Then
+   the commandment or teaching, with Luther's explanation in plain
+   words. "Try another path" shows the other two. The scenes live on
+   each stop as a "choose" field in confirmation.html, next to "talk."
+ - Luther's choice on three trail stops: Erfurt (keep the vow?), Worms
+   (recant?), and the Wartburg (stay and translate, go back, or flee?).
+   "You are Martin" scenes with three paths. Each path says what likely
+   followed, then what Luther actually did, with the date, and what it
+   cost him. Where he took more than one path (the Wartburg), both are
+   marked. The scenes are in choice-data.js; choice.js draws them.
+   Nothing is saved.
+ - Picking a path counts as a practice day on the week ring.
+
+Decisions
+ - The Sixth Commandment stays light: the Bodies and Belongings scene is
+   about a found earbud, not relationships.
+ - The Home and Life scene says plainly that if home is not safe, the
+   Fourth Commandment does not ask for silence, and names a trusted
+   adult.
+ - The Promise Holds scene models what Lutherans do not say at a death
+   ("of course he is") as kindly as the two better paths.
+ - The other paths at Erfurt and Worms never claim to know what would
+   have happened. They say what we know, and that we don't know the rest.
+
+Asset version: 2026100555.
+
+WHAT'S NEW (October 5, 2026, part 54): SKETCH THE WORD AND SUNDAY SPOTTER
+================================================================
+Two activities for groups and for church, from the engagement review.
+Both are built from the glossary, the trail, and the What to Expect
+guide, so every word a group draws or spots comes with its meaning.
+
+New
+ - Sketch the Word (sketch.html). Draw-and-guess for one group or 2 to
+   4 teams. One person taps "I'm the drawer," sees the word in private,
+   and draws it on the screen with a finger (thin, medium, thick pen,
+   undo, clear) or on paper. The team guesses out loud. "Give a hint"
+   shows the first letter and the blanks. "They got it" or "We give up"
+   both end with the word, what it means, and a link to the trail stop.
+   Five decks in sketch-data.js: Luther's life (20 words, each tied to a
+   stop), Bible stories, In church, The church year, Picture words. Spin
+   the wheel for a mixed round. 6, 8, or 12 words. Setup is remembered
+   per player, and a half-done round can be picked up.
+   Stamps: a stop is stamped once the group has guessed every word that
+   belongs to it (eight, for the two big decks), across any number of
+   rounds. The round-done card says how close each stop is.
+ - Sunday Spotter (sunday-spotter.html). A silent worship bingo card.
+   Sixteen squares drawn from a bank of 32, in the order of the service
+   (Gathering, Word, Meal, Sending, plus "any time" squares). Tap a
+   square when you spot it; tap again for a short note on what it is and
+   why the church does it, with a link to Church Words or the lesson. A
+   different card for each person and each day, so two kids in one pew
+   are not racing. Four in a row is a line: a quiet message, the week
+   ring, a share card, and The Church Year stamp. No sound, no
+   animation, on purpose. "Print cards" prints two blank cards with a
+   key, for a class. Linked from What to Expect at Church.
+ - Both appear on the Play hub under "With a group, or at church," and
+   on Guides under "At church."
+
+Decisions
+ - Sketch has no timer. Pictionary usually does; church groups do not
+   need one, and the standing rule says no clocks.
+ - Sunday Spotter never makes a sound, whatever the sound setting says.
+ - A bingo line stamps The Church Year stop, since that stop is the
+   trail's home for worship and the seasons.
+
+Asset version: 2026100554.
+
+WHAT'S NEW (October 5, 2026, part 53): TODAY'S FOUR, SHARE CARDS, AND
+THE WEEK RING
+================================================================
+The engagement review found that Luther's World had plenty of games and
+not enough reasons to come back tomorrow. This part adds the daily habit
+the popular word games are built on, without a clock, a score, a streak
+to lose, or a leaderboard. It also fixes the places where a learner
+earned a stamp and never heard about it.
+
+New
+ - Today's Four (today.html). Sixteen church words, four hidden groups of
+   four. Sort them in four tries. The same puzzle for everyone each day,
+   new at midnight on the learner's own clock. "One away" when three of
+   four fit. Each solved group explains itself and links to a lesson or a
+   trail stop. The last seven days stay playable, so a missed day costs
+   nothing. The 50-group word bank is in today-data.js; words repeat
+   across groups on purpose (Bread, John, Peace) and the builder never
+   puts two groups with a shared word in one day. Gold, green, blue, plum
+   mark the plainest to trickiest group. Linked from the home page, the
+   Play hub, Study and practice, the Passport, llms.txt, and the sitemap.
+   English only for now.
+ - Share cards on every game (share-card.js). Word Search, Crossword,
+   Story or History?, Put It in Order, Answer Board, Hidden Words, Verse
+   Fade, Law or Gospel, and Today's Four all end with the same small card:
+   a grid of colored squares, Share (the phone's share sheet) and Copy.
+   Colors only. Never a score, a time, or an answer.
+ - The week ring. Seven dots, Sunday to Saturday, on the home page line,
+   the Passport, every stamp moment, and the end of Today's Four. A dot
+   fills on any day you finish a puzzle, a lesson step, a review, or the
+   daily. Next Sunday it simply starts again. There is nothing to lose,
+   so there is nothing to protect. "Days you've practiced" is the running
+   total. The day list lives in the one store (lw_v2), per player, and
+   goes with the Passport backup.
+
+Fixed
+ - Word Search and Crossword now say "Stamp added!" the first time, as
+   they were meant to. fpStamp() in engine.js dropped the answer.
+ - "Pick up where you left off" now works for Word Search and Crossword.
+   Both games saved to old global keys (fp_ws, fpxw) that the home page
+   could not see, that every player on a device shared, and that the
+   Passport backup skipped. Saves now live in lw_v2, per player; the old
+   keys are read once, moved over, and removed.
+ - Story or History? now remembers progress per player and stamps a
+   trail stop once every statement about that stop has been called
+   right, across any number of rounds. The round-done card says how
+   close each stop is.
+ - Put It in Order now stamps the stop each set belongs to (Erfurt,
+   Katharina's House, The Catechism, The Church Year, Bible Stories).
+ - The "How to use this at church" page no longer promises read-aloud.
+ - celebrate.js, which no page loaded, is gone. The stamp moment is the
+   one celebration, now with the week ring under it.
+ - The home page's resume card no longer treats a settings-only save as
+   a half-finished board.
+
+Decisions
+ - Today's Four gives no stamp. It is a habit, not a stop. The week ring
+   is its reward.
+ - Adding groups to today-data.js changes which four a past day used, so
+   add new groups in batches and expect the archive to reshuffle.
+ - Still not built, on purpose: timers, leaderboards, lives, streak
+   loss, point economies.
+
+Asset version: 2026100553.
+
 WHAT'S NEW (October 3, 2026, part 52): ONE FAMILY, SENTENCE CASE
 ================================================================
 Part of the Hope for Americans faith-family review (Digital Lutheran

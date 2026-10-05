@@ -20,6 +20,7 @@ Deployments, pick the previous one, and choose **Promote to Production**.
 | `src/data/stamps.json` | Every stamp share page (one line per stamp) |
 | `src/pages/`, `src/components/`, `src/layouts/` | Templates for stamp, lesson, book, and Church Words pages |
 | `src/lib/` | Build helpers that read lessons and words straight from the app's own files |
+| `public/sw.js` | Lets the site work offline. Its `VERSION` line must match the release's `?v=` number |
 | `CHANGELOG.md` | Release notes, newest first |
 | `package.json`, `astro.config.mjs`, `vercel.json` | Build settings for Vercel (leave as they are) |
 

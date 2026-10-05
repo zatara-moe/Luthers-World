@@ -1,0 +1,101 @@
+/* ============================================================
+   LUTHER'S WORLD · DIBUJA LA PALABRA (los mazos en español)
+   Mismos mazos y mismo orden que sketch-data.js. Voz: tú, octavo
+   grado, español neutro, "el Señor", sin rayas largas. Las leyendas
+   se marcan como tradición.
+   ============================================================ */
+var LW_SKETCH_DECKS = [
+  { id: "luther", name: "La vida de Lutero", line: "Tormentas, puertas, castillos y una carreta. Cosas del camino.", color: "#7a1e24", soft: "#f5d9d9", items: [
+    { w: "Rayo", m: "El 2 de julio de 1505 un rayo cayó cerca de Lutero en el camino. Prometió a gritos hacerse monje, y cumplió su promesa.", s: "erfurt" },
+    { w: "Monje", m: "Lutero entró con los frailes agustinos de Erfurt dos semanas después de la tormenta. Un fraile es un monje que también predica y enseña.", s: "erfurt" },
+    { w: "Mina", m: "El padre de Lutero, Hans, empezó como minero y llegó a arrendar minas y hornos propios.", s: "eisleben" },
+    { w: "Pastel de cumpleaños", m: "Lutero nació en Eisleben el 10 de noviembre de 1483 y fue bautizado al día siguiente, día de San Martín. De ahí su nombre.", s: "eisleben" },
+    { w: "Puerta de iglesia", m: "La tradición dice que Lutero clavó las Noventa y Cinco Tesis en la puerta de la iglesia de Wittenberg. Los historiadores aún lo debaten. Sabemos que se las envió por carta a su arzobispo.", s: "wittenberg" },
+    { w: "Imprenta", m: "Los impresores pasaron las tesis del latín al alemán y las mandaron por toda Europa en semanas. La imprenta hizo rápida la Reforma.", s: "wittenberg" },
+    { w: "Emperador", m: "En Worms, en 1521, Lutero se presentó ante el emperador Carlos V y no quiso retractarse de sus libros.", s: "worms" },
+    { w: "Multitud", m: "Miles de personas llenaron las calles cuando Lutero entró a Worms en abril de 1521. Llegó con la promesa de paso seguro del emperador.", s: "worms" },
+    { w: "Castillo", m: "Después de Worms, unos amigos escondieron a Lutero en el castillo de Wartburg casi un año.", s: "wartburg" },
+    { w: "Caballero", m: "Escondido, Lutero se vistió como el caballero Jorge (Junker Jörg), con barba y espada.", s: "wartburg" },
+    { w: "Tinta", m: "Lo del tintero que Lutero le lanzó al diablo es una leyenda. Durante años se mostró una mancha en la pared a los visitantes.", s: "wartburg" },
+    { w: "Carreta", m: "Catalina von Bora y otras monjas escaparon en la carreta de un comerciante en 1523. Lo de esconderse en barriles de pescado es tradición, no registro.", s: "katharina" },
+    { w: "Huerto", m: "Catalina llevaba la casa: un huerto, árboles frutales, animales, una cervecería y una casa llena de estudiantes.", s: "katharina" },
+    { w: "Laúd", m: "Lutero tocaba el laúd y escribió himnos para que cantara toda la congregación, no solo el coro.", s: "coburg" },
+    { w: "Castillo fuerte", m: "Castillo fuerte es nuestro Dios es el himno más conocido de Lutero, basado en el Salmo 46.", s: "coburg" },
+    { w: "Pergamino", m: "La Confesión de Augsburgo, leída en voz alta ante el emperador en 1530, sigue siendo la declaración básica de lo que creen los luteranos.", s: "augsburg" },
+    { w: "Firma", m: "Siete príncipes y dos ciudades firmaron la Confesión de Augsburgo. Lutero no podía estar allí; era un proscrito, así que siguió todo desde Coburgo por carta.", s: "augsburg" },
+    { w: "Cartel", m: "El Catecismo Menor salió primero en 1529 como hojas grandes para colgar en la pared, y luego como un librito.", s: "catechism" },
+    { w: "Mesa de la cena", m: "Lutero escribió el Catecismo Menor para que las familias lo aprendieran en casa, con palabras sencillas que el padre o la madre de familia podía enseñar.", s: "catechism" },
+    { w: "Rosa", m: "La Rosa de Lutero: una cruz negra en un corazón rojo, sobre una rosa blanca, en un cielo azul, dentro de un anillo de oro. El sello del propio Lutero.", s: "wittenberg" }
+  ] },
+  { id: "bible", name: "Historias de la Biblia", line: "Arcas, hondas, leones y panes.", color: "#8a6a1c", soft: "#f6ecd2", items: [
+    { w: "Arca", m: "Noé construyó un barco con lugar para su familia y los animales. Génesis 6 al 9.", s: "scripture" },
+    { w: "Arcoíris", m: "Después del diluvio, Dios puso un arcoíris en el cielo como señal de su promesa. Génesis 9.", s: "scripture" },
+    { w: "Escalera", m: "Jacob soñó con una escalera hasta el cielo, con ángeles que subían y bajaban. Génesis 28.", s: "scripture" },
+    { w: "Zarza ardiente", m: "Dios le habló a Moisés desde una zarza que ardía sin consumirse. Éxodo 3.", s: "scripture" },
+    { w: "Tablas de piedra", m: "Dios le dio a Moisés los Diez Mandamientos en el monte Sinaí. Éxodo 20.", s: "scripture" },
+    { w: "Honda", m: "David, un joven pastor, enfrentó al gigante Goliat con una honda y una piedra. 1 Samuel 17.", s: "scripture" },
+    { w: "León", m: "Daniel siguió orando cuando estaba prohibido, y pasó una noche en el foso de los leones. Daniel 6.", s: "scripture" },
+    { w: "Pez grande", m: "A Jonás se lo tragó un pez grande. El libro nunca dice ballena. Jonás 1 y 2.", s: "scripture" },
+    { w: "Pesebre", m: "María acostó al recién nacido Jesús en un pesebre, un comedero de animales. Lucas 2.", s: "scripture" },
+    { w: "Estrella", m: "Unos sabios siguieron una estrella para encontrar al niño Jesús. Mateo 2.", s: "scripture" },
+    { w: "Red de pescar", m: "Jesús llamó a unos pescadores a seguirlo y dijo que los haría pescadores de personas. Marcos 1.", s: "scripture" },
+    { w: "Panes y peces", m: "Jesús alimentó a miles con cinco panes y dos peces. Juan 6.", s: "scripture" },
+    { w: "Barca en la tormenta", m: "Jesús dormía en una barca mientras rugía la tormenta, y luego calmó el viento y las olas. Marcos 4.", s: "scripture" },
+    { w: "Burro", m: "El Domingo de Ramos Jesús entró a Jerusalén en un burro, no en un caballo de guerra. Mateo 21.", s: "scripture" },
+    { w: "Tumba vacía", m: "La mañana de Pascua las mujeres encontraron la piedra quitada y la tumba vacía. Lucas 24.", s: "scripture" },
+    { w: "Lenguas de fuego", m: "En Pentecostés algo como llamas se posó sobre los discípulos y hablaron en muchos idiomas. Hechos 2.", s: "scripture" }
+  ] },
+  { id: "church", name: "En la iglesia", line: "Cosas que ves un domingo.", color: "#5b2a54", soft: "#f3ecf2", items: [
+    { w: "Altar", m: "La mesa al frente donde se ponen el pan y el vino para la Santa Cena." },
+    { w: "Pila bautismal", m: "La fuente o el recipiente con agua donde se bautiza. Suele estar cerca de la puerta, porque por el Bautismo se entra a la iglesia." },
+    { w: "Púlpito", m: "El lugar elevado desde donde se predica el sermón." },
+    { w: "Vela", m: "Las velas del altar señalan a Jesús como la luz del mundo. Un cirio alto, el cirio pascual, se enciende en Pascua, en Bautismos y en funerales." },
+    { w: "Himnario", m: "El libro de himnos y del orden del culto. Muchas iglesias luteranas tienen uno en inglés y otro en español." },
+    { w: "Plato de la ofrenda", m: "Un plato o canasta que pasa por la fila para las ofrendas. Nunca tienes que poner nada. Solo pásalo." },
+    { w: "Estola", m: "La tira larga de tela de color que el pastor o la pastora lleva sobre los hombros. Su color sigue el tiempo del año de la iglesia." },
+    { w: "Campanario", m: "La torre de muchas iglesias, muchas veces con una campana y una cruz arriba." },
+    { w: "Banca", m: "Las bancas largas de madera donde se sienta la gente. Puedes sentarte donde quieras." },
+    { w: "Cáliz", m: "La copa que se usa para el vino en la Santa Cena." },
+    { w: "Órgano", m: "El instrumento grande con tubos que guía el canto en muchas iglesias. Otras usan piano, guitarras o una banda." },
+    { w: "Campana", m: "Muchas iglesias tocan una campana antes del culto, y algunas durante el Padrenuestro." },
+    { w: "Apretón de manos", m: "En la paz, la gente se voltea y dice: La paz sea contigo. Saludar con la mano o asentir también vale." },
+    { w: "Boletín", m: "El papel que entregan en la puerta con todo en orden, para que siempre sepas qué sigue." },
+    { w: "Arrodillarse", m: "Algunas personas se arrodillan para orar o para recibir la Santa Cena. Sentarse o estar de pie siempre está bien." },
+    { w: "Cruz", m: "La señal de la muerte y resurrección de Jesús. Está en el altar, en la pared, y se traza en tu frente en el Bautismo." }
+  ] },
+  { id: "year", name: "El año de la iglesia", line: "Coronas, ceniza, palmas y los colores.", color: "#6e4d9e", soft: "#eadcf0", items: [
+    { w: "Corona de Adviento", m: "Cuatro velas, una se enciende cada domingo antes de Navidad. Muchas iglesias añaden una blanca en medio, la vela de Cristo.", s: "churchyear" },
+    { w: "Azul", m: "El color del Adviento en muchas iglesias luteranas: el color de la esperanza y del cielo antes del amanecer.", s: "churchyear" },
+    { w: "Pastor de ovejas", m: "Los pastores fueron los primeros en oír que Jesús había nacido. Lucas 2.", s: "churchyear" },
+    { w: "Tres regalos", m: "En la Epifanía, el 6 de enero, la iglesia recuerda a los sabios y sus regalos de oro, incienso y mirra.", s: "churchyear" },
+    { w: "Ceniza", m: "El Miércoles de Ceniza se traza una cruz de ceniza en la frente. Empieza la Cuaresma.", s: "churchyear" },
+    { w: "Morado", m: "El color de la Cuaresma, cuarenta días para prepararse para la Pascua, sin contar los domingos.", s: "churchyear" },
+    { w: "Palma", m: "El Domingo de Ramos la gente agita palmas mientras Jesús entra a Jerusalén.", s: "churchyear" },
+    { w: "Lavar los pies", m: "El Jueves Santo algunas iglesias lavan los pies, como hizo Jesús con sus discípulos. Juan 13.", s: "churchyear" },
+    { w: "Corona de espinas", m: "El Viernes Santo la iglesia recuerda la muerte de Jesús en la cruz.", s: "churchyear" },
+    { w: "Mariposa", m: "Una imagen de la Pascua: vida nueva donde parecía haber un final.", s: "churchyear" },
+    { w: "Lirio", m: "Lirios blancos llenan muchas iglesias en Pascua. El blanco es el color de la Navidad y la Pascua.", s: "churchyear" },
+    { w: "Paloma", m: "Una imagen del Espíritu Santo, que bajó como paloma en el Bautismo de Jesús.", s: "churchyear" },
+    { w: "Rojo", m: "El color de Pentecostés, por el fuego del Espíritu Santo, y del Día de la Reforma.", s: "churchyear" },
+    { w: "Verde", m: "El color del largo tiempo de crecimiento después de Pentecostés, y de las semanas después de la Epifanía.", s: "churchyear" },
+    { w: "Calendario", m: "El año de la iglesia empieza el primer domingo de Adviento, cuatro domingos antes de Navidad.", s: "churchyear" }
+  ] },
+  { id: "picture", name: "Palabras en imágenes", line: "Pastor, vid, puerta, roca. Imágenes que la Biblia usa para Dios y para nosotros.", color: "#2e7d6e", soft: "#dcf0ea", items: [
+    { w: "Pastor", m: "El Señor es mi pastor, dice el Salmo 23. Jesús se llama a sí mismo el buen pastor, que conoce a sus ovejas por nombre. Juan 10." },
+    { w: "Cordero", m: "Cordero de Dios es un nombre de Jesús: el que se entrega por el mundo. Juan 1." },
+    { w: "Luz", m: "Jesús dijo: Yo soy la luz del mundo. A los cristianos se les llama a dejar brillar su luz. Mateo 5." },
+    { w: "Pan", m: "Jesús dijo: Yo soy el pan de vida. El pan de cada día del Padrenuestro es todo lo que necesitamos para vivir. Juan 6." },
+    { w: "Vid", m: "Jesús dijo: Yo soy la vid, ustedes las ramas. Quédense unidos y darán fruto. Juan 15." },
+    { w: "Puerta", m: "Jesús dijo: Yo soy la puerta. Por él las ovejas entran y salen y encuentran pasto. Juan 10." },
+    { w: "Roca", m: "El constructor sabio edifica sobre la roca. Jesús llamó roca a Simón Pedro. Mateo 7 y 16." },
+    { w: "Llaves", m: "Las llaves representan el perdón: la tarea de la iglesia de anunciar que los pecados están perdonados. Mateo 16." },
+    { w: "Semilla", m: "Jesús contó la historia de un sembrador que echaba semilla en distintos suelos. La semilla es la palabra de Dios. Marcos 4." },
+    { w: "Sal", m: "Ustedes son la sal de la tierra, dijo Jesús a sus seguidores. La sal conserva la comida y le da sabor. Mateo 5." },
+    { w: "Agua", m: "Jesús ofreció agua viva a una mujer junto a un pozo. En el Bautismo, el agua común unida a la promesa de Dios da vida nueva. Juan 4." },
+    { w: "Ancla", m: "La esperanza es un ancla para el alma, dice Hebreos 6. El ancla fue un símbolo de los primeros cristianos." },
+    { w: "Pez", m: "Los primeros cristianos dibujaban un pez como señal secreta. Las letras griegas de pez forman: Jesucristo, Hijo de Dios, Salvador." },
+    { w: "Armadura", m: "Pónganse toda la armadura de Dios, dice Efesios 6: verdad, fe, paz, salvación y la palabra." },
+    { w: "Semilla de mostaza", m: "El reino de Dios es como una semilla de mostaza, la más pequeña, que crece hasta ser un arbusto grande. Marcos 4." },
+    { w: "Oveja perdida", m: "Un pastor deja noventa y nueve ovejas para buscar la que se perdió. Así nos busca Dios. Lucas 15." }
+  ] }
+];

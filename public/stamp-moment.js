@@ -9,6 +9,7 @@
     ".lw-moment .seal .ic{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44px;height:44px}" +
     ".lw-moment .seal .ic svg{width:44px;height:44px}" +
     ".lw-moment .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}" +
+    ".lw-moment-week{margin-top:6px}" +
     "@keyframes lwmPress{0%{transform:scale(1.6) rotate(-7deg);opacity:0}60%{transform:scale(.95) rotate(-7deg);opacity:1}100%{transform:scale(1) rotate(-7deg)}}" +
     "@media (prefers-reduced-motion: reduce){.lw-moment .seal{animation:none}}";
   function style() { if (document.getElementById("lwMomentCss")) return; var s = document.createElement("style"); s.id = "lwMomentCss"; s.textContent = css; document.head.appendChild(s); }
@@ -27,15 +28,17 @@
       '<text font-family="Atkinson Hyperlegible,sans-serif" font-size="' + fs + '" font-weight="700" letter-spacing="1.5" fill="' + w.acc + '"><textPath href="#lwmA" startOffset="50%" text-anchor="middle">' + esc(top) + '</textPath></text>' +
       '<text font-family="Atkinson Hyperlegible,sans-serif" font-size="7.5" font-weight="700" letter-spacing="1.2" fill="' + w.acc + '"><textPath href="#lwmB" startOffset="50%" text-anchor="middle">' + esc((w.archetype || "").toUpperCase()) + '</textPath></text></svg>' +
       '<span class="ic">' + (w.icon || "") + '</span></div>' +
-      '<div class="acts"><a class="btn-secondary" href="passport.html">See your Passport</a><button class="btn-secondary" type="button" id="lwmShare">Show a friend</button></div>';
+      '<div class="acts"><a class="btn-secondary" href="' + (document.documentElement.lang === "es" ? "../passport.html" : "passport.html") + '">' + (document.documentElement.lang === "es" ? "Ver tu pasaporte" : "See your Passport") + '</a><button class="btn-secondary" type="button" id="lwmShare">' + (document.documentElement.lang === "es" ? "Muéstraselo a alguien" : "Show a friend") + '</button></div>';
     var total = Object.keys(WORLDS).length, have = Object.keys(WORLDS).filter(function (k) { return LW.earned(k); }).length;
     if (have === total) box.insertAdjacentHTML("beforeend", '<div style="background:#faf3e2;border:1.5px solid #c99a2e;border-radius:14px;padding:14px 16px;text-align:center;max-width:340px"><strong style="display:block;font-size:1.05rem;margin-bottom:4px">You finished Luther\'s Trail.</strong><span style="font-size:.92rem">All eleven stops, stamped.</span><div style="margin-top:10px"><a class="btn-secondary" href="certificate.html?book=trail">Get your certificate</a></div></div>');
+    if (typeof LWPractice !== "undefined") { var wk = document.createElement("div"); wk.className = "lw-moment-week"; box.appendChild(wk); LWPractice.render(wk); }
     var acts = done.querySelector(".done-actions"); done.insertBefore(box, acts || null);
     document.getElementById("lwmShare").onclick = function () {
-      var url = "https://luthersworld.com/stamp/" + slug, data = { title: "Stamped: " + w.name, text: "I collected the " + w.name + " stamp on Luther's World.", url: url };
+      var esp = document.documentElement.lang === "es";
+      var url = "https://luthersworld.com/stamp/" + slug, data = { title: (esp ? "Sello: " : "Stamped: ") + w.name, text: esp ? "Conseguí el sello de " + w.name + " en Luther's World." : "I collected the " + w.name + " stamp on Luther's World.", url: url };
       var b = this;
       if (navigator.share) navigator.share(data).catch(function () {});
-      else if (navigator.clipboard) navigator.clipboard.writeText(data.text + " " + url).then(function () { b.textContent = "Link copied"; setTimeout(function () { b.textContent = "Show a friend"; }, 2000); });
+      else if (navigator.clipboard) navigator.clipboard.writeText(data.text + " " + url).then(function () { b.textContent = esp ? "Enlace copiado" : "Link copied"; setTimeout(function () { b.textContent = esp ? "Muéstraselo a alguien" : "Show a friend"; }, 2000); });
       else window.open(url, "_blank");
     };
   };

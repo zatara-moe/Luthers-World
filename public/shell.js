@@ -273,7 +273,35 @@ var LWShell = (function () {
   window.addEventListener("hashchange", openForHash);
   document.addEventListener("DOMContentLoaded", openForHash);
 
+  /* Register the service worker so the site keeps working without a signal.
+     Only on https (or localhost), only once, and never on a Vercel preview URL,
+     so a preview you are checking never installs itself. */
+  function offlineReady() {
+    try {
+      if (!("serviceWorker" in navigator)) return;
+      var h = location.hostname;
+      if (h.indexOf("vercel.app") > -1 && h !== "luthersworld.vercel.app") return;
+      var base = (typeof LW_BASE !== "undefined" ? LW_BASE : "") || "";
+      navigator.serviceWorker.register("/sw.js").catch(function () {});
+    } catch (e) {}
+  }
+  function leaderNote(header) {
+    try {
+      var note = new URLSearchParams(location.search).get("note");
+      if (!note) return;
+      note = String(note).slice(0, 120);
+      var es = function (t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+      var box = document.createElement("div");
+      box.className = "lw-note-banner";
+      box.setAttribute("role", "note");
+      box.innerHTML = '<span class="lw-note-k">A note from whoever sent you this link</span><span class="lw-note-t">' + es(note) + '</span>';
+      if (header && header.parentNode) header.parentNode.insertBefore(box, header.nextSibling);
+    } catch (e) {}
+  }
   return {
+    /* ?note=... travels inside a link a leader or parent sent (see assign.html).
+       It is shown once, under the header, as plain text. Nothing is saved. */
+    leaderNote: function () {},
     mount: function (opts) {
       if (document.querySelector("header.lw-mounted")) return;
       opts = opts || {};
@@ -298,6 +326,8 @@ var LWShell = (function () {
         });
       }
       document.body.classList.add("lw-shelled");
+      leaderNote(header);
+      offlineReady();
 
       document.addEventListener("click", function (e) {
         if (panel && !panel.contains(e.target)) closePanel();

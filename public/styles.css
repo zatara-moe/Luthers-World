@@ -426,3 +426,8 @@ html[data-theme="dark"] body .wd-navlink{color:var(--site-acc-text)}
 /* printable handout preview is a paper document: it keeps paper colors in either theme */
 html[data-theme="dark"] body .sheet{--page:#faf8f5;--paper:#ffffff;--paper2:#f3f0eb;--ink:#241a22;--ink2:#4c3f49;--ink3:#5f515a;--ink4:#7a6d76;--rule:#e4e0da;
   --acc-deep:var(--w-acc-deep,#3f2247);--acc-soft:var(--w-acc-soft,#f3ecf2);--gold-deep:#6e5412;--gold-soft:#faf3e2;background:#fff;color:#241a22}
+
+/* shared level switch (engine.js fpLevelSeg) */
+.fp-level{display:flex;align-items:center;gap:8px;margin:12px 0 2px;flex-wrap:wrap}
+.fp-level .dl{font-size:.85rem;font-weight:700;color:var(--ink3)}
+.fp-level-note{font-size:.84rem;color:var(--ink3);margin:0 0 12px;min-height:1.2em}

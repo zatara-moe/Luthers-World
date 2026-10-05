@@ -144,6 +144,11 @@ var LW = (function () {
     if (state.players.some(function (p) { return p.id === state.activePlayer; })) return state.activePlayer;
     return state.players[0].id;
   }
+  /* local calendar day as a number, so a late-night session counts for the day the person sees on their clock */
+  function localDay(d) {
+    d = d || new Date();
+    return Math.round(new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime() / 86400000);
+  }
   function ensure(id) {
     state.progress[id] = state.progress[id] || {};
     state.saves[id] = state.saves[id] || {};
@@ -235,7 +240,8 @@ var LW = (function () {
         Object.keys(bucket[w]).forEach(function (g) {
           var s = bucket[w][g];
           var t = s && s.at ? s.at : 0;
-          if (!best || t > best.at) best = { world: w, game: g, at: t };
+          /* only a real half-finished board counts; settings-style saves have no "at" */
+          if (t && (!best || t > best.at)) best = { world: w, game: g, at: t };
         });
       });
       return best;
@@ -252,6 +258,30 @@ var LW = (function () {
       state.settings[id][k] = v; save();
     },
 
+    /* ---------- practice days ----------
+       A plain list of local calendar days this player did something:
+       finished a puzzle, a lesson step, a review, or the daily puzzle.
+       It is used for "Days you've practiced" and the week ring. It is
+       never a streak. Nothing is lost when a day is missed. */
+    markPractice: function () {
+      var id = activeId(); ensure(id);
+      var days = state.settings[id].practiceDays;
+      if (!Array.isArray(days)) days = [];
+      var today = localDay();
+      if (days.indexOf(today) > -1) return false;
+      days.push(today);
+      if (days.length > 400) days = days.slice(days.length - 400);
+      state.settings[id].practiceDays = days;
+      save();
+      return true;
+    },
+    practiceDays: function (playerId) {
+      var id = playerId || activeId();
+      var d = (state.settings[id] || {}).practiceDays;
+      return Array.isArray(d) ? d.slice() : [];
+    },
+    localDay: localDay,
+
     /* ---------- backup ---------- */
     export: function () { return JSON.stringify(state, null, 2); },
     import: function (text) {
@@ -260,4 +290,49 @@ var LW = (function () {
       state = s; save(); return true;
     }
   };
+})();
+
+/* ============================================================
+   LW PRACTICE — the week ring and "days practiced", read-only
+   helpers over LW.practiceDays(). Sunday to Saturday, since the
+   church week starts on Sunday. The ring simply starts fresh each
+   week; there is nothing to lose and nothing to protect.
+   ============================================================ */
+var LWPractice = (function () {
+  function mark() { try { return LW.markPractice(); } catch (e) { return false; } }
+  function days() { try { return LW.practiceDays(); } catch (e) { return []; } }
+  function week(ref) {
+    var now = ref || new Date();
+    var today = LW.localDay(now);
+    var sunday = today - now.getDay();
+    var have = days(), out = [];
+    for (var i = 0; i < 7; i++) {
+      var d = sunday + i;
+      out.push({ day: d, done: have.indexOf(d) > -1, today: d === today, future: d > today });
+    }
+    return out;
+  }
+  function total() { return days().length; }
+  function thisWeek() { return week().filter(function (x) { return x.done; }).length; }
+  var LABELS = ["S", "M", "T", "W", "T", "F", "S"];
+  var LABELS_ES = ["D", "L", "M", "X", "J", "V", "S"];
+  var NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  /* renders the ring into el. Quiet by design: no numbers shouting, no warnings. */
+  function render(el, opts) {
+    if (!el) return;
+    opts = opts || {};
+    var es = opts.es || document.documentElement.lang === "es";
+    var w = week(), n = thisWeek(), t = total();
+    var labels = es ? LABELS_ES : LABELS;
+    var line;
+    if (es) line = t === 0 ? "Tu semana empieza cuando tú quieras." : (n === 1 ? "1 día esta semana" : n + " días esta semana") + " · " + t + " en total";
+    else line = t === 0 ? "Your week starts whenever you do." : (n === 1 ? "1 day this week" : n + " days this week") + " · " + t + " in all";
+    var html = '<div class="lw-week" role="img" aria-label="' + (es ? "Días practicados esta semana: " : "Days practiced this week: ") + n + '">';
+    w.forEach(function (x, i) {
+      html += '<span class="lw-week-d' + (x.done ? " wk-done" : "") + (x.today ? " wk-today" : "") + (x.future ? " wk-future" : "") + '" title="' + NAMES[i] + '"><i></i><b>' + labels[i] + '</b></span>';
+    });
+    html += '</div><p class="lw-week-line">' + line + '</p>';
+    el.innerHTML = html;
+  }
+  return { mark: mark, week: week, total: total, thisWeek: thisWeek, render: render };
 })();

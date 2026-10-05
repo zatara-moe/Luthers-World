@@ -22,16 +22,16 @@
 <meta name="twitter:description" content="Match the catechism, order the events of Luther's life, and sort Law from Gospel. Free confirmation study exercises.">
 <meta name="twitter:image" content="https://luthersworld.com/og/study.jpg">
 <meta name="twitter:image:alt" content="Study the Catechism Match, order, and sort: the Small Catechism, Luther's life, and Law and Gospel.">
-<link rel="icon" href="favicon.svg?v=2026100352" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026100352">
+<link rel="icon" href="favicon.svg?v=2026100559" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026100559">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#5b2a54">
 <link rel="canonical" href="https://luthersworld.com/study">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2026100352">
-<link rel="stylesheet" href="shell.css?v=2026100352">
+<link rel="stylesheet" href="styles.css?v=2026100559">
+<link rel="stylesheet" href="shell.css?v=2026100559">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":["WebPage","LearningResource"],"name":"Luther's World Study","url":"https://luthersworld.com/study","isAccessibleForFree":true,"learningResourceType":"Interactive Exercise","educationalUse":"Confirmation study","description":"Three confirmation study exercises: match each part of the Small Catechism to its meaning, put Luther's life in order, and sort statements as Law or Gospel.","about":[{"@type":"Person","name":"Martin Luther"},{"@type":"Thing","name":"Small Catechism"}],"isPartOf":{"@type":"WebSite","name":"Luther's World","url":"https://luthersworld.com/"}}
 </script>
@@ -311,15 +311,15 @@
 .lg-feedback .lgf-verdict{font-weight:700;display:block;margin-bottom:4px}
 .lg-next{margin-top:14px}
 </style>
-<link rel="stylesheet" href="buttons.css?v=2026100352">
+<link rel="stylesheet" href="buttons.css?v=2026100559">
 </head>
 <body>
-<script src="state.js?v=2026100352"></script>
-<script src="learn-modes.js?v=2026100352"></script>
-<script src="site-nav.js?v=2026100352"></script>
-<script src="shell.js?v=2026100352"></script>
+<script src="state.js?v=2026100559"></script>
+<script src="learn-modes.js?v=2026100559"></script>
+<script src="site-nav.js?v=2026100559"></script>
+<script src="shell.js?v=2026100559"></script>
 <script>if(typeof LWShell!=="undefined")LWShell.mount({page:"study"});</script>
-<script src="bottom-nav.js?v=2026100352"></script>
+<script src="bottom-nav.js?v=2026100559"></script>
 <script>setTimeout(function(){var m=document.querySelector("main.lw-building");if(m)m.classList.remove("lw-building");},1200);</script>
 
 <main class="col lw-main lw-building">
@@ -327,6 +327,8 @@
   <div class="puzzle-area">
     <div class="pa-head"><span class="pa-badge" id="pageBadge">Study</span><span class="pa-meta" id="paMeta"></span></div>
     <p class="study-intro">Four ways to study the Small Catechism and Luther's story, at your own pace.</p>
+
+    <div class="lw-acc lw-acc-note" style="margin:0 0 14px"><details><summary><span><h2 class="lw-acc-q">What you're learning by heart</h2><span class="lw-acc-sub" id="mastSub">Every card and term in review, set by set.</span></span></summary><div class="lw-acc-body" id="mastBox"></div></details></div>
 
     <div class="ex-tabs" id="exTabs">
       <button class="ex-tab" data-ex="match">Match meanings</button>
@@ -503,12 +505,14 @@
   </footer>
 </main>
 
-<script src="worlds.js?v=2026100352"></script>
+<script src="worlds.js?v=2026100559"></script>
 <script>if(typeof LW!=="undefined"){var _t=LW.get("theme");if(_t==="dark")document.documentElement.setAttribute("data-theme","dark");}</script>
-<script src="engine.js?v=2026100352"></script>
-<script src="review.js?v=2026100352"></script>
-<script src="glossary-data.js?v=2026100352"></script>
-<script src="gloss-tap.js?v=2026100352"></script>
+<script src="engine.js?v=2026100559"></script>
+<script src="share-card.js?v=2026100559"></script>
+<script src="review.js?v=2026100559"></script>
+<script src="mastery.js?v=2026100559"></script>
+<script src="glossary-data.js?v=2026100559"></script>
+<script src="gloss-tap.js?v=2026100559"></script>
 <script>
 /* ============================================================
    THE SIX CHIEF PARTS — Luther's Small Catechism (1529).
@@ -896,9 +900,9 @@ var LAW_GOSPEL=[
  {text:"There is nothing in this world, or beyond it, that can pull you out of God's love in Christ.",answer:"gospel",explain:"A promise about what can't undo God's love. Pure Gospel."},
  {text:"Christ took the law's curse onto himself, so the curse would no longer be ours to carry.",answer:"gospel",explain:"Christ takes on what Law demanded, so the promise left for us is freedom."}
 ];
-var lgSet=[],lgIdx=0,lgCorrectCount=0;
+var lgSet=[],lgIdx=0,lgCorrectCount=0,lgMarks=[];
 function startLawGospel(){
-  lgSet=shuffle(LAW_GOSPEL);lgIdx=0;lgCorrectCount=0;
+  lgSet=shuffle(LAW_GOSPEL);lgIdx=0;lgCorrectCount=0;lgMarks=[];
   document.getElementById("lgDone").classList.remove("show");
   showLgCard();
 }
@@ -914,7 +918,7 @@ function showLgCard(){
 function answerLg(choice){
   var item=lgSet[lgIdx];
   var right=choice===item.answer;
-  if(right)lgCorrectCount++;
+  if(right)lgCorrectCount++;lgMarks.push(right);
   document.getElementById("lgLawBtn").disabled=true;
   document.getElementById("lgGospelBtn").disabled=true;
   var fb=document.getElementById("lgFeedback");
@@ -931,6 +935,7 @@ document.getElementById("lgNextBtn").addEventListener("click",function(){
     document.getElementById("lgDline").textContent="You sorted "+lgCorrectCount+" of "+lgSet.length+" correctly. Law shows us what we owe; Gospel shows us what we're given.";
     document.getElementById("lgDone").classList.add("show");
     if(typeof fpStamp==="function" && lgCorrectCount>=Math.ceil(lgSet.length*0.67)) fpStamp("catechism","study");
+    if(window.LWShare){var rows=[];for(var r=0;r<lgMarks.length;r+=7)rows.push(lgMarks.slice(r,r+7).map(function(m){return m?LWShare.SQ.yes:LWShare.SQ.no;}).join(""));LWShare.render(document.getElementById("lgDone"),{title:"Law or Gospel? · "+lgSet.length+" statements",grid:rows.join("\n"),url:"https://luthersworld.com/study",note:"Purple is sorted right. White is one to think about again.",before:document.getElementById("lgAgainBtn")});}
   }else{
     showLgCard();
   }
@@ -1422,6 +1427,8 @@ if(startWorld&&typeof WORLDS!=="undefined"&&WORLDS[startWorld]) tmWorld=startWor
 var startEx=params.get("exercise");
 if(!startEx||!EXLABEL[startEx])startEx="match";
 showExercise(startEx);
+
+if(typeof LWMastery!=="undefined"){LWMastery.render(document.getElementById("mastBox"),{practiceHref:"study.html?exercise=match"});var _md=LWMastery.build();if(_md&&_md.total){var _ms=document.getElementById("mastSub");if(_ms)_ms.textContent=_md.total+" in review, "+_md.tot[2]+" by heart"+(_md.due?", "+_md.due+" ready now":"")+".";}}
 </script>
 <script>if(typeof LWShell!=="undefined")LWShell.mount({page:"study"});</script>
 <script>/* first render is done: show the content */(function(){var m=document.querySelector("main.lw-building");if(m)m.classList.remove("lw-building");})();</script>
