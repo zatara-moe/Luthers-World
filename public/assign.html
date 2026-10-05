@@ -20,17 +20,19 @@
 <meta name="twitter:title" content="Send a link">
 <meta name="twitter:description" content="Pick a lesson or a game. Get a link and a QR code that opens straight to it.">
 <meta name="twitter:image" content="https://luthersworld.com/og/leader.jpg">
-<link rel="icon" href="favicon.svg?v=2026100559" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026100559">
+<link rel="icon" href="favicon.svg?v=2026100561" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026100561">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#5b2a54">
 <link rel="canonical" href="https://luthersworld.com/assign">
+<link rel="alternate" hreflang="en" href="https://luthersworld.com/assign">
+<link rel="alternate" hreflang="es" href="https://luthersworld.com/es/envia">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2026100559">
-<link rel="stylesheet" href="shell.css?v=2026100559">
-<link rel="stylesheet" href="buttons.css?v=2026100559">
+<link rel="stylesheet" href="styles.css?v=2026100561">
+<link rel="stylesheet" href="shell.css?v=2026100561">
+<link rel="stylesheet" href="buttons.css?v=2026100561">
 <style>
 .as-wrap{max-width:640px;margin:0 auto}
 .as-card{background:var(--paper);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:18px 16px;margin:14px 0}
@@ -60,12 +62,12 @@
 </style>
 </head>
 <body>
-<script src="state.js?v=2026100559"></script>
-<script src="learn-modes.js?v=2026100559"></script>
-<script src="site-nav.js?v=2026100559"></script>
-<script src="shell.js?v=2026100559"></script>
+<script src="state.js?v=2026100561"></script>
+<script src="learn-modes.js?v=2026100561"></script>
+<script src="site-nav.js?v=2026100561"></script>
+<script src="shell.js?v=2026100561"></script>
 <script>if(typeof LWShell!=="undefined")LWShell.mount({page:"assign"});</script>
-<script src="bottom-nav.js?v=2026100559"></script>
+<script src="bottom-nav.js?v=2026100561"></script>
 <main class="lw-main">
   <section class="lw-head">
     <p class="lw-eyebrow">Guides · For leaders and parents</p>
@@ -102,8 +104,8 @@
 </main>
 <div class="as-print" id="asPrintArea" aria-hidden="true"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="worlds.js?v=2026100559"></script>
-<script src="memorize-data.js?v=2026100559"></script>
+<script src="worlds.js?v=2026100561"></script>
+<script src="memorize-data.js?v=2026100561"></script>
 <script>
 (function(){
   var SITE="https://luthersworld.com/";
@@ -132,7 +134,9 @@
     {id:"vf",t:"Memorize (Verse Fade)",opts:[{k:"set",l:"Set",o:MEM_SETS.map(function(s){return {v:s.key,t:s.name};})}],url:function(o){return "verse-fade.html?set="+o.set;},what:function(o){return "<b>Memorize.</b> Opens on the set you picked. Three ways to practice; finishing a passage starts its review schedule.";}},
     {id:"study",t:"Study the Catechism",opts:[{k:"exercise",l:"Exercise",o:[{v:"match",t:"What Does This Mean? (match)"},{v:"order",t:"Order the Events"},{v:"lawgospel",t:"Law or Gospel?"},{v:"terms",t:"Key Terms by stop"}]}],url:function(o){return "study.html?exercise="+o.exercise;},what:function(){return "<b>Study.</b> Opens on the exercise you picked.";}},
     {id:"soh",t:"Story or History?",opts:[{k:"stop",l:"Start with",o:[{v:"",t:"Any stop"}].concat(worldOpts)}],url:function(o){return "story-or-history.html"+(o.stop?"?stop="+o.stop:"");},what:function(){return "<b>Story or History?</b> Eight statements a round. A stop is stamped once every statement about it has been called right.";}},
-    {id:"io",t:"Put It in Order",opts:[{k:"set",l:"Set",o:[{v:"luther-early",t:"Luther's early years"},{v:"luther-later",t:"Luther's later years"},{v:"catechism",t:"The Small Catechism"},{v:"lords-prayer",t:"The Lord's Prayer"},{v:"church-year",t:"The church year"},{v:"holy-week",t:"Lent to Easter"},{v:"bible-stories",t:"Bible stories"},{v:"first-five",t:"The first five books"},{v:"gospels",t:"The Gospels and Acts"}]}],url:function(o){return "in-order.html?set="+o.set;},what:function(){return "<b>Put It in Order.</b> Opens on the set you picked, with hints.";}},
+    {id:"wsi",t:"Who Said It? (famous quotes)",opts:[{k:"stop",l:"Start with",o:[{v:"",t:"Any stop"}].concat(worldOpts)}],url:function(o){return "who-said-it.html"+(o.stop?"?stop="+o.stop:"");},what:function(){return "<b>Who Said It?</b> Eight quotes a round, each with its source. Traditional wordings are marked. A stop is stamped once every quote from it is named on the first pick.";}},
+    {id:"tls",t:"Timeline Sort (before or after)",opts:[{k:"deck",l:"Timeline",o:[{v:"luther",t:"Luther's life"},{v:"church",t:"The church through time"},{v:"bible",t:"The Bible's story"},{v:"mixed",t:"Everything mixed"}]}],url:function(o){return "timeline-sort.html?deck="+o.deck;},what:function(){return "<b>Timeline Sort.</b> Eight cards a round, placed one at a time in the right gap. Good on a shared screen: let the room vote before anyone taps.";}},
+    {id:"io",t:"Put It in Order",opts:[{k:"set",l:"Set",o:[{v:"luther-early",t:"Luther's early years"},{v:"luther-later",t:"Luther's later years"},{v:"catechism",t:"The Small Catechism"},{v:"lords-prayer",t:"The Lord's Prayer"},{v:"church-year",t:"The church year"},{v:"holy-week",t:"Lent to Easter"},{v:"bible-stories",t:"Bible stories"},{v:"first-five",t:"The first five books"},{v:"gospels",t:"The Gospels and Acts"},{v:"worship",t:"The shape of Sunday worship"}]}],url:function(o){return "in-order.html?set="+o.set;},what:function(){return "<b>Put It in Order.</b> Opens on the set you picked, with hints.";}},
     {id:"sketch",t:"Sketch the Word (draw and guess, for a group)",opts:[{k:"deck",l:"Deck",o:[{v:"spin",t:"Spin the wheel (mixed)"},{v:"luther",t:"Luther's life"},{v:"bible",t:"Bible stories"},{v:"church",t:"In church"},{v:"year",t:"The church year"},{v:"picture",t:"Picture words"}]}],url:function(o){return "sketch.html?deck="+o.deck;},what:function(){return "<b>Sketch the Word.</b> Opens the round straight away with the last team setup used on that phone.";}},
     {id:"spot",t:"Sunday Spotter (worship bingo)",opts:[],url:function(){return "sunday-spotter.html";},what:function(){return "<b>Sunday Spotter.</b> Silent. Text it to families on Saturday night, and ask about one square on Sunday.";}},
     {id:"unlock",t:"Unlock the Wartburg (escape room)",opts:[],url:function(){return "unlock.html";},what:function(){return "<b>Unlock the Wartburg.</b> Five locks, one phone per team, about 25 minutes. The page also prints a paper version with a gatekeeper's key.";}},

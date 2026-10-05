@@ -22,17 +22,19 @@
 <meta name="twitter:description" content="Five locks. Five puzzles. One password at the castle gate. An escape room about Luther in hiding, for a phone or a youth group.">
 <meta name="twitter:image" content="https://luthersworld.com/og/unlock.jpg">
 <meta name="twitter:image:alt" content="Unlock the Wartburg. Five locks, five puzzles, one password at the castle gate.">
-<link rel="icon" href="favicon.svg?v=2026100559" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026100559">
+<link rel="icon" href="favicon.svg?v=2026100561" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026100561">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#5b2a54">
 <link rel="canonical" href="https://luthersworld.com/unlock">
+<link rel="alternate" hreflang="en" href="https://luthersworld.com/unlock">
+<link rel="alternate" hreflang="es" href="https://luthersworld.com/es/abre-el-wartburg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2026100559">
-<link rel="stylesheet" href="shell.css?v=2026100559">
-<link rel="stylesheet" href="buttons.css?v=2026100559">
+<link rel="stylesheet" href="styles.css?v=2026100561">
+<link rel="stylesheet" href="shell.css?v=2026100561">
+<link rel="stylesheet" href="buttons.css?v=2026100561">
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": ["WebPage", "LearningResource"], "name": "Unlock the Wartburg: a Martin Luther escape room", "url": "https://luthersworld.com/unlock", "isAccessibleForFree": true, "learningResourceType": "Game", "description": "An escape room about Martin Luther's months in hiding at the Wartburg castle in 1521 and 1522. Five locks: put his early life in order, sort story from history, match castle words to their meanings, put a catechism line back together, and decode a letter from Melanchthon. The five letters open the gate. Play on a phone or print it for a youth group. No clock.", "about": [{"@type": "Person", "name": "Martin Luther"}, {"@type": "Place", "name": "Wartburg"}], "isPartOf": {"@type": "WebSite", "name": "Luther's World", "url": "https://luthersworld.com/"}}
 </script>
@@ -78,7 +80,12 @@
 .un-line{min-height:52px;border-radius:12px;background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--rule);padding:10px 12px;display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px;align-items:center}
 .un-line .un-w{background:var(--gold-soft);box-shadow:inset 0 -3px 0 var(--gold)}
 .un-cipher{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.05rem;letter-spacing:2px;background:var(--paper2);border-radius:12px;padding:14px;line-height:1.7;word-break:break-word}
-.un-inp{font:inherit;font-size:1.1rem;padding:10px 12px;border-radius:12px;border:1.5px solid var(--rule);background:var(--page);color:var(--ink);min-height:48px;width:140px;text-align:center;letter-spacing:2px}
+.un-inp{font:inherit;font-size:1.1rem;padding:10px 12px;border-radius:12px;border:1.5px solid var(--rule);background:var(--page);color:var(--ink);min-height:48px;width:160px;text-align:center;letter-spacing:2px;text-transform:uppercase}
+.un-strip{margin-top:10px;overflow-x:auto;background:var(--paper2);border-radius:12px;padding:8px}
+.un-strip div{display:flex;gap:2px;width:max-content}
+.un-strip span{display:inline-flex;width:22px;height:26px;align-items:center;justify-content:center;font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;font-size:.92rem}
+.un-strip div:first-child span{color:var(--site-acc)}
+.un-strip div:last-child span{border-top:1.5px solid var(--rule)}
 .un-inp:focus{outline:2px solid var(--site-acc)}
 .un-door{background:var(--paper);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:20px 18px;margin:18px 0 0;text-align:center}
 .un-door h2{font-family:var(--display);font-weight:600;font-size:1.3rem;margin:0 0 6px}
@@ -110,12 +117,12 @@
 </style>
 </head>
 <body>
-<script src="state.js?v=2026100559"></script>
-<script src="learn-modes.js?v=2026100559"></script>
-<script src="site-nav.js?v=2026100559"></script>
-<script src="shell.js?v=2026100559"></script>
+<script src="state.js?v=2026100561"></script>
+<script src="learn-modes.js?v=2026100561"></script>
+<script src="site-nav.js?v=2026100561"></script>
+<script src="shell.js?v=2026100561"></script>
 <script>if(typeof LWShell!=="undefined")LWShell.mount({page:"unlock"});</script>
-<script src="bottom-nav.js?v=2026100559"></script>
+<script src="bottom-nav.js?v=2026100561"></script>
 <main class="lw-main">
   <section class="lw-head">
     <p class="lw-eyebrow">Play · Escape room</p>
@@ -147,10 +154,10 @@
   </footer>
 </main>
 <div class="un-print" id="printArea" aria-hidden="true"></div>
-<script src="worlds.js?v=2026100559"></script>
-<script src="engine.js?v=2026100559"></script>
-<script src="share-card.js?v=2026100559"></script>
-<script src="stamp-moment.js?v=2026100559"></script>
+<script src="worlds.js?v=2026100561"></script>
+<script src="engine.js?v=2026100561"></script>
+<script src="share-card.js?v=2026100561"></script>
+<script src="stamp-moment.js?v=2026100561"></script>
 <script>
 (function(){
   var es=function(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");};
@@ -159,12 +166,12 @@
   var PASS="GEORG";
   /* the five locks. Each gives one letter of the password (shuffled so the gate is still a puzzle). */
   var ORDER=[{id:"dates",n:1,t:"The road here",s:"Put five moments from Luther's life in order.",L:"R"},{id:"soh",n:2,t:"The rumor mill",s:"Six things people say about this castle. Story, or history?",L:"G"},{id:"match",n:3,t:"Castle words",s:"Match six words from the Wartburg to what they mean.",L:"O"},{id:"line",n:4,t:"The line he kept",s:"A line from the Small Catechism, in pieces. Put it back.",L:"E"},{id:"cipher",n:5,t:"Melanchthon's letter",s:"The letter is in code. Decode it and answer its question.",L:"G"}];
-  var DATES=[{t:"Born in Eisleben",n:"1483"},{t:"A lightning storm, and a vow to become a monk",n:"July 1505"},{t:"Mails the Ninety-Five Theses to his archbishop",n:"October 31, 1517"},{t:"Stands before the emperor at Worms",n:"April 1521"},{t:"Hidden at the Wartburg as Knight George",n:"May 1521"}];
+  var DATES=[{t:"Born in Eisleben",n:"1483"},{t:"A lightning storm, and a vow to become a monk",n:"July 1505"},{t:"Mails the Ninety-Five Theses to his archbishop",n:"October 31, 1517"},{t:"Stands before the emperor at Worms",n:"April 1521"},{t:"Hidden at the Wartburg in disguise",n:"May 1521"}];
   var SOH=[{s:"Luther threw his inkpot at the devil in this castle.",a:"story",why:"A legend. Visitors were shown an ink stain on the wall for years, and it was touched up more than once."},{s:"Friends staged a fake kidnapping to get Luther here.",a:"history",why:"Armed riders sent by Elector Frederick the Wise grabbed him on the road home from Worms."},{s:"Luther grew a beard and went by the name Knight George.",a:"history",why:"Junker Jorg. Almost nobody knew where he was."},{s:"Luther made the very first German Bible here.",a:"story",why:"More than a dozen German Bibles were printed before his. His was the one people loved, because it sounded like everyday speech."},{s:"He translated the whole New Testament in about eleven weeks.",a:"history",why:"He worked from the Greek. It was printed in September 1522."},{s:"Luther stayed hidden here for the rest of his life.",a:"story",why:"He went back to Wittenberg in March 1522, against his prince's advice, to calm a town in chaos."}];
   var LINE=["We","should","fear,","love,","and","trust","in","God","above","all","things."];
-  var CIPHER_PLAIN="THE NEW TESTAMENT IS PRINTED IN SEPTEMBER OF THE YEAR AFTER WORMS",SHIFT=3;
+  var CIPHER_PLAIN="TELL THE GATEKEEPER THE WORD LANTERN AND HE WILL LET YOU UP THE STAIRS",CIPHER_ANSWER="LANTERN",SHIFT=3;
   function enc(t){return t.replace(/[A-Z]/g,function(c){return String.fromCharCode((c.charCodeAt(0)-65+SHIFT)%26+65);});}
-  var MATCH=(function(){var c=WORLDS.wartburg.clues,keys=["KNIGHT","TRANSLATE","GERMAN","GREEK","KIDNAP","QUILL"];return keys.map(function(k){return{w:k.charAt(0)+k.slice(1).toLowerCase(),d:c[k]};});})();
+  var MATCH=(function(){var c=WORLDS.wartburg.clues,keys=["KNIGHT","TRANSLATE","GERMAN","GREEK","KIDNAP","QUILL"];var own={KNIGHT:"What Luther pretended to be while he hid, with a beard and a sword"};return keys.map(function(k){return{w:k.charAt(0)+k.slice(1).toLowerCase(),d:own[k]||c[k]};});})();
 
   var st=(hasLW&&LW.getSave("escape","wartburg"))||{solved:{},open:null,door:[]};
   st.solved=st.solved||{};st.door=st.door||[];
@@ -186,7 +193,7 @@
   ORDER[1].after="Most of what people say about this castle is half right. Now you know which half.";
   ORDER[2].after="Eleven weeks, one quill, one language a farmer could read.";
   ORDER[3].after="Luther said every commandment grows out of this one.";
-  ORDER[4].after="Worms was 1521. The New Testament was printed in September 1522, and sold out in weeks.";
+  ORDER[4].after="The gatekeeper hears the word and nods toward the stairs. Philipp Melanchthon really did write to Luther in hiding; most letters went through trusted friends.";
 
   /* ---- lock 1: dates ---- */
   function bodyDates(){
@@ -232,13 +239,13 @@
   /* ---- lock 3: match ---- */
   function bodyMatch(){
     var w=W.match=W.match||{left:shuffle(MATCH.map(function(x,i){return i;})),right:shuffle(MATCH.map(function(x,i){return i;})),sel:null,done:{},msg:""};
-    var html='<p class="un-p">Tap a word, then tap what it means. Six pairs.</p><div class="un-match">';
+    var html='<p class="un-p">Tap a word, then tap what it means. Six pairs.</p><p class="un-msg" style="margin-top:0">'+es(w.msg)+'</p><div class="un-match">';
     for(var r=0;r<6;r++){
       var li=w.left[r],ri=w.right[r];
       html+='<button class="un-mb'+(w.done[li]?' ok':'')+(w.sel===li?' sel':'')+'" data-d="w" data-i="'+li+'"'+(w.done[li]?' disabled':'')+'>'+es(MATCH[li].w)+'</button>';
       html+='<button class="un-mb def'+(w.done[ri]?' ok':'')+'" data-d="m" data-i="'+ri+'"'+(w.done[ri]?' disabled':'')+'>'+es(MATCH[ri].d)+'</button>';
     }
-    return html+'</div><p class="un-msg">'+es(w.msg)+'</p>';
+    return html+'</div>';
   }
   function actMatch(b){
     var w=W.match,d=b.dataset.d,i=+b.dataset.i;
@@ -273,15 +280,16 @@
   /* ---- lock 5: cipher ---- */
   function bodyCipher(){
     var w=W.cipher=W.cipher||{msg:"",val:""};
-    return '<p class="un-p">Melanchthon writes in a simple code: every letter is moved three places down the alphabet, so A is written as D, and B as E. Work backward to read it.</p><div class="un-cipher" aria-label="Coded message">'+es(enc(CIPHER_PLAIN))+'</div>'+
-      '<p class="un-p" style="margin-top:14px">The letter asks you to tell the gatekeeper the year. Which year is it?</p><div class="un-row" style="align-items:center"><input class="un-inp" type="text" inputmode="numeric" maxlength="4" data-d="inp" value="'+es(w.val)+'" aria-label="Year" placeholder="Year"><button class="btn-primary" data-d="check">Check</button><a class="btn-secondary" href="worlds/worms.html">When was Worms?</a></div><p class="un-msg">'+es(w.msg)+'</p>';
+    var A="ABCDEFGHIJKLMNOPQRSTUVWXYZ",strip='<div class="un-strip" aria-label="Decoder: coded letter on top, real letter underneath"><div>'+A.split("").map(function(c,i){return '<span>'+A[(i+SHIFT)%26]+'</span>';}).join("")+'</div><div>'+A.split("").map(function(c){return '<span>'+c+'</span>';}).join("")+'</div></div>';
+    return '<p class="un-p">Melanchthon writes in a simple code: every letter is moved three places down the alphabet. Find each coded letter on the top row of the decoder; the real letter is right under it.</p><div class="un-cipher" aria-label="Coded message">'+es(enc(CIPHER_PLAIN))+'</div>'+strip+
+      '<p class="un-p" style="margin-top:14px">The letter tells you one word to say to the gatekeeper. What is it?</p><div class="un-row" style="align-items:center"><input class="un-inp" type="text" autocapitalize="characters" autocomplete="off" maxlength="12" data-d="inp" value="'+es(w.val)+'" aria-label="The word" placeholder="Word"><button class="btn-primary" data-d="check">Check</button></div><p class="un-msg">'+es(w.msg)+'</p>';
   }
   function actCipher(b){
     var w=W.cipher,d=b.dataset.d;
     if(d==="check"){
       var v=(document.querySelector('[data-d="inp"]')||{}).value||"";w.val=v.trim();
-      if(w.val==="1522"){solve("cipher");return;}
-      w.msg=w.val==="1521"?"That is the year of Worms. The letter says the year after.":"Decode the whole message first. The year is not written in it, but the clue is.";
+      if(w.val.toUpperCase().replace(/[^A-Z]/g,"")===CIPHER_ANSWER){solve("cipher");return;}
+      w.msg=w.val?"Not that word. Decode the middle of the letter: it says “the word,” then the word.":"Decode the letter first, then type the word.";
     }
     draw();
   }
@@ -296,7 +304,7 @@
     var n=solvedCount();
     document.getElementById("unProgLine").textContent=n===0?"Five locks. Open them in any order.":n===5?"All five letters. Go to the gate.":n+" of 5 locks open.";
     drawDoor();
-    var openEl=document.querySelector(".un-lock.open input");if(openEl&&W.cipher&&W.cipher.focus){openEl.focus();}
+    var m=document.querySelector(".un-lock.open .un-msg");if(m&&m.textContent.trim())m.scrollIntoView({behavior:reducedMotion()?"auto":"smooth",block:"nearest"});
   }
   locksEl.addEventListener("click",function(e){
     var t=e.target.closest("[data-toggle]");
@@ -353,14 +361,14 @@
       '<h2>Lock 2: The rumor mill</h2><p>Circle Story or History for each. All six must be right.</p><div class="box">'+SOH.map(function(c){return '<div>Story / History: '+es(c.s)+'</div>';}).join("")+'</div><p>Letter for lock 2: <b>G</b></p>'+
       '<h2>Lock 3: Castle words</h2><p>Draw a line from each word to its meaning.</p><div class="box"><table style="width:100%;border-collapse:collapse"><tr><td style="vertical-align:top;width:35%">'+MATCH.map(function(m){return '<div style="margin:6px 0"><b>'+es(m.w)+'</b></div>';}).join("")+'</td><td style="vertical-align:top">'+mOrder.map(function(i){return '<div style="margin:6px 0">'+es(MATCH[i].d)+'</div>';}).join("")+'</td></tr></table></div><p>Letter for lock 3: <b>O</b></p>'+
       '<h2>Lock 4: The line he kept</h2><p>Luther\'s explanation of the First Commandment, scrambled. Write it out in order.</p><div class="box">'+es(lOrder.join("  ·  "))+'</div><p class="blank" style="width:100%"></p><p>Letter for lock 4: <b>E</b></p>'+
-      '<h2>Lock 5: Melanchthon\'s letter</h2><p>Every letter is moved three places down the alphabet (A is written D). Decode it, then answer: which year does the letter mean?</p><div class="box" style="font-family:monospace;letter-spacing:2px">'+es(enc(CIPHER_PLAIN))+'</div><p>Year: <span class="blank"></span> Letter for lock 5: <b>G</b></p>'+
+      '<h2>Lock 5: Melanchthon\'s letter</h2><p>Every letter is moved three places down the alphabet (A is written D). Decode it, then write the one word the letter tells you to say.</p><div class="box" style="font-family:monospace;letter-spacing:2px">'+es(enc(CIPHER_PLAIN))+'</div><p class="box" style="font-family:monospace;letter-spacing:2px">Code: DEFGHIJKLMNOPQRSTUVWXYZABC<br>Real: ABCDEFGHIJKLMNOPQRSTUVWXYZ</p><p>Word: <span class="blank"></span> Letter for lock 5: <b>G</b></p>'+
       '<div class="pg"></div><h1>Gatekeeper\'s key</h1><p class="key">Keep this page. Teams bring you their letters; you check the password.</p>'+
       '<ul class="key"><li><b>Password:</b> GEORG (Junker Jorg, Knight George in German). GEORGE is the English spelling; send them back for the five-letter German one.</li>'+
       '<li><b>Lock 1 order:</b> '+DATES.map(function(d,i){return (i+1)+". "+d.t+" ("+d.n+")";}).join("; ")+'.</li>'+
       '<li><b>Lock 2:</b> '+SOH.map(function(c){return c.s+" "+c.a.toUpperCase()+".";}).join(" ")+'</li>'+
       '<li><b>Lock 3:</b> '+MATCH.map(function(m){return m.w+": "+m.d;}).join("; ")+'.</li>'+
       '<li><b>Lock 4:</b> '+LINE.join(" ")+'</li>'+
-      '<li><b>Lock 5:</b> '+CIPHER_PLAIN+'. Worms was 1521, so the year is 1522.</li></ul>'+
+      '<li><b>Lock 5:</b> '+CIPHER_PLAIN+'. The word is LANTERN.</li></ul>'+
       '<p class="key">Afterward, ask: which lock taught you something you didn\'t know? The full story is at luthersworld.com/worlds/wartburg</p>';
     document.getElementById("printArea").innerHTML=html;window.print();
   };

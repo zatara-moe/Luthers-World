@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+
+<html data-lw-lang="es" lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, user-scalable=yes" name="viewport"/>
+<script src="../lang.js?v=2026100561"></script>
+<script>/* apply saved text size and theme before the first paint */(function(){try{var s=JSON.parse(localStorage.getItem("lw_v2")||"null"),p=s&&s.activePlayer,c=(p&&s.settings&&s.settings[p])||{},d=document.documentElement;d.style.fontSize={small:"100%",medium:"112.5%",large:"128%"}[c.textSize]||"112.5%";if(c.theme==="dark")d.setAttribute("data-theme","dark");["focus","easy","together"].forEach(function(k){if(c[k])d.classList.add("lw-"+k);});}catch(e){}})();</script>
+<style>html{background:#faf8f5}html[data-theme="dark"]{background:#1b1519}</style>
+<title>Crucigramas gratis sobre Martín Lutero | Luther's World</title>
+<meta content="Crucigramas gratis donde cada pista enseña una parte de la historia de Martín Lutero. Cuadrícula grande y clara, ayudas para revisar y mostrar letras, sin límite." name="description"/>
+<meta content="Luther's World" property="og:site_name"/>
+<meta content="website" property="og:type"/>
+<meta content="es_419" property="og:locale"/>
+<meta content="Crucigrama" property="og:title"/>
+<meta content="Crucigramas donde cada pista enseña una historia. Gratis, accesibles y sin límite." property="og:description"/>
+<meta content="https://luthersworld.com/es/crucigrama" property="og:url"/>
+<meta content="https://luthersworld.com/og/crossword.jpg" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Crucigrama. Cada pista enseña una parte de la historia de Lutero." property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Crucigrama" name="twitter:title"/>
+<meta content="Crucigramas donde cada pista enseña una historia. Gratis, accesibles y sin límite." name="twitter:description"/>
+<meta content="https://luthersworld.com/og/crossword.jpg" name="twitter:image"/>
+<meta content="Crucigrama. Cada pista enseña una parte de la historia de Lutero." name="twitter:image:alt"/>
+<link href="../favicon.svg?v=2026100561" rel="icon" type="image/svg+xml"/>
+<link href="../apple-touch-icon.png?v=2026100561" rel="apple-touch-icon"/>
+<link href="../manifest.json" rel="manifest"/>
+<meta content="#5b2a54" name="theme-color"/>
+<link href="https://luthersworld.com/es/crucigrama" rel="canonical"/>
+<link href="https://luthersworld.com/crossword" hreflang="en" rel="alternate"/>
+<link href="https://luthersworld.com/es/crucigrama" hreflang="es" rel="alternate"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Source+Serif+4:wght@600&amp;display=swap" rel="stylesheet"/>
+<link href="../styles.css?v=2026100561" rel="stylesheet"/>
+<link href="../shell.css?v=2026100561" rel="stylesheet"/>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": ["WebPage", "LearningResource"], "name": "Crucigramas gratis sobre la vida de Martín Lutero", "url": "https://luthersworld.com/es/crucigrama", "inLanguage": "es", "isAccessibleForFree": true, "learningResourceType": "Game", "description": "Crucigramas gratis donde cada pista enseña una parte de la historia de Martín Lutero. Cuadrícula grande y clara, ayudas para revisar y mostrar letras, sin límite.", "isPartOf": {"@type": "WebSite", "name": "Luther's World", "url": "https://luthersworld.com/es"}}
+</script>
+
+<style>
+.puzzle-area{padding:22px 0 0}
+.pa-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:20px}
+.pa-badge{font-size:.85rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--site-acc)}
+.pa-meta{font-size:.82rem;color:var(--ink3)}
+.pa-world{display:flex;align-items:center;gap:10px;margin:4px 0 2px}
+.pa-sil{width:34px;height:34px;flex-shrink:0;font-size:1.7rem;display:flex;align-items:center;justify-content:center}
+.pa-name{font-family:var(--body);font-size:1.75rem;font-weight:700;letter-spacing:-.02em;margin-top:4px}
+.pa-flavor{font-family:var(--body);font-size:.96rem;color:var(--acc-deep);margin-bottom:12px}
+
+/* the puzzle "sheet" - an activity book page */
+.sheet{background:#fffdf8;border:none;box-shadow:var(--shadow-sm);border-radius:var(--radius-md);
+  
+  padding:22px 20px 24px;margin-bottom:14px}
+.sheet-head{text-align:center;margin-bottom:16px}
+.sheet-progress{display:flex;align-items:center;gap:10px;max-width:280px;margin:12px auto 0}
+.sheet-progress .track{flex:1;height:6px;background:var(--paper2);border-radius:6px;overflow:hidden}
+.sheet-progress .fill{height:100%;width:0;background:var(--acc);border-radius:6px;transition:width .4s cubic-bezier(.3,.7,.4,1)}
+.sheet-progress .pt{font-size:.82rem;font-weight:700;color:var(--acc-deep);white-space:nowrap}
+
+/* crossword grid */
+.xw-wrap{position:relative;overflow-x:auto;overflow-y:hidden;display:block;-webkit-overflow-scrolling:touch;scroll-margin-top:90px}
+.xw{display:grid;gap:0;background:transparent;width:max-content;margin:0 auto}
+.xc{position:relative;width:var(--cell,34px);height:var(--cell,34px);background:var(--paper);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:calc(var(--cell,34px)*.5);color:var(--ink);
+  cursor:pointer;border:1px solid var(--ink3);text-transform:none;margin:-0.5px}
+.xc.block{background:transparent;cursor:default;border:none;margin:0}
+.xc.active{background:var(--acc-soft);box-shadow:inset 0 0 0 2px var(--acc);z-index:2;border-color:var(--acc)}
+.xc.inword{background:var(--acc-soft)}
+.xc.correct{color:var(--found-ink)}
+.xc.wrong{color:#b5454b}
+.xc .num{position:absolute;top:1px;left:2px;font-size:calc(var(--cell,34px)*.26);font-weight:700;color:var(--ink3);line-height:1}
+.xc.done{background:var(--found)}
+
+/* hidden input for keyboard */
+#hiddenInput{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+
+/* current clue bar */
+.clue-bar{position:sticky;bottom:0;z-index:40;background:var(--acc-soft);border:1px solid var(--acc);border-radius:var(--radius-sm);
+  padding:12px 14px;margin:0 0 14px;display:flex;align-items:center;gap:12px}
+.clue-bar .cb-dir{font-size:.85rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--acc-deep);flex-shrink:0;min-width:42px}
+.clue-bar .cb-text{font-family:var(--body);font-size:1.15rem;font-weight:400;color:var(--ink);flex:1;line-height:1.3}
+.clue-bar .cb-text .cb-n{font-weight:700;color:var(--acc-deep);font-family:var(--body);font-size:.95rem;margin-right:3px}
+.clue-bar .cb-nav{background:var(--paper);border:none;color:var(--acc-deep);width:34px;height:34px;border-radius:var(--radius-sm);
+  font-size:1.1rem;font-weight:600;font-family:var(--body-btn);cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  box-shadow:var(--shadow-btn);transition:box-shadow .15s ease,transform .1s ease,background .15s,color .15s}
+.clue-bar .cb-nav:hover{background:var(--grad-acc);color:#fff;box-shadow:var(--shadow-btn-acc-hover);transform:translateY(-1px)}
+.clue-bar .cb-nav:active{box-shadow:var(--shadow-btn-press);transform:translateY(0)}
+
+/* controls */
+.ctrl-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0;justify-content:space-between}
+.seg{display:flex;gap:4px}
+.sb{background:var(--paper);border:none;color:var(--ink2);padding:6px 12px;border-radius:var(--radius-sm);font-weight:600;font-size:.8rem;cursor:pointer;min-height:34px;font-family:var(--body-btn);
+  box-shadow:var(--shadow-btn);transition:box-shadow .15s ease,transform .1s ease,background .15s,color .15s}
+.sb:hover{background:var(--paper2);color:var(--ink);box-shadow:var(--shadow-btn-hover);transform:translateY(-1px)}
+.sb:active{box-shadow:var(--shadow-btn-press);transform:translateY(0)}
+.sb.active{background:var(--grad-acc);color:#fff;box-shadow:var(--shadow-btn-acc)}
+.sb.active:hover{background:var(--grad-acc-hover);box-shadow:var(--shadow-btn-acc-hover)}
+.tool-btn{font-family:var(--body-btn);font-weight:600;font-size:.8rem;background:var(--paper);border:none;color:var(--ink2);padding:7px 14px;border-radius:var(--radius-sm);cursor:pointer;min-height:34px;
+  box-shadow:var(--shadow-btn);transition:box-shadow .15s ease,transform .1s ease,background .15s,color .15s}
+.tool-btn:hover{background:var(--paper2);color:var(--ink);box-shadow:var(--shadow-btn-hover);transform:translateY(-1px)}
+.tool-btn:active{box-shadow:var(--shadow-btn-press);transform:translateY(0)}
+.tool-btn.primary{background:var(--grad-acc);color:#fff;box-shadow:var(--shadow-btn-acc)}
+.tool-btn.primary:hover{background:var(--grad-acc-hover);box-shadow:var(--shadow-btn-acc-hover);color:#fff}
+.tool-btn.primary:active{box-shadow:var(--shadow-btn-acc-press)}
+
+/* clue lists */
+.clues-cols{display:grid;grid-template-columns:1fr;gap:18px;margin-top:18px;border-top:1px solid var(--rule);padding-top:16px}
+@media(min-width:560px){.clues-cols{grid-template-columns:1fr 1fr}}
+.clue-group h3{font-size:.85rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--ink3);margin-bottom:8px}
+.clue-item{display:flex;gap:8px;padding:5px 6px;border-radius:var(--radius-sm);cursor:pointer;font-size:.9rem;line-height:1.35}
+.clue-item:hover{background:var(--paper2)}
+.clue-item.active{background:var(--acc-soft)}
+.clue-item.solved{opacity:.45}
+.clue-item.solved .ci-text{text-decoration:line-through}
+.clue-item .ci-num{font-weight:700;color:var(--acc-deep);flex-shrink:0;min-width:18px}
+
+.done{display:none;margin:16px 0;text-align:center;padding:var(--radius-md) 16px;border-radius:var(--radius-md);background:var(--paper);border:none;box-shadow:var(--shadow-sm)}
+.done.show{display:block;animation:fade .5s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.done .eyebrow{font-size:.85rem;letter-spacing:0;text-transform:none;font-weight:700;color:var(--acc-deep);opacity:.8;margin-bottom:5px}
+.done .dline{font-family:var(--display);font-size:1.35rem;color:var(--ink);max-width:30ch;line-height:1.4;margin:0 auto 12px}
+.done .next-btn{font-family:var(--body-btn);font-weight:600;font-size:.9rem;background:var(--grad-acc);color:#fff;border:none;padding:10px 22px;border-radius:var(--radius-sm);cursor:pointer;
+  box-shadow:var(--shadow-btn-acc);transition:box-shadow .15s ease,transform .1s ease,background .15s}
+.done .next-btn:hover{background:var(--grad-acc-hover);box-shadow:var(--shadow-btn-acc-hover);transform:translateY(-1px)}
+.done .next-btn:active{box-shadow:var(--shadow-btn-acc-press);transform:translateY(0)}
+
+.worlds-section{padding:28px 0 0;border-top:1px solid var(--rule);margin-top:26px}
+.ws-title{font-size:1.1rem;font-weight:700;margin-bottom:4px}
+.ws-sub{font-size:.88rem;color:var(--ink2);margin-bottom:14px}
+
+@media(max-width:560px){.col{padding:0 12px}.clue-bar{padding:9px 11px;gap:8px}.clue-bar .cb-text{font-size:.92rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body{transition:none}.done.show{animation:none}}
+</style>
+<link href="../buttons.css?v=2026100561" rel="stylesheet"/>
+</head>
+<body>
+<script src="../state.js?v=2026100561"></script>
+<script src="../learn-modes.js?v=2026100561"></script>
+<script src="../site-nav.js?v=2026100561"></script>
+<script src="../shell.js?v=2026100561"></script>
+<script>if(typeof LWShell!=="undefined")LWShell.mount({page:"crossword",base:"../"});</script>
+<script src="../bottom-nav.js?v=2026100561"></script>
+<main class="col lw-main">
+<h1 class="sr-only">Crucigramas gratis sobre la vida de Martín Lutero</h1>
+<div class="puzzle-area">
+<div class="pa-head">
+<span class="pa-badge">Crucigrama</span>
+<span class="pa-meta" id="paMeta"></span>
+</div>
+<div class="pa-world">
+<div class="pa-sil" id="paSil"></div>
+<span class="pa-name" id="paName"></span>
+</div>
+<div class="pa-flavor" id="paFlavor"></div>
+<div class="sheet">
+<div class="sheet-head">
+<div class="sheet-progress">
+<div class="track"><div class="fill" id="progFill"></div></div>
+<span class="pt" id="progText">0 de 0</span>
+</div>
+</div>
+<div class="xw-wrap">
+<div class="xw" id="xw"></div>
+<input aria-label="Escribe una letra" autocapitalize="characters" autocomplete="off" id="hiddenInput" inputmode="text" maxlength="1" type="text"/>
+</div>
+<div aria-live="polite" class="sr-only" id="xwLive"></div>
+</div>
+<div class="clue-bar" id="clueBar">
+<button aria-label="Pista anterior" class="cb-nav" id="prevClue">‹</button>
+<span class="cb-dir" id="cbDir">Horizontal</span>
+<span aria-live="polite" class="cb-text" id="cbText">Cargando pista…</span>
+<button aria-label="Pista siguiente" class="cb-nav" id="nextClue">›</button>
+</div>
+<div class="ctrl-row">
+<div class="seg" id="sizeSeg">
+<button class="sb" data-size="28">Pequeño</button>
+<button class="sb" data-size="34">Mediano</button>
+<button class="sb" data-size="42">Grande</button>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button class="tool-btn" id="checkBtn">Revisar</button>
+<button class="tool-btn" id="revealBtn">Mostrar una letra</button>
+<button class="tool-btn" id="revealWordBtn">Mostrar la palabra</button>
+<button aria-label="Activar o desactivar el sonido" class="tool-btn" id="soundBtn" type="button">🔊 Sonido</button>
+<button class="tool-btn primary" id="newBtn">Nuevo</button>
+</div>
+</div>
+<div class="done" id="done">
+<p class="eyebrow" id="doneEyebrow">Crucigrama completo</p>
+<p class="dline" id="dline"></p>
+<div class="done-actions"><button class="next-btn" id="nextBtn">Siguiente rompecabezas</button><a class="btn-secondary" href="#" id="backBtn">Volver a esta parada</a></div>
+</div>
+<div class="clues-cols">
+<div class="clue-group">
+<h3>Horizontal</h3>
+<div id="acrossList"></div>
+</div>
+<div class="clue-group">
+<h3>Vertical</h3>
+<div id="downList"></div>
+</div>
+</div>
+</div>
+<section class="worlds-section" id="worlds-sec">
+<div class="ws-title">Elige una parada</div>
+<div class="ws-sub">El mismo rompecabezas, otras historias.</div>
+<div class="lw-trail" id="worldGrid"></div>
+<noscript>
+<div class="lw-trail">
+<a class="lw-stop" href="crucigrama.html?world=eisleben" style="--s-ico:#F5DFC0"><div class="lw-stoptop"><span class="lw-stopmotif"><svg fill="none" stroke="#7A4712" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M14 3l-4 8h5l-3 10"></path><path d="M5.5 21h13"></path><path d="M6 21l3-7"></path><path d="M18 21l-3-7"></path></svg></span><span class="lw-stoparch">El hijo del minero</span></div><span class="lw-stopname">Eisleben</span><span class="lw-stopline">Nació en una familia de mineros. Sesenta y dos años después, volvió a casa para una última disputa.</span><div class="lw-stopfoot"><span class="lw-stopchev">›</span></div></a>
+<a class="lw-stop" href="crucigrama.html?world=erfurt" style="--s-ico:#DCE3E8"><div class="lw-stoptop"><span class="lw-stopmotif"><svg fill="none" stroke="#3C4854" stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 24 24"><path d="M6.657 18H18a4 4 0 0 0 .284-7.984 4 4 0 1 0-4.257-5.494A4 4 0 0 0 6.5 8.5a4 4 0 0 0-1.86 7.5"></path><path d="M12 13l-1.5 3h2L11 19"></path></svg></span><span class="lw-stoparch">El monje angustiado</span></div><span class="lw-stopname">Erfurt</span><span class="lw-stopline">Un estudiante de derecho entrega su vida con una promesa, en un solo momento de terror en el camino.</span><div class="lw-stopfoot"><span class="lw-stopchev">›</span></div></a>
+<a class="lw-stop" href="crucigrama.html?world=wittenberg" style="--s-ico:#F5D9D9"><div class="lw-stoptop"><span class="lw-stopmotif"><svg fill="none" stroke="#7E141C" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="20" rx="1" width="12" x="6" y="2"></rect><line x1="12" x2="12" y1="6" y2="14"></line><circle cx="12" cy="17" fill="#7E141C" r="1" stroke="none"></circle></svg></span><span class="lw-stoparch">El rebelde sin querer</span></div><span class="lw-stopname">Wittenberg</span><span class="lw-stopline">Una ciudad universitaria recibe una discusión que nunca pidió.</span><div class="lw-stopfoot"><span class="lw-stopchev">›</span></div></a>
+<a class="lw-stop" href="crucigrama.html?world=worms" style="--s-ico:#DCE6EE"><div class="lw-stoptop"><span class="lw-stopmotif"><svg fill="none" stroke="#243C52" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M12 3v18"></path><path d="M5 7l7-4 7 4"></path><path d="M5 17l7 4 7-4"></path></svg></span><span class="lw-stoparch">El inquebrantable</span></div><span class="lw-stopname">Worms</span><span class="lw-stopline">Le ordenan retractarse, y él pide una noche para pensarlo.</span><div class="lw-stopfoot"><span class="lw-stopchev">›</span></div></a>
+<a class="lw-stop" href="crucigrama.html?world=wartburg" style="--s-ico:#DCEEDC"><div class="lw-stoptop"><span class="lw-stopmotif"><svg fill="none" stroke="#274A28" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M3 21h18"></path><rect height="10" width="14" x="5" y="11"></rect><path d="M5 11l7-8 7 8"></path><rect height="6" width="4" x="10" y="15"></rect><rect height="3" width="3" x="7" y="13"></rect><rect height="3" width="3" x="14" y="13"></rect></svg></span><span class="lw-stoparch">El traductor escondido</span></div><span class="lw-stopname">Wartburg</span><span class="lw-stopline">Casi diez meses escondido. En once de esas semanas tradujo del griego todo el Nuevo Testamento.</span><div class="lw-stopfoot"><span class="lw-stopchev">›</span></div></a>
+<a class="lw-stop" href="crucigrama.html?world=katharina" style="--s-ico:#F3DFCC"><div class="lw-stoptop"><span class="lw-stopmotif"><svg fill="none" stroke="#7C3F1B" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M7 20l-2-2a2 2 0 0 1 0-3l8-8a2 2 0 0 1 3 0l2 2"></path><path d="M15 4l3 3"></path><path d="M6 12c-2 2-3 4-3 6"></path><path d="M12 6c2-2 4-3 6-3"></path></svg></span><span class="lw-stoparch">La guardiana del hogar</span></div><span class="lw-stopname">La casa de Catalina</span><span class="lw-stopline">Escapó, según la tradición, en un barril de pescado, y luego llevó la casa, el huerto y la mitad de las discusiones.</span><div class="lw-stopfoot"><span class="lw-stopchev">›</span></div></a>
+<a class="lw-stop" href="crucigrama.html?world=coburg" style="--s-ico:#E6DCF3"><div class="lw-stoptop"><span class="lw-stopmotif"><svg fill="none" stroke="#4C3170" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg></span><span class="lw-stoparch">El reformador que cantaba</span></div><span class="lw-stopname">Coburgo</span><span class="lw-stopline">El Salmo 46 se vuelve un himno para toda la congregación.</span><div class="lw-stopfoot"><span class="lw-stopchev">›</span></div></a>
+<a class="lw-stop" href="crucigrama.html?world=augsburg" style="--s-ico:#DCE4F0"><div class="lw-stoptop"><span class="lw-stopmotif"><svg fill="none" stroke="#243C52" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" x2="16" y1="13" y2="13"></line><line x1="8" x2="14" y1="17" y2="17"></line></svg></span><span class="lw-stoparch">El escritor cuidadoso</span></div><span class="lw-stopname">Augsburgo</span><span class="lw-stopline">Felipe Melanchthon escribe un resumen de lo que creen los luteranos. Lutero, que tiene prohibido ir a la Dieta, la sigue desde Coburgo por carta. El canciller de Sajonia lee la confesión en voz alta. Un emperador escucha.</span><div class="lw-stopfoot"><span class="lw-stopchev">›</span></div></a>
+<a class="lw-stop" href="crucigrama.html?world=catechism" style="--s-ico:#DCF0EA"><div class="lw-stoptop"><span class="lw-stopmotif"><svg fill="none" stroke="#0F6E56" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M4 4h7a3 3 0 0 1 3 3v13a3 3 0 0 0-3-3H4z"></path><path d="M20 4h-7a3 3 0 0 0-3 3v13a3 3 0 0 1 3-3h7z"></path></svg></span><span class="lw-stoparch">El maestro sencillo</span></div><span class="lw-stopname">El Catecismo</span><span class="lw-stopline">Mandamientos, credo, oración y sacramentos, explicados con tanta claridad que un peón de campo podría enseñárselos a sus propios hijos.</span><div class="lw-stopfoot"><span class="lw-stopchev">›</span></div></a>
+<a class="lw-stop" href="crucigrama.html?world=churchyear" style="--s-ico:#EADCF0"><div class="lw-stoptop"><span class="lw-stopmotif"><svg fill="none" stroke="#6E4D9E" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><line x1="12" x2="12" y1="2" y2="6"></line><path d="M12 6a2 2 0 0 0-2 2v8"></path><path d="M12 6a2 2 0 0 1 2 2v8"></path><path d="M8 16c0 2 2 4 4 4s4-2 4-4"></path><path d="M10 4c-.5-.5-1.5-1-2-1"></path><path d="M14 4c.5-.5 1.5-1 2-1"></path></svg></span><span class="lw-stoparch">El guardián del tiempo</span></div><span class="lw-stopname">El año de la iglesia</span><span class="lw-stopline">Azul, luego blanco, luego verde. La iglesia cuenta toda su historia, año tras año.</span><div class="lw-stopfoot"><span class="lw-stopchev">›</span></div></a>
+<a class="lw-stop" href="crucigrama.html?world=scripture" style="--s-ico:#F6ECD2"><div class="lw-stoptop"><span class="lw-stopmotif"><svg fill="none" stroke="#8A6A1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M12 6c-1.8-2-4.2-3-7-3v14c2.8 0 5.2 1 7 3 1.8-2 4.2-3 7-3V3c-2.8 0-5.2 1-7 3z"></path></svg></span><span class="lw-stoparch">Los fieles</span></div><span class="lw-stopname">Historias de la Biblia</span><span class="lw-stopline">Historias antiguas, contadas con cariño. ¿Puedes encontrarlas todas?</span><div class="lw-stopfoot"><span class="lw-stopchev">›</span></div></a>
+</div>
+</noscript>
+</section>
+<footer class="foot">
+<p class="fline">Dado gratis, como la gracia.</p>
+<p>Un proyecto de <a href="https://hopeforamericans.net" rel="noopener" target="_blank">Hope for Americans</a>, hecho con cariño por voluntarios.</p>
+<p><a href="../crossword.html" hreflang="en" lang="en">Play it in English</a></p>
+</footer>
+</main>
+<script src="../worlds.js?v=2026100561"></script>
+<script src="worlds-es.js?v=2026100561"></script>
+<script src="../engine.js?v=2026100561"></script>
+<script>if(typeof LW!=="undefined"){var _t=LW.get("theme");if(_t==="dark")document.documentElement.setAttribute("data-theme","dark");}</script>
+<script>
+
+/* ===== CROSSWORD GENERATOR =====
+   Interlocking placement: seed first word, then for each
+   subsequent word try to cross an existing letter. Build a
+   compact grid, number the entries, derive across/down. */
+function buildCrossword(wkey,seed){
+  var rnd=mulberry32(seed);
+  var entries=Object.keys(WORLDS[wkey].clues).filter(function(w){return w.length>=3&&w.length<=11});
+  // shuffle, then sort longest-first for a stronger skeleton
+  for(var i=entries.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1));var t=entries[i];entries[i]=entries[j];entries[j]=t}
+  entries.sort(function(a,b){return b.length-a.length});
+  entries=entries.slice(0,Math.min(10,entries.length));
+
+  var placed=[]; // {word,row,col,dir}
+  var occ={};    // "r,c" -> letter
+  function key(r,c){return r+","+c}
+  function fits(word,row,col,dir){
+    var dr=dir==="D"?1:0,dc=dir==="A"?1:0;
+    var before=key(row-dr,col-dc),after=key(row+dr*word.length,col+dc*word.length);
+    if(occ[before]!==undefined)return -1;
+    if(occ[after]!==undefined)return -1;
+    var crosses=0;
+    for(var i=0;i<word.length;i++){
+      var r=row+dr*i,c=col+dc*i,k=key(r,c),ch=occ[k];
+      if(ch!==undefined){
+        if(ch!==word[i])return -1;
+        crosses++;
+      }else{
+        // perpendicular neighbors must be empty (avoid accidental words)
+        if(dir==="A"){if(occ[key(r-1,c)]!==undefined||occ[key(r+1,c)]!==undefined)return -1}
+        else{if(occ[key(r,c-1)]!==undefined||occ[key(r,c+1)]!==undefined)return -1}
+      }
+    }
+    return crosses;
+  }
+  function place(word,row,col,dir){
+    var dr=dir==="D"?1:0,dc=dir==="A"?1:0;
+    for(var i=0;i<word.length;i++)occ[key(row+dr*i,col+dc*i)]=word[i];
+    placed.push({word:word,row:row,col:col,dir:dir});
+  }
+  // seed first word horizontally at origin
+  place(entries[0],0,0,"A");
+  // try to place the rest
+  for(var e=1;e<entries.length;e++){
+    var word=entries[e],best=null,bestScore=-1;
+    for(var p=0;p<placed.length;p++){
+      var pl=placed[p];
+      for(var pi=0;pi<pl.word.length;pi++){
+        for(var wi=0;wi<word.length;wi++){
+          if(pl.word[pi]!==word[wi])continue;
+          var dir=pl.dir==="A"?"D":"A";
+          var row,col;
+          if(dir==="D"){row=pl.row-wi;col=pl.col+pi}
+          else{row=pl.row+pi;col=pl.col-wi}
+          var score=fits(word,row,col,dir);
+          if(score>bestScore){bestScore=score;best={row:row,col:col,dir:dir}}
+        }
+      }
+    }
+    if(best&&bestScore>=1)place(word,best.row,best.col,best.dir);
+  }
+  if(placed.length<4)return null; // too sparse, caller reseeds
+
+  // normalize coordinates to 0-based
+  var minR=Infinity,minC=Infinity,maxR=-Infinity,maxC=-Infinity;
+  for(var k in occ){var pr=k.split(","),r=+pr[0],c=+pr[1];if(r<minR)minR=r;if(c<minC)minC=c;if(r>maxR)maxR=r;if(c>maxC)maxC=c}
+  var rows=maxR-minR+1,cols=maxC-minC+1;
+  var grid=[];for(var r=0;r<rows;r++){grid[r]=[];for(var c=0;c<cols;c++)grid[r][c]=null}
+  for(var k2 in occ){var pr2=k2.split(","),r2=+pr2[0]-minR,c2=+pr2[1]-minC;grid[r2][c2]=occ[k2]}
+  var norm=placed.map(function(pl){return{word:pl.word,row:pl.row-minR,col:pl.col-minC,dir:pl.dir}});
+
+  // numbering: a cell starts a number if it begins an across or down run
+  var numAt={},num=0,across=[],down=[];
+  function startsAcross(r,c){return grid[r][c]&&(c===0||!grid[r][c-1])&&(c+1<cols&&grid[r][c+1])}
+  function startsDown(r,c){return grid[r][c]&&(r===0||!grid[r-1][c])&&(r+1<rows&&grid[r+1][c])}
+  for(var r=0;r<rows;r++)for(var c=0;c<cols;c++){
+    if(grid[r][c]&&(startsAcross(r,c)||startsDown(r,c))){num++;numAt[r+","+c]=num}
+  }
+  // map placed words to their number + clue
+  norm.forEach(function(pl){
+    var n=numAt[pl.row+","+pl.col];
+    var entry={num:n,row:pl.row,col:pl.col,dir:pl.dir,word:pl.word,clue:WORLDS[wkey].clues[pl.word]};
+    if(pl.dir==="A")across.push(entry);else down.push(entry);
+  });
+  across.sort(function(a,b){return a.num-b.num});
+  down.sort(function(a,b){return a.num-b.num});
+
+  return{grid:grid,rows:rows,cols:cols,numAt:numAt,across:across,down:down}
+}
+
+/* ===== STATE ===== */
+var _xwp=new URLSearchParams(location.search);
+var world=(_xwp.get("world")&&WORLDS[_xwp.get("world")])?_xwp.get("world"):"wittenberg",cellSize=34,xword=null;
+var userGrid=[];           // user-entered letters
+var curDir="A",curNum=null,curCells=[],helped={};
+var revealedDate=Math.floor(Date.now()/86400000);
+var counters={};
+var pendingGrid=null,pendingGridKey=null;
+/* preferences and half-finished grids live in the one store, per player (see engine.js) */
+var xwPrefs=typeof fpPrefs==="function"?fpPrefs("crossword",{}):{};
+var xwLegacy=typeof fpTakeLegacy==="function"?fpTakeLegacy("fpxw"):null;
+if(xwLegacy&&!xwPrefs.size){xwPrefs={size:xwLegacy.size,c:xwLegacy.c};var lw0=xwLegacy.gKey?String(xwLegacy.gKey).split("|")[0]:null;if(lw0&&xwLegacy.g&&typeof LW!=="undefined")LW.setSave(lw0,"crossword",{g:xwLegacy.g,gKey:xwLegacy.gKey,at:Date.now()});if(typeof fpSetPrefs==="function")fpSetPrefs("crossword",xwPrefs);}
+try{if(xwPrefs.size)cellSize=xwPrefs.size;if(xwPrefs.c)counters=xwPrefs.c;}catch(e){}
+function loadPendingGrid(){pendingGrid=null;pendingGridKey=null;if(typeof LW==="undefined")return;var sv=LW.getSave(world,"crossword");if(sv&&sv.g&&sv.gKey){pendingGrid=sv.g;pendingGridKey=sv.gKey}}
+loadPendingGrid();
+function xwKey(){return world+"|es|v2|"+(counters[world]||1)}
+function gridHasLetters(){for(var r=0;r<userGrid.length;r++)for(var c=0;c<userGrid[r].length;c++)if(userGrid[r][c])return true;return false}
+function gridSolved(){if(!xword)return false;var all=xword.across.concat(xword.down);for(var i=0;i<all.length;i++){var cells=cellsFor(all[i]);for(var j=0;j<cells.length;j++)if(userGrid[cells[j].r][cells[j].c]!==all[i].word[j])return false}return true}
+function saveState(){try{if(typeof fpSetPrefs==="function")fpSetPrefs("crossword",{size:cellSize,c:counters});if(typeof LW==="undefined")return;if(gridHasLetters()&&!gridSolved())LW.setSave(world,"crossword",{g:userGrid,gKey:xwKey(),at:Date.now()});else LW.setSave(world,"crossword",null);}catch(e){}}
+
+var xwEl=document.getElementById("xw");
+var hiddenInput=document.getElementById("hiddenInput");
+
+function skinWorld(){
+  var w=WORLDS[world],s=document.documentElement.style;
+  s.setProperty("--w-acc",w.acc);s.setProperty("--w-acc-deep",w.accDeep);s.setProperty("--w-acc-soft",w.accSoft);
+  s.setProperty("--w-paper",w.paper);s.setProperty("--w-paper2",w.paper2);s.setProperty("--w-found",w.found);s.setProperty("--w-found-ink",w.foundInk);
+  document.getElementById("paName").textContent=w.name;
+  document.getElementById("paFlavor").textContent=w.flavor;
+  document.getElementById("paSil").innerHTML=w.icon||"";
+  
+}
+
+function cellAt(r,c){return xwEl.querySelector('.xc[data-r="'+r+'"][data-c="'+c+'"]')}
+
+function render(){
+  xwEl.innerHTML="";
+  xwEl.setAttribute("role","grid");
+  xwEl.setAttribute("aria-label","Cuadrícula del crucigrama");
+  xwEl.style.gridTemplateColumns="repeat("+xword.cols+",var(--cell))";
+  fitCells();
+  for(var r=0;r<xword.rows;r++)for(var c=0;c<xword.cols;c++){
+    var d=document.createElement("div");
+    var letter=xword.grid[r][c];
+    if(!letter){d.className="xc block";d.setAttribute("role","presentation");d.setAttribute("aria-hidden","true");xwEl.appendChild(d);continue}
+    d.className="xc";d.dataset.r=r;d.dataset.c=c;
+    d.setAttribute("role","gridcell");
+    d.setAttribute("aria-label","Fila "+(r+1)+", columna "+(c+1));
+    var n=xword.numAt[r+","+c];
+    var inner=(n?'<span class="num">'+n+'</span>':'')+'<span class="lt"></span>';
+    d.innerHTML=inner;
+    (function(rr,cc){d.addEventListener("pointerdown",function(e){e.preventDefault();onCellTap(rr,cc)})})(r,c);
+    xwEl.appendChild(d);
+  }
+  paintUser();
+}
+function paintUser(){
+  for(var r=0;r<xword.rows;r++)for(var c=0;c<xword.cols;c++){
+    if(!xword.grid[r][c])continue;
+    var el=cellAt(r,c);if(!el)continue;
+    var lt=el.querySelector(".lt");
+    var val=userGrid[r][c]||"";
+    lt.textContent=val;
+    el.setAttribute("aria-label","Fila "+(r+1)+", columna "+(c+1)+(val?", letra "+val:", casilla vacía"));
+  }
+}
+
+function entriesAt(r,c){
+  var out={A:null,D:null};
+  xword.across.forEach(function(e){if(r===e.row&&c>=e.col&&c<e.col+e.word.length)out.A=e});
+  xword.down.forEach(function(e){if(c===e.col&&r>=e.row&&r<e.row+e.word.length)out.D=e});
+  return out;
+}
+function cellsFor(entry){
+  var cells=[],dr=entry.dir==="D"?1:0,dc=entry.dir==="A"?1:0;
+  for(var i=0;i<entry.word.length;i++)cells.push({r:entry.row+dr*i,c:entry.col+dc*i});
+  return cells;
+}
+
+function onCellTap(r,c){
+  var ents=entriesAt(r,c);
+  // toggle direction if tapping the same cell and both directions exist
+  /* tap the square you're already on to switch direction; tap the first
+     square of a word to get that word; otherwise keep the direction you had */
+  var startsA=ents.A&&cellsFor(ents.A)[0].r===r&&cellsFor(ents.A)[0].c===c;
+  var startsD=ents.D&&cellsFor(ents.D)[0].r===r&&cellsFor(ents.D)[0].c===c;
+  if(activeCell&&activeCell.r===r&&activeCell.c===c&&ents.A&&ents.D){
+    curDir=curDir==="A"?"D":"A";
+  }else if(startsA&&!startsD){curDir="A";}
+  else if(startsD&&!startsA){curDir="D";}
+  else{
+    if(curDir==="A"&&!ents.A)curDir="D";
+    if(curDir==="D"&&!ents.D)curDir="A";
+  }
+  var entry=curDir==="A"?ents.A:ents.D;
+  if(!entry){entry=ents.A||ents.D;curDir=entry.dir}
+  setActiveEntry(entry,{r:r,c:c});
+}
+
+function setActiveEntry(entry,focusCell){
+  curNum=entry.num;curDir=entry.dir;curCells=cellsFor(entry);
+  xwEl.querySelectorAll(".xc").forEach(function(x){x.classList.remove("active","inword")});
+  curCells.forEach(function(cell){var el=cellAt(cell.r,cell.c);if(el)el.classList.add("inword")});
+  var fc=focusCell||firstEmpty(curCells)||curCells[0];
+  activeCell=fc;
+  var fel=cellAt(fc.r,fc.c);if(fel){fel.classList.remove("inword");fel.classList.add("active")}
+  document.getElementById("cbDir").textContent=curDir==="A"?"Horizontal":"Vertical";
+  document.getElementById("cbText").innerHTML='<span class="cb-n">'+entry.num+'.</span>'+entry.clue;
+  highlightClueList();
+  if(fel)keepInView(fel);
+  hiddenInput.focus({preventScroll:true});
+}
+var activeCell=null;
+function firstEmpty(cells){for(var i=0;i<cells.length;i++)if(!userGrid[cells[i].r][cells[i].c])return cells[i];return null}
+
+function highlightClueList(){
+  document.querySelectorAll(".clue-item").forEach(function(ci){ci.classList.remove("active")});
+  var sel=document.querySelector('.clue-item[data-dir="'+curDir+'"][data-num="'+curNum+'"]');
+  if(sel)sel.classList.add("active");
+}
+
+function typeLetter(ch){
+  if(!activeCell)return;
+  /* accented letters count as plain ones (á = A); ñ stays Ñ for the Spanish puzzles */
+  ch=/[ñÑ]/.test(ch)?"Ñ":ch.normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  userGrid[activeCell.r][activeCell.c]=ch.toUpperCase();
+  var tc=cellAt(activeCell.r,activeCell.c);if(tc)tc.classList.remove("wrong","correct");
+  paintUser();
+  advance();
+  checkSolved();
+  saveState();
+}
+function backspace(){
+  if(!activeCell)return;
+  if(userGrid[activeCell.r][activeCell.c]){userGrid[activeCell.r][activeCell.c]="";paintUser();saveState();return}
+  // move back
+  var idx=curCells.findIndex(function(x){return x.r===activeCell.r&&x.c===activeCell.c});
+  if(idx>0){activeCell=curCells[idx-1];userGrid[activeCell.r][activeCell.c]="";refocus();saveState()}
+}
+function advance(){
+  var idx=curCells.findIndex(function(x){return x.r===activeCell.r&&x.c===activeCell.c});
+  if(idx<curCells.length-1){activeCell=curCells[idx+1];refocus()}
+}
+function refocus(){
+  xwEl.querySelectorAll(".xc.active").forEach(function(x){x.classList.remove("active");x.classList.add("inword")});
+  var el=cellAt(activeCell.r,activeCell.c);if(el){el.classList.remove("inword");el.classList.add("active");keepInView(el)}
+}
+/* The chosen size is a ceiling. On a narrow phone the cells shrink so the
+   whole grid fits, down to 21px; below that the grid scrolls sideways and
+   follows the letter being typed. */
+function fitCells(){
+  if(!xword)return;
+  var wrap=xwEl.parentElement,w=wrap.clientWidth||320;
+  var fit=Math.floor((w-2)/xword.cols);
+  var cell=Math.max(21,Math.min(cellSize,fit));
+  xwEl.style.setProperty("--cell",cell+"px");
+}
+function keepInView(el){
+  var wrap=xwEl.parentElement;if(!wrap||!el)return;
+  var l=el.offsetLeft-xwEl.offsetLeft+xwEl.offsetLeft,cw=el.offsetWidth,vw=wrap.clientWidth;
+  var x=el.getBoundingClientRect().left-wrap.getBoundingClientRect().left+wrap.scrollLeft;
+  if(x<wrap.scrollLeft+cw)wrap.scrollLeft=Math.max(0,x-cw*2);
+  else if(x+cw>wrap.scrollLeft+vw-cw)wrap.scrollLeft=x-vw+cw*3;
+}
+window.addEventListener("resize",function(){fitCells();});
+
+hiddenInput.addEventListener("input",function(e){
+  var v=e.target.value;e.target.value="";
+  if(v&&/[a-zA-ZñÑáéíóúüÁÉÍÓÚÜ]/.test(v[v.length-1]))typeLetter(v[v.length-1]);
+});
+hiddenInput.addEventListener("keydown",function(e){
+  if(e.key==="Backspace"){e.preventDefault();backspace()}
+  else if(e.key==="ArrowRight"||e.key==="ArrowLeft"||e.key==="ArrowUp"||e.key==="ArrowDown"){e.preventDefault();arrowMove(e.key)}
+  else if(e.key==="Enter"||e.key==="Tab"){e.preventDefault();gotoClue(1)}
+  else if(e.key===" "){e.preventDefault();if(curCells.length){var ents=entriesAt(activeCell.r,activeCell.c);if(ents.A&&ents.D){curDir=curDir==="A"?"D":"A";var en=curDir==="A"?ents.A:ents.D;setActiveEntry(en,activeCell)}}}
+});
+function arrowMove(key){
+  if(!activeCell)return;
+  var r=activeCell.r,c=activeCell.c;
+  if(key==="ArrowRight")c++;else if(key==="ArrowLeft")c--;else if(key==="ArrowUp")r--;else r++;
+  if(r<0||c<0||r>=xword.rows||c>=xword.cols||!xword.grid[r][c])return;
+  var wantDir=(key==="ArrowLeft"||key==="ArrowRight")?"A":"D";
+  var ents=entriesAt(r,c);
+  curDir=ents[wantDir]?wantDir:(ents.A?"A":"D");
+  var entry=curDir==="A"?ents.A:ents.D;
+  setActiveEntry(entry,{r:r,c:c});
+}
+
+/* clue lists */
+function buildClueLists(){
+  var aEl=document.getElementById("acrossList"),dEl=document.getElementById("downList");
+  aEl.innerHTML="";dEl.innerHTML="";
+  function row(entry){
+    var d=document.createElement("div");d.className="clue-item";d.dataset.dir=entry.dir;d.dataset.num=entry.num;
+    d.innerHTML='<span class="ci-num">'+entry.num+'</span><span class="ci-text">'+entry.clue+'</span>';
+    d.addEventListener("click",function(){setActiveEntry(entry,null);var wr=xwEl.parentElement;if(wr&&wr.scrollIntoView)wr.scrollIntoView({behavior:"smooth",block:"center"});});
+    return d;
+  }
+  xword.across.forEach(function(e){aEl.appendChild(row(e))});
+  xword.down.forEach(function(e){dEl.appendChild(row(e))});
+}
+function gotoClue(delta){
+  var all=xword.across.concat(xword.down);
+  var idx=all.findIndex(function(e){return e.num===curNum&&e.dir===curDir});
+  idx=(idx+delta+all.length)%all.length;
+  setActiveEntry(all[idx],null);
+}
+document.getElementById("prevClue").addEventListener("click",function(){gotoClue(-1)});
+document.getElementById("nextClue").addEventListener("click",function(){gotoClue(1)});
+
+/* word solved styling */
+function markSolvedClues(){
+  function check(entry){
+    var cells=cellsFor(entry),ok=true;
+    for(var i=0;i<cells.length;i++)if(userGrid[cells[i].r][cells[i].c]!==entry.word[i]){ok=false;break}
+    var li=document.querySelector('.clue-item[data-dir="'+entry.dir+'"][data-num="'+entry.num+'"]');
+    var wasSolved=li&&li.classList.contains("solved");
+    if(li)li.classList.toggle("solved",ok);
+    if(ok){
+      cells.forEach(function(cell){var el=cellAt(cell.r,cell.c);if(el)el.classList.add("done")});
+      if(!wasSolved&&typeof fpSoundFound==="function")fpSoundFound();
+    }
+  }
+  xword.across.forEach(check);xword.down.forEach(check);
+}
+
+function updateProgress(){
+  var all=xword.across.concat(xword.down),solved=0;
+  for(var i=0;i<all.length;i++){
+    var cells=cellsFor(all[i]),ok=true;
+    for(var j=0;j<cells.length;j++)if(userGrid[cells[j].r][cells[j].c]!==all[i].word[j]){ok=false;break}
+    if(ok)solved++;
+  }
+  var total=all.length;
+  document.getElementById("progFill").style.width=(total?solved/total*100:0)+"%";
+  document.getElementById("progText").textContent=solved===total&&total>0?"Todas resueltas":solved+" de "+total;
+}
+
+function checkSolved(){
+  markSolvedClues();
+  updateProgress();
+  var all=xword.across.concat(xword.down),complete=true;
+  for(var i=0;i<all.length;i++){
+    var cells=cellsFor(all[i]);
+    for(var j=0;j<cells.length;j++)if(userGrid[cells[j].r][cells[j].c]!==all[i].word[j]){complete=false;break}
+    if(!complete)break;
+  }
+  if(complete){
+    var justStamped=typeof fpStamp==="function"?fpStamp(world,"crossword"):false;
+    if(typeof fpSoundDone==="function")fpSoundDone();
+    var live=document.getElementById("xwLive");if(live)live.textContent="Crucigrama completo. Completaste todas las respuestas.";
+    var w=WORLDS[world];
+    var eyebrowEl=document.getElementById("doneEyebrow");if(eyebrowEl)eyebrowEl.textContent=justStamped?"Crucigrama completo. ¡Sello agregado!":"Crucigrama completo";
+    document.getElementById("dline").textContent=(justStamped?w.name+" ya está en tu Pasaporte. ":"")+w.lines[Math.floor(Math.random()*w.lines.length)];if(window.LWStampMoment)setTimeout(function(){LWStampMoment(world);},30);
+    var backEl=document.getElementById("backBtn");if(backEl){backEl.href="camino/"+world+".html";backEl.textContent="Volver a la parada "+w.name}
+    var doneBox=document.getElementById("done");doneBox.classList.add("show");
+    if(window.LWShare){var rows=[],hc=0,marks=all.map(function(en){var h=cellsFor(en).some(function(c){return helped[c.r+","+c.c]});if(h)hc++;return h?LWShare.SQ.gold:LWShare.SQ.yes});for(var r=0;r<marks.length;r+=5)rows.push(marks.slice(r,r+5).join(""));LWShare.render(doneBox,{title:"Crucigrama · "+w.name+" · n.º "+counters[world],grid:rows.join("\n"),url:"https://luthersworld.com/es/crucigrama?world="+world,note:hc?"Una casilla por respuesta. Morado: sin ayuda. Dorado: mostraste alguna letra.":"",before:doneBox.querySelector(".done-actions")});}
+    saveState();
+  }
+}
+
+/* tools */
+document.getElementById("checkBtn").addEventListener("click",function(){
+  var anyWrong=false;
+  for(var r=0;r<xword.rows;r++)for(var c=0;c<xword.cols;c++){
+    if(!xword.grid[r][c])continue;
+    var el=cellAt(r,c);if(!el)continue;
+    el.classList.remove("correct","wrong");
+    var v=userGrid[r][c];
+    if(v){var ok=v===xword.grid[r][c];el.classList.add(ok?"correct":"wrong");if(!ok)anyWrong=true;}
+  }
+  if(anyWrong&&typeof fpSoundOops==="function")fpSoundOops();
+  /* right letters flash green; wrong ones stay marked until you change them */
+  setTimeout(function(){xwEl.querySelectorAll(".correct").forEach(function(x){x.classList.remove("correct")})},1500);
+});
+document.getElementById("revealBtn").addEventListener("click",function(){
+  if(!activeCell)return;
+  userGrid[activeCell.r][activeCell.c]=xword.grid[activeCell.r][activeCell.c];
+  helped[activeCell.r+","+activeCell.c]=1;
+  var rc=cellAt(activeCell.r,activeCell.c);if(rc)rc.classList.remove("wrong");
+  paintUser();advance();checkSolved();saveState();
+});
+document.getElementById("revealWordBtn").addEventListener("click",function(){
+  if(!curCells||!curCells.length)return;
+  curCells.forEach(function(c){helped[c.r+","+c.c]=1;userGrid[c.r][c.c]=xword.grid[c.r][c.c];var e=cellAt(c.r,c.c);if(e)e.classList.remove("wrong");});
+  paintUser();checkSolved();saveState();
+});
+document.getElementById("newBtn").addEventListener("click",function(){guarded(this,function(){counters[world]=(counters[world]||1)+1;build();window.scrollTo({top:0,behavior:"smooth"})})});
+document.getElementById("nextBtn").addEventListener("click",function(){counters[world]=(counters[world]||1)+1;build();window.scrollTo({top:0,behavior:"smooth"})});
+(function(){
+  var sb=document.getElementById("soundBtn");
+  function paint(){var on=typeof fpSoundOn==="function"?fpSoundOn():true;sb.style.color=on?"":"var(--ink3)";sb.innerHTML=(on?"\uD83D\uDD08":"\uD83D\uDD07")+" Sonido";}
+  sb.addEventListener("click",function(){if(typeof fpSoundToggle==="function")fpSoundToggle();paint()});
+  paint();
+})();
+
+document.getElementById("sizeSeg").addEventListener("click",function(e){
+  var b=e.target.closest(".sb");if(!b)return;cellSize=parseInt(b.dataset.size);
+  document.querySelectorAll("#sizeSeg .sb").forEach(function(x){x.classList.toggle("active",x===b)});
+  fitCells();saveState();
+});
+
+/* world cards */
+function buildWorldCards(){
+  var el=document.getElementById("worldGrid");el.innerHTML="";
+  WKEYS.forEach(function(key){
+    var w=WORLDS[key];
+    var card=document.createElement("a");card.href="crucigrama.html?world="+key;
+    card.className="lw-stop"+(typeof LW!=="undefined"&&LW.earned(key)?" earned":"");
+    card.style.setProperty("--s-ico",w.accSoft||"");
+    card.innerHTML='<div class="lw-stoptop"><span class="lw-stopmotif">'+(w.icon||w.motif)+'</span><span class="lw-stoparch">'+(w.archetype||"")+'</span></div><span class="lw-stopname">'+w.name+'</span><span class="lw-stopline">'+w.flavor+'</span><div class="lw-stopfoot"><span class="lw-stopchev">\u203a</span></div>';
+    card.addEventListener("click",function(e){e.preventDefault();guarded(card,function(){world=key;counters[key]=counters[key]||1;loadPendingGrid();skinWorld();build();window.scrollTo({top:0,behavior:"smooth"})})});
+    el.appendChild(card);
+  });
+}
+
+/* ---- calm "tap again to confirm" guard for actions that would discard
+   in-progress work — no jarring native popups, matches the site's tone ---- */
+var confirmArmed=false,confirmTimer=null,confirmEl=null;
+function hasProgress(){
+  if(!xword)return false;
+  for(var r=0;r<xword.rows;r++)for(var c=0;c<xword.cols;c++)if(xword.grid[r][c]&&userGrid[r][c])return true;
+  return false;
+}
+function guarded(el,action){
+  if(!hasProgress()){action();return}
+  if(confirmArmed&&confirmEl===el){
+    clearTimeout(confirmTimer);confirmArmed=false;
+    el.textContent=el.dataset.origText||el.textContent;
+    action();return;
+  }
+  confirmArmed=true;confirmEl=el;
+  el.dataset.origText=el.dataset.origText||el.textContent;
+  el.textContent="Toca otra vez para confirmar";
+  clearTimeout(confirmTimer);
+  confirmTimer=setTimeout(function(){confirmArmed=false;el.textContent=el.dataset.origText;},2500);
+}
+
+/* build a puzzle (reseed until generator yields a good grid) */
+function build(){
+  counters[world]=counters[world]||1;helped={};
+  /* try several layouts and keep the most compact one, so it fits a phone:
+     fewest columns first, then fewest rows. Same puzzle number, same result. */
+  var xw=null;
+  for(var attempt=0;attempt<16;attempt++){
+    var t=buildCrossword(world,hashSeed(world+"-xw-"+counters[world]+"-"+attempt));
+    if(t&&(!xw||t.cols<xw.cols||(t.cols===xw.cols&&t.rows<xw.rows)))xw=t;
+  }
+  if(!xw){counters[world]++;return build()}
+  xword=xw;
+  userGrid=[];for(var r=0;r<xword.rows;r++){userGrid[r]=[];for(var c=0;c<xword.cols;c++)userGrid[r][c]=""}
+  document.getElementById("done").classList.remove("show");
+  document.getElementById("paMeta").textContent="Rompecabezas n.º "+counters[world]+" \u00b7 "+(xword.across.length+xword.down.length)+" pistas";
+  render();buildClueLists();updateProgress();
+  /* restore in-progress letters if we're returning to the exact same
+     puzzle (same world and attempt number) rather than starting fresh */
+  if(pendingGrid&&pendingGridKey===xwKey()&&pendingGrid.length===userGrid.length){
+    for(var rr=0;rr<userGrid.length;rr++)for(var cc=0;cc<userGrid[rr].length;cc++){
+      if(pendingGrid[rr]&&pendingGrid[rr][cc])userGrid[rr][cc]=pendingGrid[rr][cc];
+    }
+    paintUser();checkSolved();
+  }
+  pendingGrid=null;pendingGridKey=null;
+  // auto-select first across clue
+  var first=xword.across[0]||xword.down[0];
+  if(first)setActiveEntry(first,null);
+  saveState();
+}
+
+/* pixel brand */
+
+/* init */
+document.querySelectorAll("#sizeSeg .sb").forEach(function(x){x.classList.toggle("active",parseInt(x.dataset.size)===cellSize)});
+skinWorld();
+buildWorldCards();
+build();
+</script>
+<script src="../share-card.js?v=2026100561"></script>
+<script src="../stamp-moment.js?v=2026100561"></script>
+<script>if(typeof LWShell!=="undefined")LWShell.mount({page:"crossword",base:"../"});</script>
+</body>
+</html>

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+
+<html data-lw-lang="es" lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="../lang.js?v=2026100561"></script>
+<script>/* apply saved text size and theme before the first paint */(function(){try{var s=JSON.parse(localStorage.getItem("lw_v2")||"null"),p=s&&s.activePlayer,c=(p&&s.settings&&s.settings[p])||{},d=document.documentElement;d.style.fontSize={small:"100%",medium:"112.5%",large:"128%"}[c.textSize]||"112.5%";if(c.theme==="dark")d.setAttribute("data-theme","dark");["focus","easy","together"].forEach(function(k){if(c[k])d.classList.add("lw-"+k);});}catch(e){}})();</script>
+<style>html{background:#faf8f5}html[data-theme="dark"]{background:#1b1519}@media screen{.ws-grid,.key-grid{max-width:100%;overflow-x:auto}}
+</style>
+<title>Hoja imprimible de la unidad | Luther's World</title>
+<meta content="Imprime una hoja de una página para cualquier parada del Camino de Lutero: sopa de letras, palabras clave y un pasaje para memorizar, con una clave de respuestas para el líder." name="description"/>
+<meta content="Luther's World" property="og:site_name"/>
+<meta content="website" property="og:type"/>
+<meta content="es_419" property="og:locale"/>
+<meta content="Hojas imprimibles" property="og:title"/>
+<meta content="Una página para cada parada: sopa de letras, palabras clave y un pasaje para memorizar, con clave de respuestas. Gratis para imprimir en clase o en casa." property="og:description"/>
+<meta content="https://luthersworld.com/es/imprimibles" property="og:url"/>
+<meta content="https://luthersworld.com/og/printable.jpg" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Hojas imprimibles: una sopa de letras, palabras clave y un pasaje para memorizar para cada parada, con clave de respuestas." property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Hojas imprimibles" name="twitter:title"/>
+<meta content="Una página para cada parada: sopa de letras, palabras clave y un pasaje para memorizar, con clave de respuestas. Gratis para imprimir en clase o en casa." name="twitter:description"/>
+<meta content="https://luthersworld.com/og/printable.jpg" name="twitter:image"/>
+<meta content="Hojas imprimibles: una sopa de letras, palabras clave y un pasaje para memorizar para cada parada, con clave de respuestas." name="twitter:image:alt"/>
+<meta content="noindex" name="robots"/>
+<link href="../favicon.svg?v=2026100561" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Source+Serif+4:wght@600&amp;display=swap" rel="stylesheet"/>
+<link href="../styles.css?v=2026100561" rel="stylesheet"/>
+<link href="../shell.css?v=2026100561" rel="stylesheet"/>
+<style>
+/* ── screen chrome, hidden when printing ── */
+.pr-bar{padding:28px 0 6px;margin:0 0 6px}
+.pr-bar h1{font-family:var(--body);font-size:var(--t-h1,1.75rem);font-weight:700;line-height:1.22;letter-spacing:-.02em;margin:0 0 6px}
+.pr-bar p{font-size:var(--t-lead,1.05rem);color:var(--ink2);line-height:1.6;margin-bottom:16px;max-width:68ch}
+.pr-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pr-sel{font-family:var(--body);font-size:.95rem;padding:11px 14px;border:1px solid var(--rule);
+  border-radius:var(--radius-sm);min-height:46px;background:var(--paper);color:var(--ink);min-width:220px}
+.pr-btn{font-family:var(--body-btn,var(--body));font-weight:600;font-size:.95rem;background:var(--grad-acc,var(--site-acc));
+  color:#fff;border:none;padding:12px 22px;border-radius:var(--radius-sm);cursor:pointer;min-height:48px;
+  box-shadow:var(--shadow-btn-acc,none)}
+.pr-btn.sec{background:var(--paper);color:var(--ink2);box-shadow:var(--shadow-btn,none);border:1px solid var(--rule)}
+.pr-check{display:flex;align-items:center;gap:8px;font-size:.9rem;color:var(--ink2);cursor:pointer}
+
+/* ── the sheet ── */
+.sheet{background:var(--paper);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:34px 36px;margin:20px 0}
+.sh-head{border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:18px;
+  display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.sh-unit{font-size:.85rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--ink3)}
+.sh-name{font-family:var(--display);font-size:1.8rem;font-weight:600;line-height:1.15}
+.sh-arch{font-size:.92rem;color:var(--ink2);margin-top:2px}
+.sh-brand{font-size:.78rem;color:var(--ink3);text-align:right;line-height:1.4}
+.sh-flavor{font-size:1rem;line-height:1.6;color:var(--ink2);margin-bottom:20px;font-style:italic}
+.sh-namebar{display:flex;gap:26px;margin-bottom:22px;font-size:.86rem;color:var(--ink3)}
+.sh-namebar span{flex:1;border-bottom:1px solid var(--ink4);padding-bottom:3px}
+
+.sh-sec{font-size:.85rem;font-weight:700;letter-spacing:0;text-transform:none;
+  color:var(--ink);border-bottom:1px solid var(--rule);padding-bottom:5px;margin:22px 0 12px}
+.sh-hint{font-size:.85rem;color:var(--ink3);margin-bottom:10px}
+
+/* word search grid */
+.ws-grid{display:grid;gap:0;margin:0 auto 14px;width:max-content;
+  border:1.5px solid var(--ink);}
+.ws-cell{width:26px;height:26px;display:flex;align-items:center;justify-content:center;
+  font-family:var(--body);font-size:.92rem;font-weight:700;color:var(--ink);
+  border-right:.5px solid #d8d4cd;border-bottom:.5px solid #d8d4cd}
+.ws-bank{columns:3;column-gap:22px;font-size:.88rem;line-height:1.85;font-weight:700;letter-spacing:.04em}
+@media(max-width:560px){.ws-bank{columns:2}}
+
+/* key terms */
+.kt-list{counter-reset:kt;font-size:.92rem}
+.kt-item{display:flex;gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px dotted var(--rule)}
+.kt-n{flex:none;width:1.6em;font-weight:700;color:var(--ink3);font-size:.85rem}
+.kt-q{flex:1;line-height:1.5}
+.kt-blank{flex:none;width:34%;border-bottom:1px solid var(--ink4);min-height:1.2em}
+
+/* memorize */
+.mem-box{border:1px solid var(--rule);border-radius:8px;padding:16px 18px;background:#fbfaf8}
+.mem-lead{font-size:.82rem;font-weight:700;color:var(--ink2);margin-bottom:7px}
+.mem-text{font-size:1.02rem;line-height:1.9;color:var(--ink)}
+
+/* answer key */
+.key-page{margin-top:26px}
+.key-note{font-size:.82rem;color:var(--ink3);margin-bottom:12px;font-style:italic}
+.key-grid{display:grid;gap:0;margin:0 auto 14px;width:max-content;border:1.5px solid var(--ink)}
+.key-cell{width:26px;height:26px;display:flex;align-items:center;justify-content:center;
+  font-family:var(--body);font-size:.92rem;color:#b4aea6;
+  border-right:.5px solid #e6e2db;border-bottom:.5px solid #e6e2db}
+.key-cell.on{color:var(--ink);font-weight:700;background:#f0ece4}
+.key-answers{columns:2;column-gap:26px;font-size:.88rem;line-height:1.7}
+.key-answers div{break-inside:avoid;padding:3px 0}
+.key-answers b{font-weight:700}
+
+.sh-foot{margin-top:24px;padding-top:12px;border-top:1px solid var(--rule);
+  font-size:.76rem;color:var(--ink3);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* ══ PRINT ══ */
+@media print{
+  @page{size:letter portrait;margin:0.55in}
+  html,body{background:var(--paper) !important;font-size:11pt}
+  .noprint,.topbar,.tb-nav,.foot,.lw-bar,.lw-top,.pr-bar,.lw-tabbar{display:none !important}
+  body.lw-has-tabbar{padding-bottom:0 !important}
+  html{font-size:100% !important}
+  .col,main{max-width:none !important;padding:0 !important;margin:0 !important}
+  .sheet{box-shadow:none !important;border-radius:0 !important;padding:0 !important;margin:0 !important;background:var(--paper) !important}
+  .page-break{break-before:page;page-break-before:always}
+  .sh-sec,.ws-grid,.mem-box,.key-grid{break-inside:avoid;page-break-inside:avoid}
+  .kt-item{break-inside:avoid}
+  a{text-decoration:none;color:#000}
+}
+</style>
+<link href="../buttons.css?v=2026100561" rel="stylesheet"/>
+<link href="https://luthersworld.com/es/imprimibles" rel="canonical"/>
+<link href="https://luthersworld.com/printable" hreflang="en" rel="alternate"/>
+<link href="https://luthersworld.com/es/imprimibles" hreflang="es" rel="alternate"/>
+</head>
+<body>
+<script src="../state.js?v=2026100561"></script>
+<script src="../learn-modes.js?v=2026100561"></script>
+<script src="../site-nav.js?v=2026100561"></script>
+<script src="../shell.js?v=2026100561"></script>
+<script>if(typeof LWShell!=="undefined")LWShell.mount({page:"leader",base:"../"});</script>
+<script src="../bottom-nav.js?v=2026100561"></script>
+<script>setTimeout(function(){var m=document.querySelector("main.lw-building");if(m)m.classList.remove("lw-building");},1200);</script>
+<main class="col lw-main lw-building">
+<div class="pr-bar noprint">
+<p class="lw-eyebrow">Para líderes</p>
+<h1>Hoja imprimible de la unidad</h1>
+<p>Escoge una parada e imprímela. Cada hoja trae una sopa de letras, un repaso de palabras clave y un pasaje para aprender de memoria, con una clave de respuestas para el líder en la segunda página. Se puede fotocopiar, no necesita internet y no cuesta nada repartirla.</p>
+<div class="pr-row">
+<select aria-label="Escoge una unidad" class="pr-sel" id="worldSel"></select>
+<label class="pr-check"><input checked="" id="keyToggle" type="checkbox"/> Incluir la clave de respuestas</label>
+<button class="pr-btn" id="printBtn" type="button">Imprimir esta hoja</button>
+<button class="pr-btn sec" id="allBtn" type="button">Abrir la guía para líderes</button>
+</div>
+</div>
+<div id="sheetHost"></div>
+<footer class="foot noprint">
+<p class="fline">Dado gratis, como la gracia.</p>
+<p>Un proyecto de <a href="https://hopeforamericans.net" rel="noopener" target="_blank">Hope for Americans</a>, hecho con cariño por voluntarios.</p>
+<p><a href="../printable.html" hreflang="en" lang="en">Read this page in English</a></p>
+</footer>
+</main>
+<script src="../worlds.js?v=2026100561"></script>
+<script src="worlds-es.js?v=2026100561"></script>
+<script src="../memorize-data.js?v=2026100561"></script>
+<script src="memorize-es.js?v=2026100561"></script>
+
+<script>
+/* ============================================================
+   PRINTABLE UNIT SHEET
+   Self-contained. The on-screen games build their grids inside
+   their own pages, so this page grows its own so that a sheet
+   can be printed without opening a game first.
+
+   The puzzle is seeded from the world key, which means the same
+   unit prints the same grid every time. A class handed the same
+   sheet twice gets the same puzzle, and the answer key always
+   matches what is on the page.
+   ============================================================ */
+(function () {
+  if (typeof WORLDS === "undefined") { console.error("worlds.js missing"); return; }
+
+  var KEYS = Object.keys(WORLDS);
+  var SIZE = 15;
+  var DIRS = [[0,1],[1,0],[1,1],[-1,1],[0,-1],[-1,0],[-1,-1],[1,-1]];
+  var ALPHA = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ";
+
+  /* deterministic RNG, so a unit always prints the same puzzle */
+  function rng(seed){
+    var h=1779033703^seed.length;
+    for(var i=0;i<seed.length;i++){h=Math.imul(h^seed.charCodeAt(i),3432918353);h=h<<13|h>>>19;}
+    return function(){h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);
+      return ((h^=h>>>16)>>>0)/4294967296;};
+  }
+
+  function generate(world){
+    var w=WORLDS[world], r=rng("lw-print-"+world);
+    var pool=(w.pool||[]).filter(function(x){return x.length<=SIZE;});
+    /* longest first packs the grid better */
+    pool=pool.slice().sort(function(a,b){return b.length-a.length;}).slice(0,14);
+    var grid=[],placed=[],i,j;
+    for(i=0;i<SIZE;i++){grid[i]=[];for(j=0;j<SIZE;j++)grid[i][j]="";}
+
+    function fits(word,r0,c0,d){
+      for(var k=0;k<word.length;k++){
+        var rr=r0+d[0]*k, cc=c0+d[1]*k;
+        if(rr<0||cc<0||rr>=SIZE||cc>=SIZE) return false;
+        var cur=grid[rr][cc];
+        if(cur && cur!==word[k]) return false;
+      }
+      return true;
+    }
+    function put(word,r0,c0,d){
+      var cells=[];
+      for(var k=0;k<word.length;k++){
+        var rr=r0+d[0]*k, cc=c0+d[1]*k;
+        grid[rr][cc]=word[k];
+        cells.push([rr,cc]);
+      }
+      placed.push({word:word,cells:cells});
+    }
+    pool.forEach(function(word){
+      for(var attempt=0;attempt<420;attempt++){
+        var d=DIRS[Math.floor(r()*DIRS.length)];
+        var r0=Math.floor(r()*SIZE), c0=Math.floor(r()*SIZE);
+        if(fits(word,r0,c0,d)){ put(word,r0,c0,d); return; }
+      }
+    });
+    /* fill the gaps */
+    for(i=0;i<SIZE;i++)for(j=0;j<SIZE;j++)
+      if(!grid[i][j]) grid[i][j]=ALPHA[Math.floor(r()*ALPHA.length)];
+    return {grid:grid,placed:placed};
+  }
+
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+
+  function memFor(world){
+    if(typeof MEM_PASSAGES==="undefined") return null;
+    var hits=MEM_PASSAGES.filter(function(p){return p.world===world;});
+    if(!hits.length) return null;
+    /* stable pick so the sheet does not change between prints */
+    return hits[0];
+  }
+
+  function render(world, withKey){
+    var w=WORLDS[world];
+    var puz=generate(world);
+    var unitNo=KEYS.indexOf(world)+1;
+    var clues=w.clues||{};
+    /* only quiz on terms that actually made it into the grid */
+    var placedWords=puz.placed.map(function(p){return p.word;});
+    var terms=Object.keys(clues).filter(function(t){return placedWords.indexOf(t)>-1;});
+    if(terms.length<6) terms=Object.keys(clues);
+    terms=terms.slice(0,10);
+    var mem=memFor(world);
+
+    var html='<div class="sheet">';
+    html+='<div class="sh-head"><div>'+
+      '<div class="sh-unit">Unidad '+unitNo+' de '+KEYS.length+'</div>'+
+      '<div class="sh-name">'+esc(w.name)+'</div>'+
+      '<div class="sh-arch">'+esc(w.archetype||"")+'</div></div>'+
+      '<div class="sh-brand">Luther\'s World<br>luthersworld.com</div></div>';
+    html+='<p class="sh-flavor">'+esc(w.flavor||"")+'</p>';
+    html+='<div class="sh-namebar"><span>Nombre</span><span>Fecha</span></div>';
+
+    /* word search */
+    html+='<div class="sh-sec">Encuentra las palabras</div>';
+    html+='<p class="sh-hint">Las palabras van en cualquier dirección, también al revés y en diagonal.</p>';
+    html+='<div class="ws-grid" style="grid-template-columns:repeat('+SIZE+',26px)">';
+    for(var i=0;i<SIZE;i++)for(var j=0;j<SIZE;j++)
+      html+='<div class="ws-cell">'+puz.grid[i][j]+'</div>';
+    html+='</div>';
+    html+='<div class="ws-bank">';
+    placedWords.slice().sort().forEach(function(t){html+='<div>'+esc((w.shown&&w.shown[t])||t)+'</div>';});
+    html+='</div>';
+
+    /* key terms */
+    if(terms.length){
+      html+='<div class="sh-sec">¿Quién o qué es?</div>';
+      html+='<p class="sh-hint">Escribe la palabra de la sopa de letras que corresponde a cada pista.</p>';
+      html+='<div class="kt-list">';
+      terms.forEach(function(t,n){
+        html+='<div class="kt-item"><span class="kt-n">'+(n+1)+'.</span>'+
+          '<span class="kt-q">'+esc(clues[t])+'</span><span class="kt-blank"></span></div>';
+      });
+      html+='</div>';
+    }
+
+    /* memorize */
+    if(mem){
+      html+='<div class="sh-sec">Apréndelo de memoria</div>';
+      html+='<div class="mem-box"><div class="mem-lead">'+esc(mem.name)+': '+esc(mem.lead)+'</div>'+
+        '<div class="mem-text">'+esc(mem.text)+'</div></div>';
+    }
+
+    html+='<div class="sh-foot"><span>Luther\'s World &middot; gratis para copiar y repartir</span>'+
+      '<span>'+esc(w.name)+' &middot; Unidad '+unitNo+'</span></div>';
+
+    /* ── answer key, second page ── */
+    if(withKey){
+      var on={};
+      puz.placed.forEach(function(p){p.cells.forEach(function(c){on[c[0]+","+c[1]]=1;});});
+      html+='<div class="key-page page-break">';
+      html+='<div class="sh-head"><div><div class="sh-unit">Clave de respuestas para el líder</div>'+
+        '<div class="sh-name">'+esc(w.name)+'</div></div>'+
+        '<div class="sh-brand">Unidad '+unitNo+' de '+KEYS.length+'</div></div>';
+      html+='<p class="key-note">Guarda esta página. No es para mandarla a casa con la hoja.</p>';
+      html+='<div class="sh-sec">Solución de la sopa de letras</div>';
+      html+='<div class="key-grid" style="grid-template-columns:repeat('+SIZE+',26px)">';
+      for(var a=0;a<SIZE;a++)for(var b=0;b<SIZE;b++)
+        html+='<div class="key-cell'+(on[a+","+b]?" on":"")+'">'+puz.grid[a][b]+'</div>';
+      html+='</div>';
+      if(terms.length){
+        html+='<div class="sh-sec">¿Quién o qué es?</div><div class="key-answers">';
+        terms.forEach(function(t,n){
+          html+='<div>'+(n+1)+'. <b>'+esc((w.shown&&w.shown[t])||t)+'</b>: '+esc(clues[t])+'</div>';
+        });
+        html+='</div>';
+      }
+      html+='<div class="sh-foot"><span>Luther\'s World &middot; copia del líder</span>'+
+        '<span>'+esc(w.name)+'</span></div></div>';
+    }
+
+    html+='</div>';
+    document.getElementById("sheetHost").innerHTML=html;
+    var mb=document.querySelector("main.lw-building"); if(mb) mb.classList.remove("lw-building");
+  }
+
+  /* ---------- wiring ---------- */
+  var sel=document.getElementById("worldSel");
+  KEYS.forEach(function(k,i){
+    var o=document.createElement("option");
+    o.value=k; o.textContent="Unidad "+(i+1)+" \u00b7 "+WORLDS[k].name;
+    sel.appendChild(o);
+  });
+
+  var params=new URLSearchParams(location.search);
+  var start=params.get("world");
+  if(!start||!WORLDS[start]) start=KEYS[0];
+  sel.value=start;
+
+  function draw(){
+    render(sel.value, document.getElementById("keyToggle").checked);
+    history.replaceState(null,"","imprimibles.html?world="+sel.value);
+  }
+  sel.addEventListener("change",draw);
+  document.getElementById("keyToggle").addEventListener("change",draw);
+  document.getElementById("printBtn").addEventListener("click",function(){window.print();});
+  document.getElementById("allBtn").addEventListener("click",function(){location.href="lideres.html";});
+  draw();
+})();
+</script>
+</body>
+</html>

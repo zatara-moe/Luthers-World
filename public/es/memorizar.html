@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+
+<html data-lw-lang="es" lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, user-scalable=yes" name="viewport"/>
+<script src="../lang.js?v=2026100561"></script>
+<script>/* apply saved text size and theme before the first paint */(function(){try{var s=JSON.parse(localStorage.getItem("lw_v2")||"null"),p=s&&s.activePlayer,c=(p&&s.settings&&s.settings[p])||{},d=document.documentElement;d.style.fontSize={small:"100%",medium:"112.5%",large:"128%"}[c.textSize]||"112.5%";if(c.theme==="dark")d.setAttribute("data-theme","dark");["focus","easy","together"].forEach(function(k){if(c[k])d.classList.add("lw-"+k);});}catch(e){}})();</script>
+<style>html{background:#faf8f5}html[data-theme="dark"]{background:#1b1519}</style>
+<title>Memorizar: aprende el Catecismo de memoria | Luther's World</title>
+<meta content="Aprende de memoria los Diez Mandamientos, las oraciones diarias, el Credo, el Padrenuestro y las palabras de Lutero sobre el Bautismo y la Santa Cena. Las palabras se borran un poco en cada ronda hasta que puedas decirlas sin ayuda. Sin reloj, sin puntos, gratis." name="description"/>
+<meta content="Luther's World" property="og:site_name"/>
+<meta content="website" property="og:type"/>
+<meta content="es_419" property="og:locale"/>
+<meta content="Memoriza el Catecismo" property="og:title"/>
+<meta content="Aprende el Catecismo de memoria, palabra por palabra. Gratis, para clases de confirmación y para quien quiera guardar estas palabras." property="og:description"/>
+<meta content="https://luthersworld.com/es/memorizar" property="og:url"/>
+<meta content="https://luthersworld.com/og/memorize.jpg" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Apréndelo de memoria. Los Mandamientos, el Credo y el Padrenuestro, palabra por palabra." property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Memoriza el Catecismo" name="twitter:title"/>
+<meta content="Aprende el Catecismo de memoria, palabra por palabra. Gratis, para clases de confirmación y para quien quiera guardar estas palabras." name="twitter:description"/>
+<meta content="https://luthersworld.com/og/memorize.jpg" name="twitter:image"/>
+<meta content="Apréndelo de memoria. Los Mandamientos, el Credo y el Padrenuestro, palabra por palabra." name="twitter:image:alt"/>
+<link href="../favicon.svg?v=2026100561" rel="icon" type="image/svg+xml"/>
+<link href="../apple-touch-icon.png?v=2026100561" rel="apple-touch-icon"/>
+<link href="../manifest.json" rel="manifest"/>
+<meta content="#5b2a54" name="theme-color"/>
+<link href="https://luthersworld.com/es/memorizar" rel="canonical"/>
+<link href="https://luthersworld.com/verse-fade" hreflang="en" rel="alternate"/>
+<link href="https://luthersworld.com/es/memorizar" hreflang="es" rel="alternate"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Source+Serif+4:wght@600&amp;display=swap" rel="stylesheet"/>
+<link href="../styles.css?v=2026100561" rel="stylesheet"/>
+<link href="../shell.css?v=2026100561" rel="stylesheet"/>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":["WebPage","LearningResource"],"name":"Memoriza el Catecismo","url":"https://luthersworld.com/es/memorizar","isAccessibleForFree":true,"learningResourceType":"Ejercicio interactivo","educationalUse":"Práctica para memorizar","description":"Aprende de memoria los Diez Mandamientos, las oraciones diarias, el Credo y el Padrenuestro mientras las palabras se borran un poco en cada ronda.","about":[{"@type":"Person","name":"Martín Lutero"},{"@type":"Thing","name":"Catecismo Menor"}],"isPartOf":{"@type":"WebSite","name":"Luther's World","url":"https://luthersworld.com/"},"inLanguage":"es"}
+</script>
+<style>
+.puzzle-area{padding:22px 0 0}
+.pa-head{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:24px 0 6px}
+.pa-badge{font-size:.85rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--site-acc)}
+.pa-meta{font-size:1.75rem;font-weight:700;line-height:1.22;letter-spacing:-.02em;color:var(--ink)}
+.vf-intro{font-size:.92rem;color:var(--ink2);margin:0 0 14px;line-height:1.55}
+
+/* ── review nudge ── */
+#dueBanner{margin:16px 0 4px}
+.due-card{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 18px;background:var(--gold-soft);
+  border-radius:var(--radius-md);box-shadow:var(--shadow-sm)}
+.due-body{flex:1;min-width:180px}
+.due-kicker{display:block;font-size:.85rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--gold-deep)}
+.due-line{display:block;font-size:.98rem;font-weight:700;color:var(--ink);margin-top:3px;line-height:1.4}
+
+/* ── set picker ── */
+.set-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.set-tab{font-family:var(--body-btn);font-weight:600;font-size:.9rem;background:var(--paper);border:none;color:var(--ink2);
+  padding:10px 15px;border-radius:var(--radius-sm);cursor:pointer;min-height:44px;
+  box-shadow:var(--shadow-btn);transition:box-shadow .15s ease,transform .1s ease,background .15s,color .15s}
+.set-tab:hover{background:var(--paper2);color:var(--ink);box-shadow:var(--shadow-btn-hover);transform:translateY(-1px)}
+.set-tab:active{box-shadow:var(--shadow-btn-press);transform:translateY(0)}
+.set-tab.on{background:var(--grad-acc);color:#fff;box-shadow:var(--shadow-btn-acc)}
+.set-tab.on:hover{background:var(--grad-acc-hover);box-shadow:var(--shadow-btn-acc-hover)}
+.set-blurb{font-size:.88rem;color:var(--ink3);line-height:1.5;margin:0 0 16px;max-width:60ch}
+
+/* ── passage list ── */
+.pass-grid{display:grid;gap:10px}
+@media(min-width:600px){.pass-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.pass-grid{grid-template-columns:1fr 1fr 1fr}}
+.pass-card{display:flex;align-items:flex-start;gap:12px;padding:15px 16px;background:var(--paper);border:none;
+  border-radius:var(--radius-md);box-shadow:var(--shadow-btn);cursor:pointer;text-align:left;
+  font-family:var(--body);color:var(--ink);transition:box-shadow .15s ease,transform .15s ease;
+  width:100%;min-height:76px;box-sizing:border-box}
+.pass-card:hover{box-shadow:var(--shadow-btn-hover);transform:translateY(-1px)}
+.pass-card:active{box-shadow:var(--shadow-btn-press);transform:translateY(0)}
+.pass-card.learned{box-shadow:0 0 0 1.5px var(--gold),var(--shadow-btn)}
+.pc-body{flex:1;min-width:0}
+.pc-name{display:block;font-weight:700;font-size:.98rem;line-height:1.25}
+.pc-lead{display:block;font-size:.84rem;color:var(--ink3);line-height:1.4;margin-top:3px}
+.pc-stage{flex:none;font-size:.74rem;font-weight:700;color:var(--ink4);white-space:nowrap;padding-top:2px}
+.pass-card.learned .pc-stage{color:var(--gold-deep)}
+
+/* ── the fading passage ── */
+.vf-stage{background:var(--paper);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:24px 22px;margin:16px 0}
+.vf-lead{font-size:.92rem;font-weight:700;color:var(--site-acc);line-height:1.45;margin-bottom:14px}
+.vf-srcnote{font-size:.8rem;color:var(--ink3);font-style:italic;line-height:1.5;margin:-6px 0 14px;padding-bottom:12px;border-bottom:1px solid var(--rule)}
+.vf-srcnote a{color:var(--ink3);text-decoration:underline}
+.vf-text{font-size:1.28rem;line-height:2.1;color:var(--ink);letter-spacing:.005em}
+.vf-w{display:inline}
+/* a hidden word becomes a tappable blank sized to the word it replaces */
+.vf-blank{display:inline-block;min-width:2.6em;border-bottom:2.5px solid var(--ink4);
+  color:transparent;cursor:pointer;border-radius:3px 3px 0 0;transition:background .15s,border-color .15s;
+  font-family:var(--body);font-size:1em;text-align:center;padding:0 .12em}
+.vf-blank:hover{background:var(--site-acc-soft);border-bottom-color:var(--site-acc)}
+.vf-blank.shown{color:var(--ink);border-bottom-color:var(--gold);background:var(--gold-soft)}
+.vf-blank:focus-visible{outline:3px solid var(--site-acc);outline-offset:2px}
+
+/* ── progress + controls ── */
+.vf-prog{display:flex;align-items:center;gap:12px;margin:14px 0 4px}
+.vf-track{flex:1;height:8px;background:var(--paper2);border-radius:999px;overflow:hidden}
+.vf-fill{height:100%;background:var(--acc);border-radius:999px;transition:width .35s ease}
+.vf-ptext{font-size:.84rem;font-weight:700;color:var(--ink2);white-space:nowrap}
+.vf-stagelabel{font-size:.86rem;color:var(--ink3);margin-bottom:10px}
+.vf-controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+/* practice modes */
+.vf-modes{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 2px}
+.vf-modes-l{font-size:.85rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--ink3);margin-right:2px}
+.vf-modes button{font-family:var(--body-btn);font-weight:600;font-size:.9rem;background:var(--paper);border:none;color:var(--ink2);padding:9px 14px;border-radius:999px;min-height:44px;cursor:pointer;box-shadow:var(--shadow-btn)}
+.vf-modes button[aria-pressed="true"]{background:var(--site-acc);color:#fff}
+html[data-theme="dark"] .vf-modes button[aria-pressed="true"]{background:#7a3d70}
+.vf-modes button:focus-visible{outline:3px solid var(--site-acc);outline-offset:2px}
+.vf-letter{cursor:pointer;border-radius:4px}
+.vf-letter:hover{background:var(--site-acc-soft)}
+.vf-letter .vf-rest{color:transparent;box-shadow:inset 0 -2px 0 var(--ink4)}
+.vf-letter.shown .vf-rest{color:var(--ink);box-shadow:inset 0 -2px 0 var(--gold);background:var(--gold-soft)}
+.vf-letter:focus-visible{outline:3px solid var(--site-acc);outline-offset:2px}
+.vf-orderhint{color:var(--ink4);font-style:italic}
+.vf-deck{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding-top:14px;border-top:1px dashed var(--rule)}
+.vf-deck[hidden]{display:none}
+.vf-piece{font-family:var(--body);font-size:1rem;line-height:1.4;text-align:left;background:var(--paper);color:var(--ink);border:none;border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;box-shadow:var(--shadow-btn)}
+.vf-piece:hover{box-shadow:var(--shadow-btn-hover)}
+.vf-piece:focus-visible{outline:3px solid var(--site-acc);outline-offset:2px}
+.vf-piece.nope{animation:vfnope .35s ease}
+@keyframes vfnope{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+/* ── real recall: glowing blanks you fill from three choices ── */
+.vf-blank.vf-cp{border-bottom-color:var(--site-acc);background:var(--site-acc-soft)}
+.vf-blank.vf-cp-on{box-shadow:0 0 0 3px var(--gold);background:var(--gold-soft);animation:vfglow 1.6s ease-in-out infinite}
+@keyframes vfglow{0%,100%{box-shadow:0 0 0 2px var(--gold)}50%{box-shadow:0 0 0 5px rgba(201,154,46,.35)}}
+.vf-blank.vf-cp-ok{color:#fff;background:var(--site-acc);border-bottom-color:var(--site-acc-deep,#3f2247);box-shadow:none;animation:none}
+.vf-blank.vf-cp-help{color:var(--ink);background:var(--gold-soft);border-bottom-color:var(--gold);box-shadow:none;animation:none}
+html[data-theme="dark"] .vf-blank.vf-cp-ok{background:#7a3d70}
+.vf-tray{margin-top:16px;padding:14px;border-radius:16px;background:var(--paper2);border:1.5px solid var(--rule)}
+.vf-tray-q{font-size:.95rem;font-weight:700;color:var(--ink);margin:0 0 10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.vf-tray-q span{font-weight:600;color:var(--ink3);font-size:.85rem}
+.vf-tray-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.vf-opt{font-family:var(--body);font-size:1rem;font-weight:600;overflow-wrap:anywhere;background:var(--paper);color:var(--ink);border:none;border-radius:12px;padding:10px 12px;min-height:48px;cursor:pointer;box-shadow:var(--shadow-btn)}
+.vf-opt:hover{box-shadow:var(--shadow-btn-hover)}
+.vf-opt:focus-visible{outline:3px solid var(--site-acc);outline-offset:2px}
+.vf-opt.nope{animation:vfnope .35s ease;text-decoration:line-through;color:var(--ink4)}
+.vf-opt[disabled]{opacity:.55;cursor:default;box-shadow:none}
+.vf-tray-help{font-size:.84rem;color:var(--ink3);margin:10px 0 0}
+.vf-tray-done{font-size:.95rem;font-weight:700;color:var(--site-acc);margin:0}
+html[data-theme="dark"] .vf-tray-done{color:var(--site-acc-text,#e3bddb)}
+#nextBtn[disabled]{opacity:.6;cursor:default;box-shadow:none}
+@media(prefers-reduced-motion:reduce){.vf-blank.vf-cp-on{animation:none}.vf-opt.nope{animation:none}}
+@media(prefers-reduced-motion:reduce){.vf-piece.nope{animation:none;box-shadow:0 0 0 2px var(--ink4)}}
+.vf-btn{font-family:var(--body-btn);font-weight:600;font-size:.95rem;background:var(--paper);border:none;color:var(--ink2);
+  padding:12px 20px;border-radius:var(--radius-sm);cursor:pointer;min-height:48px;
+  box-shadow:var(--shadow-btn);transition:box-shadow .15s ease,transform .1s ease,background .15s,color .15s}
+.vf-btn:hover{background:var(--paper2);color:var(--ink);box-shadow:var(--shadow-btn-hover);transform:translateY(-1px)}
+.vf-btn:active{box-shadow:var(--shadow-btn-press);transform:translateY(0)}
+.vf-btn.primary{position:relative;overflow:hidden;background:var(--grad-glass);color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.2);border-radius:999px;box-shadow:var(--shadow-glass)}
+.vf-btn.primary::before{content:"";position:absolute;top:1px;left:8%;right:8%;height:38%;background:linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,0));border-radius:999px 999px 40% 40%;pointer-events:none}
+.vf-btn.primary:hover{transform:translateY(-1px)}
+.vf-btn.primary:active{box-shadow:var(--shadow-glass-press);transform:translateY(2px) scale(.99)}
+
+/* ── done ── */
+.vf-done{display:none;margin:18px 0;text-align:center;padding:26px 20px;border-radius:var(--radius-md);
+  background:var(--paper);box-shadow:var(--shadow-md)}
+.vf-done.show{display:block}
+.vf-done .lw-share{text-align:center;margin:0 auto 14px}
+.vf-done .eyebrow{font-size:.85rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--gold-deep);margin-bottom:8px}
+.vf-done h2{font-family:var(--display);font-size:1.4rem;font-weight:600;margin-bottom:8px}
+.vf-done p{font-size:.96rem;color:var(--ink2);line-height:1.6;max-width:44ch;margin:0 auto 16px}
+
+.back-link{background:none;border:none;font-family:var(--body-btn);font-weight:600;font-size:.88rem;
+  color:var(--site-acc);cursor:pointer;padding:8px 0;min-height:40px}
+
+/* ── sources ── */
+.sources{margin-top:32px}
+.sources h2{font-size:1.02rem;font-weight:700;margin-bottom:8px}
+.sources p{font-size:.9rem;color:var(--ink2);line-height:1.6;margin-bottom:10px;max-width:64ch}
+.sources a{color:var(--site-acc);font-weight:700}
+
+@media(prefers-reduced-motion:reduce){
+  .pass-card,.set-tab,.vf-btn,.vf-fill{transition:none}
+  .pass-card:hover,.set-tab:hover,.vf-btn:hover{transform:none}
+}
+</style>
+<link href="../buttons.css?v=2026100561" rel="stylesheet"/>
+</head>
+<body>
+<script src="../state.js?v=2026100561"></script>
+<script src="../learn-modes.js?v=2026100561"></script>
+<script src="../site-nav.js?v=2026100561"></script>
+<script src="../shell.js?v=2026100561"></script>
+<script>if(typeof LWShell!=="undefined")LWShell.mount({page:"memorize",base:"../"});</script>
+<script src="../bottom-nav.js?v=2026100561"></script>
+<script>setTimeout(function(){var m=document.querySelector("main.lw-building");if(m)m.classList.remove("lw-building");},1200);</script>
+<main class="col lw-main lw-building">
+<h1 class="sr-only">Memoriza el Catecismo</h1>
+<div class="puzzle-area">
+<div class="pa-head">
+<span class="pa-badge" id="pageBadge">Memorizar</span>
+<span class="pa-meta" id="paMeta">Las palabras se borran poco a poco</span>
+</div>
+<p class="vf-intro">Léelo y luego mira cómo desaparece poco a poco. Toca cualquier espacio en blanco si necesitas ver la palabra. Cuando abras un pasaje, también puedes practicar con las primeras letras o poniendo las partes en orden.</p>
+<!-- picker -->
+<div id="pickView">
+<div id="dueBanner"></div>
+<div class="lw-acc lw-acc-note" style="margin:0 0 14px"><details><summary><span><h2 class="lw-acc-q">Lo que te estás aprendiendo de memoria</h2><span class="lw-acc-sub" id="mastSub">Todos los pasajes que repasas, grupo por grupo.</span></span></summary><div class="lw-acc-body" id="mastBox"></div></details></div>
+<div class="set-tabs" id="setTabs"></div>
+<p class="set-blurb" id="setBlurb"></p>
+<div id="levelSeg"></div>
+<div class="pass-grid" id="passGrid"></div>
+</div>
+<!-- player -->
+<div id="playView" style="display:none">
+<button class="back-link" id="backBtn" type="button">‹ Todos los pasajes</button>
+<div aria-label="Cómo practicar" class="vf-modes" id="vfModes" role="group">
+<span class="vf-modes-l">Practicar con</span>
+<button aria-pressed="true" data-mode="fade" type="button">Palabras que se borran</button>
+<button aria-pressed="false" data-mode="letters" type="button">Primeras letras</button>
+<button aria-pressed="false" data-mode="order" type="button">Partes en orden</button>
+</div>
+<div class="vf-prog">
+<div class="vf-track"><div class="vf-fill" id="vfFill" style="width:0%"></div></div>
+<span class="vf-ptext" id="vfPtext">Paso 1 de 5</span>
+</div>
+<p class="vf-stagelabel" id="vfStageLabel"></p>
+<div class="vf-stage">
+<p class="vf-lead" id="vfLead"></p>
+<p class="vf-srcnote" id="vfSrcNote" style="display:none"></p>
+<p class="vf-text" id="vfText"></p>
+<div aria-label="Partes para poner en orden" class="vf-deck" hidden="" id="vfDeck"></div>
+<p class="lwg-hint" hidden="" id="vfGlossHint">Toca una palabra subrayada con puntos para ver qué significa.</p>
+</div>
+<div class="vf-controls">
+<button class="vf-btn primary" id="nextBtn" type="button">Ya me sé esta parte</button>
+<button class="vf-btn" id="revealBtn" type="button">Mostrar todas las palabras</button>
+<button class="vf-btn" id="restartBtn" type="button">Empezar de nuevo</button>
+</div>
+<div class="vf-done" id="vfDone">
+<p class="eyebrow">Aprendido de memoria</p>
+<h2 id="doneName"></h2>
+<p id="doneLine"></p>
+<button class="vf-btn primary" id="doneNext" type="button">Siguiente pasaje</button>
+</div>
+</div>
+</div>
+<section class="sources">
+<div class="lw-acc lw-acc-note">
+<details>
+<summary><h2>De dónde vienen estas palabras</h2></summary>
+<div class="lw-acc-body">
+<p>Los Diez Mandamientos, el Credo, el Padrenuestro, las oraciones diarias y los pasajes sobre el Bautismo, la confesión y la Santa Cena están traducidos para este sitio del alemán original del <em>Catecismo Menor</em> de Lutero. Los pasajes de la vida de Lutero son resúmenes cortos escritos para este sitio, no citas.</p>
+<p>Las iglesias usan varias ediciones en español. Si tu congregación usa otra, apréndete esas palabras. También puedes leer el Catecismo Menor <a href="https://www.digitallutheranchurch.com/library/small-catechism" rel="noopener" target="_blank">en línea (en inglés)</a>.</p>
+</div>
+</details>
+</div>
+</section>
+<footer class="foot">
+<p class="fline">Dado gratis, como la gracia.</p>
+<p>Un proyecto de <a href="https://hopeforamericans.net" rel="noopener" target="_blank">Hope for Americans</a>, hecho con cariño por voluntarios.</p>
+<p><a href="../verse-fade.html" hreflang="en" lang="en">Read this page in English</a></p>
+</footer>
+</main>
+<script src="../worlds.js?v=2026100561"></script>
+<script src="worlds-es.js?v=2026100561"></script>
+<script>if(typeof LW!=="undefined"){var _t=LW.get("theme");if(_t==="dark")document.documentElement.setAttribute("data-theme","dark");}</script>
+<script src="../engine.js?v=2026100561"></script>
+<script src="../review.js?v=2026100561"></script>
+<script src="../memorize-data.js?v=2026100561"></script>
+<script src="memorize-es.js?v=2026100561"></script>
+<script src="../mastery.js?v=2026100561"></script>
+<script src="../glossary-data.js?v=2026100561"></script>
+<script src="glossary-es.js?v=2026100561"></script>
+<script src="../gloss-tap.js?v=2026100561"></script>
+<script src="../share-card.js?v=2026100561"></script>
+<script src="memorize-ui-es.js?v=2026100561"></script>
+<script src="../verse-fade.js?v=2026100561"></script>
+<script>if(typeof LWMastery!=="undefined"){LWMastery.render(document.getElementById("mastBox"),{practiceHref:"memorizar.html"});var _md=LWMastery.build();if(_md&&_md.total){var _ms=document.getElementById("mastSub");if(_ms)_ms.textContent=_md.total+" en repaso, "+_md.tot[2]+" de memoria"+(_md.due?", "+_md.due+" listos para hoy":"")+".";}}</script>
+<script>if(typeof LWShell!=="undefined")LWShell.mount({page:"memorize",base:"../"});</script>
+<script>/* first render is done: show the content */(function(){var m=document.querySelector("main.lw-building");if(m)m.classList.remove("lw-building");})();</script>
+<noscript><style>.lw-building{visibility:visible}</style></noscript>
+</body>
+</html>

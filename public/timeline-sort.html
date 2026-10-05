@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>/* apply saved text size and theme before the first paint */(function(){try{var s=JSON.parse(localStorage.getItem("lw_v2")||"null"),p=s&&s.activePlayer,c=(p&&s.settings&&s.settings[p])||{},d=document.documentElement;d.style.fontSize={small:"100%",medium:"112.5%",large:"128%"}[c.textSize]||"112.5%";if(c.theme==="dark")d.setAttribute("data-theme","dark");["focus","easy","together"].forEach(function(k){if(c[k])d.classList.add("lw-"+k);});}catch(e){}})();</script>
+<style>html{background:#faf8f5}html[data-theme="dark"]{background:#1b1519}</style>
+<title>Timeline Sort: Luther, the Church, and the Bible in Time | Luther&#x27;s World</title>
+<meta name="description" content="Place each event on a growing timeline: before or after? Luther&#x27;s life, two thousand years of the church, and the Bible&#x27;s story. Free, no score, no clock.">
+<meta property="og:site_name" content="Luther's World">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Timeline Sort">
+<meta property="og:description" content="Before or after? Place each event on the timeline and watch the whole story come together.">
+<meta property="og:url" content="https://luthersworld.com/timeline-sort">
+<meta property="og:image" content="https://luthersworld.com/og/timeline.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Timeline Sort, a before-or-after game from Luther&#x27;s World.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Timeline Sort">
+<meta name="twitter:description" content="Before or after? Place each event on the timeline and watch the whole story come together.">
+<meta name="twitter:image" content="https://luthersworld.com/og/timeline.jpg">
+<meta name="twitter:image:alt" content="Timeline Sort, a before-or-after game from Luther&#x27;s World.">
+<link rel="icon" href="favicon.svg?v=2026100561" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026100561">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#5b2a54">
+<link rel="canonical" href="https://luthersworld.com/timeline-sort">
+<link rel="alternate" hreflang="en" href="https://luthersworld.com/timeline-sort">
+<link rel="alternate" hreflang="es" href="https://luthersworld.com/es/antes-o-despues">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=2026100561">
+<link rel="stylesheet" href="shell.css?v=2026100561">
+<link rel="stylesheet" href="buttons.css?v=2026100561">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": ["WebPage", "LearningResource"], "name": "Timeline Sort", "url": "https://luthersworld.com/timeline-sort", "isAccessibleForFree": true, "learningResourceType": "Game", "description": "Place events from Luther's life, church history, and the Bible's story on a growing timeline.", "about": {"@type": "Person", "name": "Martin Luther"}, "isPartOf": {"@type": "WebSite", "name": "Luther's World", "url": "https://luthersworld.com/"}}
+</script>
+<style>
+.ts-wrap{max-width:640px}
+.ts-decks{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.ts-decks button{font-family:var(--body-btn);font-weight:600;font-size:.92rem;background:var(--paper);border:none;color:var(--ink2);padding:9px 14px;border-radius:999px;min-height:44px;cursor:pointer;box-shadow:var(--shadow-btn)}
+.ts-decks button[aria-pressed="true"]{background:var(--site-acc);color:#fff}
+html[data-theme="dark"] .ts-decks button[aria-pressed="true"]{background:#7a3d70}
+.ts-decks button:focus-visible{outline:3px solid var(--site-acc);outline-offset:2px}
+.ts-dd{color:var(--ink3);font-size:.9rem;margin:6px 0 14px}
+.ts-now{position:sticky;top:76px;z-index:5;background:var(--paper);border-radius:var(--radius-md);box-shadow:var(--shadow-md);padding:14px 16px;margin-bottom:14px;border:2px solid var(--gold)}
+.ts-now .k{font-size:.82rem;font-weight:700;color:var(--ink3);margin:0 0 4px;display:flex;justify-content:space-between;gap:8px}
+.ts-now .t{font-family:var(--display);font-weight:600;font-size:1.2rem;line-height:1.35;margin:0}
+.ts-line{list-style:none;margin:0;padding:0 0 0 18px;position:relative}
+.ts-line:before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:3px;border-radius:2px;background:var(--rule)}
+.ts-ev{position:relative;background:var(--paper);border-radius:12px;box-shadow:var(--shadow-sm);padding:10px 14px;margin:0;line-height:1.4}
+.ts-ev:before{content:"";position:absolute;left:-18px;top:50%;margin-top:-7px;width:14px;height:14px;border-radius:50%;background:var(--site-acc);box-shadow:0 0 0 3px var(--bg,#faf8f5)}
+.ts-ev b{display:block;font-size:.85rem;color:var(--site-acc)}
+html[data-theme="dark"] .ts-ev b{color:#e3bddb}
+.ts-ev.miss{background:var(--gold-soft);box-shadow:0 0 0 2px var(--gold)}
+.ts-ev.miss:before{background:var(--gold)}
+.ts-ev.miss b{color:var(--gold-deep)}
+.ts-ev.new{animation:tsin .45s ease}
+@keyframes tsin{from{transform:translateX(-8px);opacity:.3}to{transform:none;opacity:1}}
+.ts-gap{margin:6px 0}
+.ts-gap button{width:100%;min-height:44px;border:2px dashed var(--site-acc);background:var(--site-acc-soft);color:var(--site-acc);border-radius:12px;font-family:var(--body-btn);font-weight:700;font-size:.92rem;cursor:pointer}
+html[data-theme="dark"] .ts-gap button{color:#e3bddb;border-color:#b98aae}
+.ts-gap button:hover{background:var(--paper)}
+.ts-gap button:focus-visible{outline:3px solid var(--site-acc);outline-offset:2px}
+.ts-gap.idle{height:8px;margin:0}
+.ts-msg{min-height:1.4em;margin:12px 0 0;line-height:1.5;color:var(--ink2)}
+.ts-msg b{color:var(--ink)}
+.ts-done{text-align:center;background:var(--paper);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:22px 18px;margin-bottom:16px}
+.ts-done h2{font-family:var(--display);font-size:1.35rem;font-weight:600;margin:0 0 6px}
+.ts-done p{color:var(--ink2);margin:0 0 14px;line-height:1.6}
+.ts-done .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.ts-evlink,.ts-evlink:hover{display:block;color:inherit;text-decoration:none;border:0;box-shadow:none;background:none}
+@media(prefers-reduced-motion:reduce){.ts-ev.new{animation:none}}
+</style>
+</head>
+<body>
+<script src="state.js?v=2026100561"></script>
+<script src="learn-modes.js?v=2026100561"></script>
+<script src="site-nav.js?v=2026100561"></script>
+<script src="shell.js?v=2026100561"></script>
+<script>if(typeof LWShell!=="undefined")LWShell.mount({page:"timeline-sort"});</script>
+<script src="bottom-nav.js?v=2026100561"></script>
+<main class="lw-main">
+  <section class="lw-head">
+    <p class="lw-eyebrow">Play</p>
+    <h1 class="lw-title">Timeline Sort</h1>
+    <p class="lw-sub">One event at a time: does it go before or after? Tap the gap where it belongs and watch the timeline grow. No score and no clock.</p>
+  </section>
+  <div class="ts-wrap">
+    <div class="ts-decks" id="tsDecks" role="group" aria-label="Which timeline"></div>
+    <p class="ts-dd" id="tsDeckD"></p>
+    <div id="tsDone"></div>
+    <div class="ts-now" id="tsNow" aria-live="polite"></div>
+    <ol class="ts-line" id="tsLine" aria-label="Your timeline, earliest first"></ol>
+    <p class="ts-msg" id="tsMsg" aria-live="polite"></p>
+  </div>
+  <section style="margin-top:30px">
+    <div class="lw-acc lw-acc-note"><details><summary><span><h2 class="lw-acc-q">For parents and leaders</h2><span class="lw-acc-sub">Where the dates come from, and a way to play it as a group.</span></span></summary>
+    <div class="lw-acc-body">
+      <p>Every card comes from the <a href="timeline.html">Timeline</a> page, with the same wording and dates. Dates marked "about" are estimates, and early Bible dates are estimates scholars still discuss. Two cards with the same date never land in the same round.</p>
+      <p>As a group: put one phone on a screen or read the card aloud, and let the room vote on the gap before anyone taps. Arguing about "before or after" is where the learning happens.</p>
+    </div></details></div>
+  </section>
+  <footer class="foot">
+    <p class="fline">Freely given, like grace.</p>
+    <p>A <a href="https://hopeforamericans.net" target="_blank" rel="noopener">Hope for Americans</a> project, made with care by volunteers.</p>
+  </footer>
+</main>
+<script src="worlds.js?v=2026100561"></script>
+<script src="engine.js?v=2026100561"></script>
+<script src="share-card.js?v=2026100561"></script>
+<script src="timeline-sort-data.js?v=2026100561"></script>
+<script src="timeline-sort.js?v=2026100561"></script>
+</body>
+</html>

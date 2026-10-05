@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+
+<html data-lw-lang="es" lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, user-scalable=yes" name="viewport"/>
+<script src="../lang.js?v=2026100561"></script>
+<script>/* apply saved text size and theme before the first paint */(function(){try{var s=JSON.parse(localStorage.getItem("lw_v2")||"null"),p=s&&s.activePlayer,c=(p&&s.settings&&s.settings[p])||{},d=document.documentElement;d.style.fontSize={small:"100%",medium:"112.5%",large:"128%"}[c.textSize]||"112.5%";if(c.theme==="dark")d.setAttribute("data-theme","dark");["focus","easy","together"].forEach(function(k){if(c[k])d.classList.add("lw-"+k);});}catch(e){}})();</script>
+<style>html{background:#faf8f5}html[data-theme="dark"]{background:#1b1519}</style>
+<title>Palabras escondidas: un juego gratis de palabras de la iglesia y del Catecismo | Luther's World</title>
+<meta content="Un juego gratis de adivinar letras con palabras de la iglesia, de las lecciones y de la vida de Martín Lutero. Adivina letras para descubrir las palabras escondidas. Juega solo o gira la rueda en equipos." name="description"/>
+<meta content="Luther's World" property="og:site_name"/>
+<meta content="website" property="og:type"/>
+<meta content="es_419" property="og:locale"/>
+<meta content="Palabras escondidas: un juego de adivinar letras" property="og:title"/>
+<meta content="Adivina letras para descubrir palabras de la iglesia, de las lecciones y de la vida de Lutero. Juega solo o gira la rueda en equipos." property="og:description"/>
+<meta content="https://luthersworld.com/es/palabras-escondidas" property="og:url"/>
+<meta content="https://luthersworld.com/og/hidden-words.jpg" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Adivina las letras. Encuentra las palabras. Palabras de la iglesia, de las lecciones y de la vida de Lutero. Los equipos pueden girar la rueda." property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Palabras escondidas: un juego de adivinar letras" name="twitter:title"/>
+<meta content="Adivina letras para descubrir palabras de la iglesia, de las lecciones y de la vida de Lutero. Juega solo o gira la rueda en equipos." name="twitter:description"/>
+<meta content="https://luthersworld.com/og/hidden-words.jpg" name="twitter:image"/>
+<meta content="Adivina las letras. Encuentra las palabras. Palabras de la iglesia, de las lecciones y de la vida de Lutero. Los equipos pueden girar la rueda." name="twitter:image:alt"/>
+<link href="../favicon.svg?v=2026100561" rel="icon" type="image/svg+xml"/>
+<link href="../apple-touch-icon.png?v=2026100561" rel="apple-touch-icon"/>
+<link href="../manifest.json" rel="manifest"/>
+<meta content="#5b2a54" name="theme-color"/>
+<link href="https://luthersworld.com/es/palabras-escondidas" rel="canonical"/>
+<link href="https://luthersworld.com/hidden-words" hreflang="en" rel="alternate"/>
+<link href="https://luthersworld.com/es/palabras-escondidas" hreflang="es" rel="alternate"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Source+Serif+4:wght@600&amp;display=swap" rel="stylesheet"/>
+<link href="../styles.css?v=2026100561" rel="stylesheet"/>
+<link href="../shell.css?v=2026100561" rel="stylesheet"/>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Game","name":"Palabras escondidas de Luther's World","inLanguage":"es","url":"https://luthersworld.com/es/palabras-escondidas","genre":"Juego de palabras","isAccessibleForFree":true,"numberOfPlayers":{"@type":"QuantitativeValue","minValue":1,"maxValue":4},"description":"Un juego gratis de adivinar letras con palabras de la iglesia, de las lecciones y de la vida de Martín Lutero. Juega solo o gira la rueda en equipos.","about":[{"@type":"Person","name":"Martín Lutero"},{"@type":"Thing","name":"Catecismo Menor"}],"isPartOf":{"@type":"WebSite","name":"Luther's World","url":"https://luthersworld.com/"}}
+</script>
+<style>
+/* ---------- picker ---------- */
+.hw-mode{background:var(--paper);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:16px;margin:18px 0 6px}
+.hw-mode h2{font-size:1rem;font-weight:700;margin-bottom:4px}
+.hw-mode p{font-size:.9rem;color:var(--ink2);line-height:1.5;margin-bottom:12px}
+.hw-teams{display:none;margin-top:14px}
+.hw-teams.show{display:block}
+.hw-teams label{display:block;font-size:.82rem;font-weight:700;color:var(--ink3);margin:12px 0 6px}
+.hw-names{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.hw-names input{font:inherit;font-size:.95rem;padding:10px 12px;border-radius:12px;border:1.5px solid var(--rule);background:var(--page);color:var(--ink);min-height:44px;width:100%}
+.hw-names input:focus{outline:2px solid var(--site-acc);outline-offset:1px}
+.hw-resume{display:none;margin:16px 0 0}
+.hw-resume.show{display:flex;gap:8px;flex-wrap:wrap}
+.hw-groupgo{display:none;margin-top:16px}
+.hw-groupgo.show{display:block}
+
+/* ---------- play ---------- */
+.hw-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:22px;flex-wrap:wrap}
+.hw-badge{font-size:.85rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--site-acc)}
+.hw-bar{display:flex;align-items:center;gap:10px;margin:12px 0 12px}
+.hw-bar .track{flex:1;height:6px;background:var(--paper2);border-radius:6px;overflow:hidden}
+.hw-bar .fill{height:100%;width:0;background:var(--gold);border-radius:6px;transition:width .4s cubic-bezier(.3,.7,.4,1)}
+.hw-bar .pt{font-size:.82rem;font-weight:700;color:var(--ink2);white-space:nowrap}
+.hw-score{display:none;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.hw-score.show{display:flex}
+.hw-team{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;background:var(--paper);box-shadow:var(--shadow-sm);font-size:.9rem;font-weight:700;color:var(--ink2);border:2px solid transparent}
+.hw-team .dot{width:12px;height:12px;border-radius:50%;flex:none}
+.hw-team .n{font-variant-numeric:tabular-nums;color:var(--ink)}
+.hw-team.turn{border-color:var(--ink);color:var(--ink)}
+.hw-team.turn::after{content:"Tu turno";font-size:.85rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--ink3)}
+
+.hw-card{background:var(--paper);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:16px 14px 18px}
+.hw-tag{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--cd,var(--site-acc-deep));background:var(--cs,var(--site-acc-soft));border-radius:999px;padding:5px 12px}
+.hw-hint{font-family:var(--display);font-size:1.18rem;line-height:1.4;color:var(--ink);margin:12px 0 16px}
+.hw-phrase{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 16px;margin:4px 0 6px}
+.hw-word{display:inline-flex;gap:4px;white-space:nowrap}
+.hw-t{width:30px;height:42px;border-radius:8px;background:var(--paper2);box-shadow:inset 0 -3px 0 var(--rule);display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:700;color:var(--ink);text-transform:none}
+.hw-t.p{background:transparent;box-shadow:none;width:12px}
+.hw-t.on{background:var(--gold-soft);box-shadow:inset 0 -3px 0 var(--gold);animation:hwFlip .35s ease both}
+.hw-t.given{background:var(--gold-soft);box-shadow:inset 0 -3px 0 var(--gold)}
+@keyframes hwFlip{0%{transform:rotateX(90deg)}100%{transform:none}}
+@media(min-width:620px){.hw-t{width:38px;height:50px;font-size:1.6rem}.hw-phrase{gap:12px 22px}}
+
+.hw-msg{min-height:1.6em;text-align:center;font-size:.95rem;font-weight:700;color:var(--ink2);margin:10px 0 6px}
+.hw-keys{display:flex;flex-direction:column;gap:6px;align-items:center;margin-top:6px;user-select:none;-webkit-user-select:none}
+.hw-row{display:flex;gap:4px;justify-content:center;width:100%}
+@media(max-width:420px){.hw-card{padding:16px 8px 18px}.hw-row{gap:3px}.hw-k{height:52px;font-size:1.1rem}}
+.hw-k{flex:1 1 0;max-width:46px;min-width:0;height:48px;border:none;border-radius:10px;font:inherit;font-size:1.05rem;font-weight:700;background:var(--paper2);color:var(--ink);box-shadow:inset 0 -3px 0 var(--rule);cursor:pointer;padding:0}
+.hw-k:focus-visible{outline:3px solid var(--site-acc);outline-offset:1px}
+.hw-k.hit{background:var(--gold-soft);color:var(--gold-deep);box-shadow:none;cursor:default}
+.hw-k.miss{background:transparent;color:var(--ink4);box-shadow:inset 0 0 0 1.5px var(--rule);text-decoration:line-through;cursor:default}
+.hw-acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.hw-reveal{display:none;margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--gold-soft);border:1.5px solid var(--gold)}
+.hw-reveal.show{display:block}
+.hw-reveal .ans{display:block;font-size:1.2rem;font-weight:700;color:var(--ink);margin-bottom:4px}
+.hw-reveal .why{font-size:.95rem;color:var(--ink2);line-height:1.5}
+.hw-reveal .who{display:block;font-size:.86rem;font-weight:700;color:var(--gold-deep);margin-bottom:6px}
+.hw-tools{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px}
+
+/* ---------- the wheel (group play) ---------- */
+.hw-wheelbox{display:none;text-align:center;padding:10px 0 4px}
+.hw-wheelbox.show{display:block}
+.hw-wheelbox h2{font-size:1.1rem;font-weight:700;margin-bottom:4px}
+.hw-wheelbox p{font-size:.92rem;color:var(--ink2);margin-bottom:12px}
+.hw-wheel{position:relative;width:min(300px,82vw);aspect-ratio:1;margin:0 auto 14px}
+.hw-wheel svg.w{width:100%;height:100%;transition:transform 2.8s cubic-bezier(.17,.84,.26,1);filter:drop-shadow(0 4px 10px rgba(36,26,34,.18))}
+.hw-wheel .pin{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:24px solid var(--ink);z-index:2}
+.hw-landed{min-height:1.6em;font-size:1.05rem;font-weight:700;color:var(--ink);margin-bottom:12px}
+.hw-toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--page);font-size:.92rem;font-weight:700;padding:12px 18px;border-radius:14px;box-shadow:var(--shadow-md);z-index:70;display:none;max-width:calc(100% - 32px);text-align:center}
+.hw-toast.show{display:block}
+.hw-fx{position:fixed;inset:0;pointer-events:none;z-index:80}
+.hide{display:none!important}
+@media(prefers-reduced-motion:reduce){.hw-t.on{animation:none}.hw-wheel svg.w{transition:none}}
+</style>
+<link href="../buttons.css?v=2026100561" rel="stylesheet"/>
+<script>window.HW_KEYROWS=["QWERTYUIOP","ASDFGHJKLÑ","ZXCVBNM"];</script>
+</head>
+<body>
+<script src="../state.js?v=2026100561"></script>
+<script src="../learn-modes.js?v=2026100561"></script>
+<script src="../site-nav.js?v=2026100561"></script>
+<script src="../shell.js?v=2026100561"></script>
+<script>if(typeof LWShell!=="undefined")LWShell.mount({page:"hidden-words",base:"../"});</script>
+<script src="../bottom-nav.js?v=2026100561"></script>
+<main class="lw-main">
+<!-- ======== PICK ======== -->
+<section id="pick">
+<div class="lw-head">
+<p class="lw-eyebrow">Palabras escondidas</p>
+<h1 class="lw-title">Adivina las letras. Encuentra las palabras.</h1>
+<p class="lw-sub">Cada rompecabezas es una palabra de la iglesia, una palabra de las lecciones o de la vida de Lutero. Cada uno trae una pista. Las letras equivocadas no cuestan nada, y no hay reloj.</p>
+</div>
+<div class="hw-resume" id="resume">
+<button class="btn-primary" id="resumeBtn" type="button">Seguir con tu ronda</button>
+</div>
+<div class="hw-mode">
+<h2>¿Quién juega?</h2>
+<p>En grupo, los equipos se turnan para adivinar letras. Un giro de la rueda elige el tema de cada rompecabezas, y el juego cuenta cuántos resuelve cada equipo.</p>
+<div aria-label="Quién juega" class="seg" id="modeSeg" role="group">
+<button data-mode="solo" type="button">Solo yo</button>
+<button data-mode="group" type="button">Un grupo, en equipos</button>
+</div>
+<div id="levelSeg"></div>
+<div class="hw-teams" id="teamBox">
+<label id="teamCountLbl">¿Cuántos equipos?</label>
+<div aria-labelledby="teamCountLbl" class="seg" id="teamSeg" role="group">
+<button data-n="2" type="button">2</button>
+<button data-n="3" type="button">3</button>
+<button data-n="4" type="button">4</button>
+</div>
+<label>Nombres de los equipos (opcional)</label>
+<div class="hw-names" id="teamNames"></div>
+<div class="hw-groupgo show"><button class="btn-primary" id="groupGo" type="button">Empezar el juego: 6 rompecabezas</button></div>
+</div>
+</div>
+<div id="decks"></div>
+</section>
+<!-- ======== PLAY ======== -->
+<section class="hide" id="play">
+<div class="hw-top">
+<span class="hw-badge">Palabras escondidas</span>
+<button aria-label="Activar o desactivar el sonido" class="tool-btn" id="soundBtn" type="button">🔊 Sonido</button>
+</div>
+<div class="hw-bar"><div class="track"><div class="fill" id="barFill"></div></div><span class="pt" id="barText"></span></div>
+<div aria-live="polite" class="hw-score" id="score"></div>
+<div class="hw-wheelbox" id="wheelBox">
+<h2 id="wheelTitle">Gira para elegir un tema</h2>
+<p id="wheelSub"></p>
+<div class="hw-wheel"><span aria-hidden="true" class="pin"></span><svg aria-label="Una rueda con los temas de los rompecabezas" class="w" id="wheel" role="img" viewbox="-100 -100 200 200"></svg></div>
+<p aria-live="polite" class="hw-landed" id="landed"></p>
+<button class="btn-primary" id="spinBtn" type="button">Girar</button>
+</div>
+<div class="hw-card" id="puzzle">
+<span class="hw-tag" id="tag"></span>
+<p class="hw-hint" id="hint"></p>
+<div aria-hidden="true" class="hw-phrase" id="phrase"></div>
+<p aria-live="polite" class="sr-only" id="phraseSr"></p>
+<p aria-live="polite" class="hw-msg" id="msg"></p>
+<div aria-label="Letras" class="hw-keys" id="keys" role="group"></div>
+<div class="hw-reveal" id="reveal"></div>
+<div class="hw-acts" id="acts"></div>
+</div>
+<div class="done" id="done">
+<p class="eyebrow" id="doneEyebrow">Ronda completa</p>
+<p class="dline" id="dline"></p>
+<div class="done-actions"><button class="next-btn" id="againBtn" type="button">Jugar otra ronda</button><a class="btn-secondary" href="index.html#jugar">Volver a Jugar</a></div>
+</div>
+<div class="hw-tools">
+<button class="btn-secondary" id="backBtn" type="button">← Todos los temas</button>
+</div>
+</section>
+<noscript><p>Palabras escondidas necesita JavaScript activado. También puedes jugar la <a href="sopa-de-letras.html">Sopa de letras</a> o imprimir una <a href="../printable.html">hoja</a>.</p></noscript>
+<footer class="foot">
+<p class="fline">Dado gratis, como la gracia.</p>
+<p>Un proyecto de <a href="https://hopeforamericans.net" rel="noopener" target="_blank">Hope for Americans</a>, hecho con cariño por voluntarios.</p>
+<p><a href="../hidden-words.html" hreflang="en" lang="en">Play it in English</a></p>
+</footer>
+</main>
+<div aria-live="polite" class="hw-toast" id="toast" role="status"></div>
+<canvas aria-hidden="true" class="hw-fx" id="fx"></canvas>
+<script src="../worlds.js?v=2026100561"></script>
+<script src="worlds-es.js?v=2026100561"></script>
+<script src="../memorize-data.js?v=2026100561"></script>
+<script src="memorize-es.js?v=2026100561"></script>
+<script src="../engine.js?v=2026100561"></script>
+<script src="glossary-es.js?v=2026100561"></script>
+<script src="answer-board-es.js?v=2026100561"></script>
+<script>
+/* ============================================================
+   HIDDEN WORDS
+   A letter-guessing puzzle. Nothing to write here: every puzzle
+   comes from files the site already keeps.
+   - Church Words, Old Words, The Bible and Luther: glossary-data.js
+   - Say It by Heart: short lines from memorize-data.js
+   - Luther's Trail: the clues in worlds.js
+   - Lesson Words: each lesson's key words (answer-board-data.js,
+     built from confirmation.html)
+   Solo: pick a topic, five puzzles, no clock, no limit on guesses.
+   Group: teams take turns, the wheel picks each topic, and the game
+   counts puzzles solved. No money, no losing a turn's points.
+   ============================================================ */
+(function () {
+  var TEAM_COLORS = ["#2e6ca4", "#b8452f", "#3e7b45", "#7a4ea3"];
+  var SOLO_LEN = 5, GROUP_LEN = 6;
+  var BOOK_STAMP = { creed: "catechism", ten: "catechism", prayer: "catechism", washed: "catechism", sent: "catechism",
+    story: "scripture", risen: "scripture", worship: "churchyear", church: "churchyear" };
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); };
+  var hasLW = typeof LW !== "undefined";
+  var isLetter = function (ch) { return /[A-Za-zÀ-ÖØ-öø-ÿÑñ]/.test(ch); };
+  /* the key a letter belongs to: accents fold into the plain letter (É is found by E); Ñ keeps its own key */
+  var base = function (ch) { var u = String(ch).toUpperCase(); return u === "Ñ" ? "Ñ" : u.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); };
+  var baseStr = function (t) { return String(t).split("").map(base).join(""); };
+  /* a puzzle word written for reading: worlds-es.js gives Spanish words their accents back (ORACION → Oración) */
+  var SHOWN = {}; if (typeof WORLDS !== "undefined") Object.keys(WORLDS).forEach(function (k) { var m = WORLDS[k].shown || {}; Object.keys(m).forEach(function (x) { SHOWN[x] = m[x]; }); });
+  var nice = function (w) { w = String(w); if (SHOWN[w]) return SHOWN[w]; return w === "ELCA" ? w : w.charAt(0) + w.slice(1).toLowerCase(); };
+  function reEsc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+  /* hide the answer if the hint happens to say it */
+  function mask(text, words) {
+    var out = String(text || "");
+    words.filter(Boolean).sort(function (a, b) { return b.length - a.length; }).forEach(function (w) {
+      out = out.replace(new RegExp("(^|[^\\p{L}])" + reEsc(w) + "(?![\\p{L}])", "giu"), "$1___");
+    });
+    return out;
+  }
+
+  /* ---------- the puzzle decks ---------- */
+  var GLOSS = typeof LW_GLOSSARY !== "undefined" ? LW_GLOSSARY : [];
+  function glossDeck(cats) {
+    return GLOSS.filter(function (g) { return cats.indexOf(g.c) > -1 && g.t.length <= 26; }).map(function (g) {
+      var stamp = g.c === "year" ? "churchyear" : g.c === "bible" ? "scripture" : "catechism";
+      return { p: g.t, h: mask(g.m, [g.t].concat(g.k || [])), w: g.n || "", s: stamp };
+    });
+  }
+  function heartDeck() {
+    var out = [];
+    if (typeof MEM_PASSAGES === "undefined") return out;
+    MEM_PASSAGES.forEach(function (m) {
+      var line = null;
+      if (m.set === "commandments") line = m.lead;
+      else if ((m.set === "creed" || m.set === "lordsprayer") && m.key !== "lp1") line = (m.lead.match(/^[^.?!]*[.?!]/) || [m.lead])[0];
+      else if (m.set === "life" && m.text && m.text.length <= 52) line = m.text;
+      if (line && line.length <= 52) out.push({ p: line, h: m.name, w: "", s: m.world || "catechism" });
+    });
+    return out;
+  }
+  function trailDeck() {
+    var out = [];
+    if (typeof WORLDS === "undefined") return out;
+    Object.keys(WORLDS).forEach(function (k) {
+      var w = WORLDS[k];
+      Object.keys(w.clues || {}).forEach(function (a) { out.push({ p: nice(a), h: mask(w.clues[a], [a]), w: "", s: k, from: w.name }); });
+    });
+    return out;
+  }
+  function lessonDeck() {
+    var out = [];
+    if (typeof AB_BOOKS === "undefined") return out;
+    AB_BOOKS.forEach(function (b) {
+      b.cols.forEach(function (c) {
+        c.items.forEach(function (it) { out.push({ p: nice(it.a), h: mask(it.c, [it.a]), w: it.w, s: BOOK_STAMP[b.id] || "catechism", from: b.title + ": " + c.name }); });
+      });
+    });
+    return out;
+  }
+  var DECKS = [
+    { id: "words", name: "Palabras de la iglesia", line: "Dios, Jesús, el culto y las grandes ideas, en palabras sencillas.", color: "#5b2a54", soft: "#f3ecf2", items: glossDeck(["god", "picture", "worship", "gifts", "year"]) },
+    { id: "old", name: "Palabras antiguas", line: "Santificar, deudas, padeció: las palabras antiguas de oraciones y del Catecismo.", color: "#8a4f14", soft: "#fbf1e0", items: glossDeck(["old"]) },
+    { id: "heart", name: "Dilo de memoria", line: "Los Mandamientos, el Credo y frases de la vida de Lutero.", color: "#1c4f6d", soft: "#eaf3f9", items: heartDeck() },
+    { id: "trail", name: "El Camino de Lutero", line: "Personas, lugares y cosas de cada parada del Camino.", color: "#7e141c", soft: "#f5d9d9", items: trailDeck() },
+    { id: "lessons", name: "Palabras de las lecciones", line: "Las palabras clave de los nueve libros de Aprende la fe.", color: "#274a28", soft: "#eef6ee", items: lessonDeck() },
+    { id: "bible", name: "La Biblia y Lutero", line: "Palabras sobre la Biblia y la historia de la iglesia.", color: "#6e3c10", soft: "#f5e3cc", items: glossDeck(["bible", "history"]) }
+  ].filter(function (d) { return d.items.length >= SOLO_LEN; });
+  function deck(id) { return DECKS.filter(function (d) { return d.id === id; })[0]; }
+
+  /* ---------- group settings (shared with the Answer Board) ---------- */
+  var group = (hasLW && LW.get("answerBoardGroup")) || { on: false, n: 2, names: [] };
+  function saveGroup() { if (hasLW) LW.set("answerBoardGroup", group); }
+  function teamName(i) { return (group.names[i] || "").trim() || "Equipo " + (i + 1); }
+
+  /* ---------- round state ---------- */
+  var st = null;
+  function persist() { if (hasLW) LW.setSave("hiddenwords", "round", st); }
+  function loadRound() { return hasLW ? LW.getSave("hiddenwords", "round") : null; }
+  function pickFrom(d, avoid) {
+    var pool = d.items.filter(function (x) { return avoid.indexOf(x.p) < 0; });
+    if (!pool.length) pool = d.items;
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+  function cur() { return st.list[st.i]; }
+
+  /* ---------- picker ---------- */
+  function paintMode() {
+    document.querySelectorAll("#modeSeg button").forEach(function (b) {
+      var on = (b.dataset.mode === "group") === !!group.on; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
+    });
+    document.querySelectorAll("#teamSeg button").forEach(function (b) {
+      var on = parseInt(b.dataset.n, 10) === group.n; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
+    });
+    $("teamBox").classList.toggle("show", !!group.on);
+    var box = $("teamNames"), html = "";
+    for (var i = 0; i < group.n; i++) html += '<input type="text" maxlength="18" data-i="' + i + '" aria-label="Nombre del equipo ' + (i + 1) + '" placeholder="Equipo ' + (i + 1) + '" value="' + esc(group.names[i] || "") + '">';
+    box.innerHTML = html;
+    box.querySelectorAll("input").forEach(function (inp) { inp.addEventListener("input", function () { group.names[+inp.dataset.i] = inp.value; saveGroup(); }); });
+    renderDecks();
+  }
+  $("modeSeg").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; group.on = b.dataset.mode === "group"; saveGroup(); paintMode(); });
+  $("teamSeg").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; group.n = parseInt(b.dataset.n, 10); saveGroup(); paintMode(); });
+
+  var TILE_ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="5" height="10" rx="1"/><rect x="9.5" y="7" width="5" height="10" rx="1"/><rect x="16" y="7" width="5" height="10" rx="1"/></svg>';
+  function renderDecks() {
+    var html = "";
+    if (group.on) {
+      html = '<div class="lw-sec"><div><h2>Lo que hay en la rueda</h2><span class="lw-secsub">Cada giro cae en uno de estos temas.</span></div></div><div class="lw-trail">';
+      DECKS.forEach(function (d) { html += card(d, false); });
+    } else {
+      html = '<div class="lw-sec"><div><h2>Elige un tema</h2><span class="lw-secsub">Cinco rompecabezas en cada uno. Termina una ronda para ganar un sello.</span></div></div><div class="lw-trail">';
+      html += card({ id: "spin", name: "Girar la rueda", line: "¿No sabes cuál elegir? Deja que la rueda elija el tema de cada rompecabezas.", color: "#6e5412", soft: "#faf3e2", items: [] }, true);
+      DECKS.forEach(function (d) { html += card(d, true); });
+    }
+    $("decks").innerHTML = html + "</div>";
+  }
+  function card(d, link) {
+    var count = d.id === "spin" ? "Todos los temas" : d.items.length + " rompecabezas";
+    var inner = '<div class="lw-stoptop"><span class="lw-stopmotif" style="color:' + d.color + '">' + TILE_ICO + '</span><span class="lw-stoparch">' + esc(count) + '</span></div>' +
+      '<span class="lw-stopname">' + esc(d.name) + '</span><span class="lw-stopline">' + esc(d.line) + '</span>';
+    if (!link) return '<div class="lw-stop" style="--s-ico:' + d.soft + ';cursor:default">' + inner + "</div>";
+    return '<a class="lw-stop" href="#" data-deck="' + d.id + '" style="--s-ico:' + d.soft + '">' + inner + '<div class="lw-stopfoot"><span class="lw-stopchev">&#8250;</span></div></a>';
+  }
+  $("decks").addEventListener("click", function (e) {
+    var a = e.target.closest("[data-deck]"); if (!a) return; e.preventDefault();
+    startRound(a.dataset.deck === "spin" ? { spin: true } : { deck: a.dataset.deck });
+  });
+  $("groupGo").addEventListener("click", function () { startRound({ spin: true, group: true }); });
+  $("resumeBtn").addEventListener("click", function () { var r = loadRound(); if (r && !r.done) { st = r; showPlay(); } });
+
+  /* ---------- starting a round ---------- */
+  function startRound(o) {
+    var g = o.group && group.on;
+    st = {
+      mode: g ? "group" : "solo", spin: !!o.spin, deck: o.deck || null,
+      len: g ? GROUP_LEN : SOLO_LEN, i: 0, list: [], guessed: [], solved: false,
+      group: g ? { n: group.n, names: [0, 1, 2, 3].slice(0, group.n).map(teamName), wins: [0, 0, 0, 0], turn: 0 } : null,
+      stamps: [], done: false
+    };
+    if (!st.spin) {
+      var d = deck(st.deck), used = [];
+      for (var i = 0; i < st.len; i++) { var p = pickFrom(d, used); used.push(p.p); st.list.push(pack(d, p)); }
+    }
+    persist(); showPlay();
+  }
+  function pack(d, p) { return { d: d.id, p: p.p, h: p.h, w: p.w, s: p.s, from: p.from || "" }; }
+
+  function showPlay() {
+    $("pick").classList.add("hide"); $("play").classList.remove("hide");
+    $("done").classList.remove("show"); var m = document.getElementById("lwMoment"); if (m) m.remove();
+    window.scrollTo(0, 0);
+    if (st.done) { finish(true); return; }
+    if (!st.list[st.i]) showWheel(); else showPuzzle();
+  }
+  function showPicker() {
+    $("play").classList.add("hide"); $("pick").classList.remove("hide");
+    var r = loadRound(); $("resume").classList.toggle("show", !!(r && !r.done && r.list && r.list.length));
+    paintMode(); window.scrollTo(0, 0);
+  }
+  $("backBtn").addEventListener("click", showPicker);
+  $("againBtn").addEventListener("click", function () {
+    if (st && st.mode === "group") startRound({ spin: true, group: true });
+    else if (st && st.deck) startRound({ deck: st.deck });
+    else startRound({ spin: true });
+  });
+
+  /* ---------- progress + teams ---------- */
+  function paintBar() {
+    var n = st.i + (st.solved ? 1 : 0);
+    $("barFill").style.width = (n / st.len * 100) + "%";
+    $("barText").textContent = "Rompecabezas " + Math.min(st.i + 1, st.len) + " de " + st.len;
+  }
+  function paintScore() {
+    var box = $("score");
+    if (!st.group) { box.classList.remove("show"); box.innerHTML = ""; return; }
+    var html = "";
+    for (var i = 0; i < st.group.n; i++) html += '<div class="hw-team' + (i === st.group.turn && !st.done ? " turn" : "") + '"><span class="dot" style="background:' + TEAM_COLORS[i] + '"></span>' + esc(st.group.names[i]) + ' <span class="n">' + st.group.wins[i] + "</span></div>";
+    box.innerHTML = html; box.classList.add("show");
+  }
+
+  /* ---------- the wheel ---------- */
+  var wheelTurn = 0;
+  function drawWheel() {
+    var n = DECKS.length, html = "", R = 96;
+    DECKS.forEach(function (d, i) {
+      var a0 = (i / n) * 2 * Math.PI - Math.PI / 2, a1 = ((i + 1) / n) * 2 * Math.PI - Math.PI / 2;
+      var x0 = R * Math.cos(a0), y0 = R * Math.sin(a0), x1 = R * Math.cos(a1), y1 = R * Math.sin(a1);
+      html += '<path d="M0 0 L' + x0.toFixed(2) + " " + y0.toFixed(2) + " A" + R + " " + R + " 0 0 1 " + x1.toFixed(2) + " " + y1.toFixed(2) + ' Z" fill="' + d.color + '" stroke="#fff" stroke-width="2"/>';
+      var mid = (i + 0.5) / n * 360 - 90;
+      var words = d.name.split(" "), lines = [];
+      words.forEach(function (w) { var last = lines[lines.length - 1]; if (last && (last + " " + w).length <= 11) lines[lines.length - 1] = last + " " + w; else lines.push(w); });
+      var flip = mid > 0 && mid < 180; /* labels on the bottom half turn to stay upright */
+      html += '<g transform="rotate(' + mid + ') translate(60 0) rotate(' + (flip ? -90 : 90) + ')">';
+      lines.forEach(function (l, j) { html += '<text x="0" y="' + ((j - (lines.length - 1) / 2) * 11 + 3.5) + '" text-anchor="middle" font-family="Atkinson Hyperlegible,sans-serif" font-size="9.5" font-weight="700" fill="#fff">' + esc(l) + "</text>"; });
+      html += "</g>";
+    });
+    html += '<circle r="16" fill="#fff" stroke="#5b2a54" stroke-width="3"/><circle r="5" fill="#c99a2e"/>';
+    $("wheel").innerHTML = html;
+  }
+  function showWheel() {
+    paintBar(); paintScore();
+    $("puzzle").classList.add("hide"); $("wheelBox").classList.add("show");
+    $("landed").textContent = "";
+    $("spinBtn").disabled = false; $("spinBtn").classList.remove("hide");
+    $("wheelTitle").textContent = st.group ? st.group.names[st.group.turn] + ", gira para elegir un tema" : "Gira para elegir un tema";
+    $("wheelSub").textContent = "Rompecabezas " + (st.i + 1) + " de " + st.len + ".";
+    drawWheel();
+    $("wheel").setAttribute("aria-label", "Una rueda con los temas de los rompecabezas");
+  }
+  $("spinBtn").addEventListener("click", function () {
+    var btn = this; btn.disabled = true;
+    var n = DECKS.length, k = Math.floor(Math.random() * n);
+    /* land the middle of wedge k under the pin, with a little wobble inside the wedge */
+    var wedge = 360 / n, jitter = (Math.random() - 0.5) * wedge * 0.6;
+    var target = 360 - ((k + 0.5) * wedge + jitter);
+    wheelTurn += 360 * 4 + ((target - (wheelTurn % 360)) + 360) % 360;
+    $("wheel").style.transform = "rotate(" + wheelTurn + "deg)";
+    var wait = reducedMotion() ? 50 : 2900;
+    setTimeout(function () {
+      var d = DECKS[k]; $("landed").textContent = "¡" + d.name + "!";
+      if (typeof fpSoundFound === "function") fpSoundFound();
+      var used = st.list.map(function (x) { return x.p; });
+      st.list[st.i] = pack(d, pickFrom(d, used)); persist();
+      btn.classList.add("hide");
+      setTimeout(showPuzzle, reducedMotion() ? 300 : 900);
+    }, wait);
+  });
+
+  /* ---------- a puzzle ---------- */
+  var KEYROWS = window.HW_KEYROWS || ["QWERTYUIOP", "ASDFGHJKLÑ", "ZXCVBNM"];
+  function letters(p) { var s = {}; String(p).split("").forEach(function (c) { if (isLetter(c)) s[base(c)] = 1; }); return Object.keys(s); }
+  function allFound() { var g = st.guessed; return letters(cur().p).every(function (c) { return g.indexOf(c) > -1; }); }
+  function showPuzzle() {
+    $("wheelBox").classList.remove("show"); $("puzzle").classList.remove("hide");
+    var p = cur(), d = deck(p.d) || DECKS[0];
+    var tag = $("tag"); tag.style.setProperty("--cs", d.soft); tag.style.setProperty("--cd", d.color);
+    tag.textContent = d.name + (p.from ? " · " + p.from : "");
+    var lvl = (!st.group && typeof fpLevel === "function") ? fpLevel("hiddenwords") : "classic";
+    /* gentle: the first letter is given before you start; challenge: the hint waits until you ask */
+    if (lvl === "gentle" && !st.solved && !st.guessed.length) { var first = letters(p.p)[0]; if (first) st.guessed.push(first); persist(); }
+    if (lvl === "challenge" && !st.solved && !st.hintShown) { $("hint").innerHTML = '<button type="button" class="btn-secondary" data-act="showhint">Ver la pista</button>'; }
+    else $("hint").textContent = p.h;
+    $("msg").textContent = st.group && !st.solved ? st.group.names[st.group.turn] + ", elige una letra." : "";
+    renderPhrase(); renderKeys(); paintBar(); paintScore(); paintActs();
+    $("keys").classList.toggle("hide", !!st.solved);
+    if (st.solved) showReveal(st.lastWho);
+    else $("reveal").classList.remove("show");
+  }
+  function renderPhrase(fresh) {
+    var p = cur().p, html = "", sr = [];
+    p.split(" ").forEach(function (word) {
+      html += '<span class="hw-word">';
+      word.split("").forEach(function (ch) {
+        var up = ch.toUpperCase();
+        if (!isLetter(ch)) { html += '<span class="hw-t p">' + esc(ch) + "</span>"; sr.push(ch); return; }
+        var on = st.solved || st.guessed.indexOf(base(ch)) > -1;
+        html += '<span class="hw-t' + (on ? (fresh === base(ch) ? " on" : " given") : "") + '">' + (on ? esc(up) : "") + "</span>";
+        sr.push(on ? up : "en blanco");
+      });
+      html += "</span>";
+      sr.push(",");
+    });
+    $("phrase").innerHTML = html;
+    $("phraseSr").textContent = "El rompecabezas: " + sr.join(" ");
+  }
+  function renderKeys() {
+    var html = "", p = baseStr(cur().p);
+    KEYROWS.forEach(function (row) {
+      html += '<div class="hw-row">';
+      row.split("").forEach(function (c) {
+        var g = st.guessed.indexOf(c) > -1, cls = g ? (p.indexOf(c) > -1 ? " hit" : " miss") : "";
+        html += '<button type="button" class="hw-k' + cls + '" data-c="' + c + '"' + (g || st.solved ? ' aria-disabled="true"' : "") + ' aria-label="' + c + (g ? (cls === " hit" ? ", encontrada" : ", no está") : "") + '">' + c + "</button>";
+      });
+      html += "</div>";
+    });
+    $("keys").innerHTML = html;
+  }
+  function paintActs() {
+    var html = "";
+    if (st.solved) {
+      html = '<button type="button" class="btn-primary" data-act="next">' + (st.i + 1 < st.len ? (st.spin ? "Girar para el siguiente" : "Siguiente rompecabezas") : "Terminar la ronda") + "</button>";
+    } else if (st.group) {
+      html = '<button type="button" class="btn-primary" data-act="solvedby"' + (st.guessed.length ? '' : ' disabled title="Primero adivina una letra"') + '>' + esc(st.group.names[st.group.turn]) + " lo dijo</button>" +
+        '<button type="button" class="btn-secondary" data-act="pass">Pasar al siguiente equipo</button>' +
+        '<button type="button" class="btn-secondary" data-act="show">Ver la respuesta</button>';
+    } else {
+      var lv = typeof fpLevel === "function" ? fpLevel("hiddenwords") : "classic";
+      html = lv === "challenge" ? "" : '<button type="button" class="btn-secondary" data-act="letter">Pedir una letra</button>';
+    }
+    $("acts").innerHTML = html;
+  }
+  function guess(c) {
+    if (!st || st.solved || st.done || !cur()) return;
+    if (st.guessed.indexOf(c) > -1) return;
+    st.guessed.push(c);
+    var p = baseStr(cur().p), count = p.split(c).length - 1, msg;
+    if (count) {
+      if (typeof fpSoundFound === "function") fpSoundFound();
+      msg = count === 1 ? "Hay una " + c + "." : "Hay " + count + " letras " + c + ".";
+      if (st.group) msg += " Sigue, " + st.group.names[st.group.turn] + ".";
+    } else {
+      if (typeof fpSoundOops === "function") fpSoundOops();
+      msg = "No hay ninguna " + c + ".";
+      if (st.group) { st.group.turn = (st.group.turn + 1) % st.group.n; msg += " " + st.group.names[st.group.turn] + ", te toca."; }
+      else msg += " Prueba otra.";
+    }
+    renderPhrase(count ? c : null); renderKeys(); paintScore(); paintActs();
+    $("msg").textContent = msg;
+    if (allFound()) solve(st.group ? st.group.turn : null);
+    persist();
+  }
+  $("keys").addEventListener("click", function (e) { var k = e.target.closest(".hw-k"); if (k) guess(k.dataset.c); });
+  document.addEventListener("keydown", function (e) {
+    if ($("play").classList.contains("hide") || $("puzzle").classList.contains("hide")) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var t = e.target; if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA")) return;
+    if (/^[a-zA-ZñÑ]$/.test(e.key)) { e.preventDefault(); guess(base(e.key)); }
+  });
+  $("acts").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    var a = b.dataset.act;
+    if (a === "showhint") { st.hintShown = true; persist(); $("hint").textContent = cur().h; return; }
+    if (a === "letter") {
+      var left = letters(cur().p).filter(function (c) { return st.guessed.indexOf(c) < 0; });
+      if (left.length) guess(left[Math.floor(Math.random() * left.length)]);
+    } else if (a === "solvedby") solve(st.group.turn);
+    else if (a === "pass") { st.group.turn = (st.group.turn + 1) % st.group.n; $("msg").textContent = st.group.names[st.group.turn] + ", te toca."; paintScore(); paintActs(); persist(); }
+    else if (a === "show") solve(-1);
+    else if (a === "next") next();
+  });
+
+  function solve(who) {
+    st.solved = true; st.lastWho = who;
+    var p = cur();
+    st.results = st.results || []; st.results[st.i] = who;
+    /* a revealed answer still teaches, but it doesn't count as solved or earn a stamp */
+    if (who !== -1 && st.stamps.indexOf(p.s) < 0) st.stamps.push(p.s);
+    if (st.group && who >= 0) st.group.wins[who]++;
+    if (typeof fpSoundDone === "function" && who !== -1) fpSoundDone();
+    renderPhrase(); renderKeys(); paintBar(); paintScore(); paintActs(); showReveal(who);
+    $("keys").classList.add("hide");
+    $("msg").textContent = "";
+    persist();
+    var nb = $("acts").querySelector("button"); if (nb) nb.focus();
+  }
+  function showReveal(who) {
+    var p = cur(), html = "";
+    if (st.group && who >= 0 && who !== null) html += '<span class="who">' + esc(st.group.names[who]) + " lo resolvió.</span>";
+    else if (who === -1) html += '<span class="who">Aquí está la respuesta.</span>';
+    html += '<span class="ans">' + esc(p.p) + "</span>";
+    if (p.w) html += '<span class="why">' + esc(p.w) + "</span>";
+    $("reveal").innerHTML = html; $("reveal").classList.add("show");
+  }
+  function next() {
+    if (st.i + 1 >= st.len) { finish(false); return; }
+    st.i++; st.solved = false; st.guessed = []; st.lastWho = null; st.hintShown = false;
+    if (st.group) st.group.turn = (st.i) % st.group.n; /* each puzzle, a different team starts */
+    persist();
+    if (st.spin && !st.list[st.i]) showWheel(); else showPuzzle();
+    window.scrollTo({ top: 0, behavior: reducedMotion() ? "auto" : "smooth" });
+  }
+
+  /* ---------- finishing a round ---------- */
+  var field = typeof ParticleField === "function" ? ParticleField($("fx")) : null;
+  var toastT = null;
+  function toast(msg) { var t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove("show"); }, 2800); }
+  function finish(quiet) {
+    st.done = true; st.solved = true; persist();
+    $("puzzle").classList.add("hide"); $("wheelBox").classList.remove("show");
+    $("barFill").style.width = "100%"; $("barText").textContent = "Ronda terminada";
+    paintScore();
+    /* one new stamp per round at most, so stamps stay worth something */
+    var newly = [];
+    if (!quiet && hasLW) st.stamps.some(function (w) { if (typeof WORLDS !== "undefined" && WORLDS[w] && LW.stamp(w, "hiddenwords")) { newly.push(w); return true; } return false; });
+    var res = st.results || [], revealed = res.filter(function (r) { return r === -1; }).length, solvedN = st.len - revealed;
+    var line = revealed ? solvedN + (solvedN === 1 ? " resuelto, " : " resueltos, ") + revealed + (revealed === 1 ? " mostrado. " : " mostrados. ") + "Cada uno trajo su significado." : "Los " + st.len + " están resueltos. Vale la pena conocer estas palabras.";
+    var win = st.group && typeof fpWinner === "function" ? fpWinner(st.group.names, st.group.wins, TEAM_COLORS) : null;
+    if (newly.length) {
+      var names = newly.map(function (w) { return WORLDS[w].name; });
+      var list = names.length > 1 ? names.slice(0, -1).join(", ") + " y " + names[names.length - 1] : names[0];
+      line = list + (names.length > 1 ? " ya están" : " ya está") + " en tu Pasaporte. " + line;
+    }
+    $("doneEyebrow").textContent = newly.length ? "Ronda completa. ¡Sello agregado!" : "Ronda completa";
+    $("dline").textContent = line;
+    var oldW = $("done").querySelector(".fp-winner"); if (oldW) oldW.remove();
+    if (win) $("doneEyebrow").insertAdjacentHTML("afterend", win.html);
+    $("done").classList.add("show");
+    var show = newly[newly.length - 1] || st.stamps.filter(function (w) { return typeof WORLDS !== "undefined" && WORLDS[w]; })[0];
+    if (show && window.LWStampMoment) LWStampMoment(show);
+    if (window.LWShare) LWShare.render($("done"), { title: "Palabras escondidas · " + st.len + " rompecabezas" + (st.group ? ", " + st.group.n + " equipos" : ""), grid: (function () { var g = ""; for (var k = 0; k < st.len; k++) g += res[k] === -1 ? LWShare.SQ.no : LWShare.SQ.yes; return g; })(), url: "https://luthersworld.com/es/palabras-escondidas", note: revealed ? "Morado: lo resolvimos. Blanco: tuvimos que ver la respuesta." : "", before: $("done").querySelector(".done-actions") });
+    if (!quiet) { if (field) field.confetti(["#c99a2e", "#5b2a54", "#f5efe0", "#e9c46a"]); }
+  }
+
+  (function sound() {
+    var sb = $("soundBtn");
+    function paint() { var on = typeof fpSoundOn === "function" ? fpSoundOn() : true; sb.innerHTML = (on ? "&#128266;" : "&#128263;") + " Sonido"; sb.setAttribute("aria-pressed", on); }
+    sb.addEventListener("click", function () { if (typeof fpSoundToggle === "function") fpSoundToggle(); paint(); });
+    paint();
+  })();
+
+  showPicker();
+  /* deep link: hidden-words.html?deck=trail (or deck=spin), plus &teams=2..4 for group play */
+  (function () {
+    var q = new URLSearchParams(location.search), dk = q.get("deck"), teams = parseInt(q.get("teams"), 10);
+    if (!dk) return;
+    if (teams >= 2 && teams <= 4) { group.on = true; group.n = teams; saveGroup(); startRound({ spin: true, group: true }); return; }
+    if (dk === "spin") startRound({ spin: true });
+    else if (deck(dk)) startRound({ deck: dk });
+  })();
+  if (typeof fpLevelSeg === "function") fpLevelSeg($("levelSeg"), "hiddenwords", null, { gentle: "Al jugar solo, ya tienes la primera letra.", classic: "Una pista, y una letra cuando la pidas.", challenge: "Sin letras gratis. La pista espera a que la pidas. Solo al jugar sin equipos." });
+  $("hint").addEventListener("click", function (e) { var b = e.target.closest("[data-act='showhint']"); if (b) { st.hintShown = true; persist(); $("hint").textContent = cur().h; } });
+})();
+</script>
+<script src="../share-card.js?v=2026100561"></script>
+<script src="../stamp-moment.js?v=2026100561"></script>
+</body>
+</html>

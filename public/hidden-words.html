@@ -22,16 +22,18 @@
 <meta name="twitter:description" content="Guess letters to reveal church words, the Commandments, and lines from Luther's life. Play alone, or spin the wheel as teams.">
 <meta name="twitter:image" content="https://luthersworld.com/og/hidden-words.jpg">
 <meta name="twitter:image:alt" content="Guess the letters. Find the words. Church words, the Commandments, and lines from Luther's life. Teams can spin the wheel.">
-<link rel="icon" href="favicon.svg?v=2026100559" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026100559">
+<link rel="icon" href="favicon.svg?v=2026100561" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026100561">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#5b2a54">
 <link rel="canonical" href="https://luthersworld.com/hidden-words">
+<link rel="alternate" hreflang="en" href="https://luthersworld.com/hidden-words">
+<link rel="alternate" hreflang="es" href="https://luthersworld.com/es/palabras-escondidas">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2026100559">
-<link rel="stylesheet" href="shell.css?v=2026100559">
+<link rel="stylesheet" href="styles.css?v=2026100561">
+<link rel="stylesheet" href="shell.css?v=2026100561">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Game","name":"Luther's World Hidden Words","url":"https://luthersworld.com/hidden-words","genre":"Word puzzle","isAccessibleForFree":true,"numberOfPlayers":{"@type":"QuantitativeValue","minValue":1,"maxValue":4},"description":"A free letter-guessing puzzle on church words, the Ten Commandments, the Creed, and Martin Luther's life. Play alone, or spin the wheel as teams.","about":[{"@type":"Person","name":"Martin Luther"},{"@type":"Thing","name":"Small Catechism"}],"isPartOf":{"@type":"WebSite","name":"Luther's World","url":"https://luthersworld.com/"}}
 </script>
@@ -80,7 +82,8 @@
 
 .hw-msg{min-height:1.6em;text-align:center;font-size:.95rem;font-weight:700;color:var(--ink2);margin:10px 0 6px}
 .hw-keys{display:flex;flex-direction:column;gap:6px;align-items:center;margin-top:6px;user-select:none;-webkit-user-select:none}
-.hw-row{display:flex;gap:5px;justify-content:center;width:100%}
+.hw-row{display:flex;gap:4px;justify-content:center;width:100%}
+@media(max-width:420px){.hw-card{padding:16px 8px 18px}.hw-row{gap:3px}.hw-k{height:52px;font-size:1.1rem}}
 .hw-k{flex:1 1 0;max-width:46px;min-width:0;height:48px;border:none;border-radius:10px;font:inherit;font-size:1.05rem;font-weight:700;background:var(--paper2);color:var(--ink);box-shadow:inset 0 -3px 0 var(--rule);cursor:pointer;padding:0}
 .hw-k:focus-visible{outline:3px solid var(--site-acc);outline-offset:1px}
 .hw-k.hit{background:var(--gold-soft);color:var(--gold-deep);box-shadow:none;cursor:default}
@@ -108,15 +111,15 @@
 .hide{display:none!important}
 @media(prefers-reduced-motion:reduce){.hw-t.on{animation:none}.hw-wheel svg.w{transition:none}}
 </style>
-<link rel="stylesheet" href="buttons.css?v=2026100559">
+<link rel="stylesheet" href="buttons.css?v=2026100561">
 </head>
 <body>
-<script src="state.js?v=2026100559"></script>
-<script src="learn-modes.js?v=2026100559"></script>
-<script src="site-nav.js?v=2026100559"></script>
-<script src="shell.js?v=2026100559"></script>
+<script src="state.js?v=2026100561"></script>
+<script src="learn-modes.js?v=2026100561"></script>
+<script src="site-nav.js?v=2026100561"></script>
+<script src="shell.js?v=2026100561"></script>
 <script>if(typeof LWShell!=="undefined")LWShell.mount({page:"hidden-words"});</script>
-<script src="bottom-nav.js?v=2026100559"></script>
+<script src="bottom-nav.js?v=2026100561"></script>
 
 <main class="lw-main">
   <!-- ======== PICK ======== -->
@@ -203,11 +206,11 @@
 <div class="hw-toast" id="toast" role="status" aria-live="polite"></div>
 <canvas class="hw-fx" id="fx" aria-hidden="true"></canvas>
 
-<script src="worlds.js?v=2026100559"></script>
-<script src="engine.js?v=2026100559"></script>
-<script src="glossary-data.js?v=2026100559"></script>
-<script src="memorize-data.js?v=2026100559"></script>
-<script src="answer-board-data.js?v=2026100559"></script>
+<script src="worlds.js?v=2026100561"></script>
+<script src="engine.js?v=2026100561"></script>
+<script src="glossary-data.js?v=2026100561"></script>
+<script src="memorize-data.js?v=2026100561"></script>
+<script src="answer-board-data.js?v=2026100561"></script>
 <script>
 /* ============================================================
    HIDDEN WORDS
@@ -230,8 +233,13 @@
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); };
   var hasLW = typeof LW !== "undefined";
-  var isLetter = function (ch) { return /[A-Za-z]/.test(ch); };
-  var nice = function (w) { w = String(w); return w === "ELCA" ? w : w.charAt(0) + w.slice(1).toLowerCase(); };
+  var isLetter = function (ch) { return /[A-Za-zÀ-ÖØ-öø-ÿÑñ]/.test(ch); };
+  /* the key a letter belongs to: accents fold into the plain letter (É is found by E); Ñ keeps its own key */
+  var base = function (ch) { var u = String(ch).toUpperCase(); return u === "Ñ" ? "Ñ" : u.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); };
+  var baseStr = function (t) { return String(t).split("").map(base).join(""); };
+  /* a puzzle word written for reading: worlds-es.js gives Spanish words their accents back (ORACION → Oración) */
+  var SHOWN = {}; if (typeof WORLDS !== "undefined") Object.keys(WORLDS).forEach(function (k) { var m = WORLDS[k].shown || {}; Object.keys(m).forEach(function (x) { SHOWN[x] = m[x]; }); });
+  var nice = function (w) { w = String(w); if (SHOWN[w]) return SHOWN[w]; return w === "ELCA" ? w : w.charAt(0) + w.slice(1).toLowerCase(); };
   function reEsc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
   /* hide the answer if the hint happens to say it */
   function mask(text, words) {
@@ -450,8 +458,8 @@
   });
 
   /* ---------- a puzzle ---------- */
-  var KEYROWS = ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"];
-  function letters(p) { var s = {}; p.toUpperCase().split("").forEach(function (c) { if (isLetter(c)) s[c] = 1; }); return Object.keys(s); }
+  var KEYROWS = window.HW_KEYROWS || ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"];
+  function letters(p) { var s = {}; String(p).split("").forEach(function (c) { if (isLetter(c)) s[base(c)] = 1; }); return Object.keys(s); }
   function allFound() { var g = st.guessed; return letters(cur().p).every(function (c) { return g.indexOf(c) > -1; }); }
   function showPuzzle() {
     $("wheelBox").classList.remove("show"); $("puzzle").classList.remove("hide");
@@ -476,8 +484,8 @@
       word.split("").forEach(function (ch) {
         var up = ch.toUpperCase();
         if (!isLetter(ch)) { html += '<span class="hw-t p">' + esc(ch) + "</span>"; sr.push(ch); return; }
-        var on = st.solved || st.guessed.indexOf(up) > -1;
-        html += '<span class="hw-t' + (on ? (fresh === up ? " on" : " given") : "") + '">' + (on ? esc(up) : "") + "</span>";
+        var on = st.solved || st.guessed.indexOf(base(ch)) > -1;
+        html += '<span class="hw-t' + (on ? (fresh === base(ch) ? " on" : " given") : "") + '">' + (on ? esc(up) : "") + "</span>";
         sr.push(on ? up : "blank");
       });
       html += "</span>";
@@ -487,7 +495,7 @@
     $("phraseSr").textContent = "The puzzle: " + sr.join(" ");
   }
   function renderKeys() {
-    var html = "", p = cur().p.toUpperCase();
+    var html = "", p = baseStr(cur().p);
     KEYROWS.forEach(function (row) {
       html += '<div class="hw-row">';
       row.split("").forEach(function (c) {
@@ -503,7 +511,7 @@
     if (st.solved) {
       html = '<button type="button" class="btn-primary" data-act="next">' + (st.i + 1 < st.len ? (st.spin ? "Spin for the next one" : "Next puzzle") : "Finish the round") + "</button>";
     } else if (st.group) {
-      html = '<button type="button" class="btn-primary" data-act="solvedby">' + esc(st.group.names[st.group.turn]) + " said it</button>" +
+      html = '<button type="button" class="btn-primary" data-act="solvedby"' + (st.guessed.length ? '' : ' disabled title="Guess a letter first"') + '>' + esc(st.group.names[st.group.turn]) + " said it</button>" +
         '<button type="button" class="btn-secondary" data-act="pass">Pass to the next team</button>' +
         '<button type="button" class="btn-secondary" data-act="show">Show the answer</button>';
     } else {
@@ -516,7 +524,7 @@
     if (!st || st.solved || st.done || !cur()) return;
     if (st.guessed.indexOf(c) > -1) return;
     st.guessed.push(c);
-    var p = cur().p.toUpperCase(), count = p.split(c).length - 1, msg;
+    var p = baseStr(cur().p), count = p.split(c).length - 1, msg;
     if (count) {
       if (typeof fpSoundFound === "function") fpSoundFound();
       msg = count === 1 ? "There is one " + c + "." : "There are " + count + " " + c + "'s.";
@@ -537,7 +545,7 @@
     if ($("play").classList.contains("hide") || $("puzzle").classList.contains("hide")) return;
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     var t = e.target; if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA")) return;
-    if (/^[a-zA-Z]$/.test(e.key)) { e.preventDefault(); guess(e.key.toUpperCase()); }
+    if (/^[a-zA-ZñÑ]$/.test(e.key)) { e.preventDefault(); guess(base(e.key)); }
   });
   $("acts").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
@@ -555,7 +563,9 @@
   function solve(who) {
     st.solved = true; st.lastWho = who;
     var p = cur();
-    if (st.stamps.indexOf(p.s) < 0) st.stamps.push(p.s);
+    st.results = st.results || []; st.results[st.i] = who;
+    /* a revealed answer still teaches, but it doesn't count as solved or earn a stamp */
+    if (who !== -1 && st.stamps.indexOf(p.s) < 0) st.stamps.push(p.s);
     if (st.group && who >= 0) st.group.wins[who]++;
     if (typeof fpSoundDone === "function" && who !== -1) fpSoundDone();
     renderPhrase(); renderKeys(); paintBar(); paintScore(); paintActs(); showReveal(who);
@@ -588,16 +598,14 @@
   function finish(quiet) {
     st.done = true; st.solved = true; persist();
     $("puzzle").classList.add("hide"); $("wheelBox").classList.remove("show");
-    $("barFill").style.width = "100%"; $("barText").textContent = st.len + " of " + st.len + " solved";
+    $("barFill").style.width = "100%"; $("barText").textContent = "Round done";
     paintScore();
+    /* one new stamp per round at most, so stamps stay worth something */
     var newly = [];
-    if (!quiet && hasLW) st.stamps.forEach(function (w) { if (typeof WORLDS !== "undefined" && WORLDS[w] && LW.stamp(w, "hiddenwords")) newly.push(w); });
-    var line;
-    if (st.group) {
-      var parts = [];
-      for (var i = 0; i < st.group.n; i++) parts.push(st.group.names[i] + " solved " + st.group.wins[i]);
-      line = "Every puzzle is solved. " + parts.join(", ") + ".";
-    } else line = "Every puzzle is solved. Those are words worth knowing.";
+    if (!quiet && hasLW) st.stamps.some(function (w) { if (typeof WORLDS !== "undefined" && WORLDS[w] && LW.stamp(w, "hiddenwords")) { newly.push(w); return true; } return false; });
+    var res = st.results || [], revealed = res.filter(function (r) { return r === -1; }).length, solvedN = st.len - revealed;
+    var line = revealed ? solvedN + " solved, " + revealed + " shown. Every one came with what it means." : "All " + st.len + " solved. Those are words worth knowing.";
+    var win = st.group && typeof fpWinner === "function" ? fpWinner(st.group.names, st.group.wins, TEAM_COLORS) : null;
     if (newly.length) {
       var names = newly.map(function (w) { return WORLDS[w].name; });
       var list = names.length > 1 ? names.slice(0, -1).join(", ") + " and " + names[names.length - 1] : names[0];
@@ -605,10 +613,12 @@
     }
     $("doneEyebrow").textContent = newly.length ? "Round complete. Stamp added!" : "Round complete";
     $("dline").textContent = line;
+    var oldW = $("done").querySelector(".fp-winner"); if (oldW) oldW.remove();
+    if (win) $("doneEyebrow").insertAdjacentHTML("afterend", win.html);
     $("done").classList.add("show");
     var show = newly[newly.length - 1] || st.stamps.filter(function (w) { return typeof WORLDS !== "undefined" && WORLDS[w]; })[0];
     if (show && window.LWStampMoment) LWStampMoment(show);
-    if (window.LWShare) LWShare.render($("done"), { title: "Hidden Words · " + st.len + " puzzles" + (st.group ? ", " + st.group.n + " teams" : ""), grid: LWShare.SQ.yes.repeat(st.len), url: "https://luthersworld.com/hidden-words", before: $("done").querySelector(".done-actions") });
+    if (window.LWShare) LWShare.render($("done"), { title: "Hidden Words · " + st.len + " puzzles" + (st.group ? ", " + st.group.n + " teams" : ""), grid: (function () { var g = ""; for (var k = 0; k < st.len; k++) g += res[k] === -1 ? LWShare.SQ.no : LWShare.SQ.yes; return g; })(), url: "https://luthersworld.com/hidden-words", note: revealed ? "Purple is solved. White is one we had to see." : "", before: $("done").querySelector(".done-actions") });
     if (!quiet) { if (field) field.confetti(["#c99a2e", "#5b2a54", "#f5efe0", "#e9c46a"]); }
   }
 
@@ -632,7 +642,7 @@
   $("hint").addEventListener("click", function (e) { var b = e.target.closest("[data-act='showhint']"); if (b) { st.hintShown = true; persist(); $("hint").textContent = cur().h; } });
 })();
 </script>
-<script src="share-card.js?v=2026100559"></script>
-<script src="stamp-moment.js?v=2026100559"></script>
+<script src="share-card.js?v=2026100561"></script>
+<script src="stamp-moment.js?v=2026100561"></script>
 </body>
 </html>

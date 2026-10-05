@@ -22,16 +22,18 @@
 <meta name="twitter:description" content="Learn the catechism by heart, one fading word at a time. Free, for confirmation classes and anyone who wants the words to stay.">
 <meta name="twitter:image" content="https://luthersworld.com/og/memorize.jpg">
 <meta name="twitter:image:alt" content="Learn it by heart. The Commandments, the Creed, and the Lord's Prayer, one fading word at a time.">
-<link rel="icon" href="favicon.svg?v=2026100559" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026100559">
+<link rel="icon" href="favicon.svg?v=2026100561" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026100561">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#5b2a54">
 <link rel="canonical" href="https://luthersworld.com/verse-fade">
+<link rel="alternate" hreflang="en" href="https://luthersworld.com/verse-fade">
+<link rel="alternate" hreflang="es" href="https://luthersworld.com/es/memorizar">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2026100559">
-<link rel="stylesheet" href="shell.css?v=2026100559">
+<link rel="stylesheet" href="styles.css?v=2026100561">
+<link rel="stylesheet" href="shell.css?v=2026100561">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":["WebPage","LearningResource"],"name":"Memorize the Catechism","url":"https://luthersworld.com/verse-fade","isAccessibleForFree":true,"learningResourceType":"Interactive Exercise","educationalUse":"Memorization practice","description":"Learn the Ten Commandments, Daily Prayers, Creed, and Lord's Prayer by heart as the words fade a little each round.","about":[{"@type":"Person","name":"Martin Luther"},{"@type":"Thing","name":"Small Catechism"}],"isPartOf":{"@type":"WebSite","name":"Luther's World","url":"https://luthersworld.com/"}}
 </script>
@@ -120,6 +122,27 @@ html[data-theme="dark"] .vf-modes button[aria-pressed="true"]{background:#7a3d70
 .vf-piece:focus-visible{outline:3px solid var(--site-acc);outline-offset:2px}
 .vf-piece.nope{animation:vfnope .35s ease}
 @keyframes vfnope{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+/* ── real recall: glowing blanks you fill from three choices ── */
+.vf-blank.vf-cp{border-bottom-color:var(--site-acc);background:var(--site-acc-soft)}
+.vf-blank.vf-cp-on{box-shadow:0 0 0 3px var(--gold);background:var(--gold-soft);animation:vfglow 1.6s ease-in-out infinite}
+@keyframes vfglow{0%,100%{box-shadow:0 0 0 2px var(--gold)}50%{box-shadow:0 0 0 5px rgba(201,154,46,.35)}}
+.vf-blank.vf-cp-ok{color:#fff;background:var(--site-acc);border-bottom-color:var(--site-acc-deep,#3f2247);box-shadow:none;animation:none}
+.vf-blank.vf-cp-help{color:var(--ink);background:var(--gold-soft);border-bottom-color:var(--gold);box-shadow:none;animation:none}
+html[data-theme="dark"] .vf-blank.vf-cp-ok{background:#7a3d70}
+.vf-tray{margin-top:16px;padding:14px;border-radius:16px;background:var(--paper2);border:1.5px solid var(--rule)}
+.vf-tray-q{font-size:.95rem;font-weight:700;color:var(--ink);margin:0 0 10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.vf-tray-q span{font-weight:600;color:var(--ink3);font-size:.85rem}
+.vf-tray-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.vf-opt{font-family:var(--body);font-size:1rem;font-weight:600;overflow-wrap:anywhere;background:var(--paper);color:var(--ink);border:none;border-radius:12px;padding:10px 12px;min-height:48px;cursor:pointer;box-shadow:var(--shadow-btn)}
+.vf-opt:hover{box-shadow:var(--shadow-btn-hover)}
+.vf-opt:focus-visible{outline:3px solid var(--site-acc);outline-offset:2px}
+.vf-opt.nope{animation:vfnope .35s ease;text-decoration:line-through;color:var(--ink4)}
+.vf-opt[disabled]{opacity:.55;cursor:default;box-shadow:none}
+.vf-tray-help{font-size:.84rem;color:var(--ink3);margin:10px 0 0}
+.vf-tray-done{font-size:.95rem;font-weight:700;color:var(--site-acc);margin:0}
+html[data-theme="dark"] .vf-tray-done{color:var(--site-acc-text,#e3bddb)}
+#nextBtn[disabled]{opacity:.6;cursor:default;box-shadow:none}
+@media(prefers-reduced-motion:reduce){.vf-blank.vf-cp-on{animation:none}.vf-opt.nope{animation:none}}
 @media(prefers-reduced-motion:reduce){.vf-piece.nope{animation:none;box-shadow:0 0 0 2px var(--ink4)}}
 .vf-btn{font-family:var(--body-btn);font-weight:600;font-size:.95rem;background:var(--paper);border:none;color:var(--ink2);
   padding:12px 20px;border-radius:var(--radius-sm);cursor:pointer;min-height:48px;
@@ -154,15 +177,15 @@ html[data-theme="dark"] .vf-modes button[aria-pressed="true"]{background:#7a3d70
   .pass-card:hover,.set-tab:hover,.vf-btn:hover{transform:none}
 }
 </style>
-<link rel="stylesheet" href="buttons.css?v=2026100559">
+<link rel="stylesheet" href="buttons.css?v=2026100561">
 </head>
 <body>
-<script src="state.js?v=2026100559"></script>
-<script src="learn-modes.js?v=2026100559"></script>
-<script src="site-nav.js?v=2026100559"></script>
-<script src="shell.js?v=2026100559"></script>
+<script src="state.js?v=2026100561"></script>
+<script src="learn-modes.js?v=2026100561"></script>
+<script src="site-nav.js?v=2026100561"></script>
+<script src="shell.js?v=2026100561"></script>
 <script>if(typeof LWShell!=="undefined")LWShell.mount({page:"memorize"});</script>
-<script src="bottom-nav.js?v=2026100559"></script>
+<script src="bottom-nav.js?v=2026100561"></script>
 <script>setTimeout(function(){var m=document.querySelector("main.lw-building");if(m)m.classList.remove("lw-building");},1200);</script>
 
 <main class="col lw-main lw-building">
@@ -237,16 +260,16 @@ html[data-theme="dark"] .vf-modes button[aria-pressed="true"]{background:#7a3d70
   </footer>
 </main>
 
-<script src="worlds.js?v=2026100559"></script>
+<script src="worlds.js?v=2026100561"></script>
 <script>if(typeof LW!=="undefined"){var _t=LW.get("theme");if(_t==="dark")document.documentElement.setAttribute("data-theme","dark");}</script>
-<script src="engine.js?v=2026100559"></script>
-<script src="review.js?v=2026100559"></script>
-<script src="memorize-data.js?v=2026100559"></script>
-<script src="mastery.js?v=2026100559"></script>
-<script src="glossary-data.js?v=2026100559"></script>
-<script src="gloss-tap.js?v=2026100559"></script>
-<script src="share-card.js?v=2026100559"></script>
-<script src="verse-fade.js?v=2026100559"></script>
+<script src="engine.js?v=2026100561"></script>
+<script src="review.js?v=2026100561"></script>
+<script src="memorize-data.js?v=2026100561"></script>
+<script src="mastery.js?v=2026100561"></script>
+<script src="glossary-data.js?v=2026100561"></script>
+<script src="gloss-tap.js?v=2026100561"></script>
+<script src="share-card.js?v=2026100561"></script>
+<script src="verse-fade.js?v=2026100561"></script>
 <script>if(typeof LWMastery!=="undefined"){LWMastery.render(document.getElementById("mastBox"),{practiceHref:"verse-fade.html"});var _md=LWMastery.build();if(_md&&_md.total){var _ms=document.getElementById("mastSub");if(_ms)_ms.textContent=_md.total+" in review, "+_md.tot[2]+" by heart"+(_md.due?", "+_md.due+" ready now":"")+".";}}</script>
 <script>if(typeof LWShell!=="undefined")LWShell.mount({page:"memorize"});</script>
 <script>/* first render is done: show the content */(function(){var m=document.querySelector("main.lw-building");if(m)m.classList.remove("lw-building");})();</script>

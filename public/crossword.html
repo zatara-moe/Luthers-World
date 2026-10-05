@@ -22,16 +22,18 @@
 <meta name="twitter:description" content="Crosswords where every clue teaches a story. Free, accessible, unlimited.">
 <meta name="twitter:image" content="https://luthersworld.com/og/crossword.jpg">
 <meta name="twitter:image:alt" content="Crossword Every clue teaches a piece of Luther's story.">
-<link rel="icon" href="favicon.svg?v=2026100559" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026100559">
+<link rel="icon" href="favicon.svg?v=2026100561" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026100561">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#5b2a54">
 <link rel="canonical" href="https://luthersworld.com/crossword">
+<link rel="alternate" hreflang="en" href="https://luthersworld.com/crossword">
+<link rel="alternate" hreflang="es" href="https://luthersworld.com/es/crucigrama">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2026100559">
-<link rel="stylesheet" href="shell.css?v=2026100559">
+<link rel="stylesheet" href="styles.css?v=2026100561">
+<link rel="stylesheet" href="shell.css?v=2026100561">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Game","name":"Luther's World Crossword","url":"https://luthersworld.com/crossword","genre":"Crossword Puzzle","isAccessibleForFree":true,"description":"Free crossword puzzles where every clue teaches a piece of Martin Luther's story, across eleven puzzle worlds with check and reveal helpers.","about":{"@type":"Person","name":"Martin Luther"},"isPartOf":{"@type":"WebSite","name":"Luther's World","url":"https://luthersworld.com/"}}
 </script>
@@ -59,8 +61,8 @@
 .sheet-progress .pt{font-size:.82rem;font-weight:700;color:var(--acc-deep);white-space:nowrap}
 
 /* crossword grid */
-.xw-wrap{position:relative;overflow-x:auto;display:flex;justify-content:center}
-.xw{display:grid;gap:0;background:transparent;width:max-content;max-width:100%;margin:0 auto}
+.xw-wrap{position:relative;overflow-x:auto;overflow-y:hidden;display:block;-webkit-overflow-scrolling:touch;scroll-margin-top:90px}
+.xw{display:grid;gap:0;background:transparent;width:max-content;margin:0 auto}
 .xc{position:relative;width:var(--cell,34px);height:var(--cell,34px);background:var(--paper);
   display:flex;align-items:center;justify-content:center;
   font-weight:700;font-size:calc(var(--cell,34px)*.5);color:var(--ink);
@@ -133,15 +135,15 @@
 @media(max-width:560px){.col{padding:0 12px}.clue-bar{padding:9px 11px;gap:8px}.clue-bar .cb-text{font-size:.92rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body{transition:none}.done.show{animation:none}}
 </style>
-<link rel="stylesheet" href="buttons.css?v=2026100559">
+<link rel="stylesheet" href="buttons.css?v=2026100561">
 </head>
 <body>
-<script src="state.js?v=2026100559"></script>
-<script src="learn-modes.js?v=2026100559"></script>
-<script src="site-nav.js?v=2026100559"></script>
-<script src="shell.js?v=2026100559"></script>
+<script src="state.js?v=2026100561"></script>
+<script src="learn-modes.js?v=2026100561"></script>
+<script src="site-nav.js?v=2026100561"></script>
+<script src="shell.js?v=2026100561"></script>
 <script>if(typeof LWShell!=="undefined")LWShell.mount({page:"crossword"});</script>
-<script src="bottom-nav.js?v=2026100559"></script>
+<script src="bottom-nav.js?v=2026100561"></script>
 
 <main class="col lw-main">
   <h1 class="sr-only">Free Crossword Puzzles About Martin Luther's Life</h1>
@@ -187,7 +189,8 @@
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="tool-btn" id="checkBtn">Check</button>
-        <button class="tool-btn" id="revealBtn">Reveal</button>
+        <button class="tool-btn" id="revealBtn">Reveal a letter</button>
+        <button class="tool-btn" id="revealWordBtn">Reveal the word</button>
         <button class="tool-btn" id="soundBtn" type="button" aria-label="Turn sound on or off">&#128266; Sound</button>
         <button class="tool-btn primary" id="newBtn">New</button>
       </div>
@@ -238,8 +241,8 @@
   </footer>
 </main>
 
-<script src="worlds.js?v=2026100559"></script>
-<script src="engine.js?v=2026100559"></script>
+<script src="worlds.js?v=2026100561"></script>
+<script src="engine.js?v=2026100561"></script>
 <script>if(typeof LW!=="undefined"){var _t=LW.get("theme");if(_t==="dark")document.documentElement.setAttribute("data-theme","dark");}</script>
 <script>
 
@@ -336,7 +339,7 @@ function buildCrossword(wkey,seed){
 var _xwp=new URLSearchParams(location.search);
 var world=(_xwp.get("world")&&WORLDS[_xwp.get("world")])?_xwp.get("world"):"wittenberg",cellSize=34,xword=null;
 var userGrid=[];           // user-entered letters
-var curDir="A",curNum=null,curCells=[];
+var curDir="A",curNum=null,curCells=[],helped={};
 var revealedDate=Math.floor(Date.now()/86400000);
 var counters={};
 var pendingGrid=null,pendingGridKey=null;
@@ -347,7 +350,7 @@ if(xwLegacy&&!xwPrefs.size){xwPrefs={size:xwLegacy.size,c:xwLegacy.c};var lw0=xw
 try{if(xwPrefs.size)cellSize=xwPrefs.size;if(xwPrefs.c)counters=xwPrefs.c;}catch(e){}
 function loadPendingGrid(){pendingGrid=null;pendingGridKey=null;if(typeof LW==="undefined")return;var sv=LW.getSave(world,"crossword");if(sv&&sv.g&&sv.gKey){pendingGrid=sv.g;pendingGridKey=sv.gKey}}
 loadPendingGrid();
-function xwKey(){return world+"|"+(counters[world]||1)}
+function xwKey(){return world+"|v2|"+(counters[world]||1)}
 function gridHasLetters(){for(var r=0;r<userGrid.length;r++)for(var c=0;c<userGrid[r].length;c++)if(userGrid[r][c])return true;return false}
 function gridSolved(){if(!xword)return false;var all=xword.across.concat(xword.down);for(var i=0;i<all.length;i++){var cells=cellsFor(all[i]);for(var j=0;j<cells.length;j++)if(userGrid[cells[j].r][cells[j].c]!==all[i].word[j])return false}return true}
 function saveState(){try{if(typeof fpSetPrefs==="function")fpSetPrefs("crossword",{size:cellSize,c:counters});if(typeof LW==="undefined")return;if(gridHasLetters()&&!gridSolved())LW.setSave(world,"crossword",{g:userGrid,gKey:xwKey(),at:Date.now()});else LW.setSave(world,"crossword",null);}catch(e){}}
@@ -372,7 +375,7 @@ function render(){
   xwEl.setAttribute("role","grid");
   xwEl.setAttribute("aria-label","Crossword grid");
   xwEl.style.gridTemplateColumns="repeat("+xword.cols+",var(--cell))";
-  xwEl.style.setProperty("--cell",cellSize+"px");
+  fitCells();
   for(var r=0;r<xword.rows;r++)for(var c=0;c<xword.cols;c++){
     var d=document.createElement("div");
     var letter=xword.grid[r][c];
@@ -414,9 +417,15 @@ function cellsFor(entry){
 function onCellTap(r,c){
   var ents=entriesAt(r,c);
   // toggle direction if tapping the same cell and both directions exist
-  if(curCells.length&&curCells[0].r===r&&curCells[0].c===c&&ents.A&&ents.D){
+  /* tap the square you're already on to switch direction; tap the first
+     square of a word to get that word; otherwise keep the direction you had */
+  var startsA=ents.A&&cellsFor(ents.A)[0].r===r&&cellsFor(ents.A)[0].c===c;
+  var startsD=ents.D&&cellsFor(ents.D)[0].r===r&&cellsFor(ents.D)[0].c===c;
+  if(activeCell&&activeCell.r===r&&activeCell.c===c&&ents.A&&ents.D){
     curDir=curDir==="A"?"D":"A";
-  }else{
+  }else if(startsA&&!startsD){curDir="A";}
+  else if(startsD&&!startsA){curDir="D";}
+  else{
     if(curDir==="A"&&!ents.A)curDir="D";
     if(curDir==="D"&&!ents.D)curDir="A";
   }
@@ -435,6 +444,7 @@ function setActiveEntry(entry,focusCell){
   document.getElementById("cbDir").textContent=curDir==="A"?"Across":"Down";
   document.getElementById("cbText").innerHTML='<span class="cb-n">'+entry.num+'.</span>'+entry.clue;
   highlightClueList();
+  if(fel)keepInView(fel);
   hiddenInput.focus({preventScroll:true});
 }
 var activeCell=null;
@@ -448,7 +458,10 @@ function highlightClueList(){
 
 function typeLetter(ch){
   if(!activeCell)return;
+  /* accented letters count as plain ones (á = A); ñ stays Ñ for the Spanish puzzles */
+  ch=/[ñÑ]/.test(ch)?"Ñ":ch.normalize("NFD").replace(/[\u0300-\u036f]/g,"");
   userGrid[activeCell.r][activeCell.c]=ch.toUpperCase();
+  var tc=cellAt(activeCell.r,activeCell.c);if(tc)tc.classList.remove("wrong","correct");
   paintUser();
   advance();
   checkSolved();
@@ -467,12 +480,30 @@ function advance(){
 }
 function refocus(){
   xwEl.querySelectorAll(".xc.active").forEach(function(x){x.classList.remove("active");x.classList.add("inword")});
-  var el=cellAt(activeCell.r,activeCell.c);if(el){el.classList.remove("inword");el.classList.add("active")}
+  var el=cellAt(activeCell.r,activeCell.c);if(el){el.classList.remove("inword");el.classList.add("active");keepInView(el)}
 }
+/* The chosen size is a ceiling. On a narrow phone the cells shrink so the
+   whole grid fits, down to 21px; below that the grid scrolls sideways and
+   follows the letter being typed. */
+function fitCells(){
+  if(!xword)return;
+  var wrap=xwEl.parentElement,w=wrap.clientWidth||320;
+  var fit=Math.floor((w-2)/xword.cols);
+  var cell=Math.max(21,Math.min(cellSize,fit));
+  xwEl.style.setProperty("--cell",cell+"px");
+}
+function keepInView(el){
+  var wrap=xwEl.parentElement;if(!wrap||!el)return;
+  var l=el.offsetLeft-xwEl.offsetLeft+xwEl.offsetLeft,cw=el.offsetWidth,vw=wrap.clientWidth;
+  var x=el.getBoundingClientRect().left-wrap.getBoundingClientRect().left+wrap.scrollLeft;
+  if(x<wrap.scrollLeft+cw)wrap.scrollLeft=Math.max(0,x-cw*2);
+  else if(x+cw>wrap.scrollLeft+vw-cw)wrap.scrollLeft=x-vw+cw*3;
+}
+window.addEventListener("resize",function(){fitCells();});
 
 hiddenInput.addEventListener("input",function(e){
   var v=e.target.value;e.target.value="";
-  if(v&&/[a-zA-Z]/.test(v))typeLetter(v[v.length-1]);
+  if(v&&/[a-zA-ZñÑáéíóúüÁÉÍÓÚÜ]/.test(v[v.length-1]))typeLetter(v[v.length-1]);
 });
 hiddenInput.addEventListener("keydown",function(e){
   if(e.key==="Backspace"){e.preventDefault();backspace()}
@@ -499,7 +530,7 @@ function buildClueLists(){
   function row(entry){
     var d=document.createElement("div");d.className="clue-item";d.dataset.dir=entry.dir;d.dataset.num=entry.num;
     d.innerHTML='<span class="ci-num">'+entry.num+'</span><span class="ci-text">'+entry.clue+'</span>';
-    d.addEventListener("click",function(){setActiveEntry(entry,null);window.scrollTo({top:0,behavior:"smooth"})});
+    d.addEventListener("click",function(){setActiveEntry(entry,null);var wr=xwEl.parentElement;if(wr&&wr.scrollIntoView)wr.scrollIntoView({behavior:"smooth",block:"center"});});
     return d;
   }
   xword.across.forEach(function(e){aEl.appendChild(row(e))});
@@ -560,7 +591,7 @@ function checkSolved(){
     document.getElementById("dline").textContent=(justStamped?w.name+" is now in your Passport. ":"")+w.lines[Math.floor(Math.random()*w.lines.length)];if(window.LWStampMoment)setTimeout(function(){LWStampMoment(world);},30);
     var backEl=document.getElementById("backBtn");if(backEl){backEl.href="worlds/"+world+".html";backEl.textContent="Back to "+w.name}
     var doneBox=document.getElementById("done");doneBox.classList.add("show");
-    if(window.LWShare){var rows=[],n=all.length;for(var r=0;r<n;r+=5)rows.push(LWShare.SQ.yes.repeat(Math.min(5,n-r)));LWShare.render(doneBox,{title:"Crossword · "+w.name+" #"+counters[world],grid:rows.join("\n"),url:"https://luthersworld.com/crossword?world="+world,before:doneBox.querySelector(".done-actions")});}
+    if(window.LWShare){var rows=[],hc=0,marks=all.map(function(en){var h=cellsFor(en).some(function(c){return helped[c.r+","+c.c]});if(h)hc++;return h?LWShare.SQ.gold:LWShare.SQ.yes});for(var r=0;r<marks.length;r+=5)rows.push(marks.slice(r,r+5).join(""));LWShare.render(doneBox,{title:"Crossword · "+w.name+" #"+counters[world],grid:rows.join("\n"),url:"https://luthersworld.com/crossword?world="+world,note:hc?"One square for each answer. Purple on your own, gold where you revealed a letter.":"",before:doneBox.querySelector(".done-actions")});}
     saveState();
   }
 }
@@ -576,12 +607,20 @@ document.getElementById("checkBtn").addEventListener("click",function(){
     if(v){var ok=v===xword.grid[r][c];el.classList.add(ok?"correct":"wrong");if(!ok)anyWrong=true;}
   }
   if(anyWrong&&typeof fpSoundOops==="function")fpSoundOops();
-  setTimeout(function(){xwEl.querySelectorAll(".correct,.wrong").forEach(function(x){x.classList.remove("correct","wrong")})},1500);
+  /* right letters flash green; wrong ones stay marked until you change them */
+  setTimeout(function(){xwEl.querySelectorAll(".correct").forEach(function(x){x.classList.remove("correct")})},1500);
 });
 document.getElementById("revealBtn").addEventListener("click",function(){
   if(!activeCell)return;
   userGrid[activeCell.r][activeCell.c]=xword.grid[activeCell.r][activeCell.c];
-  paintUser();advance();checkSolved();
+  helped[activeCell.r+","+activeCell.c]=1;
+  var rc=cellAt(activeCell.r,activeCell.c);if(rc)rc.classList.remove("wrong");
+  paintUser();advance();checkSolved();saveState();
+});
+document.getElementById("revealWordBtn").addEventListener("click",function(){
+  if(!curCells||!curCells.length)return;
+  curCells.forEach(function(c){helped[c.r+","+c.c]=1;userGrid[c.r][c.c]=xword.grid[c.r][c.c];var e=cellAt(c.r,c.c);if(e)e.classList.remove("wrong");});
+  paintUser();checkSolved();saveState();
 });
 document.getElementById("newBtn").addEventListener("click",function(){guarded(this,function(){counters[world]=(counters[world]||1)+1;build();window.scrollTo({top:0,behavior:"smooth"})})});
 document.getElementById("nextBtn").addEventListener("click",function(){counters[world]=(counters[world]||1)+1;build();window.scrollTo({top:0,behavior:"smooth"})});
@@ -595,7 +634,7 @@ document.getElementById("nextBtn").addEventListener("click",function(){counters[
 document.getElementById("sizeSeg").addEventListener("click",function(e){
   var b=e.target.closest(".sb");if(!b)return;cellSize=parseInt(b.dataset.size);
   document.querySelectorAll("#sizeSeg .sb").forEach(function(x){x.classList.toggle("active",x===b)});
-  xwEl.style.setProperty("--cell",cellSize+"px");saveState();
+  fitCells();saveState();
 });
 
 /* world cards */
@@ -636,9 +675,14 @@ function guarded(el,action){
 
 /* build a puzzle (reseed until generator yields a good grid) */
 function build(){
-  counters[world]=counters[world]||1;
-  var attempt=0,xw=null;
-  while(!xw&&attempt<12){xw=buildCrossword(world,hashSeed(world+"-xw-"+counters[world]+"-"+attempt));attempt++}
+  counters[world]=counters[world]||1;helped={};
+  /* try several layouts and keep the most compact one, so it fits a phone:
+     fewest columns first, then fewest rows. Same puzzle number, same result. */
+  var xw=null;
+  for(var attempt=0;attempt<16;attempt++){
+    var t=buildCrossword(world,hashSeed(world+"-xw-"+counters[world]+"-"+attempt));
+    if(t&&(!xw||t.cols<xw.cols||(t.cols===xw.cols&&t.rows<xw.rows)))xw=t;
+  }
   if(!xw){counters[world]++;return build()}
   xword=xw;
   userGrid=[];for(var r=0;r<xword.rows;r++){userGrid[r]=[];for(var c=0;c<xword.cols;c++)userGrid[r][c]=""}
@@ -668,8 +712,8 @@ skinWorld();
 buildWorldCards();
 build();
 </script>
-<script src="share-card.js?v=2026100559"></script>
-<script src="stamp-moment.js?v=2026100559"></script>
+<script src="share-card.js?v=2026100561"></script>
+<script src="stamp-moment.js?v=2026100561"></script>
 <script>if(typeof LWShell!=="undefined")LWShell.mount({page:"crossword"});</script>
 </body>
 </html>

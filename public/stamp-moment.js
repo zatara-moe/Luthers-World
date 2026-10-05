@@ -22,11 +22,13 @@
     var old = document.getElementById("lwMoment"); if (old) old.remove();
     var slug = key === "churchyear" ? "church-year" : key;
     var top = w.name.toUpperCase(), fs = top.length <= 12 ? 11 : Math.max(7.5, Math.floor(11 * 12 / top.length));
+    /* the lower arc is short; long subtitles shrink and tighten so they never get clipped */
+    var sub = (w.archetype || "").toUpperCase(), subFs = sub.length <= 14 ? 7.5 : Math.max(5.2, +(7.5 * 14 / sub.length).toFixed(1)), subLs = sub.length <= 14 ? 1.2 : 0.4;
     var box = document.createElement("div"); box.id = "lwMoment"; box.className = "lw-moment";
     box.innerHTML = '<div class="seal" aria-hidden="true"><svg class="r" viewBox="0 0 120 120"><defs><path id="lwmA" d="M 18 60 A 42 42 0 0 1 102 60"/><path id="lwmB" d="M 23 60 A 37 37 0 0 0 97 60"/></defs>' +
       '<circle cx="60" cy="60" r="56" fill="' + w.accSoft + '" stroke="' + w.acc + '" stroke-width="3"/><circle cx="60" cy="60" r="49" fill="none" stroke="' + w.acc + '" stroke-width="1" stroke-dasharray="2 3"/>' +
       '<text font-family="Atkinson Hyperlegible,sans-serif" font-size="' + fs + '" font-weight="700" letter-spacing="1.5" fill="' + w.acc + '"><textPath href="#lwmA" startOffset="50%" text-anchor="middle">' + esc(top) + '</textPath></text>' +
-      '<text font-family="Atkinson Hyperlegible,sans-serif" font-size="7.5" font-weight="700" letter-spacing="1.2" fill="' + w.acc + '"><textPath href="#lwmB" startOffset="50%" text-anchor="middle">' + esc((w.archetype || "").toUpperCase()) + '</textPath></text></svg>' +
+      '<text font-family="Atkinson Hyperlegible,sans-serif" font-size="' + subFs + '" font-weight="700" letter-spacing="' + subLs + '" fill="' + w.acc + '"><textPath href="#lwmB" startOffset="50%" text-anchor="middle">' + esc(sub) + '</textPath></text></svg>' +
       '<span class="ic">' + (w.icon || "") + '</span></div>' +
       '<div class="acts"><a class="btn-secondary" href="' + (document.documentElement.lang === "es" ? "../passport.html" : "passport.html") + '">' + (document.documentElement.lang === "es" ? "Ver tu pasaporte" : "See your Passport") + '</a><button class="btn-secondary" type="button" id="lwmShare">' + (document.documentElement.lang === "es" ? "Muéstraselo a alguien" : "Show a friend") + '</button></div>';
     var total = Object.keys(WORLDS).length, have = Object.keys(WORLDS).filter(function (k) { return LW.earned(k); }).length;

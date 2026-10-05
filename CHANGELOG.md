@@ -2,6 +2,474 @@
 
 Newest first.
 
+WHAT'S NEW (October 5, 2026, part 61): REAL RECALL AND HONEST SHARE CARDS
+================================================================
+Verse Fade
+- No more honor system. On every step after the first, a few blanks glow
+  (3 on Gentle, 5 on Classic, 7 on Challenge). Fill each one by picking the
+  right word from three. A wrong pick greys out; a blank turns purple on the
+  first try and gold with help. "Next" waits until the glowing blanks are
+  filled.
+- Peeking still works. A peeked glowing blank counts as "with help."
+- First letters and Putting it in order now end with "Test myself", which
+  jumps to the last step with every word hidden.
+- Spaced review only counts a passage as remembered when every glowing blank
+  was filled without help.
+- The finish screen says "X of Y blanks on the first try", and the share card
+  shows one square per blank.
+
+Share cards that tell the truth
+- Word Search: a gold square for each word found after a hint.
+- Crossword: a gold square for each answer with a revealed letter.
+- Put It in Order: a gold square for each card that needed a retry or a hint.
+- Purple squares still mean "on your own." No scores, no ranking.
+
+Spanish walk-through as a new visitor (fixes between pages)
+- Walked the Spanish site as a new visitor (home, Empieza aquí, a full
+  lesson, stamping a whole book, Passport, certificate, every bottom-bar
+  tab, the lesson app's library, topics, practice, settings, menus, leader
+  and family screens) and crawled all 79 Spanish pages for broken links,
+  English left on screen, and links that sent Spanish readers to English
+  pages that now have a Spanish twin.
+- Links now stay in Spanish: the Timeline's 18 lesson links open
+  /es/aprende/ pages; ¿Cuento o historia? and ¿Quién lo dijo? link to the
+  Spanish trail stops (story-or-history.js and who-said-it.js take a
+  worldsDir); the Bible Stories stop links to the Spanish Passport;
+  Palabras escondidas and Tablero go back to the Spanish Play section;
+  Estudiar's catechism parts link to the Spanish page.
+- mastery.js (the review overview on Estudiar, Memorizar and the Passport)
+  now speaks Spanish on Spanish pages and links to Spanish pages; English
+  unchanged.
+- choice.js: the "Nothing you pick is saved" line under Luther's choice
+  was hard-coded English on Spanish trail stops; it now follows the page
+  language (and the English line is restored after a bad merge had left a
+  placeholder in it).
+- Lesson app in Spanish: topics list, the returning-player welcome, the
+  creed pocket and statement-of-faith screens, the group code screen, the
+  family-mode tips, the menu items and "in our words" labels translated.
+
+Memorize in Spanish (Memorizar), and what it unlocks
+- /es/memorizar: all 35 passages in Spanish (the Ten Commandments, daily
+  prayers, the Creed, the Lord's Prayer, Baptism, Confession and the
+  Lord's Supper, and Luther's life), with fading, first letters, putting
+  pieces in order, the glowing-blank word picks, spaced review and
+  sharing. Catechism text is the site's fixed Spanish from Luther's
+  German; the table graces and the Third Petition's "How is this done?"
+  are new, from his German.
+- verse-fade.js now takes its screen words from a dictionary
+  (window.LW_VF_TXT, Spanish in es/memorize-ui-es.js), lets a page set the
+  words that fade last (LW_VF_COMMON), and handles accents, ñ, ¿ ¡ and
+  comillas. English output is unchanged.
+- Estudiar: the catechism matching exercise (Unir significados) is now on
+  in Spanish, all seven chief parts (es/study-parts-es.js).
+- Palabras escondidas: the "Dilo de memoria" deck now appears in Spanish.
+- Hojas para imprimir: each sheet has its Spanish memory passage again.
+- Para líderes: the Memorize links open the Spanish page; "(en inglés)"
+  removed.
+- Spanish home: a Memorizar card in Para jugar.
+
+Spanish home, certificates and reading paths
+- Spanish home: the nine book cards are now one "Aprende la fe" shelf in
+  three groups (Lo básico de la fe, La Biblia y el culto, La fe en el
+  mundo), the same card style as the English Learn page. "Empieza aquí"
+  leads; La Mesa de la Cocina now opens the families page.
+- /es/certificado: the printable certificate in Spanish for every book,
+  the Trail and all 71 stamps ("Certificado de reconocimiento", date in
+  Spanish, gender-inclusive signature line). The Spanish Passport and the
+  Spanish lessons link to it.
+- /es/rutas: the six reading paths in Spanish, with every step's Spanish
+  stop name and progress from the player's stamps. The Spanish Passport
+  and the app's Spanish "Reading paths" entry link to it.
+- Fix in both languages: a stamped path step's screen-reader label read
+  the whole card run together; it now reads the stop name.
+- The Spanish Passport no longer marks paths and certificates "(en
+  inglés)".
+
+How the Church Got Here in Spanish (Cómo llegó aquí la iglesia, complete)
+- All 12 chapters in Spanish, with their timeline events (matching the
+  Spanish Timeline), key terms, quizzes, family guides and leader notes.
+  LW_ES_READY church 1-12. All nine Learn the Faith books are now fully in
+  Spanish.
+- Reading checks in Spanish for all 12 chapters.
+- New static pages: /es/aprende/como-llego-aqui-la-iglesia and its twelve
+  chapters (labelled "Capítulo"; the Spanish page builder now picks the
+  unit per book).
+- Spanish home: a "Cómo llegó aquí la iglesia" card; the "Qué hay en
+  español" note now lists all nine books. Families page: no book is marked
+  "algunas en inglés" any more. Send a link lists the book.
+- App labels in Spanish: "Capítulo N de 12", "¿Todo listo para sellar el
+  capítulo N?", the book's shelf name, and the "reading together with a
+  younger child" tips in family mode (its word-search link opens the
+  Spanish Sopa de letras).
+
+Ten Words in Spanish (Diez Palabras, complete)
+- All 6 stops in Spanish: no other gods, God's name and day, home and life,
+  bodies and belongings, true words, free to love. LW_ES_READY ten 1-6; the
+  book feeds the Spanish Answer Board, Hidden Words and Send a link (now
+  listed there), and its Kitchen Table guides are Spanish.
+- All Ten Commandments with Luther's explanations in Spanish, from his
+  German (2, 4, 6, 9 and 10 are new; "Herren" read as "quienes nos cuidan y
+  dirigen", "Weib, Gesinde, Vieh" as "cónyuge, trabajadores, animales").
+- The six "What would you do?" scenes in Spanish. Stop 3's scene says "the
+  person who looks after you at home" rather than "your dad".
+- Every safety note (honoring parents never means staying unsafe, abuse is
+  never your fault, leaders don't promise secrecy and follow reporting
+  law) is as strong as the English; the Sixth Commandment stays as light.
+- Reading checks in Spanish for all 6 stops. Glossary: "día de reposo" now
+  opens the Sábado entry.
+- New static pages: /es/aprende/diez-palabras and its six stops.
+- Spanish home: a "Diez Palabras" card; families page drops "algunas en
+  inglés" for this book.
+
+Called and Sent in Spanish (Llamados y Enviados, complete)
+- Stops 1, 3, 4, 5 and 6 in Spanish (2 was already done): vocation,
+  stewardship, the earth, neighbors of other faiths, and the promise that
+  holds in death. All 6 stops are ready (LW_ES_READY sent 1-6); the book
+  feeds the Spanish Answer Board, Hidden Words and Send a link, and its
+  Kitchen Table guides are Spanish.
+- "What would you do?" scenes now work in Spanish: all 6 in this book
+  (stop 2's scene added to the earlier translation), plus the scene labels
+  ("¿Qué harías tú?", "Elegiste:", "Probar otro camino").
+- Catechism text reuses the Spanish already on the site; the Seventh
+  Commandment explanation is new, from Luther's German.
+- Reading checks in Spanish for all 6 stops.
+- New static pages: /es/aprende/llamados-y-enviados and its six stops
+  (un-llamado-santo, el-projimo, lo-que-dios-nos-confia, la-tierra,
+  una-mesa-mas-grande, la-promesa-se-cumple).
+- Spanish home: a "Llamados y Enviados" card; families page drops "algunas
+  en inglés" for this book.
+
+The Big Story in Spanish (La Gran Historia, complete)
+- Stops 2, 3, 4 and 6 in Spanish (1 and 5 were already done): Abraham's
+  promise, the Exodus, kings, prophets and exile, and all things new. All
+  6 stops are ready (LW_ES_READY story 1-6); the book feeds the Spanish
+  Answer Board, Hidden Words and Send a link, and its Kitchen Table guides
+  are Spanish.
+- Creed and catechism text reuses the Spanish already on the site; the
+  Second Petition's "How is this done?" answer is new, from Luther's German.
+- Reading checks in Spanish for all 6 stops.
+- New static pages: /es/aprende/la-gran-historia and its six stops
+  (en-el-principio, una-promesa, rescatados-y-guiados, reyes-y-profetas,
+  dios-con-nosotros, todo-nuevo).
+- Spanish home: a "La Gran Historia" card; families page drops "algunas en
+  inglés" for this book.
+
+He Is Risen in Spanish (Ha Resucitado, complete)
+- Stops 1, 2, 4 and 6 in Spanish (3 and 5 were already done): Palm Sunday,
+  Maundy Thursday, Holy Saturday, and the fifty days of Easter. All 6
+  stops are ready (LW_ES_READY risen 1-6); the book feeds the Spanish
+  Answer Board, Hidden Words and Send a link, and its Kitchen Table guides
+  are Spanish.
+- Creed and catechism text reuses the Spanish already on the site; Luther's
+  Evening Blessing is new, from his German, matching the Morning Blessing.
+- Reading checks in Spanish for all 6 stops, including the two stops that
+  were translated earlier.
+- Easter greeting settled as “¡Cristo ha resucitado!” / “¡Verdaderamente ha
+  resucitado!”.
+- New static pages: /es/aprende/ha-resucitado and its six stops (hosanna,
+  amense-unos-a-otros, la-cruz, esperar-en-la-oscuridad,
+  cristo-ha-resucitado, vivo-en-nosotros).
+- Spanish home: a "Ha Resucitado" card; families page drops "algunas en
+  inglés" for this book.
+
+When We Gather in Spanish (Cuando Nos Reunimos, complete)
+- Stops 2 to 6 in Spanish: the gathering (confession, Kyrie, Gloria), the
+  Word (readings, sermon, creed), the meal, the sending, and the seasons of
+  the church year. All 6 stops are ready (LW_ES_READY worship 1-6); the
+  book feeds the Spanish Answer Board, Hidden Words and Send a link, and
+  its Kitchen Table guides are Spanish.
+- Catechism text reuses the Spanish already on the site (the three Creed
+  articles, the Sacrament of the Altar); the Third Commandment explanation
+  is new, from Luther's German.
+- Reading checks in Spanish for all 6 stops.
+- New static pages: /es/aprende/cuando-nos-reunimos and its six stops
+  (la-forma, la-reunion, la-palabra, la-comida, el-envio, los-tiempos).
+- Spanish home: a "Cuando Nos Reunimos" card; families page drops "algunas
+  en inglés" for this book.
+
+Washed and Fed in Spanish (Lavados y Alimentados, complete)
+- Stops 2 to 6 in Spanish: Baptism (daily dying and rising), confession
+  and absolution, the Lord's Supper (two stops), and worship's four parts
+  with the morning blessing. All 6 stops are ready (LW_ES_READY washed
+  1-6), so the book feeds the Spanish Answer Board, Hidden Words and Send
+  a link, and its Kitchen Table guides are now Spanish.
+- Luther's catechism text for Baptism, Confession, the Sacrament of the
+  Altar and the Morning Blessing is fixed Spanish from Luther's German.
+- Reading checks in Spanish for all 6 stops.
+- New static pages: /es/aprende/lavados-y-alimentados and its six stops
+  (el-agua-y-la-palabra, ahogados-y-levantados, perdonados-en-voz-alta,
+  la-mesa-del-senor, dado-por-ti, alimentados-y-enviados).
+- Spanish home: a "Lavados y Alimentados" card. Families page drops
+  "algunas en inglés" for this book.
+- The lesson app's footer now shows in Spanish when the app is in Spanish.
+
+Teach Us to Pray in Spanish (Enséñanos a Orar, complete)
+- Stops 2 to 7 in Spanish: lesson, readings, key terms, quiz, talk, go and
+  do, stamp line, family guide and leader notes. All 7 stops are now ready
+  (LW_ES_READY prayer 1-7), so the book also feeds the Spanish Answer
+  Board, Hidden Words lesson deck and Send a link.
+- The Lord's Prayer and Luther's explanations are one fixed Spanish text,
+  translated from Luther's German ("deudas", "No nos dejes caer en la
+  tentación", "Mas líbranos del mal").
+- Reading checks ("Look closely at the page") now work in Spanish, keyed by
+  the Spanish reference and written so they can be answered in any Spanish
+  Bible. Prayer stop 1 gets them too.
+- Stop 7's prayer builder (labels, hints, sentence starters) in Spanish.
+- New static pages: /es/aprende/ensenanos-a-orar and its seven stops
+  (padre-nuestro, el-nombre-de-dios, reino-y-voluntad, el-pan-de-cada-dia,
+  perdonanos, libranos, amen), with hreflang pairs to /learn/. The lesson
+  page builder now handles any fully translated book (ES_BOOKS in
+  src/lib/lessons.ts).
+- Spanish home: an "Enséñanos a Orar" card next to El Camino del Credo.
+  Families page drops "algunas en inglés" for this book.
+- App labels added to the Spanish overlay: reading-check prompts, the
+  pocket notes, the prayer builder screens. "Listen for" is "Fíjate en"
+  everywhere. The 988 text button reads "Mensaje al 988".
+- About in Spanish links Digital Lutheran Church (the publisher's own
+  site), marked "(en inglés)".
+
+The Guides in Spanish
+- /es/guias: the Guides hub in Spanish (home, church, about), with every
+  card pointing to a Spanish page where one exists.
+- /es/que-esperar: What to Expect at Church in Spanish: worship, Communion,
+  Baptism, confirmation day, a funeral, and a static list of church words.
+  The Digital Lutheran Church link is left out.
+- /es/familias: Kitchen Table guides. Lists all nine books plus Luther's
+  Trail; books whose stops are not all in Spanish yet say "algunas en
+  inglés". Links go to confirmation.html?lang=es#/parents/<book>.
+- /es/lideres: the leader's guide, with what each unit teaches in Spanish
+  and unit links to the Spanish trail page, word search, crossword and
+  printable sheet. Memorize is marked "(en inglés)".
+- /es/imprimibles: printable sheets in Spanish. Word bank shows accents,
+  fill letters include Ñ, answer key in Spanish. No memory passage yet.
+- /es/acerca: About in Spanish, with the FAQ data in Spanish.
+- Kitchen Table guides in the app (?lang=es): the labels Ask, Luther's
+  question, Listen for, the "If they..." prompts and the progress note now
+  show in Spanish; "Open this stop" goes to the Spanish trail page.
+- The Spanish bottom bar's Guías tab now opens /es/guias. Spanish home
+  adds a "Qué esperar en la iglesia" card and lists the guides.
+- English guide pages carry the hreflang pair; sitemap, service worker
+  and llms.txt updated.
+
+The Passport and Send a link in Spanish
+- /es/pasaporte: all 71 stamps with Spanish names and seal titles (60
+  lesson stamps; trail stamps from es/worlds-es.js), week ring, latest
+  stamp, backup and restore, reading-path seals (es/paths-es.js). The
+  Spanish bottom bar's Pasaporte tab now opens it. Certificates and the
+  reading-paths page are still English and say so.
+- /es/envia (Enviar un enlace): leaders pick a Spanish-ready lesson stop
+  or any of the Spanish games and sets; link, QR code, note and printable
+  card all in Spanish. Only options that exist in Spanish are offered.
+- Two independent review passes: 16 fixes applied.
+
+The Timeline and Unlock the Wartburg in Spanish
+- /es/linea-del-tiempo: all three bands (Lutero, la iglesia, la Biblia),
+  every era, key moment, person and big idea, plus the screen-reader labels
+  on the bands. Spanish trail stops, ¿Antes o después? and Ponlo en orden
+  now link here instead of to the English Timeline.
+- /es/abre-el-wartburg ("Abre el Wartburg"): all five locks, the gate, the
+  printable team sheet and the gatekeeper's key. Lock 4 uses the fixed
+  Spanish First Commandment line; Melanchthon's letter is a Spanish +3
+  cipher (answer LINTERNA); the password stays GEORG.
+- Three independent review passes: 36 fixes applied (a "made right with
+  God" line that made us the actor; the 1994 ELCA apology now plainly an
+  apology; an Isaiah line that matched a published Bible, retold; story or
+  history labels matched to the English certainty).
+
+Hidden Words and Answer Board in Spanish
+- /es/palabras-escondidas (Palabras escondidas) and /es/tablero (Tablero de
+  respuestas), solo or 2 to 4 teams, wheel included.
+- Decks and boards in Spanish: the Spanish glossary, the Spanish trail
+  words, and the lessons that have a checked Spanish version (El Camino
+  del Credo, Ha Resucitado, La Gran Historia). The Spanish lesson bank is
+  built at deploy time (es/answer-board-es.js from src/lib/lessons.ts).
+- Hidden Words (both languages) now handles accented letters: guessing E
+  also reveals É; the Spanish keyboard has Ñ.
+- Puzzle words show with their accents when read (ORACION → Oración) via
+  a "shown" list in es/worlds-es.js.
+- Two independent review passes: 17 fixes applied (two English labels left
+  in the page styles, answers that showed inside their own hints when they
+  ended in an accented letter, copy that promised a deck not available in
+  Spanish).
+
+Study in Spanish (/es/estudiar)
+- Palabras clave (Key Terms) for all 11 stops, using the Spanish clues
+  from es/worlds-es.js; Ordenar los hechos; ¿Ley o Evangelio? (26
+  statements retold in Spanish). The catechism-matching exercise stays
+  English for now (it needs the full Small Catechism in Spanish), so it
+  is hidden on the Spanish page.
+- Spanish review cards are kept separate ("term-es:" ids); the Spanish
+  page only brings back Spanish cards. review.js labels ("Vuelve mañana")
+  follow the page language.
+- Every Spanish trail stop now links only to Spanish games.
+- Two independent review passes: 31 fixes applied (one reversed meaning
+  in a Law/Gospel explanation; the wrong-answer line no longer lowercases
+  names; the share card and review screens fully in Spanish).
+
+Word Search and Crossword in Spanish
+- /es/sopa-de-letras and /es/crucigrama: all 11 stops, with Spanish word
+  lists (225 words), clues, and finish lines in es/worlds-es.js, which
+  swaps the words a player sees and keeps colors and icons from worlds.js.
+- Puzzle words are capitals without accents (Ñ allowed), 3 to 11 letters;
+  every stop places all its words at every level (checked for 3 puzzles
+  per level per stop).
+- The crossword (both languages) now accepts accented letters as plain
+  ones and accepts ñ.
+- Spanish and English saves are kept apart, so switching language never
+  loads the other language's half-finished puzzle.
+- Spanish trail stops now open the Spanish puzzles; only Key Terms is
+  still English. Spanish home lists nine games.
+- Three independent review passes: 48 fixes applied (clues that added
+  facts not on the stop pages, clues with more than one answer, the
+  Joseph's coat clue stating a debated reading as fact).
+
+The Trail in Spanish (es/camino/)
+- All 11 trail stops in Spanish at /es/camino/<stop> (eisleben, erfurt,
+  wittenberg, worms, wartburg, katharina, coburg, augsburg, catechism,
+  churchyear, scripture): story, scene card, "Imagina la escena", Más a
+  fondo (Tu turno, En aquel tiempo, ¿Cuento o historia?, Al pie de la letra,
+  Cómo se sentían), Juega esta parada, and the kitchen-table guide.
+- Luther's choice scenes in Spanish (es/choice-es.js); choice.js and
+  insights.js pick Spanish labels on Spanish pages.
+- Spanish home gets an "El Camino de Lutero" section with the 11 stops.
+- Stop pages link to the Spanish games (¿Cuento o historia?, ¿Quién lo
+  dijo?) and say "(en inglés)" for English-only ones (Timeline, Word
+  Search, Crossword, Key Terms). EN/ES button pairs every stop.
+- Built by extracting each page's text (markup untouched) and putting the
+  Spanish back in, so layout and features match the English exactly.
+- Three independent review passes: 62 fixes applied. One English fix came
+  out of it: the Wartburg "flee" path no longer states what would have
+  happened ("probably", "might").
+
+Four more games in Spanish
+- /es/cuento-o-historia (Story or History?), /es/en-orden (Put It in Order),
+  /es/quien-lo-dijo (Who Said It?), /es/antes-o-despues (Timeline Sort).
+  Full Spanish data: 31 statements, 10 sets, 25 quotes, 52 timeline cards.
+- Game logic moved to shared files (story-or-history.js, in-order.js) with
+  screen-word dictionaries, like today.js; who-said-it.js and
+  timeline-sort.js gained the same. English pages behave as before.
+- English and Spanish pages are paired (hreflang), so the EN / ES button
+  switches between them. Links from the Spanish games to English-only pages
+  say "(en inglés)". Spanish home now lists seven games.
+- Checked by three independent review passes against the Spanish style
+  guide: 45 fixes applied. Catechism lines use the fixed Spanish texts.
+- Also: "Catalina de Bora" (not "von Bora") in Dibuja la Palabra; the
+  worship set added to Put It in Order's answer list.
+
+Timeline Sort (new game, timeline-sort.html)
+- A before-or-after game. One event starts on the line; tap the gap where
+  each new card belongs. A wrong gap is not a penalty: the card slides into
+  its real place in gold and the next card comes up.
+- Four timelines: Luther's life, the church through time, the Bible's story,
+  everything mixed. Every card comes from the Timeline page, same wording and
+  dates. Cards that share a date never land in the same round.
+- Rounds of 8. At the end, every card links to its part of the Timeline.
+  Share grid purple / gold. No stamp; a round counts as a practice day.
+- Linked from the Timeline page ("Test yourself"), the Play hub, Send a link
+  (?deck=), the sitemap, and llms.txt. Works offline.
+
+Who Said It? (new game, who-said-it.html)
+- 25 famous lines from Luther's world: Luther, Katharina von Bora,
+  Melanchthon, Pope Leo X, Emperor Charles V, Tetzel, Erasmus. Pick who
+  said it from three people, then see the source, the year, and the story.
+- Every quote is sourced. "Traditional wording" and "Wording varies" tags
+  mark lines that are famous but not firsthand, or that differ by
+  translation. Catechism lines follow the 1921 translation. Full list with
+  sources in "All the quotes and sources" for leaders.
+- Rounds of 8, at least 3 not from Luther. A wrong pick greys out; try
+  again. Share grid: purple on the first pick, gold on a second try.
+- A stop is stamped once every quote from it is named on the first pick
+  (same rule as Story or History). ?stop=worms puts that stop first.
+- Linked from the Play hub, ten trail stops, the assign-a-set page, the
+  sitemap, and llms.txt. Works offline.
+
+Shorter lessons
+- The key-terms step now asks 4 words per stop instead of all of them (the
+  stop's main word is always one). After the fourth: "That's enough words for
+  now" or "Do N more." Every word still goes into daily practice.
+
+Sunday Spotter on a weeknight
+- New Put It in Order set, "The shape of Sunday worship" (six parts,
+  Gathering to Sending), linked from the Spotter page as "Not Sunday yet?"
+
+Asset version ?v=2026100561 (service worker follows).
+
+WHAT'S NEW (October 5, 2026, part 60): FIXES FROM A 9TH GRADER'S FIRST VISIT
+================================================================
+Three testers played every activity as a first-time 14-year-old on a
+phone (fresh device, no saved progress): arriving and doing a first
+lesson, every solo game, and a youth group night. This part fixes what
+broke or lost them. Findings: claude/luthers-world-9th-grader-walkthrough.md
+in the project.
+
+Blockers fixed
+ - Crossword fits the phone. The generator tries several layouts and
+   keeps the most compact one; cells shrink to fit (down to 21px); when
+   a grid is still wider (The Church Year), it scrolls sideways and
+   follows the letter being typed. Tapping a clue scrolls to the grid.
+   Old half-finished crosswords start fresh because the layouts changed.
+ - Word Search word list sits above the bottom menu instead of under it.
+   A line that isn't a word now shakes red instead of silently vanishing.
+ - The name menu counts every stamp (lessons too), so it agrees with the
+   Passport. New LW.allStampCount() in state.js.
+ - First lesson: honest time ("about 15 minutes in all", not "about 4
+   minutes each" for 7 steps). The quiz after the key terms is now a
+   "Bonus round, if you want it", with "Keep going" first. The wrap-up no
+   longer shows "2 of 8 on the first try" after promising no score.
+ - Passport: "Your latest stamp" card right under the count; books and
+   paths you haven't started fold to one line ("Show the stops"). The
+   page went from about 14,600px to about 5,400px for a new learner.
+ - Start here: a big "Start with step 1" button under the heading; the
+   Spanish link and the sister-site link moved below the steps.
+
+Bugs fixed
+ - The lesson app carried an old copy of state.js without the week ring;
+   it now carries the current one, so a finished lesson step fills the
+   day. (confirmation.html inlines state.js: keep the two the same.)
+ - Law or Gospel: sets of 10, a fresh mix each time (was all 26). Your
+   pick stays highlighted. The "Next statement" button disappears when
+   the set ends. One explanation no longer reads like a dig.
+ - Hidden Words: "Show the answer" counts as shown, not solved ("5
+   solved, 1 shown", white square in the share). One new stamp per round
+   at most (one easy round was giving four). "Said it" waits until a
+   letter has been guessed. Wider keys on phones.
+ - Stamps: long subtitles shrink to fit the seal ("THE HIDDEN
+   TRANSLATOR" was clipped) in the stamp moment and the Passport.
+ - Lesson Write step: the button changes from "Skip" to "Next" as you
+   type. The lesson toast sits above the tab bar.
+ - Everything a page scrolls to now lands below the sticky header (Sketch
+   scoreboard, escape room ending).
+
+Friction fixed
+ - Team games end on a winner: "Sheep wins!" (or "It's a tie!") in the
+   team's color, with the scores under it. Sketch the Word, Hidden Words,
+   Answer Board. New fpWinner() in engine.js.
+ - Luther's choice comes first on Erfurt, Worms, and the Wartburg, before
+   the story that gives the answer away. "Read the whole story" after.
+ - Unlock the Wartburg: lock 3 no longer prints the password; lock 1 says
+   "in disguise"; the cipher has an on-screen decoder strip and its answer
+   (LANTERN) is only in the decoded letter. Messages show where you look.
+ - Story or History?: buttons say "people say it, but it isn't so" and
+   "the record backs it up", so the Jonah card no longer reads as "the
+   Bible story is a legend." The round ends with "6 of 8 called right."
+ - Lesson quiz: "Uncle" in the Trinity is now "Mary" with a real
+   explanation; "Exegetical" is now "Lutheran" (there is no Lutheran
+   Creed); the Constantine question no longer feels like a trick.
+   Spanish twins updated.
+ - Settings is a gear everywhere (it looked like a dark-mode sun). The
+   lesson header has a gear too; the pocket icon appears once you save
+   something, with a title that says what it is.
+ - Sunday Spotter: first tap marks, second tap explains, as the page says.
+ - Put It in Order: cards to tap come first, full width, above the slots.
+ - Today's Four hides Shuffle / Clear / Check once solved.
+ - Spanish: the Jugar tab goes to the Spanish games, not the English hub.
+
+Not changed (noted for later)
+ - Verse Fade is still tap-to-confirm; making it real recall is a bigger
+   redesign. Lesson Play still has 6 key-term cards.
+
+Asset version: 2026100560. sw.js VERSION matches.
+
 WHAT'S NEW (October 5, 2026, part 59): REVISIÓN DEL ESPAÑOL
 ================================================================
 There is no Spanish-speaking Lutheran reader available to check the

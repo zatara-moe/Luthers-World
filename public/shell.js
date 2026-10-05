@@ -78,7 +78,7 @@ var LWShell = (function () {
         var pick = el("button", "lw-ppick",
           '<span class="av" style="background:' + LW.AVATARS[p.avatar].c + ';color:#fff;font-size:.8rem;font-weight:700;width:28px;height:28px;min-width:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;line-height:1">' + esc((p.name||'?').charAt(0).toUpperCase()) + '</span>' +
           '<span class="nm">' + esc(p.name) + '</span>' +
-          '<span class="ct">' + LW.earnedCount(p.id) + ' stamps</span>');
+          '<span class="ct">' + (LW.allStampCount ? LW.allStampCount(p.id) : LW.earnedCount(p.id)) + ' stamps</span>');
         pick.onclick = function () { LW.setActive(p.id); closePanel(); location.reload(); };
         row.appendChild(pick);
 
@@ -235,7 +235,7 @@ var LWShell = (function () {
     sw.setAttribute("aria-label", to === "es" ? "Ver en español" : "View in English");
     sw.onclick = function () { try { localStorage.setItem("lw-lang", to); } catch (e) {} };
     side.appendChild(sw);
-    var set = el("button", "lw-topset", '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>');
+    var set = el("button", "lw-topset", '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>');
     set.setAttribute("aria-label", "Settings");
     set.onclick = function (e) { e.stopPropagation(); openSettingsPanel(set); };
     side.appendChild(set);

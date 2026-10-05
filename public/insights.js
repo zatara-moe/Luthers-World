@@ -28,7 +28,7 @@
     if (!anchor || document.querySelector(".lw-showmore")) return;
     var b = document.createElement("button");
     b.type = "button"; b.className = "btn-secondary lw-showmore";
-    b.textContent = "Show more about this stop";
+    b.textContent = document.documentElement.lang === "es" ? "Ver más sobre esta parada" : "Show more about this stop";
     b.onclick = function () { document.documentElement.classList.add("lw-showall"); };
     anchor.parentNode.insertBefore(b, anchor);
   }

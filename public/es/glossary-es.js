@@ -138,7 +138,7 @@ var LW_GLOSSARY = [
   { t: "Apóstol", c: "bible", k: ["apóstoles"], m: "Quiere decir enviado. Así se llaman los primeros líderes que Jesús envió a contarles a otros de él.", w: "El Credo Apostólico, Hechos" },
   { t: "Salmo", c: "bible", k: ["salmos"], m: "Un canto u oración del libro de los Salmos, el cancionero de la Biblia. Hay 150.", w: "Muchas veces se lee o se canta entre las lecturas" },
   { t: "Pascua judía", c: "bible", m: "La fiesta en que el pueblo judío recuerda cómo Dios lo sacó de la esclavitud en Egipto. Jesús la celebró con sus amigos antes de morir.", w: "Éxodo 12, la Semana Santa" },
-  { t: "Sábado", c: "bible", k: ["shabat"], m: "En la Biblia, el séptimo día, apartado para descansar. En hebreo se dice shabat, que quiere decir descanso.", n: "Nuestro sábado lleva ese nombre por el shabat. La mayoría de los cristianos se reúnen el domingo, el día en que Jesús resucitó.", w: "Génesis 2, Éxodo 20, los Evangelios" },
+  { t: "Sábado", c: "bible", k: ["shabat", "día de reposo"], m: "En la Biblia, el séptimo día, apartado para descansar. En hebreo se dice shabat, que quiere decir descanso.", n: "Nuestro sábado lleva ese nombre por el shabat. La mayoría de los cristianos se reúnen el domingo, el día en que Jesús resucitó.", w: "Génesis 2, Éxodo 20, los Evangelios" },
   { t: "El buen pastor", c: "bible", k: ["buen pastor"], m: "Una imagen: Jesús cuida a las personas como un buen pastor cuida a sus ovejas.", n: "Las personas no son ovejas. Es una imagen del cuidado de Jesús.", w: "Salmo 23, Juan 10" },
 
   /* ---------- Lutero y la historia ---------- */

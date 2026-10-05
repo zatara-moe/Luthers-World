@@ -22,16 +22,18 @@
 <meta name="twitter:description" content="Open a door, read the clue, name the answer. A free quiz board on the faith and Luther's life, for one player or a whole group.">
 <meta name="twitter:image" content="https://luthersworld.com/og/answer-board.jpg">
 <meta name="twitter:image:alt" content="Open a door. Name the answer. A quiz board on every lesson and every trail stop. Play alone or as teams.">
-<link rel="icon" href="favicon.svg?v=2026100559" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026100559">
+<link rel="icon" href="favicon.svg?v=2026100561" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026100561">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#5b2a54">
 <link rel="canonical" href="https://luthersworld.com/answer-board">
+<link rel="alternate" hreflang="en" href="https://luthersworld.com/answer-board">
+<link rel="alternate" hreflang="es" href="https://luthersworld.com/es/tablero">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2026100559">
-<link rel="stylesheet" href="shell.css?v=2026100559">
+<link rel="stylesheet" href="styles.css?v=2026100561">
+<link rel="stylesheet" href="shell.css?v=2026100561">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Game","name":"Luther's World Answer Board","url":"https://luthersworld.com/answer-board","genre":"Quiz","isAccessibleForFree":true,"numberOfPlayers":{"@type":"QuantitativeValue","minValue":1,"maxValue":4},"description":"A free quiz board game on the Lutheran faith and Martin Luther's life. Each board is a book of lessons or a set of stops on Luther's Trail. Play alone, or as teams with a group.","about":[{"@type":"Person","name":"Martin Luther"},{"@type":"Thing","name":"Small Catechism"}],"isPartOf":{"@type":"WebSite","name":"Luther's World","url":"https://luthersworld.com/"}}
 </script>
@@ -130,15 +132,15 @@
 .hide{display:none!important}
 @media(prefers-reduced-motion:reduce){.ab-panel,.ab-toast.show{animation:none}.ab-door{transition:none}.ab-door:hover{transform:none}}
 </style>
-<link rel="stylesheet" href="buttons.css?v=2026100559">
+<link rel="stylesheet" href="buttons.css?v=2026100561">
 </head>
 <body>
-<script src="state.js?v=2026100559"></script>
-<script src="learn-modes.js?v=2026100559"></script>
-<script src="site-nav.js?v=2026100559"></script>
-<script src="shell.js?v=2026100559"></script>
+<script src="state.js?v=2026100561"></script>
+<script src="learn-modes.js?v=2026100561"></script>
+<script src="site-nav.js?v=2026100561"></script>
+<script src="shell.js?v=2026100561"></script>
 <script>if(typeof LWShell!=="undefined")LWShell.mount({page:"answer-board"});</script>
-<script src="bottom-nav.js?v=2026100559"></script>
+<script src="bottom-nav.js?v=2026100561"></script>
 
 <main class="lw-main">
   <!-- ======== PICK A BOARD ======== -->
@@ -146,7 +148,7 @@
     <div class="lw-head">
       <p class="lw-eyebrow">Answer Board</p>
       <h1 class="lw-title">Open a door. Read the clue. Name the answer.</h1>
-      <p class="lw-sub">Each board is one book of lessons or a set of stops on Luther's Trail. Open every door to earn a stamp. There's no clock and no score.</p>
+      <p class="lw-sub">Each board is one book of lessons or a set of stops on Luther's Trail. Open every door to earn a stamp. There's no clock. With teams, the board keeps count; alone, there's no score.</p>
     </div>
 
     <div class="ab-mode">
@@ -217,10 +219,10 @@
 <canvas class="ab-fx" id="fx" aria-hidden="true"></canvas>
 <p class="sr-only" id="live" aria-live="polite"></p>
 
-<script src="worlds.js?v=2026100559"></script>
-<script src="engine.js?v=2026100559"></script>
-<script src="catalog.js?v=2026100559"></script>
-<script src="answer-board-data.js?v=2026100559"></script>
+<script src="worlds.js?v=2026100561"></script>
+<script src="engine.js?v=2026100561"></script>
+<script src="catalog.js?v=2026100561"></script>
+<script src="answer-board-data.js?v=2026100561"></script>
 <script>
 /* ============================================================
    ANSWER BOARD
@@ -242,7 +244,9 @@
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); };
   var KEEP_CAPS = { ELCA: 1 };
-  var nice = function (w) { w = String(w); return KEEP_CAPS[w] ? w : w.charAt(0) + w.slice(1).toLowerCase(); };
+  /* a puzzle word written for reading: worlds-es.js gives Spanish words their accents back (ORACION → Oración) */
+  var SHOWN = {}; if (typeof WORLDS !== "undefined") Object.keys(WORLDS).forEach(function (k) { var m = WORLDS[k].shown || {}; Object.keys(m).forEach(function (x) { SHOWN[x] = m[x]; }); });
+  var nice = function (w) { w = String(w); if (SHOWN[w]) return SHOWN[w]; return KEEP_CAPS[w] ? w : w.charAt(0) + w.slice(1).toLowerCase(); };
   var hasLW = typeof LW !== "undefined";
 
   /* ---------- group settings (per player, on this device) ---------- */
@@ -570,16 +574,19 @@
     }
     var w = stampWorld && typeof WORLDS !== "undefined" ? WORLDS[stampWorld] : null;
     var line;
+    var win = null;
     if (st.group) {
-      var t = tallies(), parts = [];
-      for (var i = 0; i < st.group.n; i++) parts.push(st.group.names[i] + " opened " + t[i]);
-      line = "Every door is open. " + parts.join(", ") + ".";
+      var t = tallies();
+      win = typeof fpWinner === "function" ? fpWinner(st.group.names, t, TEAM_COLORS) : null;
+      line = "Every door is open.";
     } else {
       line = "Every door is open. You worked through " + total() + " clues from " + def.title + ".";
     }
     if (justStamped && w) line = w.name + " is now in your Passport. " + line;
     $("doneEyebrow").textContent = justStamped ? "Board complete. Stamp added!" : "Board complete";
     $("dline").textContent = line;
+    var oldW = $("done").querySelector(".fp-winner"); if (oldW) oldW.remove();
+    if (win) $("doneEyebrow").insertAdjacentHTML("afterend", win.html);
     $("done").classList.add("show");
     if (w && window.LWStampMoment) LWStampMoment(stampWorld);
     if (window.LWShare) { var rows = [], tn = total(); for (var r = 0; r < tn; r += 6) rows.push(LWShare.SQ.yes.repeat(Math.min(6, tn - r))); LWShare.render($("done"), { title: "Answer Board · " + def.title + (st.group ? ", " + st.group.n + " teams" : ""), grid: rows.join("\n"), url: "https://luthersworld.com/answer-board", before: $("done").querySelector(".done-actions") }); }
@@ -624,7 +631,7 @@
   if (typeof fpLevelSeg === "function") fpLevelSeg($("levelSeg"), "answerboard", null, { gentle: "Two choices behind each door, for solo play.", classic: "Four choices behind each door.", challenge: "Say the answer out loud first, then check yourself. Solo play only; teams already work this way." });
 })();
 </script>
-<script src="share-card.js?v=2026100559"></script>
-<script src="stamp-moment.js?v=2026100559"></script>
+<script src="share-card.js?v=2026100561"></script>
+<script src="stamp-moment.js?v=2026100561"></script>
 </body>
 </html>

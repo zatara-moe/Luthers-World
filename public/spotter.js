@@ -77,7 +77,8 @@
     var after=lines().length;
     if(after>before){if(typeof fpStamp==="function")fpStamp("churchyear","spotter");if(typeof LWPractice!=="undefined")LWPractice.mark();}
     draw();
-    if(after>before&&after===1)setTimeout(function(){openSheet(k,true);},150);else openSheet(k);
+    /* first tap just marks it; tap a marked square to read about it */
+    if(after>before){var m=document.getElementById("ssMsg");if(m)m.scrollIntoView({behavior:reducedMotion()?"auto":"smooth",block:"nearest"});}
   }
   function openSheet(k,lineNow){
     var s=card[k];

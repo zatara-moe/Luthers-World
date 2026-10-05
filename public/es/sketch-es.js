@@ -17,7 +17,7 @@ var LW_SKETCH_DECKS = [
     { w: "Castillo", m: "Después de Worms, unos amigos escondieron a Lutero en el castillo de Wartburg casi un año.", s: "wartburg" },
     { w: "Caballero", m: "Escondido, Lutero se vistió como el caballero Jorge (Junker Jörg), con barba y espada.", s: "wartburg" },
     { w: "Tinta", m: "Lo del tintero que Lutero le lanzó al diablo es una leyenda. Durante años se mostró una mancha en la pared a los visitantes.", s: "wartburg" },
-    { w: "Carreta", m: "Catalina von Bora y otras monjas escaparon en la carreta de un comerciante en 1523. Lo de esconderse en barriles de pescado es tradición, no registro.", s: "katharina" },
+    { w: "Carreta", m: "Catalina de Bora y otras monjas escaparon en la carreta de un comerciante en 1523. Lo de esconderse en barriles de pescado es tradición, no registro.", s: "katharina" },
     { w: "Huerto", m: "Catalina llevaba la casa: un huerto, árboles frutales, animales, una cervecería y una casa llena de estudiantes.", s: "katharina" },
     { w: "Laúd", m: "Lutero tocaba el laúd y escribió himnos para que cantara toda la congregación, no solo el coro.", s: "coburg" },
     { w: "Castillo fuerte", m: "Castillo fuerte es nuestro Dios es el himno más conocido de Lutero, basado en el Salmo 46.", s: "coburg" },

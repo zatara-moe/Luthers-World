@@ -436,3 +436,6 @@ html[data-theme="dark"] .lw-week-d.wk-done i::after { border-color: var(--page);
 @media (max-width: 1000px) { .lw-note-banner { margin-left: 14px; margin-right: 14px; } }
 .lw-note-k { font-size: .78rem; font-weight: 700; color: var(--gold-deep); }
 .lw-note-t { font-size: 1rem; color: var(--ink); line-height: 1.45; }
+
+/* the header is sticky; anything a page scrolls to lands below it, not under it */
+html { scroll-padding-top: 84px; scroll-padding-bottom: calc(var(--lw-tabbar-h, 0px) + 12px); }

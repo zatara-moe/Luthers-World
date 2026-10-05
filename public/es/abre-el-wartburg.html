@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+
+<html data-lw-lang="es" lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="../lang.js?v=2026100561"></script>
+<script>/* apply saved text size and theme before the first paint */(function(){try{var s=JSON.parse(localStorage.getItem("lw_v2")||"null"),p=s&&s.activePlayer,c=(p&&s.settings&&s.settings[p])||{},d=document.documentElement;d.style.fontSize={small:"100%",medium:"112.5%",large:"128%"}[c.textSize]||"112.5%";if(c.theme==="dark")d.setAttribute("data-theme","dark");["focus","easy","together"].forEach(function(k){if(c[k])d.classList.add("lw-"+k);});}catch(e){}})();</script>
+<style>html{background:#faf8f5}html[data-theme="dark"]{background:#1b1519}</style>
+<title>Abre el Wartburg: un juego de escape sobre Martín Lutero | Luther's World</title>
+<meta content="Un juego de escape gratis sobre Martín Lutero escondido. Cinco candados, cinco acertijos y una contraseña en la puerta del castillo. Juega por tu cuenta en un teléfono o imprímelo para un grupo de jóvenes. Sin reloj y sin crear una cuenta." name="description"/>
+<meta content="Luther's World" property="og:site_name"/>
+<meta content="website" property="og:type"/>
+<meta content="es_419" property="og:locale"/>
+<meta content="Abre el Wartburg" property="og:title"/>
+<meta content="Cinco candados. Cinco acertijos. Una contraseña en la puerta del castillo. Un juego de escape sobre Lutero escondido, para un teléfono o un grupo de jóvenes." property="og:description"/>
+<meta content="https://luthersworld.com/es/abre-el-wartburg" property="og:url"/>
+<meta content="https://luthersworld.com/og/unlock.jpg" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Abre el Wartburg. Cinco candados, cinco acertijos y una contraseña en la puerta del castillo." property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Abre el Wartburg" name="twitter:title"/>
+<meta content="Cinco candados. Cinco acertijos. Una contraseña en la puerta del castillo. Un juego de escape sobre Lutero escondido, para un teléfono o un grupo de jóvenes." name="twitter:description"/>
+<meta content="https://luthersworld.com/og/unlock.jpg" name="twitter:image"/>
+<meta content="Abre el Wartburg. Cinco candados, cinco acertijos y una contraseña en la puerta del castillo." name="twitter:image:alt"/>
+<link href="../favicon.svg?v=2026100561" rel="icon" type="image/svg+xml"/>
+<link href="../apple-touch-icon.png?v=2026100561" rel="apple-touch-icon"/>
+<link href="../manifest.json" rel="manifest"/>
+<meta content="#5b2a54" name="theme-color"/>
+<link href="https://luthersworld.com/es/abre-el-wartburg" rel="canonical"/>
+<link href="https://luthersworld.com/unlock" hreflang="en" rel="alternate"/>
+<link href="https://luthersworld.com/es/abre-el-wartburg" hreflang="es" rel="alternate"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Source+Serif+4:wght@600&amp;display=swap" rel="stylesheet"/>
+<link href="../styles.css?v=2026100561" rel="stylesheet"/>
+<link href="../shell.css?v=2026100561" rel="stylesheet"/>
+<link href="../buttons.css?v=2026100561" rel="stylesheet"/>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": ["WebPage", "LearningResource"], "name": "Abre el Wartburg: un juego de escape sobre Martín Lutero", "inLanguage": "es", "url": "https://luthersworld.com/es/abre-el-wartburg", "isAccessibleForFree": true, "learningResourceType": "Game", "description": "Un juego de escape sobre los meses en que Martín Lutero estuvo escondido en el castillo de Wartburg, en 1521 y 1522. Cinco candados: ordenar los primeros años de su vida, separar cuento de historia, unir palabras del castillo con lo que significan, volver a armar una línea del Catecismo Menor y descifrar una carta de Melanchthon. Las cinco letras abren la puerta. Juega en un teléfono o imprímelo para un grupo de jóvenes. Sin reloj.", "about": [{"@type": "Person", "name": "Martín Lutero"}, {"@type": "Place", "name": "Wartburg"}], "isPartOf": {"@type": "WebSite", "name": "Luther's World", "url": "https://luthersworld.com/es"}}
+</script>
+<style>
+.un-wrap{max-width:620px;margin:0 auto}
+.un-intro{background:var(--paper);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:20px 18px;margin:10px 0 18px}
+.un-intro p{line-height:1.6;color:var(--ink2);margin:0 0 10px}
+.un-intro p.serif{font-family:var(--display);font-size:1.12rem;color:var(--ink)}
+.un-locks{display:grid;gap:10px}
+.un-lock{background:var(--paper);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);overflow:hidden}
+.un-lock>button.head{width:100%;border:none;background:none;text-align:left;display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;color:var(--ink);font:inherit;min-height:64px}
+.un-lock>button.head:focus-visible{outline:3px solid var(--site-acc);outline-offset:-3px}
+.un-num{width:40px;height:40px;border-radius:50%;background:var(--paper2);display:flex;align-items:center;justify-content:center;font-weight:700;flex:none;color:var(--ink2)}
+.un-lock.open .un-num{background:var(--site-acc);color:#fff}
+.un-lock.solved .un-num{background:var(--gold);color:#241a22;font-family:var(--display);font-size:1.25rem}
+.un-t{flex:1;min-width:0}
+.un-t b{display:block;font-size:1rem}
+.un-t span{display:block;font-size:.84rem;color:var(--ink3);margin-top:2px}
+.un-chev{color:var(--ink3);transition:transform .2s}
+.un-lock.open .un-chev{transform:rotate(90deg)}
+.un-body{display:none;padding:4px 16px 18px;border-top:1px solid var(--rule)}
+.un-lock.open .un-body{display:block}
+.un-p{color:var(--ink2);line-height:1.55;margin:12px 0}
+.un-msg{min-height:1.5em;font-weight:700;color:var(--ink2);margin:10px 0 4px}
+.un-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.un-cards{display:grid;gap:8px}
+.un-card{min-height:48px;border:none;border-radius:12px;background:var(--paper2);box-shadow:inset 0 -3px 0 var(--rule);color:var(--ink);font-family:var(--body-btn);font-weight:700;text-align:left;padding:10px 14px;cursor:pointer;display:flex;gap:10px;align-items:center}
+.un-card .n{width:26px;height:26px;border-radius:50%;background:var(--paper);display:inline-flex;align-items:center;justify-content:center;font-size:.85rem;flex:none}
+.un-card.ok{background:var(--gold-soft);box-shadow:inset 0 -3px 0 var(--gold)}
+.un-card:focus-visible{outline:3px solid var(--site-acc)}
+.un-sh{display:grid;gap:10px}
+.un-shc{background:var(--paper2);border-radius:12px;padding:12px 14px}
+.un-shc p{margin:0 0 8px;font-weight:700;line-height:1.4}
+.un-shc .seg{max-width:320px}
+.un-shc.right .seg button.on{background:var(--gold-soft);color:var(--gold-deep)}
+.un-match{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.un-mb{min-height:56px;border:none;border-radius:12px;background:var(--paper2);box-shadow:inset 0 -3px 0 var(--rule);color:var(--ink);font-family:var(--body-btn);font-weight:700;font-size:.9rem;padding:8px 10px;cursor:pointer;text-align:center;line-height:1.3}
+.un-mb.def{font-weight:400;font-size:.84rem;text-align:left}
+.un-mb.sel{background:var(--site-acc);color:#fff;box-shadow:none}
+.un-mb.ok{background:var(--gold-soft);box-shadow:inset 0 -3px 0 var(--gold);color:var(--ink);opacity:.9}
+.un-words{display:flex;flex-wrap:wrap;gap:8px}
+.un-w{min-height:44px;border:none;border-radius:999px;background:var(--paper2);box-shadow:inset 0 -3px 0 var(--rule);padding:0 14px;font-family:var(--body-btn);font-weight:700;color:var(--ink);cursor:pointer}
+.un-line{min-height:52px;border-radius:12px;background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--rule);padding:10px 12px;display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px;align-items:center}
+.un-line .un-w{background:var(--gold-soft);box-shadow:inset 0 -3px 0 var(--gold)}
+.un-cipher{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.05rem;letter-spacing:2px;background:var(--paper2);border-radius:12px;padding:14px;line-height:1.7;word-break:break-word}
+.un-inp{font:inherit;font-size:1.1rem;padding:10px 12px;border-radius:12px;border:1.5px solid var(--rule);background:var(--page);color:var(--ink);min-height:48px;width:160px;text-align:center;letter-spacing:2px;text-transform:uppercase}
+.un-strip{margin-top:10px;overflow-x:auto;background:var(--paper2);border-radius:12px;padding:8px}
+.un-strip div{display:flex;gap:2px;width:max-content}
+.un-strip span{display:inline-flex;width:22px;height:26px;align-items:center;justify-content:center;font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;font-size:.92rem}
+.un-strip div:first-child span{color:var(--site-acc)}
+.un-strip div:last-child span{border-top:1.5px solid var(--rule)}
+.un-inp:focus{outline:2px solid var(--site-acc)}
+.un-door{background:var(--paper);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:20px 18px;margin:18px 0 0;text-align:center}
+.un-door h2{font-family:var(--display);font-weight:600;font-size:1.3rem;margin:0 0 6px}
+.un-door p{color:var(--ink2);line-height:1.55;margin:0 0 12px}
+.un-tiles{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0}
+.un-tile{width:52px;height:60px;border:none;border-radius:12px;background:var(--gold-soft);box-shadow:inset 0 -3px 0 var(--gold);font-family:var(--display);font-size:1.6rem;font-weight:600;color:var(--ink);cursor:pointer}
+.un-tile.empty{background:var(--paper2);box-shadow:inset 0 0 0 1.5px var(--rule);cursor:default}
+.un-tile.used{opacity:.3;cursor:default}
+.un-slots{display:flex;gap:8px;justify-content:center;margin:0 0 10px}
+.un-slot{width:52px;height:60px;border-radius:12px;background:var(--paper2);box-shadow:inset 0 0 0 1.5px var(--rule);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:1.6rem;font-weight:600;color:var(--ink)}
+.un-slot.filled{background:var(--paper);box-shadow:inset 0 0 0 2px var(--site-acc)}
+.un-done{display:none}
+.un-done.show{display:block}
+.un-done .lw-moment{margin:12px auto}
+.done-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.un-print{display:none}
+@media print{
+  body *{visibility:hidden}
+  .un-print,.un-print *{visibility:visible}
+  .un-print{display:block;position:absolute;left:0;top:0;width:100%;font-family:Atkinson Hyperlegible,Arial,sans-serif;color:#000;font-size:11pt;line-height:1.45}
+  .un-print h1{font-size:20pt;margin:0 0 4px}.un-print h2{font-size:14pt;margin:18px 0 6px;border-bottom:1.5px solid #000;padding-bottom:3px}
+  .un-print .pg{page-break-before:always}
+  .un-print ol,.un-print ul{margin:4px 0 8px 20px}
+  .un-print .box{border:1.5px solid #000;border-radius:8px;padding:8px 10px;margin:6px 0}
+  .un-print .key{font-size:10pt}
+  .un-print .blank{display:inline-block;min-width:60px;border-bottom:1.5px solid #000;margin:0 4px}
+  .un-print .tiles span{display:inline-block;border:1.5px solid #000;border-radius:6px;width:34px;height:40px;margin-right:6px}
+}
+</style>
+</head>
+<body>
+<script src="../state.js?v=2026100561"></script>
+<script src="../learn-modes.js?v=2026100561"></script>
+<script src="../site-nav.js?v=2026100561"></script>
+<script src="../shell.js?v=2026100561"></script>
+<script>if(typeof LWShell!=="undefined")LWShell.mount({page:"unlock",base:"../"});</script>
+<script src="../bottom-nav.js?v=2026100561"></script>
+<main class="lw-main">
+<section class="lw-head">
+<p class="lw-eyebrow">Jugar · Juego de escape</p>
+<h1 class="lw-title">Abre el Wartburg</h1>
+<p class="lw-sub">Cinco candados, cinco acertijos cortos y una contraseña en la puerta. Juégalo en un teléfono o imprímelo para un grupo. Sin reloj. Nadie se queda afuera por una respuesta equivocada.</p>
+</section>
+<div class="un-wrap">
+<div class="un-intro">
+<p class="serif">Primavera de 1522. Vienes de Wittenberg con una carta para un hombre que, se supone, no existe. Está escondido en el castillo de Wartburg con un nombre falso, y el portero tiene órdenes: nadie entra si no demuestra que es amigo.</p>
+<p>Cada candado que abres te da una letra. Pon las cinco letras en el orden correcto en la puerta, y la puerta se abre. Todo lo que necesitas está en los propios acertijos, o a un toque en el Camino de Lutero.</p>
+<div class="lw-week-card" id="unProg" style="box-shadow:none;background:var(--paper2);padding:10px 12px"><div class="lw-week-line" id="unProgLine" style="margin:0"></div></div>
+</div>
+<div class="un-locks" id="locks"></div>
+<div class="un-door" id="door"></div>
+<div class="un-door un-done" id="done"></div>
+</div>
+<section style="margin-top:30px">
+<div class="lw-acc lw-acc-note"><details><summary><span><h2 class="lw-acc-q">Para jugar con un grupo</h2><span class="lw-acc-sub">Un teléfono por equipo, o en papel. Unos 25 minutos.</span></span></summary>
+<div class="lw-acc-body">
+<p>Lee la introducción en voz alta. Divide al grupo en equipos de tres o cuatro, con un teléfono cada uno, y deja que resuelvan los cinco candados en el orden que quieran. No hay cronómetro, así que la presión viene de los otros equipos, no del reloj. Cuando un equipo tiene las cinco letras, viene contigo (tú eres el portero) y dice la contraseña.</p>
+<p>“Imprimir la versión para grupos” imprime los cinco acertijos en papel, con una hoja de respuestas aparte para ti. Los equipos escriben sus letras en la hoja y la llevan a la puerta. Pega en la pared el dibujo de la puerta de un castillo y deja que toquen.</p>
+<p>Al final, basta con una pregunta: ¿qué candado te enseñó algo que no sabías? La parada de Wartburg en el Camino de Lutero tiene la historia completa.</p>
+<p style="margin-top:12px"><button class="btn-secondary" id="printBtn" type="button">Imprimir la versión para grupos</button></p>
+</div></details></div>
+</section>
+<footer class="foot">
+<p class="fline">Dado gratis, como la gracia.</p>
+<p>Un proyecto de <a href="https://hopeforamericans.net" rel="noopener" target="_blank">Hope for Americans</a>, hecho con cariño por voluntarios.</p>
+<p><a href="../unlock.html" hreflang="en" lang="en">Play it in English</a></p>
+</footer>
+</main>
+<div aria-hidden="true" class="un-print" id="printArea"></div>
+<script src="../worlds.js?v=2026100561"></script>
+<script src="worlds-es.js?v=2026100561"></script>
+<script src="../engine.js?v=2026100561"></script>
+<script src="../share-card.js?v=2026100561"></script>
+<script src="../stamp-moment.js?v=2026100561"></script>
+<script>
+(function(){
+  var es=function(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");};
+  var hasLW=typeof LW!=="undefined";
+  function shuffle(a,r){r=r||Math.random;for(var k=a.length-1;k>0;k--){var j=Math.floor(r()*(k+1)),t=a[k];a[k]=a[j];a[j]=t;}return a;}
+  var PASS="GEORG";
+  /* the five locks. Each gives one letter of the password (shuffled so the gate is still a puzzle). */
+  var ORDER=[{id:"dates",n:1,t:"El camino hasta aquí",s:"Ordena cinco momentos de la vida de Lutero.",L:"R"},{id:"soh",n:2,t:"Lo que dice la gente",s:"Seis cosas que se dicen de este castillo. ¿Cuento o historia?",L:"G"},{id:"match",n:3,t:"Palabras del castillo",s:"Une seis palabras del Wartburg con lo que significan.",L:"O"},{id:"line",n:4,t:"La línea que guardó",s:"Una línea del Catecismo Menor, en pedazos. Vuelve a armarla.",L:"E"},{id:"cipher",n:5,t:"La carta de Melanchthon",s:"La carta está en clave. Descífrala y responde su pregunta.",L:"G"}];
+  var DATES=[{t:"Nace en Eisleben",n:"1483"},{t:"Una tormenta con rayos y una promesa de hacerse monje",n:"julio de 1505"},{t:"Le envía por carta las noventa y cinco tesis a su arzobispo",n:"31 de octubre de 1517"},{t:"Se presenta ante el emperador en Worms",n:"abril de 1521"},{t:"Escondido y disfrazado en el Wartburg",n:"mayo de 1521"}];
+  var SOH=[{s:"Lutero le tiró su tintero al diablo en este castillo.",a:"story",why:"Es una leyenda. Durante años les mostraban a los visitantes una mancha de tinta en la pared, y la retocaron más de una vez."},{s:"Unos amigos fingieron un secuestro para traer a Lutero aquí.",a:"history",why:"Unos jinetes armados enviados por el príncipe elector Federico el Sabio lo atraparon en el camino de regreso de Worms."},{s:"Lutero se dejó crecer la barba y se hacía llamar el caballero Jorge.",a:"history",why:"Junker Jörg. Casi nadie sabía dónde estaba."},{s:"Lutero hizo aquí la primera Biblia en alemán.",a:"story",why:"Antes de la suya se imprimieron más de una docena de Biblias en alemán. La suya fue la favorita de la gente, porque sonaba como se habla todos los días."},{s:"Tradujo todo el Nuevo Testamento en unas once semanas.",a:"history",why:"Trabajó a partir del griego. Se imprimió en septiembre de 1522."},{s:"Lutero se quedó escondido aquí el resto de su vida.",a:"story",why:"Volvió a Wittenberg en marzo de 1522, en contra del consejo de su príncipe, para calmar una ciudad revuelta."}];
+  var LINE=["Debemos","temer","y","amar","a","Dios","y","confiar","en","él","sobre","todas","las","cosas."];
+  var CIPHER_PLAIN="DILE AL PORTERO LA PALABRA LINTERNA Y TE DEJARA SUBIR LAS ESCALERAS",CIPHER_ANSWER="LINTERNA",SHIFT=3;
+  function enc(t){return t.replace(/[A-Z]/g,function(c){return String.fromCharCode((c.charCodeAt(0)-65+SHIFT)%26+65);});}
+  var MATCH=[{w:"Caballero",d:"Lo que Lutero fingía ser mientras se escondía, con barba y espada"},{w:"Traducir",d:"Su trabajo principal durante los meses en el Wartburg"},{w:"Alemán",d:"El idioma de todos los días al que pasó el Nuevo Testamento"},{w:"Griego",d:"El idioma original del Nuevo Testamento"},{w:"Secuestro",d:"Así fingieron sus amigos su desaparición para protegerlo"},{w:"Pluma",d:"Con ella escribió durante unas once semanas de traducción"}];
+
+  var st=(hasLW&&LW.getSave("escape","wartburg"))||{solved:{},open:null,door:[]};
+  st.solved=st.solved||{};st.door=st.door||[];
+  function persist(){if(hasLW)LW.setSave("escape","wartburg",st);}
+  function solvedCount(){return ORDER.filter(function(l){return st.solved[l.id];}).length;}
+  var locksEl=document.getElementById("locks");
+
+  /* per-lock working state (not persisted; a lock is either solved or fresh) */
+  var W={};
+  function body(l){
+    if(st.solved[l.id])return '<p class="un-p"><b>Abierto.</b> Este candado te dio la letra <b>'+l.L+'</b>. '+es(l.after)+'</p>';
+    if(l.id==="dates")return bodyDates();
+    if(l.id==="soh")return bodySoh();
+    if(l.id==="match")return bodyMatch();
+    if(l.id==="line")return bodyLine();
+    if(l.id==="cipher")return bodyCipher();
+  }
+  ORDER[0].after="El camino a este castillo pasó por una tormenta, una carta y la sala de un emperador.";
+  ORDER[1].after="Casi todo lo que se dice de este castillo es verdad a medias. Ahora sabes cuál mitad.";
+  ORDER[2].after="Once semanas, una pluma y un idioma que un campesino podía leer.";
+  ORDER[3].after="Lutero decía que todos los mandamientos nacen de este.";
+  ORDER[4].after="El portero oye la palabra y señala las escaleras con la cabeza. Felipe Melanchthon de verdad le escribió a Lutero mientras estaba escondido; casi todas las cartas pasaban por amigos de confianza.";
+
+  /* ---- lock 1: dates ---- */
+  function bodyDates(){
+    if(!W.dates){W.dates={pile:shuffle([0,1,2,3,4]),slots:[],msg:""};if(W.dates.pile.join()==="0,1,2,3,4")W.dates.pile.reverse();}
+    var w=W.dates;
+    var html='<p class="un-p">Toca los momentos en el orden en que pasaron, del primero al último.</p><ol class="un-cards" style="list-style:none;padding:0;margin:0">';
+    w.slots.forEach(function(i,k){html+='<li><button class="un-card ok" data-d="slot" data-k="'+k+'"><span class="n">'+(k+1)+'</span>'+es(DATES[i].t)+'</button></li>';});
+    html+='</ol>'+(w.pile.length?'<p class="un-p" style="margin:10px 0 6px">Faltan por colocar:</p><div class="un-cards">'+w.pile.map(function(i){return '<button class="un-card" data-d="pile" data-i="'+i+'"><span class="n">?</span>'+es(DATES[i].t)+'</button>';}).join("")+'</div>':'')+
+      '<p class="un-msg">'+es(w.msg)+'</p>'+(w.pile.length?'':'<div class="un-row"><button class="btn-primary" data-d="check">Revisar el orden</button><button class="btn-secondary" data-d="reset">Empezar de nuevo</button></div>');
+    return html;
+  }
+  function actDates(b){
+    var w=W.dates,d=b.dataset.d;
+    if(d==="pile"){var i=+b.dataset.i;w.pile.splice(w.pile.indexOf(i),1);w.slots.push(i);w.msg="";}
+    else if(d==="slot"){var k=+b.dataset.k;w.pile.push(w.slots[k]);w.slots.splice(k,1);w.msg="";}
+    else if(d==="reset"){W.dates=null;}
+    else if(d==="check"){
+      if(w.slots.join()==="0,1,2,3,4"){solve("dates");return;}
+      var right=w.slots.filter(function(v,k){return v===k;}).length;
+      w.msg=right?right+" de 5 en su lugar. Las fechas están en la Línea del tiempo si las necesitas.":"Todavía no. Pista: nació antes de que le pasara cualquier otra cosa.";
+    }
+    draw();
+  }
+  /* ---- lock 2: story or history ---- */
+  function bodySoh(){
+    var w=W.soh=W.soh||{pick:{},msg:""};
+    var html='<p class="un-p">En cada una, toca Cuento (una leyenda o una confusión) o Historia (de verdad pasó). Las seis tienen que estar bien para abrir el candado, y puedes cambiar de idea las veces que quieras.</p><div class="un-sh">';
+    SOH.forEach(function(c,i){html+='<div class="un-shc'+(w.show&&w.pick[i]===c.a?' right':'')+'"><p>'+es(c.s)+'</p><div class="seg"><button type="button" data-d="pick" data-i="'+i+'" data-v="story" class="'+(w.pick[i]==="story"?"on":"")+'">Cuento</button><button type="button" data-d="pick" data-i="'+i+'" data-v="history" class="'+(w.pick[i]==="history"?"on":"")+'">Historia</button></div>'+(w.show&&w.pick[i]&&w.pick[i]!==c.a?'<p style="font-weight:400;font-size:.88rem;color:var(--ink2);margin:8px 0 0">Esta no. Vuelve a mirarla.</p>':'')+'</div>';});
+    html+='</div><p class="un-msg">'+es(w.msg)+'</p><div class="un-row"><button class="btn-primary" data-d="check">Revisar</button><a class="btn-secondary" href="camino/wartburg.html">Leer la parada de Wartburg</a></div>';
+    return html;
+  }
+  function actSoh(b){
+    var w=W.soh,d=b.dataset.d;
+    if(d==="pick"){w.pick[+b.dataset.i]=b.dataset.v;w.msg="";}
+    else if(d==="check"){
+      var all=SOH.every(function(c,i){return w.pick[i]===c.a;});
+      if(all){solve("soh");return;}
+      w.show=true;var n=SOH.filter(function(c,i){return w.pick[i]===c.a;}).length;
+      w.msg=n+" de 6 bien por ahora.";
+    }
+    draw();
+  }
+  /* ---- lock 3: match ---- */
+  function bodyMatch(){
+    var w=W.match=W.match||{left:shuffle(MATCH.map(function(x,i){return i;})),right:shuffle(MATCH.map(function(x,i){return i;})),sel:null,done:{},msg:""};
+    var html='<p class="un-p">Toca una palabra y luego toca lo que significa. Seis pares.</p><p class="un-msg" style="margin-top:0">'+es(w.msg)+'</p><div class="un-match">';
+    for(var r=0;r<6;r++){
+      var li=w.left[r],ri=w.right[r];
+      html+='<button class="un-mb'+(w.done[li]?' ok':'')+(w.sel===li?' sel':'')+'" data-d="w" data-i="'+li+'"'+(w.done[li]?' disabled':'')+'>'+es(MATCH[li].w)+'</button>';
+      html+='<button class="un-mb def'+(w.done[ri]?' ok':'')+'" data-d="m" data-i="'+ri+'"'+(w.done[ri]?' disabled':'')+'>'+es(MATCH[ri].d)+'</button>';
+    }
+    return html+'</div>';
+  }
+  function actMatch(b){
+    var w=W.match,d=b.dataset.d,i=+b.dataset.i;
+    if(d==="w"){w.sel=w.sel===i?null:i;w.msg="";}
+    else if(d==="m"){
+      if(w.sel===null){w.msg="Primero toca una palabra.";}
+      else if(w.sel===i){w.done[i]=1;w.sel=null;w.msg="";if(typeof fpSoundFound==="function")fpSoundFound();if(Object.keys(w.done).length===6){solve("match");return;}}
+      else{w.msg="Esa no. "+MATCH[w.sel].w+" significa otra cosa.";if(typeof fpSoundOops==="function")fpSoundOops();}
+    }
+    draw();
+  }
+  /* ---- lock 4: line ---- */
+  function bodyLine(){
+    var w=W.line=W.line||{pile:shuffle(LINE.map(function(x,i){return i;})),slots:[],msg:""};
+    var html='<p class="un-p">La explicación de Lutero del Primer Mandamiento, revuelta. Toca las palabras en orden.</p><div class="un-line">'+(w.slots.length?w.slots.map(function(i,k){return '<button class="un-w" data-d="slot" data-k="'+k+'">'+es(LINE[i])+'</button>';}).join(""):'<span style="color:var(--ink3)">Aquí aparecerá tu línea</span>')+'</div>'+
+      '<div class="un-words">'+w.pile.map(function(i){return '<button class="un-w" data-d="pile" data-i="'+i+'">'+es(LINE[i])+'</button>';}).join("")+'</div><p class="un-msg">'+es(w.msg)+'</p>'+
+      (w.pile.length?'':'<div class="un-row"><button class="btn-primary" data-d="check">Revisar la línea</button><button class="btn-secondary" data-d="reset">Empezar de nuevo</button></div>');
+    return html;
+  }
+  function actLine(b){
+    var w=W.line,d=b.dataset.d;
+    if(d==="pile"){var i=+b.dataset.i;w.pile.splice(w.pile.indexOf(i),1);w.slots.push(i);w.msg="";}
+    else if(d==="slot"){var k=+b.dataset.k;w.pile.push(w.slots[k]);w.slots.splice(k,1);w.msg="";}
+    else if(d==="reset"){W.line=null;}
+    else if(d==="check"){
+      if(w.slots.map(function(i){return LINE[i];}).join(" ")===LINE.join(" ")){solve("line");return;}
+      var first=w.slots.findIndex(function(v,k){return LINE[v]!==LINE[k];});
+      w.msg=(first===0?"Todavía no. La primera palabra no va ahí.":(first>=LINE.length-3?"Casi. ":"Vas bien. ")+(first===1?"La primera palabra está bien.":"Las primeras "+first+" palabras están bien."))+" La encuentras en el Catecismo Menor, en Los Diez Mandamientos.";
+    }
+    draw();
+  }
+  /* ---- lock 5: cipher ---- */
+  function bodyCipher(){
+    var w=W.cipher=W.cipher||{msg:"",val:""};
+    var A="ABCDEFGHIJKLMNOPQRSTUVWXYZ",strip='<div class="un-strip" aria-label="Descifrador: letra en clave arriba, letra real abajo"><div>'+A.split("").map(function(c,i){return '<span>'+A[(i+SHIFT)%26]+'</span>';}).join("")+'</div><div>'+A.split("").map(function(c){return '<span>'+c+'</span>';}).join("")+'</div></div>';
+    return '<p class="un-p">Melanchthon escribe en una clave sencilla: cada letra se mueve tres lugares más adelante en el alfabeto. Busca cada letra en clave en la fila de arriba del descifrador; la letra real está justo debajo.</p><div class="un-cipher" aria-label="Mensaje en clave">'+es(enc(CIPHER_PLAIN))+'</div>'+strip+
+      '<p class="un-p" style="margin-top:14px">La carta te dice una palabra para decirle al portero. ¿Cuál es?</p><div class="un-row" style="align-items:center"><input class="un-inp" type="text" autocapitalize="characters" autocomplete="off" maxlength="12" data-d="inp" value="'+es(w.val)+'" aria-label="La palabra" placeholder="Palabra"><button class="btn-primary" data-d="check">Revisar</button></div><p class="un-msg">'+es(w.msg)+'</p>';
+  }
+  function actCipher(b){
+    var w=W.cipher,d=b.dataset.d;
+    if(d==="check"){
+      var v=(document.querySelector('[data-d="inp"]')||{}).value||"";w.val=v.trim();
+      if(w.val.toUpperCase().replace(/[^A-Z]/g,"")===CIPHER_ANSWER){solve("cipher");return;}
+      w.msg=w.val?"Esa no es la palabra. Descifra la parte del medio de la carta: dice “la palabra” y justo después viene la palabra.":"Primero descifra la carta y después escribe la palabra.";
+    }
+    draw();
+  }
+
+  function solve(id){st.solved[id]=1;st.open=null;persist();if(typeof fpSoundDone==="function")fpSoundDone();if(typeof LWPractice!=="undefined")LWPractice.mark();draw();var el=document.querySelector('[data-lock="'+id+'"]');if(el)el.scrollIntoView({behavior:reducedMotion()?"auto":"smooth",block:"center"});}
+
+  function draw(){
+    locksEl.innerHTML=ORDER.map(function(l){
+      var solved=!!st.solved[l.id],open=st.open===l.id;
+      return '<div class="un-lock'+(solved?' solved':'')+(open?' open':'')+'" data-lock="'+l.id+'"><button class="head" type="button" data-toggle="'+l.id+'" aria-expanded="'+open+'"><span class="un-num">'+(solved?l.L:l.n)+'</span><span class="un-t"><b>'+es(l.t)+'</b><span>'+(solved?"Abierto. Letra "+l.L:es(l.s))+'</span></span><span class="un-chev">&#8250;</span></button><div class="un-body" data-body="'+l.id+'">'+(open?body(l):'')+'</div></div>';
+    }).join("");
+    var n=solvedCount();
+    document.getElementById("unProgLine").textContent=n===0?"Cinco candados. Ábrelos en el orden que quieras.":n===5?"Tienes las cinco letras. Ve a la puerta.":n+" de 5 candados abiertos.";
+    drawDoor();
+    var m=document.querySelector(".un-lock.open .un-msg");if(m&&m.textContent.trim())m.scrollIntoView({behavior:reducedMotion()?"auto":"smooth",block:"nearest"});
+  }
+  locksEl.addEventListener("click",function(e){
+    var t=e.target.closest("[data-toggle]");
+    if(t){var id=t.dataset.toggle;st.open=st.open===id?null:id;persist();draw();return;}
+    var b=e.target.closest("[data-d]");if(!b)return;
+    var lock=b.closest("[data-lock]").dataset.lock;
+    if(b.dataset.d==="inp")return;
+    ({dates:actDates,soh:actSoh,match:actMatch,line:actLine,cipher:actCipher})[lock](b);
+  });
+  locksEl.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.matches('[data-d="inp"]')){e.preventDefault();actCipher({dataset:{d:"check"}});}});
+
+  /* ---- the gate ---- */
+  function drawDoor(){
+    var door=document.getElementById("door"),n=solvedCount();
+    if(st.done){door.style.display="none";return;}
+    door.style.display="";
+    if(n<5){door.innerHTML='<h2>La puerta</h2><p>'+(n===0?"Abre los candados de arriba para juntar tus letras.":"Tienes "+n+" de 5 letras. El portero espera las cinco.")+'</p><div class="un-tiles">'+ORDER.map(function(l){return '<span class="un-tile'+(st.solved[l.id]?'':' empty')+'" aria-hidden="true">'+(st.solved[l.id]?l.L:'')+'</span>';}).join("")+'</div>';return;}
+    var letters=ORDER.map(function(l){return l.L;});
+    var used=st.door.slice();
+    door.innerHTML='<h2>La puerta</h2><p>Cinco letras. Ordénalas para escribir el nombre que usó Lutero en este castillo, como lo escribiría un alemán. <a href="camino/wartburg.html" style="color:var(--site-acc);font-weight:700">¿Necesitas el nombre?</a></p>'+
+      '<div class="un-slots">'+[0,1,2,3,4].map(function(k){return '<span class="un-slot'+(st.door[k]!==undefined?' filled':'')+'">'+(st.door[k]!==undefined?letters[st.door[k]]:'')+'</span>';}).join("")+'</div>'+
+      '<div class="un-tiles">'+letters.map(function(L,i){return '<button type="button" class="un-tile'+(used.indexOf(i)>-1?' used':'')+'" data-door="'+i+'"'+(used.indexOf(i)>-1?' disabled':'')+'>'+L+'</button>';}).join("")+'</div>'+
+      '<p class="un-msg" id="doorMsg">'+es(st.doorMsg||"")+'</p><div class="done-actions"><button class="btn-primary" id="doorGo"'+(st.door.length===5?'':' disabled')+'>Tocar la puerta</button><button class="btn-secondary" id="doorClear">Borrar</button></div>';
+    door.querySelectorAll("[data-door]").forEach(function(b){b.onclick=function(){if(st.door.length>=5)return;st.door.push(+b.dataset.door);st.doorMsg="";persist();drawDoor();};});
+    document.getElementById("doorClear").onclick=function(){st.door=[];st.doorMsg="";persist();drawDoor();};
+    document.getElementById("doorGo").onclick=function(){
+      var word=st.door.map(function(i){return letters[i];}).join("");
+      if(word===PASS){finish();return;}
+      st.doorMsg=word==="GEORGE"?"Casi. Así se escribe en inglés. En alemán tiene cinco letras.":word==="JORGE"?"Casi. Así se escribe en español. En alemán tiene cinco letras y empieza con G.":"El portero niega con la cabeza. Prueba otro orden.";
+      st.door=[];persist();drawDoor();
+    };
+  }
+  function finish(){
+    st.done=true;persist();
+    var fresh=typeof fpStamp==="function"?fpStamp("wartburg","escape"):false;
+    if(typeof LWPractice!=="undefined")LWPractice.mark();
+    document.getElementById("door").style.display="none";
+    var d=document.getElementById("done");
+    d.innerHTML='<p class="lw-eyebrow" style="margin:0 0 4px">'+(fresh?"La puerta se abre. ¡Sello agregado!":"La puerta se abre.")+'</p><h2>Pasa. Aquí estás entre amigos.</h2><p>Arriba de las escaleras, en un cuarto pequeño con vista al bosque, un hombre con una barba nueva está inclinado sobre un Nuevo Testamento en griego. Levanta la vista. “¿De parte de Felipe? ¡Por fin!” Encontraste a Martín Lutero, y la carta que trajiste lo ayudará a terminar el libro que cambió el idioma alemán.</p>'+(fresh?'<p>El Wartburg ya está en tu Pasaporte.</p>':'')+'<div class="done-actions"><a class="btn-primary" href="camino/wartburg.html">Leer la parada de Wartburg</a><button class="btn-secondary" type="button" id="againBtn">Reiniciar los candados</button><a class="btn-secondary" href="index.html">Más juegos</a></div>';
+    d.classList.add("show");
+    if(window.LWStampMoment)LWStampMoment("wartburg");
+    if(window.LWShare)LWShare.render(d,{title:"Abre el Wartburg",grid:LWShare.SQ.gold.repeat(5)+"\n"+LWShare.SQ.yes.repeat(5),url:"https://luthersworld.com/es/abre-el-wartburg",note:"Cinco candados, una puerta.",before:d.querySelector(".done-actions")});
+    document.getElementById("againBtn").onclick=function(){st={solved:{},open:null,door:[]};W={};persist();d.classList.remove("show");d.innerHTML="";draw();window.scrollTo({top:0,behavior:"smooth"});};
+    d.scrollIntoView({behavior:reducedMotion()?"auto":"smooth",block:"start"});
+  }
+
+  /* ---- print: the group version ---- */
+  document.getElementById("printBtn").onclick=function(){
+    var r=mulberry32(hashSeed("unlock-print")),dOrder=shuffle([0,1,2,3,4],r),mOrder=shuffle([0,1,2,3,4,5],r),lOrder=shuffle(LINE.slice(),r);
+    var html='<h1>Abre el Wartburg</h1><p><b>Nombre del equipo:</b> <span class="blank" style="min-width:160px"></span></p>'+
+      '<p>Primavera de 1522. Ustedes vienen de Wittenberg con una carta para un hombre que, se supone, no existe. Está escondido en el Wartburg con un nombre falso. El portero solo deja entrar a los amigos. Abran los cinco candados, escriban la letra de cada uno en su casilla y luego ordenen las cinco letras para escribir el nombre que usó Lutero en el castillo. Llévenle la contraseña al portero.</p>'+
+      '<p class="tiles">Letras: <span></span><span></span><span></span><span></span><span></span></p>'+
+      '<h2>Candado 1: El camino hasta aquí</h2><p>Numeren estos cinco momentos del 1 al 5, del primero al último.</p><div class="box">'+dOrder.map(function(i){return '<div>____ '+es(DATES[i].t)+'</div>';}).join("")+'</div><p>Letra del candado 1: <b>R</b> (escríbanla en la primera casilla cuando les revisen el orden)</p>'+
+      '<h2>Candado 2: Lo que dice la gente</h2><p>En cada una, encierren en un círculo Cuento o Historia. Las seis tienen que estar bien.</p><div class="box">'+SOH.map(function(c){return '<div>Cuento / Historia: '+es(c.s)+'</div>';}).join("")+'</div><p>Letra del candado 2: <b>G</b></p>'+
+      '<h2>Candado 3: Palabras del castillo</h2><p>Unan con una línea cada palabra con su significado.</p><div class="box"><table style="width:100%;border-collapse:collapse"><tr><td style="vertical-align:top;width:35%">'+MATCH.map(function(m){return '<div style="margin:6px 0"><b>'+es(m.w)+'</b></div>';}).join("")+'</td><td style="vertical-align:top">'+mOrder.map(function(i){return '<div style="margin:6px 0">'+es(MATCH[i].d)+'</div>';}).join("")+'</td></tr></table></div><p>Letra del candado 3: <b>O</b></p>'+
+      '<h2>Candado 4: La línea que guardó</h2><p>La explicación de Lutero del Primer Mandamiento, revuelta. Escríbanla en orden.</p><div class="box">'+es(lOrder.join("  ·  "))+'</div><p class="blank" style="width:100%"></p><p>Letra del candado 4: <b>E</b></p>'+
+      '<h2>Candado 5: La carta de Melanchthon</h2><p>Cada letra se mueve tres lugares más adelante en el alfabeto (la A se escribe D). Descífrenla y escriban la palabra que la carta les dice que digan.</p><div class="box" style="font-family:monospace;letter-spacing:2px">'+es(enc(CIPHER_PLAIN))+'</div><p class="box" style="font-family:monospace;letter-spacing:2px">Clave: DEFGHIJKLMNOPQRSTUVWXYZABC<br>Real:&nbsp; ABCDEFGHIJKLMNOPQRSTUVWXYZ</p><p>Palabra: <span class="blank"></span> Letra del candado 5: <b>G</b></p>'+
+      '<div class="pg"></div><h1>Respuestas del portero</h1><p class="key">Guarda esta hoja. Los equipos te traen sus letras; tú revisas la contraseña.</p>'+
+      '<ul class="key"><li><b>Contraseña:</b> GEORG (de Junker Georg, “el caballero Jorge” en alemán). GEORGE es como se escribe en inglés y JORGE en español. Mándalos de vuelta a buscar el nombre en alemán, de cinco letras.</li>'+
+      '<li><b>Orden del candado 1:</b> '+DATES.map(function(d,i){return (i+1)+". "+d.t+" ("+d.n+")";}).join("; ")+'.</li>'+
+      '<li><b>Candado 2:</b> '+SOH.map(function(c){return c.s+" "+(c.a==="story"?"CUENTO":"HISTORIA")+".";}).join(" ")+'</li>'+
+      '<li><b>Candado 3:</b> '+MATCH.map(function(m){return m.w+": "+m.d;}).join("; ")+'.</li>'+
+      '<li><b>Candado 4:</b> '+LINE.join(" ")+'</li>'+
+      '<li><b>Candado 5:</b> '+CIPHER_PLAIN+'. La palabra es LINTERNA.</li></ul>'+
+      '<p class="key">Al final, pregunta: ¿qué candado te enseñó algo que no sabías? La historia completa está en luthersworld.com/es/camino/wartburg</p>';
+    document.getElementById("printArea").innerHTML=html;window.print();
+  };
+
+  draw();
+  if(st.done)finish();
+})();
+</script>
+</body>
+</html>

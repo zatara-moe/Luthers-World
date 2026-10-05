@@ -200,12 +200,17 @@
     });
     if (typeof LWPractice !== "undefined") LWPractice.mark();
     var got = st.list.filter(function (c) { return c.got !== false && c.got !== null; }).length, line;
-    if (st.n > 1) { var nm = names(), parts = []; for (var i = 0; i < st.n; i++) parts.push(nm[i] + " " + st.wins[i]); line = got + TXT.of + st.len + TXT.drawnGuessed + parts.join(", ") + "."; }
+    if (st.n > 1) { line = got + TXT.of + st.len + TXT.drawnGuessed.replace(/\s+$/, ""); }
     else line = got + TXT.of + st.len + TXT.soloLine;
     if (fresh.length) line = fresh.map(function (k) { return TXT.worldNames[k] || WORLDS[k].name; }).join(", ") + (fresh.length > 1 ? TXT.areNow : TXT.isNow) + TXT.nowIn + line;
     if (partial.length) line += TXT.stampRule + partial.join(", ") + ".";
     $("doneEyebrow").textContent = fresh.length ? TXT.completeStamp : TXT.complete;
-    $("dline").textContent = line; $("done").classList.add("show");
+    $("dline").textContent = line;
+    var oldW = $("done").querySelector(".fp-winner"); if (oldW) oldW.remove();
+    var win = st.n > 1 && typeof fpWinner === "function" ? fpWinner(names(), st.wins, TEAM_COLORS, document.documentElement.lang === "es") : null;
+    if (win) $("doneEyebrow").insertAdjacentHTML("afterend", win.html);
+    $("done").classList.add("show");
+    $("done").scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
     if (fresh.length && window.LWStampMoment) LWStampMoment(fresh[0]);
     if (window.LWShare) LWShare.render($("done"), { title: TXT.shareTitle + st.len + TXT.words + (st.n > 1 ? ", " + st.n + TXT.teams : ""), grid: st.list.map(function (c) { return c.got !== false && c.got !== null ? LWShare.SQ.yes : LWShare.SQ.no; }).join(""), url: TXT.url, note: TXT.shareNote, before: $("done").querySelector(".done-actions") });
     if (typeof fpSoundDone === "function") fpSoundDone();

@@ -84,6 +84,7 @@
     tries.innerHTML=S.done?"":TXT.missesLeft+dots;
     submit.disabled=sel.length!==4||S.done;
     document.getElementById("tfShuffle").disabled=S.done;document.getElementById("tfClear").disabled=S.done||!sel.length;
+    var acts=document.querySelector(".tf-acts");if(acts)acts.style.display=S.done?"none":"";
   }
   function toggle(ti,b){
     if(S.done)return;

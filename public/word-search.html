@@ -22,16 +22,18 @@
 <meta name="twitter:description" content="Word search puzzles that follow Martin Luther's life and faith. Free, unlimited, accessible.">
 <meta name="twitter:image" content="https://luthersworld.com/og/word-search.jpg">
 <meta name="twitter:image:alt" content="Word Search Find the names and words from Luther's life, the catechism, and Bible stories.">
-<link rel="icon" href="favicon.svg?v=2026100559" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026100559">
+<link rel="icon" href="favicon.svg?v=2026100561" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026100561">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#5b2a54">
 <link rel="canonical" href="https://luthersworld.com/word-search">
+<link rel="alternate" hreflang="en" href="https://luthersworld.com/word-search">
+<link rel="alternate" hreflang="es" href="https://luthersworld.com/es/sopa-de-letras">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2026100559">
-<link rel="stylesheet" href="shell.css?v=2026100559">
+<link rel="stylesheet" href="styles.css?v=2026100561">
+<link rel="stylesheet" href="shell.css?v=2026100561">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Game","name":"Luther's World Word Search","url":"https://luthersworld.com/word-search","genre":"Word Search Puzzle","isAccessibleForFree":true,"description":"Free word search puzzles that follow Martin Luther's life, the Small Catechism, the church year, and Bible stories, across eleven puzzle worlds and three difficulty levels.","about":{"@type":"Person","name":"Martin Luther"},"isPartOf":{"@type":"WebSite","name":"Luther's World","url":"https://luthersworld.com/"}}
 </script>
@@ -54,6 +56,9 @@
 .diff-row .dl{font-size:.85rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--ink3)}
 .diff-age{font-size:.84rem;color:var(--ink3);margin:0 0 12px}
 .bank{border-bottom:1px solid var(--rule);padding:0 0 8px;margin-bottom:8px}
+.cell.miss{background:#f3d6d6!important;color:#7a1e24;animation:wsMiss .4s ease}
+@keyframes wsMiss{0%,100%{transform:translateX(0)}30%{transform:translateX(-3px)}70%{transform:translateX(3px)}}
+@media(prefers-reduced-motion:reduce){.cell.miss{animation:none}}
 .bank-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px}
 .bank-head .bk-label{font-size:.82rem;font-weight:700;color:var(--ink3)}
 .hint-btn{font-size:.74rem;padding:5px 11px;min-height:auto}
@@ -90,18 +95,18 @@
 .worlds-section{padding:30px 0 0;border-top:1px solid var(--rule);margin-top:28px}
 .ws-title{font-size:1.15rem;font-weight:700;margin-bottom:4px}
 .ws-sub{font-size:.9rem;color:var(--ink2);margin-bottom:14px}
-@media(max-width:600px){.col{padding-bottom:120px}.bank.sticky{position:fixed;bottom:0;left:0;right:0;z-index:10;margin:0;padding:10px 14px;background:var(--paper);border-top:1px solid var(--rule);border-bottom:none;box-shadow:0 -6px 16px rgba(40,30,10,.12);max-height:32vh;overflow-y:auto}}
+@media(max-width:600px){.col{padding-bottom:calc(var(--ws-bank-h,140px) + 20px)}.bank.sticky{position:fixed;bottom:var(--lw-tabbar-h,0px);left:0;right:0;z-index:40;margin:0;padding:8px 14px 10px;background:var(--paper);border-top:1px solid var(--rule);border-bottom:none;box-shadow:0 -6px 16px rgba(40,30,10,.12);max-height:30vh;overflow-y:auto;overscroll-behavior:contain}.bank.sticky .words{gap:4px 10px}}
 @media(prefers-reduced-motion:reduce){.cell{transition:background .01s}.cell.sealing{animation:none;background:var(--found);color:var(--found-ink);box-shadow:inset 0 0 0 1.5px var(--acc)}.word-flash.show{animation:none}.prog .fill{transition:none}}
 </style>
-<link rel="stylesheet" href="buttons.css?v=2026100559">
+<link rel="stylesheet" href="buttons.css?v=2026100561">
 </head>
 <body>
-<script src="state.js?v=2026100559"></script>
-<script src="learn-modes.js?v=2026100559"></script>
-<script src="site-nav.js?v=2026100559"></script>
-<script src="shell.js?v=2026100559"></script>
+<script src="state.js?v=2026100561"></script>
+<script src="learn-modes.js?v=2026100561"></script>
+<script src="site-nav.js?v=2026100561"></script>
+<script src="shell.js?v=2026100561"></script>
 <script>if(typeof LWShell!=="undefined")LWShell.mount({page:"wordsearch"});</script>
-<script src="bottom-nav.js?v=2026100559"></script>
+<script src="bottom-nav.js?v=2026100561"></script>
 <main class="col lw-main">
   <h1 class="sr-only">Free Word Search Puzzles About Martin Luther's Life</h1>
   <div class="puzzle-area">
@@ -161,8 +166,8 @@
   </footer>
 </main>
 
-<script src="worlds.js?v=2026100559"></script>
-<script src="engine.js?v=2026100559"></script>
+<script src="worlds.js?v=2026100561"></script>
+<script src="engine.js?v=2026100561"></script>
 <script>if(typeof LW!=="undefined"){var _t=LW.get("theme");if(_t==="dark")document.documentElement.setAttribute("data-theme","dark");}</script>
 <script>
 var DIFF={gentle:{size:9,count:6,dirs:[[1,0],[0,1]],fill:"uniform",maxLen:7},classic:{size:12,count:10,dirs:[[1,0],[0,1],[1,1],[1,-1]],fill:"smart",maxLen:9},challenge:{size:15,count:16,dirs:[[1,0],[0,1],[1,1],[1,-1],[-1,0],[0,-1],[-1,-1],[-1,1]],fill:"smart",maxLen:99}};
@@ -190,7 +195,7 @@ if(params.get("level")&&DIFF[params.get("level")])diff=params.get("level");
 function puzzleKey(){return world+"|"+diff+"|"+(counters[world]||1)}
 function save(){try{if(typeof fpSetPrefs==="function")fpSetPrefs("wordsearch",{w:world,d:diff,f:fm,c:counters});if(typeof LW==="undefined")return;var finished=puzzle&&puzzle.words.length>0&&found.size===puzzle.words.length;if(found.size>0&&!finished)LW.setSave(world,"wordsearch",{fnd:Array.from(found),fndKey:puzzleKey(),at:Date.now()});else LW.setSave(world,"wordsearch",null);}catch(e){}}
 function safeReplaceState(url){try{history.replaceState(null,"",url)}catch(e){}}
-var puzzle=null,found=new Set(),pending=null,down=false,dragged=false,sel=[];
+var puzzle=null,found=new Set(),hinted=new Set(),pending=null,down=false,dragged=false,sel=[];
 var gridEl=document.getElementById("grid"),wordsEl=document.getElementById("words"),fillEl=document.getElementById("fill"),ptEl=document.getElementById("ptext"),doneEl=document.getElementById("done"),dlineEl=document.getElementById("dline"),flashEl=document.getElementById("wordFlash");
 
 function skin(){var w=WORLDS[world],s=document.documentElement.style;s.setProperty("--w-acc",w.acc);s.setProperty("--w-acc-deep",w.accDeep);s.setProperty("--w-acc-soft",w.accSoft);s.setProperty("--w-paper",w.paper);s.setProperty("--w-paper2",w.paper2);s.setProperty("--w-found",w.found);s.setProperty("--w-found-ink",w.foundInk);document.getElementById("paName").textContent=w.name;document.getElementById("paFlavor").textContent=w.flavor;document.getElementById("bkLabel").textContent=w.bankLabel;document.getElementById("paSil").innerHTML=w.icon||w.motif;}
@@ -200,7 +205,7 @@ function paint(cells){gridEl.querySelectorAll(".cell.sel").forEach(function(c){c
 function onDown(r,c){var here={row:r,col:c};if(pending){var cells=lineCells(pending,here);if(cells){sel=cells;paint(cells);finalize();pending=null;return}pending=here;sel=[here];paint(sel);return}pending=here;down=true;dragged=false;sel=[here];paint(sel)}
 function onMove(r,c){if(!down||!pending)return;var cells=lineCells(pending,{row:r,col:c});if(cells){dragged=true;sel=cells;paint(cells)}}
 function onUp(){if(!down)return;down=false;if(dragged){finalize();pending=null}}
-function finalize(){if(sel.length>=3)tryFind(sel);gridEl.querySelectorAll(".cell.sel").forEach(function(c){c.classList.remove("sel")});sel=[]}
+function finalize(){var hit=sel.length>=3?tryFind(sel):false;if(!hit&&sel.length>=2){var miss=sel.slice();miss.forEach(function(c){var el=cellEl(c);if(el){el.classList.remove("sel");el.classList.add("miss")}});var live=document.getElementById("wsLive");if(live)live.textContent="Not a word on the list. Try another line.";setTimeout(function(){miss.forEach(function(c){var el=cellEl(c);if(el)el.classList.remove("miss")})},450)}gridEl.querySelectorAll(".cell.sel").forEach(function(c){c.classList.remove("sel")});sel=[]}
 function matchWord(cells){if(cells.length<3)return null;var ch=[];for(var i=0;i<cells.length;i++)ch.push(puzzle.grid[cells[i].row][cells[i].col]);var f=ch.join(""),rv=ch.slice().reverse().join("");for(var j=0;j<puzzle.words.length;j++)if(f===puzzle.words[j]||rv===puzzle.words[j])return puzzle.words[j];return null}
 function tryFind(cells){var w=matchWord(cells);if(w&&!found.has(w)){found.add(w);seal(w);mark(w);flash(w);if(typeof fpSoundFound==="function")fpSoundFound();prog();save();checkDone();return true}return false}
 function flash(w){flashEl.textContent=w;flashEl.classList.remove("show");void flashEl.offsetWidth;flashEl.classList.add("show");var live=document.getElementById("wsLive");if(live)live.textContent="Found "+w;}
@@ -212,10 +217,10 @@ function render(){gridEl.innerHTML="";gridEl.style.setProperty("--cols",puzzle.c
 document.addEventListener("pointermove",function(e){if(!down)return;var el=document.elementFromPoint(e.clientX,e.clientY);if(el&&el.classList.contains("cell"))onMove(+el.dataset.row,+el.dataset.col)});
 document.addEventListener("pointerup",onUp);
 function buildWords(){var s=puzzle.words.slice().sort();wordsEl.innerHTML="";for(var i=0;i<s.length;i++){var w=s[i],e=document.createElement("span");e.className="w"+(found.has(w)?" found":"");e.dataset.word=w;e.innerHTML='<span class="wl">'+w+'</span><span class="wc2">'+w.length+'</span>';wordsEl.appendChild(e)}}
-function hint(){var u=puzzle.words.filter(function(w){return!found.has(w)});if(!u.length)return;var c=puzzle.placements[u[0]];if(!c||!c.length)return;var el=cellEl(c[0]);if(!el)return;el.style.transition="background .15s";el.style.background=WORLDS[world].acc;setTimeout(function(){el.style.background="";setTimeout(function(){el.style.transition=""},200)},800)}
-function checkDone(){if(puzzle.words.length>0&&found.size===puzzle.words.length){var justStamped=typeof fpStamp==="function"?fpStamp(world,"word-search"):false;if(typeof fpSoundDone==="function")fpSoundDone();var live=document.getElementById("wsLive");if(live)live.textContent="Puzzle complete. All words found.";setTimeout(function(){var eyebrowEl=document.getElementById("doneEyebrow");if(eyebrowEl)eyebrowEl.textContent=justStamped?"Puzzle complete. Stamp added!":"Puzzle complete";var flavor=WORLDS[world].lines[Math.floor(Math.random()*WORLDS[world].lines.length)];dlineEl.textContent=(justStamped?WORLDS[world].name+" is now in your Passport. ":"")+flavor;var backEl=document.getElementById("backBtn");if(backEl){backEl.href="worlds/"+world+".html";backEl.textContent="Back to "+WORLDS[world].name}doneEl.classList.add("show");if(window.LWStampMoment)LWStampMoment(world);if(window.LWShare){var rows=[],ws=puzzle.words.length;for(var r=0;r<ws;r+=4)rows.push(LWShare.SQ.yes.repeat(Math.min(4,ws-r)));LWShare.render(doneEl,{title:"Word Search · "+WORLDS[world].name+" #"+counters[world],grid:rows.join("\n"),url:"https://luthersworld.com/word-search?world="+world,before:doneEl.querySelector(".done-actions")});}field.confetti([WORLDS[world].acc,"#c99a2e","#f5efe0","#e9c46a"]);setTimeout(function(){field.confetti([WORLDS[world].acc,WORLDS[world].accSoft,"#f5efe0"])},650)},500)}}
+function hint(){var u=puzzle.words.filter(function(w){return!found.has(w)});if(!u.length)return;hinted.add(u[0]);var c=puzzle.placements[u[0]];if(!c||!c.length)return;var el=cellEl(c[0]);if(!el)return;el.style.transition="background .15s";el.style.background=WORLDS[world].acc;setTimeout(function(){el.style.background="";setTimeout(function(){el.style.transition=""},200)},800)}
+function checkDone(){if(puzzle.words.length>0&&found.size===puzzle.words.length){var justStamped=typeof fpStamp==="function"?fpStamp(world,"word-search"):false;if(typeof fpSoundDone==="function")fpSoundDone();var live=document.getElementById("wsLive");if(live)live.textContent="Puzzle complete. All words found.";setTimeout(function(){var eyebrowEl=document.getElementById("doneEyebrow");if(eyebrowEl)eyebrowEl.textContent=justStamped?"Puzzle complete. Stamp added!":"Puzzle complete";var flavor=WORLDS[world].lines[Math.floor(Math.random()*WORLDS[world].lines.length)];dlineEl.textContent=(justStamped?WORLDS[world].name+" is now in your Passport. ":"")+flavor;var backEl=document.getElementById("backBtn");if(backEl){backEl.href="worlds/"+world+".html";backEl.textContent="Back to "+WORLDS[world].name}doneEl.classList.add("show");if(window.LWStampMoment)LWStampMoment(world);if(window.LWShare){var rows=[],marks=puzzle.words.map(function(w){return hinted.has(w)?LWShare.SQ.gold:LWShare.SQ.yes});for(var r=0;r<marks.length;r+=4)rows.push(marks.slice(r,r+4).join(""));LWShare.render(doneEl,{title:"Word Search · "+WORLDS[world].name+" #"+counters[world],grid:rows.join("\n"),url:"https://luthersworld.com/word-search?world="+world,note:hinted.size?"One square for each word. Purple found on your own, gold after a hint.":"",before:doneEl.querySelector(".done-actions")});}field.confetti([WORLDS[world].acc,"#c99a2e","#f5efe0","#e9c46a"]);setTimeout(function(){field.confetti([WORLDS[world].acc,WORLDS[world].accSoft,"#f5efe0"])},650)},500)}}
 function build(){
-  counters[world]=counters[world]||1;
+  counters[world]=counters[world]||1;hinted=new Set();
   puzzle=generate(world,diff,counters[world]);
   found.clear();pending=null;down=false;dragged=false;sel=[];
   doneEl.classList.remove("show");field.clear();flashEl.classList.remove("show");flashEl.textContent="";
@@ -233,7 +238,7 @@ function build(){
   }
   pendingFound=null;pendingKey=null;
   prog();save();
-  if(window.innerWidth<=600)document.getElementById("bankWrap").classList.add("sticky")
+  if(window.innerWidth<=600){var bw=document.getElementById("bankWrap");bw.classList.add("sticky");document.documentElement.style.setProperty("--ws-bank-h",bw.offsetHeight+"px");}
 }
 function setActive(id,attr,val){var b=document.querySelectorAll("#"+id+" .sb");for(var i=0;i<b.length;i++)b[i].classList.toggle("active",b[i].dataset[attr]===String(val))}
 var DIFF_AGE={gentle:"A small grid with 6 words. Words only go across and down.",classic:"A 12 by 12 grid with 10 words. Words go across, down, and on a slant.",challenge:"A 15 by 15 grid with 16 words. Words go every direction, even backward."};
@@ -272,8 +277,8 @@ function buildWorldCards(){var el=document.getElementById("worldGrid");el.innerH
 setActive("diffSeg","diff",diff);setActive("sizeSeg","size",fm.toFixed(2));showDiffAge();
 skin();buildWorldCards();build();
 </script>
-<script src="share-card.js?v=2026100559"></script>
-<script src="stamp-moment.js?v=2026100559"></script>
+<script src="share-card.js?v=2026100561"></script>
+<script src="stamp-moment.js?v=2026100561"></script>
 <script>if(typeof LWShell!=="undefined")LWShell.mount({page:"wordsearch"});</script>
 </body>
 </html>

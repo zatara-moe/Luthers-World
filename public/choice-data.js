@@ -38,7 +38,7 @@ var LW_CHOICES = {
     opts: [
       { t: "Stay, and translate", did: true, r: "In about eleven weeks you turn the Greek New Testament into German that a farmer can read. It is printed in September 1522 and sells out in weeks. Meanwhile you are lonely, often ill, and reading reports from Wittenberg that you can do nothing about." },
       { t: "Go back to Wittenberg now, against your prince's advice", did: true, r: "You do this too, in March 1522. You walk back into a town in chaos and preach eight sermons in eight days, asking people to slow down and love their neighbors more than their reforms. Your prince cannot protect you if you are seen. You go anyway." },
-      { t: "Flee somewhere the emperor cannot reach", r: "Sensible, and many reformers did. Luther believed the work was in Wittenberg and the German Bible was for Germans. He would have been safer, and the New Testament would have waited. What we know is that leaving never seems to have crossed his mind." }
+      { t: "Flee somewhere the emperor cannot reach", r: "Sensible, and many reformers did. Luther believed the work was in Wittenberg and the German Bible was for Germans. He would probably have been safer, and the New Testament might have waited. What we know is that leaving never seems to have crossed his mind." }
     ],
     did: "Both of the first two. He translated the New Testament in the winter of 1521 to 1522, then returned to Wittenberg in March 1522 to calm the town.",
     cost: "Ten months in hiding, poor health, and a return that put his life at risk again. He chose the town over his own safety twice in one year.",

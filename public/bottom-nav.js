@@ -28,6 +28,10 @@
     });
     document.body.appendChild(bar);
     document.body.classList.add("lw-has-tabbar");
+    /* publish the bar's real height so anything pinned to the bottom of the
+       screen (word lists, toasts) can sit above it instead of under it */
+    function measure() { var h = getComputedStyle(bar).display === "none" ? 0 : bar.offsetHeight; document.documentElement.style.setProperty("--lw-tabbar-h", h + "px"); }
+    measure(); window.addEventListener("resize", measure);
   }
 
   function init() { injectTabbar(); }

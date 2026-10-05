@@ -121,13 +121,14 @@ var LWReview = (function () {
     var it = items[id];
     if (!it) return "";
     var d = it.due - today();
-    if (d <= 0) return "Ready to review";
-    if (d === 1) return "Back tomorrow";
-    if (d < 7) return "Back in " + d + " days";
-    if (d < 14) return "Back in a week";
-    if (d < 60) return "Back in " + Math.round(d / 7) + " weeks";
-    if (d < 330) return "Back in " + Math.round(d / 30) + " months";
-    return "Learned. Back in about a year.";
+    var es = document.documentElement.lang === "es";
+    if (d <= 0) return es ? "Lista para repasar" : "Ready to review";
+    if (d === 1) return es ? "Vuelve mañana" : "Back tomorrow";
+    if (d < 7) return es ? "Vuelve en " + d + " días" : "Back in " + d + " days";
+    if (d < 14) return es ? "Vuelve en una semana" : "Back in a week";
+    if (d < 60) return es ? "Vuelve en " + Math.round(d / 7) + " semanas" : "Back in " + Math.round(d / 7) + " weeks";
+    if (d < 330) return es ? "Vuelve en " + Math.round(d / 30) + " meses" : "Back in " + Math.round(d / 30) + " months";
+    return es ? "Aprendida. Vuelve en más o menos un año." : "Learned. Back in about a year.";
   }
 
   function forget(id) {

@@ -44,6 +44,8 @@ Each stop has a scene card (who, where, when), the story, a clearly labeled "ima
 ## Play
 - [Today's Four](https://luthersworld.com/today): A daily puzzle. Sixteen church words, four hidden groups of four (for example the Gospels, the seasons of the church year, words in the Lord's Prayer, years in Luther's life). Sort them in four tries. The same puzzle for everyone each day, with an archive of the last week. Each solved group explains itself and links to a lesson. No score, no clock.
 - [Story or History?](https://luthersworld.com/story-or-history): A game about Martin Luther myths and facts. Did he hammer the Ninety-Five Theses to the door? Throw an inkpot at the devil? Tap Story or History for 31 statements and see what historians know.
+- [Who Said It?](https://luthersworld.com/who-said-it): A quote game. Guess who said 25 famous lines from Luther's world (Luther, Katharina von Bora, Melanchthon, the pope, the emperor), then see the source and year. Traditional wordings are marked.
+- [Timeline Sort](https://luthersworld.com/timeline-sort): A before-or-after game. Place events from Luther's life, the church through time, or the Bible's story in the right gap on a growing timeline.
 - [Put It in Order](https://luthersworld.com/in-order): A sequencing game with nine sets: Luther's early and later years, the six chief parts of the Small Catechism, the seven petitions of the Lord's Prayer, the church year, Lent to Easter, Old Testament stories, the first five books of the Bible, and the Gospels and Acts. Hints, no score, no clock. Finishing a set stamps the trail stop it belongs to.
 - [Word search puzzles](https://luthersworld.com/word-search): Free word searches on Luther's life, the Small Catechism, the church year, and Bible stories.
 - [Crossword puzzles](https://luthersworld.com/crossword): Free crosswords where every clue teaches part of Luther's story.
@@ -65,10 +67,27 @@ Each stop has a scene card (who, where, when), the story, a clearly labeled "ima
 - [Luther's World en español](https://luthersworld.com/es): El Camino del Credo, con el Catecismo Menor traducido del alemán original de Lutero.
 - [Empieza aquí](https://luthersworld.com/es/empieza): Ocho pasos cortos para quien empieza en la fe.
 - [El Camino del Credo](https://luthersworld.com/es/aprende/el-camino-del-credo): Los credos, parte por parte, en español.
+- [Enséñanos a Orar](https://luthersworld.com/es/aprende/ensenanos-a-orar): El Padrenuestro, petición por petición, con las explicaciones del Catecismo Menor de Lutero, en español.
+- [Cómo llegó aquí la iglesia](https://luthersworld.com/es/aprende/como-llego-aqui-la-iglesia): Dos mil años de historia y tradiciones de la iglesia, en doce capítulos, en español.
+- [Diez Palabras](https://luthersworld.com/es/aprende/diez-palabras): Los Diez Mandamientos, con las explicaciones del Catecismo Menor de Lutero, en español.
+- [Llamados y Enviados](https://luthersworld.com/es/aprende/llamados-y-enviados): La fe en la vida diaria: vocación, prójimo, mayordomía y esperanza, en español.
+- [La Gran Historia](https://luthersworld.com/es/aprende/la-gran-historia): Toda la Biblia como una sola historia, con Jesús en el centro, en español.
+- [Ha Resucitado](https://luthersworld.com/es/aprende/ha-resucitado): La Semana Santa y la Pascua, del Domingo de Ramos a la tumba vacía, en español.
+- [Cuando Nos Reunimos](https://luthersworld.com/es/aprende/cuando-nos-reunimos): La forma del culto luterano y los tiempos del año de la iglesia, en español.
+- [Lavados y Alimentados](https://luthersworld.com/es/aprende/lavados-y-alimentados): El Bautismo, la confesión y la Santa Cena, con las explicaciones del Catecismo Menor de Lutero, en español.
 - [Palabras de la iglesia](https://luthersworld.com/es/palabras): Más de cien palabras de la iglesia en palabras sencillas.
 - [Las Cuatro de Hoy](https://luthersworld.com/es/hoy): El rompecabezas diario en español. El mismo rompecabezas del día que en inglés, con las palabras y explicaciones en español.
 - [Dibuja la Palabra](https://luthersworld.com/es/dibuja): El juego de dibujar y adivinar para grupos, con los cinco mazos en español.
 - [Detective del Domingo](https://luthersworld.com/es/domingo): El bingo silencioso del culto, con las 32 casillas y sus explicaciones en español.
+- [Guías](https://luthersworld.com/es/guias): Guías para la casa y la iglesia en español.
+- [Qué esperar en la iglesia](https://luthersworld.com/es/que-esperar): El culto, la Santa Cena, el Bautismo, la confirmación y un funeral, paso a paso.
+- [La Mesa de la Cocina](https://luthersworld.com/es/familias): Una oración corta y tres preguntas para cada parada, para las familias.
+- [Para líderes de grupo](https://luthersworld.com/es/lideres): Lo que enseña cada unidad del Camino de Lutero, con enlaces a hojas para imprimir y juegos.
+- [Hojas para imprimir](https://luthersworld.com/es/imprimibles): Una hoja por parada con sopa de letras y palabras clave, y la clave de respuestas.
+- [Memorizar](https://luthersworld.com/es/memorizar): Los Diez Mandamientos, el Credo, el Padrenuestro, los sacramentos, las oraciones diarias y frases de la vida de Lutero, para aprender de memoria en español.
+- [Rutas de lectura](https://luthersworld.com/es/rutas): Seis rutas cortas por temas a través de los libros y el Camino de Lutero, en español.
+- [Certificado](https://luthersworld.com/es/certificado): Un certificado para imprimir al terminar un libro o reunir todos los sellos.
+- [Acerca de](https://luthersworld.com/es/acerca): Por qué se hizo Luther's World y cómo se guarda tu progreso.
 
 ## Sister sites
 

@@ -167,3 +167,21 @@ function fpLevelSeg(el, game, onChange, labels) {
   });
   paint();
 }
+
+/* ============================================================
+   WINNER — the headline a team game ends on. Returns
+   { html, text } for names[] and scores[]: "Sheep win!", or
+   "It's a tie!" with the tied teams named. Colors come from the
+   team dots the game already uses.
+   ============================================================ */
+function fpWinner(names, scores, colors, es) {
+  if (!names || names.length < 2) return null;
+  var top = Math.max.apply(null, scores), who = [];
+  scores.forEach(function (s, i) { if (s === top) who.push(i); });
+  var esc = function (t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+  var text, color = colors && who.length === 1 ? colors[who[0]] : "var(--gold-deep)";
+  if (who.length === 1) text = es ? "¡Gana " + names[who[0]] + "!" : names[who[0]] + " wins!";
+  else text = es ? "¡Empate!" : "It's a tie!";
+  var line = names.map(function (n, i) { return '<span style="white-space:nowrap"><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:' + (colors ? colors[i] : "var(--ink3)") + ';margin-right:5px"></i>' + esc(n) + " " + scores[i] + "</span>"; }).join(" &nbsp; ");
+  return { text: text, html: '<div class="fp-winner"><p class="fp-winner-h" style="color:' + color + '">' + esc(text) + '</p><p class="fp-winner-s">' + line + '</p></div>' };
+}

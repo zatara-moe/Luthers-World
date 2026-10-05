@@ -1,20 +1,19 @@
 ---
-// luthersworld.com/es/aprende/...: El Camino del Credo en español.
+// luthersworld.com/es/aprende/...: los libros de Aprende la fe que ya están completos en español.
 import Page from "../../../layouts/Page.astro";
 import Lesson from "../../../components/Lesson.astro";
 import BookIndex from "../../../components/BookIndex.astro";
-import { spanishCreedBook, bookImage, shareImage, summary, type Book, type Stop } from "../../../lib/lessons";
+import { spanishBooks, bookImage, shareImage, summary, type Book, type Stop } from "../../../lib/lessons";
 import { lessonLd, bookLd } from "../../../lib/lesson-seo";
 import { SITE } from "../../../lib/site";
 
 export function getStaticPaths() {
-  const book = spanishCreedBook();
-  return [
+  return spanishBooks().flatMap((book) => [
     { params: { slug: book.home }, props: { book } },
     ...book.stops.map((stop) => ({ params: { slug: stop.slug }, props: { book, stop } })),
-  ];
+  ]);
 }
-const { book, stop } = Astro.props as { book: Book; stop?: Stop & { enSlug?: string } };
+const { book, stop } = Astro.props as { book: Book & { enHome: string }; stop?: Stop & { enSlug?: string } };
 const t = {
   stop: "Parada", chapter: "Capítulo", startStop: "Empieza esta parada", startChapter: "Empieza este capítulo",
   readings: "Lee en tu Biblia", terms: "Palabras para saber", more: "Sigue", next: "Siguiente",
@@ -40,7 +39,7 @@ if (stop) {
   description = summary(book.line);
   image = shareImage(SITE, `aprende/${book.home}`, bookImage(book.home));
   jsonld = bookLd(book, canonical, "es", (s) => `${SITE}/es/aprende/${s.slug}`, "Aprende la fe", learnUrl);
-  alternates = { en: `${SITE}/learn/creed-path`, es: canonical };
+  alternates = { en: `${SITE}/learn/${book.enHome}`, es: canonical };
 }
 ---
 <Page {title} {description} {canonical} {image} {root} {jsonld} {alternates} lang="es">

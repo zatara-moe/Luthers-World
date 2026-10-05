@@ -4,7 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <script>/* apply saved text size and theme before the first paint */(function(){try{var s=JSON.parse(localStorage.getItem("lw_v2")||"null"),p=s&&s.activePlayer,c=(p&&s.settings&&s.settings[p])||{},d=document.documentElement;d.style.fontSize={small:"100%",medium:"112.5%",large:"128%"}[c.textSize]||"112.5%";if(c.theme==="dark")d.setAttribute("data-theme","dark");["focus","easy","together"].forEach(function(k){if(c[k])d.classList.add("lw-"+k);});}catch(e){}})();</script>
-<style>html{background:#faf8f5}html[data-theme="dark"]{background:#1b1519}</style>
+<style>html{background:#faf8f5}html[data-theme="dark"]{background:#1b1519}.lg-btn.picked{opacity:1!important;box-shadow:0 0 0 3px var(--site-acc)!important}
+.lg-btn[disabled]:not(.picked){opacity:.45}
+</style>
 <title>Study: Match, Order, and Law or Gospel | Luther's World</title>
 <meta name="description" content="Three confirmation study exercises: match each part of the Small Catechism to its meaning, put Luther's life in order, and sort statements as Law or Gospel. Given freely, for confirmation classes and anyone studying on their own.">
 <meta property="og:site_name" content="Luther's World">
@@ -22,16 +24,18 @@
 <meta name="twitter:description" content="Match the catechism, order the events of Luther's life, and sort Law from Gospel. Free confirmation study exercises.">
 <meta name="twitter:image" content="https://luthersworld.com/og/study.jpg">
 <meta name="twitter:image:alt" content="Study the Catechism Match, order, and sort: the Small Catechism, Luther's life, and Law and Gospel.">
-<link rel="icon" href="favicon.svg?v=2026100559" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026100559">
+<link rel="icon" href="favicon.svg?v=2026100561" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026100561">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#5b2a54">
 <link rel="canonical" href="https://luthersworld.com/study">
+<link rel="alternate" hreflang="en" href="https://luthersworld.com/study">
+<link rel="alternate" hreflang="es" href="https://luthersworld.com/es/estudiar">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2026100559">
-<link rel="stylesheet" href="shell.css?v=2026100559">
+<link rel="stylesheet" href="styles.css?v=2026100561">
+<link rel="stylesheet" href="shell.css?v=2026100561">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":["WebPage","LearningResource"],"name":"Luther's World Study","url":"https://luthersworld.com/study","isAccessibleForFree":true,"learningResourceType":"Interactive Exercise","educationalUse":"Confirmation study","description":"Three confirmation study exercises: match each part of the Small Catechism to its meaning, put Luther's life in order, and sort statements as Law or Gospel.","about":[{"@type":"Person","name":"Martin Luther"},{"@type":"Thing","name":"Small Catechism"}],"isPartOf":{"@type":"WebSite","name":"Luther's World","url":"https://luthersworld.com/"}}
 </script>
@@ -311,15 +315,15 @@
 .lg-feedback .lgf-verdict{font-weight:700;display:block;margin-bottom:4px}
 .lg-next{margin-top:14px}
 </style>
-<link rel="stylesheet" href="buttons.css?v=2026100559">
+<link rel="stylesheet" href="buttons.css?v=2026100561">
 </head>
 <body>
-<script src="state.js?v=2026100559"></script>
-<script src="learn-modes.js?v=2026100559"></script>
-<script src="site-nav.js?v=2026100559"></script>
-<script src="shell.js?v=2026100559"></script>
+<script src="state.js?v=2026100561"></script>
+<script src="learn-modes.js?v=2026100561"></script>
+<script src="site-nav.js?v=2026100561"></script>
+<script src="shell.js?v=2026100561"></script>
 <script>if(typeof LWShell!=="undefined")LWShell.mount({page:"study"});</script>
-<script src="bottom-nav.js?v=2026100559"></script>
+<script src="bottom-nav.js?v=2026100561"></script>
 <script>setTimeout(function(){var m=document.querySelector("main.lw-building");if(m)m.classList.remove("lw-building");},1200);</script>
 
 <main class="col lw-main lw-building">
@@ -439,7 +443,7 @@
     <div id="view-lawgospel" style="display:none">
       <div class="part-name">Law or Gospel?</div>
       <div class="part-sub">The Law shows us what God commands, and where we fall short. The Gospel is what God freely gives us in Christ. Read each line and decide which one it is.</div>
-      <div class="lg-progress" id="lgProgress">Statement 1 of 14</div>
+      <div class="lg-progress" id="lgProgress">Statement 1 of 10</div>
       <div class="lg-card"><div class="lg-statement" id="lgStatement"></div></div>
       <div class="lg-choices">
         <button class="lg-btn law" id="lgLawBtn">This is Law</button>
@@ -505,14 +509,14 @@
   </footer>
 </main>
 
-<script src="worlds.js?v=2026100559"></script>
+<script src="worlds.js?v=2026100561"></script>
 <script>if(typeof LW!=="undefined"){var _t=LW.get("theme");if(_t==="dark")document.documentElement.setAttribute("data-theme","dark");}</script>
-<script src="engine.js?v=2026100559"></script>
-<script src="share-card.js?v=2026100559"></script>
-<script src="review.js?v=2026100559"></script>
-<script src="mastery.js?v=2026100559"></script>
-<script src="glossary-data.js?v=2026100559"></script>
-<script src="gloss-tap.js?v=2026100559"></script>
+<script src="engine.js?v=2026100561"></script>
+<script src="share-card.js?v=2026100561"></script>
+<script src="review.js?v=2026100561"></script>
+<script src="mastery.js?v=2026100561"></script>
+<script src="glossary-data.js?v=2026100561"></script>
+<script src="gloss-tap.js?v=2026100561"></script>
 <script>
 /* ============================================================
    THE SIX CHIEF PARTS — Luther's Small Catechism (1529).
@@ -894,7 +898,7 @@ var LAW_GOSPEL=[
  {text:"Treat each other with kindness and a soft heart, and forgive one another.",answer:"law",explain:"This one sounds warm, but it's still an instruction about how to act. Law can be gentle-sounding and still be Law."},
  {text:"Tell each other where you've fallen short, and carry each other in prayer.",answer:"law",explain:"An instruction to follow, even a good and healthy one. That still makes it Law."},
  {text:"Put your trust in the Lord Jesus, and salvation is yours.",answer:"gospel",explain:"This sounds like a command, but Luther taught that faith is not something we make by our own will. The Holy Spirit creates the very trust being called for, through the Word. The proclamation that brings faith is Gospel, not Law."},
- {text:"You've been saved by grace alone, received through faith: none of it earned, all of it given.",answer:"gospel",explain:"It directly rules out earning it, twice. About as clearly Gospel as a sentence gets."},
+ {text:"You've been saved by grace alone, received through faith: none of it earned, all of it given.",answer:"gospel",explain:"It rules out earning it twice: saved by grace, and none of it earned. All gift, so it is Gospel."},
  {text:"You were once distant from God; now Christ's own blood has brought you close.",answer:"gospel",explain:"Something done for you, already finished, not something left for you to do."},
  {text:"Bring me your exhaustion, he says, and I will give you rest in its place.",answer:"gospel",explain:"An invitation and a promise, not a performance to complete first."},
  {text:"There is nothing in this world, or beyond it, that can pull you out of God's love in Christ.",answer:"gospel",explain:"A promise about what can't undo God's love. Pure Gospel."},
@@ -902,7 +906,8 @@ var LAW_GOSPEL=[
 ];
 var lgSet=[],lgIdx=0,lgCorrectCount=0,lgMarks=[];
 function startLawGospel(){
-  lgSet=shuffle(LAW_GOSPEL);lgIdx=0;lgCorrectCount=0;lgMarks=[];
+  /* ten at a time, a fresh mix each set; 26 in a row was too many for one sitting */
+  lgSet=shuffle(LAW_GOSPEL).slice(0,10);lgIdx=0;lgCorrectCount=0;lgMarks=[];
   document.getElementById("lgDone").classList.remove("show");
   showLgCard();
 }
@@ -911,6 +916,9 @@ function showLgCard(){
   document.getElementById("lgNextWrap").style.display="none";
   document.getElementById("lgLawBtn").disabled=false;
   document.getElementById("lgGospelBtn").disabled=false;
+  document.getElementById("lgLawBtn").classList.remove("picked");
+  document.getElementById("lgGospelBtn").classList.remove("picked");
+  document.querySelector(".lg-choices").style.display="";
   document.getElementById("lgProgress").textContent="Statement "+(lgIdx+1)+" of "+lgSet.length;
   if(typeof LWGloss!=="undefined"){LWGloss.close();document.getElementById("lgStatement").innerHTML=LWGloss.mark(lgSet[lgIdx].text);}
   else document.getElementById("lgStatement").textContent=lgSet[lgIdx].text;
@@ -921,6 +929,8 @@ function answerLg(choice){
   if(right)lgCorrectCount++;lgMarks.push(right);
   document.getElementById("lgLawBtn").disabled=true;
   document.getElementById("lgGospelBtn").disabled=true;
+  document.getElementById(choice==="law"?"lgLawBtn":"lgGospelBtn").classList.add("picked");
+  document.getElementById("lgNextBtn").textContent=lgIdx>=lgSet.length-1?"See how you did":"Next statement";
   var fb=document.getElementById("lgFeedback");
   fb.classList.add("show",right?"right":"wrong");
   document.getElementById("lgVerdict").textContent=right?"That's right. This is "+item.answer.charAt(0).toUpperCase()+item.answer.slice(1)+".":"Not quite: this is actually "+item.answer.charAt(0).toUpperCase()+item.answer.slice(1)+".";
@@ -932,6 +942,9 @@ document.getElementById("lgGospelBtn").addEventListener("click",function(){answe
 document.getElementById("lgNextBtn").addEventListener("click",function(){
   lgIdx++;
   if(lgIdx>=lgSet.length){
+    document.getElementById("lgNextWrap").style.display="none";
+    document.querySelector(".lg-choices").style.display="none";
+    document.getElementById("lgProgress").textContent="Set done";
     document.getElementById("lgDline").textContent="You sorted "+lgCorrectCount+" of "+lgSet.length+" correctly. Law shows us what we owe; Gospel shows us what we're given.";
     document.getElementById("lgDone").classList.add("show");
     if(typeof fpStamp==="function" && lgCorrectCount>=Math.ceil(lgSet.length*0.67)) fpStamp("catechism","study");

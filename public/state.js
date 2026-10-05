@@ -258,6 +258,21 @@ var LW = (function () {
       state.settings[id][k] = v; save();
     },
 
+    /* every stamp this player has: trail stops (here) plus Learn the Faith
+       stops (kept by the lesson app under lw-creedpath-v1). The Passport,
+       the name menu, and anything else that says "N stamps" use this. */
+    allStampCount: function (playerId) {
+      var id = playerId || activeId(), n = 0;
+      var rec = state.progress[id] || {};
+      Object.keys(rec).forEach(function (w) { if (Object.keys(rec[w]).length) n++; });
+      try {
+        var comp = JSON.parse(localStorage.getItem("lw-creedpath-v1") || "{}") || {};
+        var pg = (((comp.people || {})[id]) || {}).prog || {};
+        Object.keys(pg).forEach(function (book) { var b = pg[book] || {}; Object.keys(b).forEach(function (k) { if (b[k] && b[k].stamped) n++; }); });
+      } catch (e) {}
+      return n;
+    },
+
     /* ---------- practice days ----------
        A plain list of local calendar days this player did something:
        finished a puzzle, a lesson step, a review, or the daily puzzle.

@@ -431,3 +431,8 @@ html[data-theme="dark"] body .sheet{--page:#faf8f5;--paper:#ffffff;--paper2:#f3f
 .fp-level{display:flex;align-items:center;gap:8px;margin:12px 0 2px;flex-wrap:wrap}
 .fp-level .dl{font-size:.85rem;font-weight:700;color:var(--ink3)}
 .fp-level-note{font-size:.84rem;color:var(--ink3);margin:0 0 12px;min-height:1.2em}
+
+/* team game winner headline (engine.js fpWinner) */
+.fp-winner{text-align:center;margin:4px 0 12px}
+.fp-winner-h{font-family:var(--display);font-weight:600;font-size:2rem;line-height:1.15;margin:0 0 6px}
+.fp-winner-s{font-weight:700;font-size:.95rem;color:var(--ink2);margin:0}
