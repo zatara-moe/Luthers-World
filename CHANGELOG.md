@@ -2,6 +2,25 @@
 
 Newest first.
 
+WHAT'S NEW (October 5, 2026, part 61b): PUZZLE CARDS, ONE TEXT STANDARD
+================================================================
+- Today's Four: every tile on the board now uses the same text size. The
+  board picks one size that fits the longest word, instead of shrinking
+  long words on their own (Katharina, Melanchthon and 1546 now match).
+- One typeface on every device. Buttons and game cards now use the same
+  face as body text (Atkinson Hyperlegible). Before, some devices showed a
+  second, slightly different face on buttons.
+- Answer cards across games share one style: bold, 12px corners. Short
+  labels at 1.05rem, sentence-length cards at .95rem, the small line under
+  a label at .8rem (Story or History, Who Said It, Verse Fade, Sunday
+  Spotter, In Order, Unlock, Study match cards, Timeline gaps).
+- Letter tiles (Unlock, Hidden Words) are both bold sans now.
+- Timeline Sort decks and Memorize "Practice by" modes now look and act
+  like every other toggle button on the site (same shape, same picked
+  color), English and Spanish.
+- Kept on purpose: things you read and judge (quotes, the timeline card
+  to place, the sketch word, statements) stay in the display serif.
+
 WHAT'S NEW (October 5, 2026, part 61): REAL RECALL AND HONEST SHARE CARDS
 ================================================================
 Verse Fade

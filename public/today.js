@@ -74,7 +74,7 @@
     });
     remaining().forEach(function(ti){
       var t=P.tiles[ti],b=document.createElement("button");b.type="button";
-      b.className="tf-tile"+(t.w.length>10?" xlong":t.w.length>7?" long":"")+(sel.indexOf(ti)>-1?" sel":"");
+      b.className="tf-tile"+(sel.indexOf(ti)>-1?" sel":"");
       b.textContent=t.w;b.setAttribute("aria-pressed",sel.indexOf(ti)>-1?"true":"false");b.dataset.ti=ti;
       b.onclick=function(){toggle(ti,b);};
       board.appendChild(b);
@@ -85,7 +85,21 @@
     submit.disabled=sel.length!==4||S.done;
     document.getElementById("tfShuffle").disabled=S.done;document.getElementById("tfClear").disabled=S.done||!sel.length;
     var acts=document.querySelector(".tf-acts");if(acts)acts.style.display=S.done?"none":"";
+    fit();
   }
+  /* every tile on the board gets the same text size: the largest size at
+     which the longest word still fits on one line in its tile */
+  var FIT=[1.05,.98,.92,.86,.8,.74,.68,.62];
+  function fit(){
+    var tiles=board.querySelectorAll(".tf-tile");if(!tiles.length)return;
+    for(var i=0;i<FIT.length;i++){
+      board.style.setProperty("--tf-fs",FIT[i]+"rem");
+      var ok=true;for(var j=0;j<tiles.length;j++){if(tiles[j].scrollWidth>tiles[j].clientWidth+1){ok=false;break;}}
+      if(ok)return;
+    }
+  }
+  var fitT;window.addEventListener("resize",function(){clearTimeout(fitT);fitT=setTimeout(fit,120);});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
   function toggle(ti,b){
     if(S.done)return;
     var at=sel.indexOf(ti);

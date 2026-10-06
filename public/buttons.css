@@ -223,3 +223,15 @@ html:root body :is(
 @media print{
   html:root body :is(.btn-primary,.glass,.start-btn,.next-btn,.go,.print,.mi-btn,.ret-btn,.new-btn,.due-btn,.lw-cel-btn,.lg-btn,.pr-btn,.tool-btn,.rev-btn,.vf-btn,.btn,.btn-secondary,.unit-link,.hint-btn,.sound-btn,.cb-nav,.tm-say,.pp-share,.pchip,.sb,.ex-tab,.set-tab,.seg button,.tool,.chip){box-shadow:none}
 }
+
+/* ---------- game filter pills (timeline decks, memorize modes) join the toggle family ---------- */
+html:root body :is(.ts-decks,.vf-modes) button{
+  border:none;border-radius:var(--lwb-radius);font-family:var(--lwb-font);font-weight:700;letter-spacing:.01em;
+  min-height:44px;padding:8px 18px;font-size:.95rem;line-height:1.25;text-shadow:none;
+  background:var(--lwb-sec);color:var(--lwb-sec-text);
+  box-shadow:inset 0 0 0 2px var(--lwb-sec-line),0 var(--lwb-edge-sec) 0 var(--lwb-sec-line);
+}
+html:root body :is(.ts-decks,.vf-modes) button[aria-pressed="true"]{
+  background:var(--lwb-on);color:var(--lwb-on-text);
+  box-shadow:inset 0 0 0 2px var(--lwb-on-line),0 var(--lwb-edge-sec) 0 var(--lwb-on-line);
+}

@@ -10,7 +10,7 @@
 html{font-size:112.5%}
 :root{
   --body:'Atkinson Hyperlegible',system-ui,sans-serif;
-  --body-btn:'Atkinson Hyperlegible Next','Atkinson Hyperlegible',system-ui,sans-serif;
+  --body-btn:'Atkinson Hyperlegible',system-ui,sans-serif; /* same face as --body: one family on every device */
   --display:'Source Serif 4',Georgia,serif;
   --story:var(--body);
 
@@ -327,6 +327,29 @@ html body .tm-mode button.on, html body .lw-toggle.on, html body .lw-sz.on{
   box-shadow:0 1px 2px color-mix(in srgb, var(--site-acc) 45%, transparent),0 4px 10px color-mix(in srgb, var(--site-acc) 30%, transparent)}
 html body .btn-primary, html body .tool-btn.primary, html body .done .next-btn{
   background:var(--grad-site-glass);box-shadow:var(--shadow-site-glass);color:#fff}
+
+/* 8. game cards: one standard for every puzzle.
+      - Answer cards (anything you tap to answer) share one face, one
+        weight, one corner and three text sizes: a short label, a
+        sentence-length card, and the small line under a label.
+      - On a board of tiles every tile uses the SAME size (Today's Four
+        sizes the whole board to its longest word; see today.js).
+      - Letter tiles (Hidden Words, Unlock, crossword, word search) are
+        the sans face, bold.
+      - Filter pills (decks, modes, exercises, parts) are one pill shape.
+      - Picker cards use the same title style as the trail cards. */
+:root{--t-card:1.05rem;--t-card-text:.95rem;--t-card-sub:.8rem;--card-radius:12px}
+html body .tf-tile, html body .ss-sq, html body .sh-btn, html body .ws-opt, html body .vf-opt,
+html body .io-card, html body .un-card, html body .mcard, html body .ts-gap button{
+  font-family:var(--body);border-radius:var(--card-radius);letter-spacing:0}
+html body .sh-btn, html body .vf-opt, html body .ws-opt b{font-size:var(--t-card);font-weight:700}
+html body .io-card, html body .un-card, html body .mcard{font-size:var(--t-card-text)}
+html body .io-card, html body .un-card, html body .mcard.term, html body .ts-gap button, html body .tf-tile, html body .ss-sq{font-weight:700}
+html body .sh-btn small, html body .ws-opt small{font-size:var(--t-card-sub);font-weight:400;color:var(--ink3)}
+html body .ws-opt{font-size:1rem}
+html body .tf-tile{font-size:var(--tf-fs,var(--t-card));padding:8px 6px}
+html body .hw-t, html body .un-tile{font-family:var(--body);font-weight:700}
+html body .io-set b{font-family:var(--body);font-weight:700;font-size:var(--t-h3,1.1rem)}
 
 /* dark mode: purple TEXT gets a lighter tint of the same plum so it stays
    readable; purple BUTTONS keep the deep plum so white labels hold contrast */
