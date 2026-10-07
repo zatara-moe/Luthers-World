@@ -334,7 +334,11 @@ html[data-theme="dark"] .gw-item.hit{box-shadow:0 0 0 2.5px var(--site-acc-text,
 .lw-forparents { margin: 12px 4px 0; font-size: .9rem; }
 .lw-forparents a { color: var(--site-acc); font-weight: 700; text-decoration: none; border-bottom: none; display: inline-flex; align-items: center; min-height: 44px; }
 html[data-theme="dark"] .lw-forparents a { color: var(--site-acc-text, #e3bddb); }
-.lw-ways { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.lw-ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+/* Today's Four spans the row; the three quick doors below it sit as compact tiles */
+.lw-ways .lw-way:not(#todayWay) { flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px 12px; }
+.lw-ways .lw-way:not(#todayWay) b { font-size: .95rem; }
+.lw-ways .lw-way:not(#todayWay) .lw-way-s { display: none; }
 .lw-ways #todayWay { grid-column: 1 / -1; box-shadow: 0 0 0 1.5px var(--gold), var(--shadow-sm); }
 .lw-ways #todayWay svg { stroke: var(--gold-deep, #6e5412); }
 .lw-way { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: var(--paper); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); text-decoration: none; color: var(--ink); min-height: 64px; transition: box-shadow .18s ease, transform .15s ease; }
@@ -343,7 +347,7 @@ html[data-theme="dark"] .lw-forparents a { color: var(--site-acc-text, #e3bddb);
 .lw-way b { display: block; font-size: 1rem; line-height: 1.25; }
 .lw-way-t { min-width: 0; }
 .lw-way-s { display: block; font-size: .82rem; color: var(--ink2); line-height: 1.35; margin-top: 2px; }
-@media (max-width: 400px) { .lw-way-s { display: none; } .lw-ways #todayWay .lw-way-s { display: block; } .lw-way { padding: 12px 14px; } }
+@media (max-width: 400px) { .lw-way { padding: 12px 14px; } .lw-ways .lw-way:not(#todayWay) { padding: 10px 10px; } }
 
 html[data-theme="dark"] .ins-tl, html[data-theme="dark"] .tl-next, html[data-theme="dark"] .fe-top,
 html[data-theme="dark"] .ins-reply a, html[data-theme="dark"] .ins-private a { color: var(--site-acc-text, #e3bddb); }

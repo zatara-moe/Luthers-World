@@ -11,13 +11,14 @@ var LW_CATALOG = {
     { id: "start", title: "New here?", sub: "For anyone new to faith, coming back, or never baptized.",
       items: [
         { title: "Start here", count: "8 short steps", line: "Who God is, who Jesus is, Easter, prayer, and what happens at church. No background needed.", href: "start.html", icon: "compass" },
-        { title: "En español", count: "El Camino del Credo y más", line: "The Creed Path, the Start here steps, and Church Words in Spanish, with the Creed and catechism translated from Luther's German.", href: "es/index.html", icon: "book" }
+        { title: "En español", count: "El Camino del Credo y más", line: "The Creed Path, the Start here steps, and Words to Know in Spanish, with the Creed and catechism translated from Luther's German.", href: "es/index.html", icon: "book" }
       ] },
-    { id: "ways", title: "Other ways in", sub: "See the whole story at a glance, follow a short themed path, or start from how you feel today.",
+    { id: "ways", title: "Other ways in", sub: "See the whole story at a glance, follow a short themed path, start from how you feel today, or look up a word.",
       items: [
         { title: "The timeline", count: "Drawn to scale", line: "Luther's life, two thousand years of the church, and the Bible's big story. Tap any part to go deeper.", href: "timeline.html", icon: "timeline" },
         { title: "Reading paths", count: "6 themed paths", line: "Who is Jesus? Getting ready for communion. When life is hard. A few stops at a time, across books and the trail.", href: "paths.html", icon: "path" },
-        { title: "How are you feeling?", count: "Start where you are", line: "Anxious, lonely, guilty, thankful? Pick a feeling and find lessons, prayers, and stories that speak to it.", href: "feelings.html", icon: "heart" }
+        { title: "How are you feeling?", count: "Start where you are", line: "Anxious, lonely, guilty, thankful? Pick a feeling and find lessons, prayers, and stories that speak to it.", href: "feelings.html", icon: "heart" },
+        { title: "Words to Know", count: "Plain meanings", line: "Hallowed, trespasses, Lamb of God, Wartburg: church words, Bible words, and Luther's world, and what they don't mean.", href: "words.html", icon: "info" }
       ] },
     { id: "faith", title: "Learn the Faith", sub: "Short, step-by-step books for confirmation and beyond. Keep a Bible nearby.",
       groups: [
@@ -44,7 +45,6 @@ var LW_CATALOG = {
         { title: "Memorize", count: "Three ways to practice", line: "The Commandments, the Creed, the Lord's Prayer, and more. Practice with fading words, first letters, or putting the pieces in order.", href: "verse-fade.html", icon: "fade" },
         { title: "Daily practice", count: "A few minutes", line: "A quick round of Bible skills, church words, and verses.", href: "confirmation.html#/practice", icon: "spark" },
         { title: "Today's Four", count: "One puzzle a day", line: "Sort sixteen church words into four groups. A new one every day.", href: "today.html", icon: "four" },
-        { title: "Church Words", count: "Plain meanings", line: "Old words, picture words, and worship words explained plainly: what they mean, and what they don't.", href: "words.html", icon: "info" },
         { title: "Browse by topic", count: "Find a stop", line: "Look up a stop by what you want to learn about.", href: "confirmation.html#/topics", icon: "search" }
       ] }
   ],
@@ -78,7 +78,7 @@ var LW_CATALOG = {
     { id: "home", title: "At home", sub: "For families and anyone getting ready for church.",
       items: [
         { title: "For parents", count: "Kitchen Table guides", line: "About ten minutes at the table: a short prayer and three questions for every stop in every book.", href: "parents.html", icon: "home" },
-        { title: "Church Words", count: "Plain meanings", line: "What hallowed, trespasses, and Lamb of God really mean. Handy before a service.", href: "words.html", icon: "info" },
+        { title: "Words to Know", count: "Plain meanings", line: "What hallowed, trespasses, and Lamb of God really mean. Handy before a service.", href: "words.html", icon: "info" },
         { title: "What to Expect at Church", count: "Picture guides", line: "Step by step: a worship service, communion, baptism, confirmation day, and a funeral.", href: "expect.html", icon: "compass" }
       ] },
     { id: "church", title: "At church", sub: "For group leaders, mentors, and teachers.",

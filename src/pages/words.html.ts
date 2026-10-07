@@ -6,5 +6,5 @@ export const GET = () =>
     dataFiles: ["public/glossary-data.js"],
     pageUrl: `${SITE}/words`,
     lang: "en",
-    setName: "Church words, in plain language",
+    setName: "Words to Know: church, Bible, and Luther, in plain language",
   }), { headers: { "Content-Type": "text/html; charset=utf-8" } });

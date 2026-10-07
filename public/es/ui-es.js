@@ -187,6 +187,8 @@ var LW_ES_UI = {
     "Learn the Faith": "Aprende la fe",
     "Luther's Trail": "El Camino de Lutero",
     "Church Words": "Palabras de la iglesia",
+    "Words to Know": "Palabras para conocer",
+    "All words to know": "Todas las palabras para conocer",
     "Start here": "Empieza aquí",
     "What to Expect at Church": "Qué esperar en la iglesia",
     "What to expect at church": "Qué esperar en la iglesia",

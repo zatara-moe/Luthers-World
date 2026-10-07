@@ -2,7 +2,7 @@
    LUTHER'S WORLD · TAP-TO-EXPLAIN (for pages outside the app)
    Makes church words tappable in any text. Tapping one opens a
    short meaning right below, with Listen, Close, and a link to
-   the full Church Words list.
+   the full Words to Know list.
 
    Uses the same word list as Learn the Faith (glossary-data.js,
    old words and picture words), so a word means the same thing
@@ -20,8 +20,8 @@ var LWGloss = (function () {
   /* Spanish pages (html lang="es") get Spanish labels and link to the Spanish word list. */
   var ES = (document.documentElement.getAttribute("lang") || "").indexOf("es") === 0;
   var TXT = ES
-    ? { know: "Palabras para conocer", good: "Bueno saber:", close: "Cerrar", all: "Todas las palabras de la iglesia", page: (location.pathname.indexOf("/es/") > -1 ? "palabras.html" : "es/palabras.html") }
-    : { know: "Words to know", good: "Good to know:", close: "Close", all: "All church words", page: "words.html" };
+    ? { know: "Palabras para conocer", good: "Bueno saber:", close: "Cerrar", all: "Todas las palabras para conocer", page: (location.pathname.indexOf("/es/") > -1 ? "palabras.html" : "es/palabras.html") }
+    : { know: "Words to know", good: "Good to know:", close: "Close", all: "All words to know", page: "words.html" };
   function termSlug(t) { return (ES && typeof lwSlug === "function") ? lwSlug(t) : slug(t); }
 
   function esc(s) {

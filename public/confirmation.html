@@ -634,9 +634,9 @@ function wordsInLesson(st){var list=stopWords(st);if(!list.length)return "";var 
   list=list.map(function(e,i){return {e:e,i:i,r:(c[e.t]||1)+((e.c==="old"||e.c==="picture"||e.a)?0:.5)};}).sort(function(a,b){return a.r-b.r||a.i-b.i;}).slice(0,6).map(function(x){return x.e;});
   list.sort(function(a,b){return a.t.localeCompare(b.t);});
   var es=isEs(),page=es?"es/palabras.html":"words.html";
-  return '<details class="card stack ins" data-ins="words"'+(UI.insOpen&&UI.insOpen.words?' open':'')+'><summary>'+(es?'Palabras de esta lección':'Words in this lesson')+'<small>'+(es?'Palabras de la iglesia que aparecen hoy, en palabras sencillas.':'Church words from today, in plain language.')+'</small></summary><dl class="ins-mean ins-words">'+
+  return '<details class="card stack ins" data-ins="words"'+(UI.insOpen&&UI.insOpen.words?' open':'')+'><summary>'+(es?'Palabras de esta lección':'Words in this lesson')+'<small>'+(es?'Palabras de hoy que vale la pena conocer, en palabras sencillas.':'Words from today worth knowing, in plain language.')+'</small></summary><dl class="ins-mean ins-words">'+
     list.map(function(e){return '<div><dt>'+esc(e.t)+'</dt><dd>'+esc(e.m)+(e.n?' <span class="small" style="display:block;margin-top:4px;color:var(--ink3)"><b>'+(es?'Bueno saber:':'Good to know:')+'</b> '+esc(e.n)+'</span>':'')+'</dd></div>';}).join("")+
-    '</dl><a class="small" href="'+page+'" style="font-weight:700;color:var(--acc-deep)">'+(es?'Todas las palabras de la iglesia ›':'All church words ›')+'</a></details>';}
+    '</dl><a class="small" href="'+page+'" style="font-weight:700;color:var(--acc-deep)">'+(es?'Todas las palabras para conocer ›':'All words to know ›')+'</a></details>';}
 function vStop(n,step){
   var st=stop(n);if(!st)return vHome();setAcc(st);
   var p=me();if(!p||p.role!=="student"){p=p;}

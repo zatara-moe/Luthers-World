@@ -1,4 +1,4 @@
-// Church Words / Palabras de la iglesia: build the word list into the page itself.
+// Words to Know / Palabras para conocer: build the word list into the page itself.
 //
 // The page still draws its list with its own script, exactly as before.
 // This runs that SAME script once at build time and saves the result into the

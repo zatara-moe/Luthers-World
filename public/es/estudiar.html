@@ -343,7 +343,7 @@ body.match-choose #matchPartsSection{margin-top:4px}
 <button class="ex-tab" data-ex="order">Ordenar los hechos</button>
 <button class="ex-tab" data-ex="lawgospel">Ley o Evangelio</button>
 <button class="ex-tab" data-ex="terms">Palabras clave por parada</button>
-<button class="ex-tab" data-ex="words">Palabras de la iglesia</button>
+<button class="ex-tab" data-ex="words">Palabras para conocer</button>
 </div>
 <p class="ex-age" id="exAge"></p>
 <div class="chip-wrap" id="chipWrap">
@@ -527,7 +527,7 @@ window.LW_STUDY_TXT={
   setDone:"Grupo terminado", lgDone:function(c,t){return "Acertaste "+c+" de "+t+". La Ley nos muestra lo que debemos; el Evangelio, lo que se nos regala.";},
   lgShareTitle:function(n){return "¿Ley o Evangelio? \u00b7 "+n+" frases";}, lgShareNote:"Morado: bien clasificada. Blanco: una para volver a pensar.",
   setOf:function(a,b){return "Parte "+a+" de "+b+".";}, pickWord:" Elige la palabra que cada pista describe.", matchClue:" Une cada pista con la palabra que describe.",
-  churchWord:"Palabra de la iglesia", keyTerm:"Palabra clave", choices:"Opciones", notThisOne:", no es esta", yes:"Sí: ", tryAnother:"Casi. Prueba otra.",
+  churchWord:"Palabra para conocer", keyTerm:"Palabra clave", choices:"Opciones", notThisOne:", no es esta", yes:"Sí: ", tryAnother:"Casi. Prueba otra.",
   isSomethingElse:function(last,lc){return esc(last)+" va con otra pista: \u201c"+esc(lc)+"\u201d.";},
   nextTerm:"Siguiente palabra \u203a", seeStamp:"Ver mi sello",
   wordsSetDone:function(n,name,left){return "Uniste "+n+" palabras de "+name+". Te faltan "+left+" en este grupo. Te las volveremos a mostrar en las próximas semanas para que no se te olviden.";},
@@ -538,7 +538,7 @@ window.LW_STUDY_TXT={
   readyKicker:"Para repasar", dueLine:function(n){return n===1?"Una tarjeta está lista para repasar.":n+" tarjetas están listas para repasar.";}, reviewNow:"Repasar ahora",
   review:"Repaso", reviewMeta:"Lo que ya aprendiste", allDueDone:"Eso es todo por hoy.", backToStudy:"Volver a estudiar", toReview:" por repasar",
   showAnswer:"Ver la respuesta", knewIt:"Me la sabía", notYet:"Todavía no", comesBack:"No pasa nada. Esta vuelve mañana.",
-  exLabel:{words:["Palabras de la iglesia","El glosario, grupo por grupo"],match:["¿Qué significa esto?","El Catecismo Menor, parte por parte"],order:["Ordenar los hechos","La vida de Lutero, en orden"],lawgospel:["¿Ley o Evangelio?","La distinción central luterana"],terms:["Palabras clave","Las personas y los lugares, parada por parada"]},
+  exLabel:{words:["Palabras para conocer","El glosario, grupo por grupo"],match:["¿Qué significa esto?","El Catecismo Menor, parte por parte"],order:["Ordenar los hechos","La vida de Lutero, en orden"],lawgospel:["¿Ley o Evangelio?","La distinción central luterana"],terms:["Palabras clave","Las personas y los lugares, parada por parada"]},
   exAge:{words:"Lee el significado y elige la palabra. Ocho palabras a la vez, grupo por grupo.",match:"Une cada frase con la explicación de Lutero. ¿Palabras nuevas? Toca una en Palabras para conocer.",order:"Pon en orden momentos de la vida de Lutero, del más antiguo al más reciente.",lawgospel:"Lee cada frase y decide: ¿es un mandato o un regalo? Cada respuesta trae una razón corta.",terms:"Las palabras clave de cada parada del Camino de Lutero, una pista a la vez."},
   mastSub:function(total,heart,due){return total+" en repaso, "+heart+" de memoria"+(due?", "+due+" listas para repasar":"")+".";}
 };

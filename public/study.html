@@ -343,7 +343,7 @@ body.match-choose #matchPartsSection{margin-top:4px}
       <button class="ex-tab" data-ex="order">Order the events</button>
       <button class="ex-tab" data-ex="lawgospel">Law or Gospel</button>
       <button class="ex-tab" data-ex="terms">Key terms by stop</button>
-      <button class="ex-tab" data-ex="words">Church words</button>
+      <button class="ex-tab" data-ex="words">Words to know</button>
     </div>
     <p class="ex-age" id="exAge"></p>
     <div class="chip-wrap" id="chipWrap">
@@ -541,7 +541,7 @@ window.LW_STUDY_TXT={
   setDone:"Set done", lgDone:function(c,t){return "You sorted "+c+" of "+t+" correctly. Law shows us what we owe; Gospel shows us what we're given.";},
   lgShareTitle:function(n){return "Law or Gospel? \u00b7 "+n+" statements";}, lgShareNote:"Purple is sorted right. White is one to think about again.",
   setOf:function(a,b){return "Set "+a+" of "+b+".";}, pickWord:" Pick the word each clue describes.", matchClue:" Match each clue to the word it describes.",
-  churchWord:"Church word", keyTerm:"Key term", choices:"Choices", notThisOne:", not this one", yes:"Yes: ", tryAnother:"Not quite. Try another.",
+  churchWord:"Word to know", keyTerm:"Key term", choices:"Choices", notThisOne:", not this one", yes:"Yes: ", tryAnother:"Not quite. Try another.",
   isSomethingElse:function(last,lc){return esc(last.charAt(0)+last.slice(1).toLowerCase())+" is something else: "+esc(lc.charAt(0).toLowerCase()+lc.slice(1))+".";},
   nextTerm:"Next term \u203a", seeStamp:"See my stamp",
   wordsSetDone:function(n,name,left){return "You matched "+n+" words from "+name+". "+left+" more to go in this group. They will come back for review over the next few weeks so they stay put.";},
@@ -552,7 +552,7 @@ window.LW_STUDY_TXT={
   readyKicker:"Ready to review", dueLine:function(n){return n===1?"One card is ready to come back to.":n+" cards are ready to come back to.";}, reviewNow:"Review now",
   review:"Review", reviewMeta:"What you have already learned", allDueDone:"That's everything due today.", backToStudy:"Back to study", toReview:" to review",
   showAnswer:"Show the answer", knewIt:"I knew it", notYet:"Not yet", comesBack:"No trouble. This one comes back tomorrow.",
-  exLabel:{words:["Church Words","The glossary, group by group"],match:["What Does This Mean?","The Small Catechism, part by part"],order:["Order the Events","Luther's life, in sequence"],lawgospel:["Law or Gospel?","The core Lutheran distinction"],terms:["Key Terms","The people and places, stop by stop"]},
+  exLabel:{words:["Words to Know","The glossary, group by group"],match:["What Does This Mean?","The Small Catechism, part by part"],order:["Order the Events","Luther's life, in sequence"],lawgospel:["Law or Gospel?","The core Lutheran distinction"],terms:["Key Terms","The people and places, stop by stop"]},
   exAge:{words:"Read the meaning and pick the word it describes. Eight words at a time, group by group.",match:"Match each line to Luther's explanation. New words? Tap one under Words to know.",order:"Put eight moments from Luther's life in order, from earliest to latest.",lawgospel:"Read each line and decide: is it a command, or a gift? Each answer comes with a short reason.",terms:"The key words from each stop on Luther's Trail, one clue at a time."},
   mastSub:function(total,heart,due){return total+" in review, "+heart+" by heart"+(due?", "+due+" ready now":"")+".";}
 };

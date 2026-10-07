@@ -27,6 +27,23 @@ Church Words / Palabras de la iglesia
 - Every new entry was checked by an independent reviewer for Lutheran
   teaching, history, fairness to other churches, reading level, and
   Spanish. Fixes from that review are in.
+- Renamed: "Church Words" is now "Words to Know" (Spanish: "Palabras
+  para conocer"). The list grew past church words to Bible words and the
+  people and places of Luther's story (Wartburg, Charles V, the printing
+  press), so the old name no longer fit. The new name matches the "Words
+  to know" rows already used in Study and the lessons. The page title and
+  description now say "glossary" so search and page-find catch it, while
+  menus keep the plain name. Same web address (words.html, palabras.html).
+  "Church words" stays where it means exactly that: the Hidden Words deck
+  of that name, Today's Four, and the What to Expect section. New share
+  images for both pages.
+- Home page: Words to Know (then called Church Words) is now one tap from the home page, in the
+  quick row under Today's Four (with "How do you feel?" and "The
+  timeline"), laid out as three compact tiles. Before, the home page had
+  no path to the glossary at all; the nearest was two taps away at the
+  very bottom of the Learn page. On Learn, Church Words moved up into
+  "Other ways in". On the Spanish home, "Palabras de la iglesia" moved
+  up to sit right under "Empieza aquí".
 - Under the hood: the English lesson content (all nine books, creeds,
   readings, reading checks, memory lines) moved out of the lesson app
   into books.js, next to the Spanish es/books-es.js. The app and the
