@@ -18,7 +18,7 @@ var LW_CATALOG = {
         { title: "The timeline", count: "Drawn to scale", line: "Luther's life, two thousand years of the church, and the Bible's big story. Tap any part to go deeper.", href: "timeline.html", icon: "timeline" },
         { title: "Reading paths", count: "6 themed paths", line: "Who is Jesus? Getting ready for communion. When life is hard. A few stops at a time, across books and the trail.", href: "paths.html", icon: "path" },
         { title: "How are you feeling?", count: "Start where you are", line: "Anxious, lonely, guilty, thankful? Pick a feeling and find lessons, prayers, and stories that speak to it.", href: "feelings.html", icon: "heart" },
-        { title: "Words to Know", count: "Plain meanings", line: "Hallowed, trespasses, Lamb of God, Wartburg: church words, Bible words, and Luther's world, and what they don't mean.", href: "words.html", icon: "info" }
+        { title: "Words to Know", count: "The glossary", line: "Hallowed, trespasses, Lamb of God, Wartburg: church words, Bible words, and Luther's world, and what they don't mean.", href: "words.html", icon: "info" }
       ] },
     { id: "faith", title: "Learn the Faith", sub: "Short, step-by-step books for confirmation and beyond. Keep a Bible nearby.",
       groups: [
@@ -78,7 +78,7 @@ var LW_CATALOG = {
     { id: "home", title: "At home", sub: "For families and anyone getting ready for church.",
       items: [
         { title: "For parents", count: "Kitchen Table guides", line: "About ten minutes at the table: a short prayer and three questions for every stop in every book.", href: "parents.html", icon: "home" },
-        { title: "Words to Know", count: "Plain meanings", line: "What hallowed, trespasses, and Lamb of God really mean. Handy before a service.", href: "words.html", icon: "info" },
+        { title: "Words to Know", count: "The glossary", line: "What hallowed, trespasses, and Lamb of God really mean. Handy before a service.", href: "words.html", icon: "info" },
         { title: "What to Expect at Church", count: "Picture guides", line: "Step by step: a worship service, communion, baptism, confirmation day, and a funeral.", href: "expect.html", icon: "compass" }
       ] },
     { id: "church", title: "At church", sub: "For group leaders, mentors, and teachers.",

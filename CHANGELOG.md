@@ -27,6 +27,11 @@ Church Words / Palabras de la iglesia
 - Every new entry was checked by an independent reviewer for Lutheran
   teaching, history, fairness to other churches, reading level, and
   Spanish. Fixes from that review are in.
+- Home tiles say what they are: on tablets and desktops the three quick
+  tiles show their one-line captions again ("The glossary: church, Bible,
+  Luther" under Words to Know); on phones under 480px the captions hide
+  to keep the row compact. Hub cards label Words to Know as "The
+  glossary", and the page's eyebrow reads "Words to know · The glossary".
 - Renamed: "Church Words" is now "Words to Know" (Spanish: "Palabras
   para conocer"). The list grew past church words to Bible words and the
   people and places of Luther's story (Wartburg, Charles V, the printing

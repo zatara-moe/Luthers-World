@@ -188,6 +188,8 @@ var LW_ES_UI = {
     "Luther's Trail": "El Camino de Lutero",
     "Church Words": "Palabras de la iglesia",
     "Words to Know": "Palabras para conocer",
+    "The glossary": "El glosario",
+    "The glossary: church, Bible, Luther": "El glosario: la iglesia, la Biblia y Lutero",
     "All words to know": "Todas las palabras para conocer",
     "Start here": "Empieza aquí",
     "What to Expect at Church": "Qué esperar en la iglesia",
