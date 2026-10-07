@@ -304,8 +304,8 @@ var LW_ES_UI = {
     "For confirmation, for anyone new to faith, and for anyone curious.": "Para la confirmación, para quien empieza en la fe y para quien tiene curiosidad.",
     "What should we call you?": "¿Cómo te llamamos?",
     "First name or a nickname": "Tu nombre o un apodo",
-    "No account and no email. Your progress stays on this device.": "Sin cuenta y sin correo. Tu avance se queda en este dispositivo.",
-    "I'm a parent, mentor, or group leader": "Acompaño a alguien: soy de su familia, su mentor o líder de grupo",
+    "A first name or a nickname is fine, or leave it blank. No account and no email. Your progress stays on this device.": "Puedes poner tu nombre o un apodo, o dejarlo en blanco. Sin cuenta y sin correo. Tu avance se queda en este dispositivo.",
+    "I'm a parent, mentor, or group leader": "Acompaño a alguien: soy de su familia, su madrina o padrino, o líder de grupo",
 
     /* ---------- home, after the name ---------- */
     "Go in any order, at your own pace. Keep a Bible nearby.": "Ve en el orden que quieras, a tu ritmo. Ten una Biblia cerca.",
@@ -620,7 +620,7 @@ var LW_ES_UI = {
     ". Saved lines go in your pocket. At Stop 5 of The Creed Path they become your own creed.": ". Las frases guardadas van a tu bolsillo. En la parada 5 de El Camino del Credo se convierten en tu propio credo.",
     "In our words": "En nuestras palabras",
     "Have a Bible? Optional": "¿Tienes una Biblia? Es opcional",
-    "Use the table of contents in the front. No Bible?": "Usa el índice al principio. ¿No tienes Biblia?",
+    "Use the table of contents in the front. No Bible?": "Si no sabes dónde está, usa el índice de tu Biblia. ¿No tienes Biblia?",
     "Read the whole passage": "Leer el pasaje completo",
     "(opens a new tab)": "(se abre en otra pestaña)",
     "I found it": "Lo encontré",
@@ -633,6 +633,7 @@ var LW_ES_UI = {
     "Read the clue aloud": "Leer la pista en voz alta",
     "New words? That's fine. Guess, and every wrong answer explains itself. Nothing is scored.": "¿Palabras nuevas? No pasa nada. Adivina: cada respuesta equivocada te explica por qué. Aquí no hay puntos.",
     "Already in your pocket": "Ya está en tu bolsillo",
+    "Your pocket is empty so far": "Tu bolsillo está vacío todavía",
     "Not quite. Try another.": "Casi. Prueba otra.",
     "Why it matters": "Por qué importa",
     "Next term ›": "Siguiente palabra ›",
@@ -685,6 +686,7 @@ var LW_ES_UI = {
     "Write a line, or tap words that fit. There's no wrong answer.": "Escribe una frase o toca las palabras que vayan contigo. No hay respuestas equivocadas.",
     "Rather not write? Tap words above, or say your answer out loud.": "¿Prefieres no escribir? Toca palabras de arriba o di tu respuesta en voz alta.",
     "your idea": "tu idea",
+    "from Talk": "de Piensa",
 
     /* ---------- Reflect, Talk, Go, Keep ---------- */
     "Creeds are written with many minds and hearts. Hear someone else's answer next to yours.": "Los credos se escriben con muchas mentes y muchos corazones. Escucha la respuesta de otra persona junto a la tuya.",
@@ -751,7 +753,7 @@ var LW_ES_UI = {
     [/^(.+) · (\d+) of (\d+) stamps?$/, "$1 · $2 de $3 sellos"],
     [/^Your pocket: (\d+) saved lines?$/, function (m, n) { return "Tu bolsillo: " + n + (n === "1" ? " frase guardada" : " frases guardadas"); }],
     [/^Saved to your pocket · (\d+) lines?$/, function (m, n) { return "Guardado en tu bolsillo · " + n + (n === "1" ? " frase" : " frases"); }],
-    [/^(\d+) lines? in your pocket$/, function (m, n) { return n + (n === "1" ? " frase" : " frases") + " en tu bolsillo"; }],
+    [/^(\d+) lines? in your pocket$/, function (m, n) { return n === "0" ? "Tu bolsillo está vacío todavía" : n + (n === "1" ? " frase" : " frases") + " en tu bolsillo"; }],
     [/^Pocket \((\d+)\)$/, "Bolsillo ($1)"],
     [/^(\d+) key terms?$/, function (m, n) { return n + (n === "1" ? " palabra clave" : " palabras clave"); }],
     [/^(\d+) short steps, about (\d+) minutes each\.$/, "$1 pasos cortos, de unos $2 minutos cada uno."],
@@ -776,7 +778,7 @@ var LW_ES_UI = {
     [/^Print all (\d+)$/, "Imprimir las $1"],
     [/^Find (.+) in your Bible and read it\.$/, "Busca $1 en tu Biblia y léelo."],
     [/^You chose: (.+)$/, "Elegiste: $1"],
-    [/^Find (.+) and answer one question from the page\.$/, "Busca $1 y responde una pregunta sobre lo que dice."],
+    [/^Find (.+) in your Bible, then tap I found it to see one question about it\.$/, "Busca $1 en tu Biblia y luego toca Lo encontré para ver una pregunta sobre lo que dice."],
 
     /* names of stops, chapters and books inside a label */
     [/^Unlocks with Chapter (\d+): (.+)$/, function (m, n, a) { return "Se abre con el capítulo " + n + ": " + (LW_ES_UI.exact[a] || a); }],

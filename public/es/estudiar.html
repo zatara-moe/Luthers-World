@@ -4,12 +4,12 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, user-scalable=yes" name="viewport"/>
-<script src="../lang.js?v=2026100561"></script>
+<script src="../lang.js?v=2026100662"></script>
 <script>/* apply saved text size and theme before the first paint */(function(){try{var s=JSON.parse(localStorage.getItem("lw_v2")||"null"),p=s&&s.activePlayer,c=(p&&s.settings&&s.settings[p])||{},d=document.documentElement;d.style.fontSize={small:"100%",medium:"112.5%",large:"128%"}[c.textSize]||"112.5%";if(c.theme==="dark")d.setAttribute("data-theme","dark");["focus","easy","together"].forEach(function(k){if(c[k])d.classList.add("lw-"+k);});}catch(e){}})();</script>
 <style>html{background:#faf8f5}html[data-theme="dark"]{background:#1b1519}.lg-btn.picked{opacity:1!important;box-shadow:0 0 0 3px var(--site-acc)!important}
 .lg-btn[disabled]:not(.picked){opacity:.45}
 </style>
-<title>Estudiar: palabras clave, orden y Ley o Evangelio | Luther's World</title>
+<title>Estudiar: cinco maneras de practicar | Luther's World</title>
 <meta content="Ejercicios gratis para la confirmación: palabras clave de cada parada del Camino de Lutero, la vida de Lutero en orden y frases para separar en Ley o Evangelio." name="description"/>
 <meta content="Luther's World" property="og:site_name"/>
 <meta content="website" property="og:type"/>
@@ -26,8 +26,8 @@
 <meta content="Palabras clave, la vida de Lutero en orden y Ley o Evangelio. Ejercicios gratis para la confirmación." name="twitter:description"/>
 <meta content="https://luthersworld.com/og/study.jpg" name="twitter:image"/>
 <meta content="Estudiar. Palabras clave, la vida de Lutero en orden y Ley o Evangelio." name="twitter:image:alt"/>
-<link href="../favicon.svg?v=2026100561" rel="icon" type="image/svg+xml"/>
-<link href="../apple-touch-icon.png?v=2026100561" rel="apple-touch-icon"/>
+<link href="../favicon.svg?v=2026100662" rel="icon" type="image/svg+xml"/>
+<link href="../apple-touch-icon.png?v=2026100662" rel="apple-touch-icon"/>
 <link href="../manifest.json" rel="manifest"/>
 <meta content="#5b2a54" name="theme-color"/>
 <link href="https://luthersworld.com/es/estudiar" rel="canonical"/>
@@ -36,10 +36,10 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Source+Serif+4:wght@600&amp;display=swap" rel="stylesheet"/>
-<link href="../styles.css?v=2026100561" rel="stylesheet"/>
-<link href="../shell.css?v=2026100561" rel="stylesheet"/>
+<link href="../styles.css?v=2026100662" rel="stylesheet"/>
+<link href="../shell.css?v=2026100662" rel="stylesheet"/>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": ["WebPage", "LearningResource"], "name": "Estudiar para la confirmación: palabras clave, orden y Ley o Evangelio", "url": "https://luthersworld.com/es/estudiar", "inLanguage": "es", "isAccessibleForFree": true, "description": "Ejercicios gratis para la confirmación: palabras clave de cada parada del Camino de Lutero, la vida de Lutero en orden y frases para separar en Ley o Evangelio.", "isPartOf": {"@type": "WebSite", "name": "Luther's World", "url": "https://luthersworld.com/es"}}
+{"@context": "https://schema.org", "@type": ["WebPage", "LearningResource"], "name": "Estudiar para la confirmación: cinco maneras de practicar", "url": "https://luthersworld.com/es/estudiar", "inLanguage": "es", "isAccessibleForFree": true, "description": "Ejercicios gratis para la confirmación: palabras clave de cada parada del Camino de Lutero, la vida de Lutero en orden y frases para separar en Ley o Evangelio.", "isPartOf": {"@type": "WebSite", "name": "Luther's World", "url": "https://luthersworld.com/es"}}
 </script>
 <style>
 .puzzle-area{padding:22px 0 0}
@@ -91,6 +91,10 @@
 .parts-section{padding:32px 0 0;border-top:1px solid var(--rule);margin-top:28px}
 .ws-title{font-size:1.15rem;font-weight:700;margin-bottom:4px}
 .ws-sub{font-size:.9rem;color:var(--ink2);margin-bottom:14px}
+/* chooser first: until a part is picked, the match board stays out of the way */
+body.match-choose #view-match > :not(.tracker){display:none}
+body.match-choose #chipWrap{display:none!important}
+body.match-choose #matchPartsSection{margin-top:4px}
 /* ── RETURN BAR — on a phone the six part cards push the exercise itself
    off screen. This slides up once the exercise scrolls out of view so a
    thumb can get back without scrolling past everything. ── */
@@ -317,28 +321,29 @@
 .lg-feedback .lgf-verdict{font-weight:700;display:block;margin-bottom:4px}
 .lg-next{margin-top:14px}
 </style>
-<link href="../buttons.css?v=2026100561" rel="stylesheet"/>
+<link href="../buttons.css?v=2026100662" rel="stylesheet"/>
 
 </head>
 <body>
-<script src="../state.js?v=2026100561"></script>
-<script src="../learn-modes.js?v=2026100561"></script>
-<script src="../site-nav.js?v=2026100561"></script>
-<script src="../shell.js?v=2026100561"></script>
+<script src="../state.js?v=2026100662"></script>
+<script src="../learn-modes.js?v=2026100662"></script>
+<script src="../site-nav.js?v=2026100662"></script>
+<script src="../shell.js?v=2026100662"></script>
 <script>if(typeof LWShell!=="undefined")LWShell.mount({page:"study",base:"../"});</script>
-<script src="../bottom-nav.js?v=2026100561"></script>
+<script src="../bottom-nav.js?v=2026100662"></script>
 <script>setTimeout(function(){var m=document.querySelector("main.lw-building");if(m)m.classList.remove("lw-building");},1200);</script>
 <main class="col lw-main lw-building">
-<h1 class="sr-only">Estudiar para la confirmación: palabras clave, orden y Ley o Evangelio</h1>
+<h1 class="sr-only">Estudiar para la confirmación: cinco maneras de practicar</h1>
 <div class="puzzle-area">
 <div class="pa-head"><span class="pa-badge" id="pageBadge">Estudiar</span><span class="pa-meta" id="paMeta"></span></div>
-<p class="study-intro">Tres maneras de estudiar la historia de Lutero y la fe, a tu propio ritmo.</p>
+<p class="study-intro">Cinco maneras de estudiar la historia de Lutero y la fe, a tu propio ritmo.</p>
 <div class="lw-acc lw-acc-note" style="margin:0 0 14px"><details><summary><span><h2 class="lw-acc-q">Lo que estás aprendiendo de memoria</h2><span class="lw-acc-sub" id="mastSub">Cada tarjeta y palabra en repaso, grupo por grupo.</span></span></summary><div class="lw-acc-body" id="mastBox"></div></details></div>
 <div class="ex-tabs" id="exTabs">
 <button class="ex-tab" data-ex="match">Unir significados</button>
 <button class="ex-tab" data-ex="order">Ordenar los hechos</button>
 <button class="ex-tab" data-ex="lawgospel">Ley o Evangelio</button>
 <button class="ex-tab" data-ex="terms">Palabras clave por parada</button>
+<button class="ex-tab" data-ex="words">Palabras de la iglesia</button>
 </div>
 <p class="ex-age" id="exAge"></p>
 <div class="chip-wrap" id="chipWrap">
@@ -454,8 +459,8 @@
 </div>
 </div>
 <section class="parts-section" id="matchPartsSection">
-<div class="ws-title">Las siete partes, con tu avance</div>
-<div class="ws-sub">La misma lista de arriba, con lo que llevas en cada una.</div>
+<div class="ws-title" id="partsTitle">Elige una parte para empezar</div>
+    <div class="ws-sub" id="partsSub">Siete partes del Catecismo Menor. Toca una y luego une cada frase con la explicación de Lutero.</div>
 <div class="part-grid" id="partGrid"></div>
 <p class="study-more"></p>
 </section>
@@ -469,7 +474,7 @@
 <div class="mi-body">
 <span class="mi-kicker">También aquí</span>
 <span class="mi-title">Apréndelo de memoria</span>
-<span class="mi-text">Los Mandamientos, el Credo, el Padrenuestro y más, con palabras que se van borrando. Por ahora en inglés.</span>
+<span class="mi-text">Los Mandamientos, el Credo, el Padrenuestro y más, con palabras que se van borrando.</span>
 </div>
 <a class="mi-btn" href="memorizar.html">Practicar de memoria</a>
 </section>
@@ -493,942 +498,52 @@
 <p><a href="../study.html" hreflang="en" lang="en">Study in English</a></p>
 </footer>
 </main>
-<script src="../worlds.js?v=2026100561"></script>
-<script src="worlds-es.js?v=2026100561"></script>
+<script src="../worlds.js?v=2026100662"></script>
+<script src="worlds-es.js?v=2026100662"></script>
 <script>if(typeof LW!=="undefined"){var _t=LW.get("theme");if(_t==="dark")document.documentElement.setAttribute("data-theme","dark");}</script>
-<script src="../engine.js?v=2026100561"></script>
-<script src="../share-card.js?v=2026100561"></script>
-<script src="../review.js?v=2026100561"></script>
-<script src="../mastery.js?v=2026100561"></script>
-<script src="../glossary-data.js?v=2026100561"></script>
-<script src="../gloss-tap.js?v=2026100561"></script>
-<script src="study-parts-es.js?v=2026100561"></script>
+<script src="../engine.js?v=2026100662"></script>
+<script src="../share-card.js?v=2026100662"></script>
+<script src="../review.js?v=2026100662"></script>
+<script src="../mastery.js?v=2026100662"></script>
+<script src="../glossary-data.js?v=2026100662"></script>
+<script src="glossary-es.js?v=2026100662"></script>
+<script src="../gloss-tap.js?v=2026100662"></script>
+<script src="study-parts-es.js?v=2026100662"></script>
 <script>
-/* ============================================================
-   THE SIX CHIEF PARTS — Luther's Small Catechism (1529).
-   All wording is taken directly from the 1921 Triglot Concordia
-   translation, which is in the public domain. It is the same
-   text, in the public domain. No paraphrase.
-   ============================================================ */
-var PARTS = window.LW_STUDY_PARTS_ES || [
- {key:"commandments", name:"The Ten Commandments", icon:"tablet", sub:"Match each commandment to Luther\u2019s explanation from the Small Catechism.", leftLabel:"The commandment",
-  pairs:[
-   ["You shall have no other gods.","We should fear, love, and trust in God above all things."],
-   ["You shall not misuse God\u2019s name.","We should fear and love God that we may not curse, swear, use witchcraft, lie, or deceive by His name, but call upon it in every trouble, pray, praise, and give thanks."],
-   ["Remember the Sabbath day.","We should fear and love God that we may not despise preaching and His Word, but hold it sacred, and gladly hear and learn it."],
-   ["Honor your father and mother.","We should fear and love God that we may not despise nor anger our parents and masters, but give them honor, serve, obey, and hold them in love and esteem."],
-   ["You shall not murder.","We should fear and love God that we may not hurt nor harm our neighbor in his body, but help and befriend him in every bodily need."],
-   ["You shall not commit adultery.","We should fear and love God that we may lead a chaste and decent life in words and deeds, and each love and honor his spouse."],
-   ["You shall not steal.","We should fear and love God that we may not take our neighbor\u2019s money or property, nor get them by false ware or dealing, but help him to improve and protect his property and business."],
-   ["You shall not give false testimony.","We should fear and love God that we may not deceitfully belie, betray, slander, or defame our neighbor, but defend him, speak well of him, and put the best construction on everything."],
-   ["You shall not covet your neighbor\u2019s house.","We should fear and love God that we may not craftily seek to get our neighbor\u2019s inheritance or house, and obtain it by a show of right, but help and be of service to him in keeping it."],
-   ["You shall not covet your neighbor\u2019s wife or workers.","We should fear and love God that we may not estrange, force, or entice away our neighbor\u2019s wife, servants, or cattle, but urge them to stay and do their duty."]
-  ]},
- {key:"creed", name:"The Apostles\u2019 Creed", icon:"cross", sub:"Match each article of the Creed to Luther\u2019s explanation from the Small Catechism.", leftLabel:"The article",
-  pairs:[
-   ["The First Article: Creation","I believe that God has made me and all creatures; that He has given me my body and soul, eyes, ears, and all my limbs, my reason, and all my senses, and still preserves them; in addition thereto, clothing and shoes, meat and drink, house and homestead, wife and children, fields, cattle, and all my goods; that He provides me richly and daily with all that I need to support this body and life, protects me from all danger, and guards me and preserves me from all evil; and all this out of pure, fatherly, divine goodness and mercy, without any merit or worthiness in me; for all which I owe it to Him to thank, praise, serve, and obey Him. This is most certainly true."],
-   ["The Second Article: Redemption","I believe that Jesus Christ, true God, begotten of the Father from eternity, and also true man, born of the Virgin Mary, is my Lord, who has redeemed me, a lost and condemned creature, purchased and won me from all sins, from death, and from the power of the devil, not with gold or silver, but with His holy, precious blood and with His innocent suffering and death, in order that I may be His own, and live under Him in His kingdom, and serve Him in everlasting righteousness, innocence, and blessedness, even as He is risen from the dead, lives and reigns to all eternity. This is most certainly true."],
-   ["The Third Article: Sanctification","I believe that I cannot by my own reason or strength believe in Jesus Christ, my Lord, or come to Him; but the Holy Ghost has called me by the Gospel, enlightened me with His gifts, sanctified and kept me in the true faith; even as He calls, gathers, enlightens, and sanctifies the whole Christian Church on earth, and keeps it with Jesus Christ in the one true faith; in which Christian Church He forgives daily and richly all sins to me and all believers, and at the last day will raise up me and all the dead, and will give to me and to all believers in Christ everlasting life. This is most certainly true."]
-  ]},
- {key:"lordsprayer", name:"The Lord\u2019s Prayer", icon:"hands", sub:"Match each petition to Luther\u2019s explanation from the Small Catechism.", leftLabel:"The petition",
-  pairs:[
-   ["Our Father who art in heaven","God thereby tenderly induces us to believe that He is our true Father, and that we are His true children, so that we may with all boldness and confidence ask Him as dear children ask their dear father."],
-   ["Hallowed be Thy name","God\u2019s name is indeed holy in itself; but we pray in this petition that it may be holy among us also: when the Word of God is taught in its truth and purity, and we as the children of God also lead a holy life according to it."],
-   ["Thy kingdom come","We pray in this petition that it may come unto us also: when our Heavenly Father gives us His Holy Spirit, so that by His grace we believe His holy Word, and lead a godly life, here in time, and yonder in eternity."],
-   ["Thy will be done on earth as it is in heaven","We pray in this petition that God would break and hinder every evil counsel and will which would not let us hallow His name nor let His kingdom come, and that He would strengthen and preserve us steadfast in His Word and faith unto our end."],
-   ["Give us this day our daily bread","God gives daily bread, even without our prayer, to all wicked men; but we pray in this petition that He would lead us to know it, and to receive our daily bread with thanksgiving."],
-   ["Forgive us our trespasses as we forgive those who trespass against us","We pray in this petition that our Father in heaven would not look upon our sins, nor deny such petitions on account of them; for we are worthy of none of the things for which we pray, neither have we deserved them; but that He would grant them all to us by grace; for we daily sin much, and indeed deserve nothing but punishment. So will we verily, on our part, also heartily forgive and also readily do good to those who sin against us."],
-   ["Lead us not into temptation","We pray in this petition that God would guard and keep us, so that the devil, the world, and our flesh may not deceive us nor seduce us into misbelief, despair, and other great shame and vice; and though we be assailed by them, that still we may finally overcome and obtain the victory."],
-   ["Deliver us from evil","We pray in this petition, as the sum of all, that our Father in heaven would deliver us from all manner of evil, of body and soul, property and honor, and at last, when our last hour has come, grant us a blessed end, and graciously take us from this vale of tears to Himself in heaven."],
-   ["For Thine is the kingdom, and the power, and the glory, forever and ever. Amen.","That I should be certain that these petitions are acceptable to our Father in heaven, and heard by Him; for He Himself has commanded us so to pray, and has promised to hear us. Amen, Amen: that is, Yea, yea, it shall be so."]
-  ]},
- {key:"baptism", name:"Holy Baptism", icon:"drop", sub:"Match each question about Baptism to Luther\u2019s answer from the Small Catechism.", leftLabel:"The question",
-  pairs:[
-   ["What is Baptism?","Baptism is not simple water only, but it is the water comprehended in God\u2019s command and connected with God\u2019s Word."],
-   ["What does Baptism give or profit?","It works forgiveness of sins, delivers from death and the devil, and gives eternal salvation to all who believe this, as the words and promises of God declare."],
-   ["How can water do such great things?","It is not the water indeed that does them, but the word of God which is in and with the water, and faith, which trusts such word of God in the water. For without the word of God the water is simple water and no Baptism."],
-   ["What does such baptizing with water signify?","It signifies that the old Adam in us should, by daily contrition and repentance, be drowned and die with all sins and evil lusts, and, again, a new man daily come forth and arise; who shall live before God in righteousness and purity forever."]
-  ]},
- {key:"confession", name:"Confession", icon:"home", sub:"Match each question about Confession to Luther\u2019s answer from the Small Catechism.", leftLabel:"The question",
-  pairs:[
-   ["What is Confession?","Confession embraces two parts: One is that we confess our sins; the other, that we receive absolution, that is, forgiveness, from the confessor as from God Himself, and in no wise doubt, but firmly believe, that by it our sins are forgiven before God in heaven."],
-   ["Which sins should we confess?","Before God we should plead guilty of all sins, even of those which we do not know, as we do in the Lord\u2019s Prayer. But before the confessor we should confess those sins only which we know and feel in our hearts, and which trouble us."]
-  ]},
- {key:"supper", name:"The Lord\u2019s Supper", icon:"chalice", sub:"Match each question about the Sacrament to Luther\u2019s answer from the Small Catechism.", leftLabel:"The question",
-  pairs:[
-   ["What is the Sacrament of the Altar?","It is the true body and blood of our Lord Jesus Christ, under the bread and wine, for us Christians to eat and to drink, instituted by Christ Himself."],
-   ["What is the benefit of this eating and drinking?","That is shown us in these words: Given, and shed for you, for the remission of sins; namely, that in the Sacrament forgiveness of sins, life, and salvation are given us through these words. For where there is forgiveness of sins, there is also life and salvation."],
-   ["How can eating and drinking do such great things?","It is not the eating and drinking, indeed, that does them, but the words here written, Given and shed for you for the remission of sins; which words, besides the bodily eating and drinking, are the chief thing in the Sacrament."],
-   ["Who receives this sacrament worthily?","He is truly worthy and well prepared who has faith in these words: Given and shed for you for the remission of sins."]
-  ]},
- {key:"dailyprayers", name:"Daily Prayers", icon:"sun", sub:"Match each occasion to Luther\u2019s prayer from the Small Catechism.", leftLabel:"The occasion",
-  pairs:[
-   ["Morning Blessing","I thank Thee, my Heavenly Father, through Jesus Christ, Thy dear Son, that Thou hast kept me this night from all harm and danger; and I pray Thee to keep me this day also from sin and all evil, that all my doings and life may please Thee. For into Thy hands I commend myself, my body and soul, and all things. Let Thy holy angel be with me, that the Wicked Foe may have no power over me. Amen."],
-   ["Evening Blessing","I thank Thee, my Heavenly Father, through Jesus Christ, Thy dear Son, that Thou hast graciously kept me this day, and I pray Thee to forgive me all my sins, where I have done wrong, and graciously keep me this night. For into Thy hands I commend myself, my body and soul, and all things. Let Thy holy angel be with me, that the Wicked Foe may have no power over me. Amen."],
-   ["Grace Before Meals","Lord God, Heavenly Father, bless us and these Thy gifts, which we take from Thy bountiful goodness, through Jesus Christ, our Lord. Amen."],
-   ["Grace After Meals","We thank Thee, Lord God, Father, through Jesus Christ, our Lord, for all Thy benefits, who livest and reignest forever and ever. Amen."]
-  ]}
-];
-
-/* ── ICON GLYPHS — hand-drawn line set, one stroke weight, one visual
-   language. Replaces emoji, which render differently on every OS and
-   read as placeholder. Concrete shapes chosen so a child can name them. ── */
-var GLYPHS = {
-  tablet:'<path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M9 8h6M9 12h6M9 16h4"/>',
-  cross:'<path d="M12 4v16M7.5 9h9"/><path d="M5.5 13a6.5 6.5 0 0 0 13 0"/>',
-  hands:'<path d="M9 20V9.5a1.6 1.6 0 0 1 3.2 0V13"/><path d="M12.2 12.2V8a1.6 1.6 0 0 1 3.2 0v5"/><path d="M15.4 11.5a1.6 1.6 0 0 1 3.2 0V15a5.5 5.5 0 0 1-5.5 5.5H11a4 4 0 0 1-4-4v-2"/><path d="M9 14.5 7.2 13a1.5 1.5 0 0 0-2.1 2.1L7 17"/>',
-  drop:'<path d="M12 3.5s6.5 7 6.5 11a6.5 6.5 0 0 1-13 0c0-4 6.5-11 6.5-11z"/><path d="M9 14.5a3 3 0 0 0 3 3"/>',
-  home:'<path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10.5V19a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-8.5"/><path d="M10 20v-4.5a2 2 0 0 1 4 0V20"/>',
-  chalice:'<path d="M7.5 4h9l-.8 6.2a3.8 3.8 0 0 1-7.4 0z"/><path d="M12 14.2V19M8.5 19.5h7"/>',
-  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2.2M12 18.8V21M4.2 12H6M18 12h1.8M6.2 6.2l1.3 1.3M16.5 16.5l1.3 1.3M6.2 17.8l1.3-1.3M16.5 7.5l1.3-1.3"/>'
+window.LW_STUDY_TXT={
+  page:"estudiar.html", shareUrl:"https://luthersworld.com/es/estudiar", wordSearch:"sopa-de-letras.html", hiddenWords:"palabras-escondidas.html?deck=words",
+  reviewPrefix:"term-es:", catPrefix:"cat-es:",
+  of:" de ", next:"Siguiente: ",
+  pickTitle:"Elige una parte para empezar", pickSub:"Siete partes del Catecismo Menor. Toca una y luego une cada frase con la explicación de Lutero.",
+  progTitle:"Las siete partes, con tu avance", progSub:"Toca otra parte para cambiar. Cada una recuerda hasta dónde llegaste.",
+  allLearned:function(n){return n+" aprendidas";}, matchedSfx:" unidas", toMatch:" por unir",
+  srcNote:"",
+  allMatchedBang:"¡Todo unido!", rightToGo:function(n){return "Así es. Faltan "+n+".";}, notQuiteRead:"Casi. Léelo una vez más.", allMatched:"Todo unido",
+  partDone:function(name){return "Uniste cada parte de \u201c"+name+"\u201d. Eso es estudiar el catecismo de verdad.";},
+  orderDone:"De Eisleben a Eisleben, con cada parada en su lugar. Así se ve la historia completa.",
+  orderNotYet:"Todavía no. Ahora se ven los años. Mueve las que no están en su lugar y revisa otra vez.",
+  statement:"Frase ", seeHow:"Ver cómo te fue", nextStatement:"Siguiente frase",
+  lgName:function(a){return a==="law"?"Ley":"Evangelio";}, lgRight:function(n){return "Así es. Esto es "+n+".";}, lgWrong:function(n){return "Esta vez no: esto es "+n+".";},
+  setDone:"Grupo terminado", lgDone:function(c,t){return "Acertaste "+c+" de "+t+". La Ley nos muestra lo que debemos; el Evangelio, lo que se nos regala.";},
+  lgShareTitle:function(n){return "¿Ley o Evangelio? \u00b7 "+n+" frases";}, lgShareNote:"Morado: bien clasificada. Blanco: una para volver a pensar.",
+  setOf:function(a,b){return "Parte "+a+" de "+b+".";}, pickWord:" Elige la palabra que cada pista describe.", matchClue:" Une cada pista con la palabra que describe.",
+  churchWord:"Palabra de la iglesia", keyTerm:"Palabra clave", choices:"Opciones", notThisOne:", no es esta", yes:"Sí: ", tryAnother:"Casi. Prueba otra.",
+  isSomethingElse:function(last,lc){return esc(last)+" va con otra pista: \u201c"+esc(lc)+"\u201d.";},
+  nextTerm:"Siguiente palabra \u203a", seeStamp:"Ver mi sello",
+  wordsSetDone:function(n,name,left){return "Uniste "+n+" palabras de "+name+". Te faltan "+left+" en este grupo. Te las volveremos a mostrar en las próximas semanas para que no se te olviden.";},
+  wordsGroupDone:function(name,total){return "Uniste todas las palabras de "+name+": "+total+" en total. Te las volveremos a mostrar en las próximas semanas para que no se te olviden.";},
+  termsDone:function(n){return "Uniste las "+n+" palabras. Te las volveremos a mostrar en las próximas semanas para que no se te olviden.";},
+  playHidden:"Jugar Palabras escondidas", playStop:"Jugar la sopa de letras de esta parada", setComplete:"Parte completa", groupComplete:"Grupo completo", stopComplete:"Parada completa",
+  nextSet:"Siguiente parte \u203a", nextGroup:"Siguiente grupo", nextStop:"Siguiente parada",
+  readyKicker:"Para repasar", dueLine:function(n){return n===1?"Una tarjeta está lista para repasar.":n+" tarjetas están listas para repasar.";}, reviewNow:"Repasar ahora",
+  review:"Repaso", reviewMeta:"Lo que ya aprendiste", allDueDone:"Eso es todo por hoy.", backToStudy:"Volver a estudiar", toReview:" por repasar",
+  showAnswer:"Ver la respuesta", knewIt:"Me la sabía", notYet:"Todavía no", comesBack:"No pasa nada. Esta vuelve mañana.",
+  exLabel:{words:["Palabras de la iglesia","El glosario, grupo por grupo"],match:["¿Qué significa esto?","El Catecismo Menor, parte por parte"],order:["Ordenar los hechos","La vida de Lutero, en orden"],lawgospel:["¿Ley o Evangelio?","La distinción central luterana"],terms:["Palabras clave","Las personas y los lugares, parada por parada"]},
+  exAge:{words:"Lee el significado y elige la palabra. Ocho palabras a la vez, grupo por grupo.",match:"Une cada frase con la explicación de Lutero. ¿Palabras nuevas? Toca una en Palabras para conocer.",order:"Pon en orden momentos de la vida de Lutero, del más antiguo al más reciente.",lawgospel:"Lee cada frase y decide: ¿es un mandato o un regalo? Cada respuesta trae una razón corta.",terms:"Las palabras clave de cada parada del Camino de Lutero, una pista a la vez."},
+  mastSub:function(total,heart,due){return total+" en repaso, "+heart+" de memoria"+(due?", "+due+" listas para repasar":"")+".";}
 };
-function glyphSvg(name){return '<svg class="pc-glyph" viewBox="0 0 24 24" aria-hidden="true">'+(GLYPHS[name]||GLYPHS.tablet)+'</svg>';}
-
-/* ── PARTIAL PROGRESS — the mastered store is binary (done / not done).
-   Cards need to show "3 of 10" mid-study, so best-ever match count per
-   part is persisted separately. Never decreases. ── */
-function loadProg(){try{return JSON.parse(localStorage.getItem("fp_catechism_prog")||"{}")}catch(e){return{}}}
-function saveProg(p){try{localStorage.setItem("fp_catechism_prog",JSON.stringify(p))}catch(e){}}
-var progress = loadProg();
-function recordProg(key,n){
-  if(!progress[key]||n>progress[key]){progress[key]=n;saveProg(progress);}
-}
-
-function safeReplaceState(url){try{history.replaceState(null,"",url)}catch(e){}}
-function loadMastered(){try{return JSON.parse(localStorage.getItem("fp_catechism")||"{}")}catch(e){return{}}}
-function saveMastered(m){try{localStorage.setItem("fp_catechism",JSON.stringify(m))}catch(e){}}
-var mastered = loadMastered();
-
-var params = new URLSearchParams(location.search);
-var currentIdx = 0;
-var reqKey = params.get("part");
-if(reqKey){var fi = PARTS.findIndex(function(p){return p.key===reqKey}); if(fi>-1) currentIdx = fi;}
-
-var leftEl=document.getElementById("leftCol"), rightEl=document.getElementById("rightCol");
-var fillEl=document.getElementById("fill"), ptEl=document.getElementById("ptext");
-var doneEl=document.getElementById("done"), dlineEl=document.getElementById("dline");
-var statusEl=document.getElementById("matchStatus");
-var selLeft=null, selRight=null, matchedCount=0, total=0, curPairs=[];
-
-function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
-
-function say(t){statusEl.textContent=t}
-
-function updateTracker(){
-  var n=Object.keys(mastered).length;
-  document.getElementById("trackerCount").textContent=n+" of "+PARTS.length;
-}
-
-/* ── RETURN BAR behaviour — IntersectionObserver on the exercise area.
-   Bar appears only when the exercise is fully out of view, and only on
-   viewports where the part grid actually pushes it off screen. ── */
-function initReturnBar(){
-  var bar=document.getElementById("retBar"), btn=document.getElementById("retBtn"),
-      target=document.querySelector(".puzzle-area");
-  if(!bar||!btn||!target)return;
-  btn.addEventListener("click",function(){
-    var t=forwardTarget();
-    if(t) t.go(); else target.scrollIntoView({behavior:reducedMotion()?"auto":"smooth",block:"start"});
-  });
-  if(!("IntersectionObserver" in window))return;
-  new IntersectionObserver(function(entries){
-    entries.forEach(function(en){
-      bar.classList.toggle("show", !en.isIntersecting && bar.dataset.enabled!=="0");
-    });
-  },{threshold:0, rootMargin:"-70px 0px 0px 0px"}).observe(target);
-}
-function updateReturnName(){ updateForwardBar(); }
-
-function buildPartGrid(){
-  var el=document.getElementById("partGrid");el.innerHTML="";
-  var CIRC=176; /* 2*pi*28, matches r=28 in the ring svg */
-  PARTS.forEach(function(p,i){
-    var a=document.createElement("a");
-    var got=!!mastered[p.key];
-    var tot=p.pairs.length;
-    var made=got?tot:(progress[p.key]||0);
-    a.className="pc"+(i===currentIdx?" on":"")+(got?" done":"");
-    a.href="estudiar.html?part="+p.key;
-
-    var offset=CIRC-(tot?made/tot:0)*CIRC;
-    var ring='<svg class="pc-ring" viewBox="0 0 62 62" aria-hidden="true">'+
-      '<circle class="rbg" cx="31" cy="31" r="28"/>'+
-      '<circle class="rfg" cx="31" cy="31" r="28" stroke-dasharray="'+CIRC+'" stroke-dashoffset="'+offset+'"/></svg>';
-
-    var label=got?('<span class="pc-done">'+tot+' aprendidas</span>')
-      :(made>0?('<span class="pc-count">'+made+' of '+tot+' matched</span>')
-              :('<span class="pc-count">'+tot+' por unir</span>'));
-
-    var tail=got
-      ?'<span class="pc-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg></span>'
-      :'<svg class="pc-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
-
-    a.innerHTML='<span class="pc-badge">'+ring+glyphSvg(p.icon)+'</span>'+
-      '<span class="pc-text"><span class="pc-name">'+p.name+'</span>'+label+'</span>'+tail;
-
-    a.addEventListener("click",function(e){e.preventDefault();currentIdx=i;safeReplaceState("estudiar.html?part="+p.key);loadPart()});
-    el.appendChild(a);
-  });
-}
-
-function loadPart(){
-  var p=PARTS[currentIdx];
-  document.getElementById("partName").textContent=p.name;
-  document.getElementById("partSub").textContent=p.sub;
-  document.getElementById("leftLabel").textContent=p.leftLabel;
-  document.title="What Does This Mean?: "+p.name+" | Luther's World";
-  curPairs=p.pairs.map(function(pair,i){return{id:"p"+i,term:pair[0],meaning:pair[1]}});
-  total=curPairs.length;matchedCount=0;
-  selLeft=null;selRight=null;
-  doneEl.classList.remove("show");
-  say("\u00a0");
-  if(typeof LWGloss!=="undefined"){LWGloss.close();document.getElementById("matchWords").innerHTML=LWGloss.chips(p.pairs.map(function(x){return x[0]+" "+x[1];}));}
-  drawColumns();
-  updateProg();
-  buildPartGrid();
-  updateReturnName();
-}
-
-function drawColumns(){
-  leftEl.innerHTML="";rightEl.innerHTML="";
-  curPairs.forEach(function(pair){
-    var b=document.createElement("button");
-    b.className="mcard term"+(pair.done?" matched":"");
-    b.disabled=!!pair.done;
-    b.innerHTML=(pair.done?'<span class="mtick">\u2713</span>':'')+pair.term;
-    b.dataset.id=pair.id;
-    if(!pair.done)b.addEventListener("click",function(){pickLeft(pair.id,b)});
-    leftEl.appendChild(b);
-  });
-  shuffle(curPairs).forEach(function(pair){
-    var b=document.createElement("button");
-    b.className="mcard"+(pair.done?" matched":"");
-    b.disabled=!!pair.done;
-    b.innerHTML=(pair.done?'<span class="mtick">\u2713</span>':'')+pair.meaning;
-    b.dataset.id=pair.id;
-    if(!pair.done)b.addEventListener("click",function(){pickRight(pair.id,b)});
-    rightEl.appendChild(b);
-  });
-}
-
-function clearSel(){
-  leftEl.querySelectorAll(".mcard.sel").forEach(function(x){x.classList.remove("sel")});
-  rightEl.querySelectorAll(".mcard.sel").forEach(function(x){x.classList.remove("sel")});
-}
-function pickLeft(id,el){
-  if(el.classList.contains("matched"))return;
-  clearLeftSel();selLeft={id:id,el:el};el.classList.add("sel");
-  tryMatch();
-}
-function pickRight(id,el){
-  if(el.classList.contains("matched"))return;
-  clearRightSel();selRight={id:id,el:el};el.classList.add("sel");
-  tryMatch();
-}
-function clearLeftSel(){leftEl.querySelectorAll(".mcard.sel").forEach(function(x){x.classList.remove("sel")})}
-function clearRightSel(){rightEl.querySelectorAll(".mcard.sel").forEach(function(x){x.classList.remove("sel")})}
-
-function tryMatch(){
-  if(!selLeft||!selRight)return;
-  if(selLeft.id===selRight.id){
-    var pair=curPairs.find(function(p){return p.id===selLeft.id});
-    pair.done=true;
-    selLeft.el.classList.remove("sel");selLeft.el.classList.add("matched");selLeft.el.disabled=true;selLeft.el.innerHTML='<span class="mtick">\u2713</span>'+pair.term;
-    selRight.el.classList.remove("sel");selRight.el.classList.add("matched");selRight.el.disabled=true;selRight.el.innerHTML='<span class="mtick">\u2713</span>'+pair.meaning;
-    matchedCount++;
-    say(matchedCount===total?"¡Todo unido!":"Así es. Faltan "+(total-matchedCount)+".");
-    updateProg();
-    recordProg(PARTS[currentIdx].key, matchedCount);
-    buildPartGrid();
-    selLeft=null;selRight=null;
-    if(matchedCount===total)finishPart();
-  }else{
-    say("Not quite: read it once more.");
-    selLeft.el.classList.add("wrong");selRight.el.classList.add("wrong");
-    var l=selLeft.el,r=selRight.el;
-    setTimeout(function(){
-      l.classList.remove("sel","wrong");r.classList.remove("sel","wrong");
-    },340);
-    selLeft=null;selRight=null;
-  }
-}
-
-function updateProg(){
-  fillEl.style.width=(total?matchedCount/total*100:0)+"%";
-  ptEl.textContent=matchedCount===total&&total>0?"All matched":matchedCount+" of "+total;
-}
-
-function finishPart(){
-  var p=PARTS[currentIdx];
-  mastered[p.key]=Date.now();
-  if(typeof fpStamp==="function") fpStamp("catechism","study");
-  if(typeof LWReview!=="undefined"){
-    p.pairs.forEach(function(pair,i){
-      LWReview.start("cat:"+p.key+":"+i,{kind:"catechism",name:pair[0],answer:pair[1],part:p.name});
-    });
-  }
-  if(typeof fpSoundDone==="function") fpSoundDone();
-  saveMastered(mastered);
-  updateTracker();
-  buildPartGrid();
-  renderChips(_curEx);
-  updateForwardBar();
-  setTimeout(function(){
-    dlineEl.textContent="Every part of \u201c"+p.name+"\u201d matched. That's real catechism study.";
-    doneEl.classList.add("show");
-  },400);
-}
-
-document.getElementById("nextBtn").addEventListener("click",function(){
-  currentIdx=(currentIdx+1)%PARTS.length;
-  safeReplaceState("estudiar.html?exercise=match&part="+PARTS[currentIdx].key);
-  loadPart();
-  window.scrollTo({top:0,behavior:"smooth"});
-});
-
-/* ============================================================
-   ORDER THE EVENTS — the eight biographical stops, in the real
-   order they happened. Years are for checking only; they aren't
-   shown until you ask to check your answer.
-   ============================================================ */
-var ORDER_EVENTS=[
- {"key":"eisleben","year":1483,"name":"Eisleben","tag":"Nace en una familia de mineros","motif":"⛏️"},
- {"key":"erfurt","year":1505,"name":"Erfurt","tag":"La tormenta y el voto","motif":"⛈️"},
- {"key":"wittenberg","year":1517,"name":"Wittenberg","tag":"Las noventa y cinco tesis","motif":"🚪"},
- {"key":"worms","year":1521,"name":"Worms","tag":"Le piden que retire lo que escribió","motif":"⚖️"},
- {"key":"wartburg","year":1521,"name":"Wartburg","tag":"Escondido, traduce el Nuevo Testamento","motif":"🏰"},
- {"key":"peasantswar","year":1525,"name":"La Guerra de los Campesinos","tag":"Los campesinos se rebelan. Lutero apoya con dureza a los príncipes","motif":"⚔️"},
- {"key":"katharina","year":1525,"name":"La casa de Catalina","tag":"Se casa con Catalina de Bora","motif":"🌿"},
- {"key":"speyer","year":1529,"name":"La Dieta de Espira","tag":"Los príncipes protestan, y nace la palabra “protestante”","motif":"✋"},
- {"key":"coburg","year":1530,"name":"Coburgo","tag":"Espera el final de la Dieta de Augsburgo escribiendo cartas e himnos","motif":"🎼"},
- {"key":"augsburg","year":1530,"name":"Augsburgo","tag":"Se lee en voz alta la Confesión","motif":"📜"},
- {"key":"eisleben-death","year":1546,"name":"Eisleben","tag":"De vuelta en casa, por última vez","motif":"🕯️"}
-];
-var orderCurrent=[];
-function shuffleOrder(){
-  orderCurrent=shuffle(ORDER_EVENTS);
-  document.getElementById("orderDone").classList.remove("show");
-  document.getElementById("orderStatus").textContent="\u00a0";
-  drawOrderList();
-}
-function drawOrderList(){
-  var el=document.getElementById("orderList");el.innerHTML="";
-  orderCurrent.forEach(function(item,i){
-    var row=document.createElement("div");row.className="order-item";
-    row.innerHTML=
-      '<span class="oi-motif">'+item.motif+'</span>'+
-      '<span class="oi-text"><span class="oi-name">'+item.name+'</span><br><span class="oi-tag">'+item.tag+'</span></span>'+
-      '<span class="oi-year" style="visibility:hidden">'+item.year+'</span>'+
-      '<span class="order-moves"><button data-dir="up" '+(i===0?"disabled":"")+'>\u2191</button>'+
-      '<button data-dir="down" '+(i===orderCurrent.length-1?"disabled":"")+'>\u2193</button></span>';
-    row.querySelector('[data-dir="up"]').addEventListener("click",function(){moveItem(i,-1)});
-    row.querySelector('[data-dir="down"]').addEventListener("click",function(){moveItem(i,1)});
-    el.appendChild(row);
-  });
-}
-function moveItem(i,dir){
-  var j=i+dir;
-  if(j<0||j>=orderCurrent.length)return;
-  var t=orderCurrent[i];orderCurrent[i]=orderCurrent[j];orderCurrent[j]=t;
-  drawOrderList();
-}
-function checkOrder(){
-  var rows=document.querySelectorAll("#orderList .order-item");
-  var allCorrect=true;
-  orderCurrent.forEach(function(item,i){
-    var correct=item.key===ORDER_EVENTS[i].key;
-    if(!correct)allCorrect=false;
-    var row=rows[i];
-    row.classList.remove("correct","incorrect");
-    row.classList.add(correct?"correct":"incorrect");
-    row.querySelector(".oi-year").style.visibility="visible";
-  });
-  if(allCorrect){
-    document.getElementById("orderStatus").textContent="\u00a0";
-    document.getElementById("orderDline").textContent="De Eisleben a Eisleben, con cada parada en su lugar. Así se ve la historia completa.";
-    document.getElementById("orderDone").classList.add("show");
-    if(typeof fpStamp==="function") fpStamp("eisleben","study");
-  }else{
-    document.getElementById("orderStatus").textContent="Todavía no. Ahora se ven los años. Mueve las que no están en su lugar y revisa otra vez.";
-  }
-}
-document.getElementById("orderCheckBtn").addEventListener("click",checkOrder);
-document.getElementById("orderShuffleBtn").addEventListener("click",shuffleOrder);
-document.getElementById("orderAgainBtn").addEventListener("click",function(){shuffleOrder();window.scrollTo({top:0,behavior:"smooth"})});
-
-/* ============================================================
-   LAW OR GOSPEL — the core Lutheran distinction. Wording here
-   is an original paraphrase, not a quotation of any copyrighted
-   Bible translation. Law = what God commands, or the verdict it
-   leaves us with. Gospel = what God freely gives because of Christ.
-   ============================================================ */
-var LAW_GOSPEL=[
- {"text":"No tendrás otros dioses. No confíes en nada por encima del único Dios verdadero.","answer":"law","explain":"Un mandato que Dios nos da para que lo cumplamos."},
- {"text":"Ama a Dios con todo tu corazón, y a tu prójimo como a ti mismo.","answer":"law","explain":"Un mandato, y uno tan alto que nadie lo alcanza: eso es parte de lo que hace la Ley."},
- {"text":"Sé perfecto, así como tu Padre del cielo es perfecto.","answer":"law","explain":"Una exigencia que nadie puede cumplir del todo por su cuenta."},
- {"text":"Honra a tu padre y a tu madre.","answer":"law","explain":"Uno de los Diez Mandamientos: un mandato, no una promesa."},
- {"text":"No robarás, no mentirás y no codiciarás nada de lo que es de tu prójimo.","answer":"law","explain":"La Ley nos dice qué hacer y qué no hacer."},
- {"text":"Lo que el pecado paga al final es la muerte: nada menos.","answer":"law","explain":"La Ley también trae la sentencia: esto es lo que el pecado nos ha ganado."},
- {"text":"Quien no ama no conoce a Dios.","answer":"law","explain":"Una frase que deja al descubierto dónde fallamos, y ese es el trabajo de la Ley."},
- {"text":"Dios amó tanto al mundo que dio a su único Hijo.","answer":"gospel","explain":"Un regalo, no una exigencia: eso es el Evangelio."},
- {"text":"Tus pecados están perdonados, por amor de Cristo.","answer":"gospel","explain":"Una promesa dada gratis, no algo que se gana."},
- {"text":"Cristo no esperó a que nos arregláramos primero: murió por nosotros cuando estábamos en lo peor.","answer":"gospel","explain":"Cristo actuó por nosotros antes de que hiciéramos nada para merecerlo: Evangelio puro."},
- {"text":"Dios te salva por gracia, por medio de la fe, no por nada que hayas hecho.","answer":"gospel","explain":"Deja claro que no se puede ganar: esa es la definición del Evangelio."},
- {"text":"Él prometió no irse nunca: ni por un momento, hasta el fin de los tiempos.","answer":"gospel","explain":"Una promesa de estar contigo, no un mandato que obedecer."},
- {"text":"Los que pertenecen a Cristo Jesús ya no están condenados.","answer":"gospel","explain":"Lo opuesto a una sentencia en contra nuestra: el Evangelio quita la condena que la Ley deja ver."},
- {"text":"Dado y derramado por ti, para el perdón de los pecados.","answer":"gospel","explain":"Las palabras de la Santa Cena: un regalo que se da, no una tarea que se asigna."},
- {"text":"Vive una vida santa, porque el Dios al que perteneces es santo.","answer":"law","explain":"Un mandato de imitar la santidad de Dios mismo. Es altísimo, y por nuestra cuenta no podemos escapar de él."},
- {"text":"Trata a los demás como quieres que te traten a ti.","answer":"law","explain":"La regla de oro sigue siendo un mandato que cumplir, no una promesa que te regalan."},
- {"text":"Si cumples toda la Ley pero fallas en un solo punto, la has roto entera.","answer":"law","explain":"La Ley exige todo o nada, y en parte por eso no puede salvar a nadie."},
- {"text":"Todas las personas, sin excepción, han pecado y no alcanzan la gloria de Dios.","answer":"law","explain":"Una sentencia, no un regalo. El trabajo de la Ley es mostrarnos exactamente dónde estamos."},
- {"text":"Trátense unos a otros con bondad y con un corazón tierno, y perdónense.","answer":"law","explain":"Esta suena cálida, pero sigue siendo una instrucción sobre cómo actuar. La Ley puede sonar suave y seguir siendo Ley."},
- {"text":"Díganse unos a otros en qué han fallado, y sosténganse en oración.","answer":"law","explain":"Una instrucción que seguir, aunque sea buena y sana. Eso la sigue haciendo Ley."},
- {"text":"Pon tu confianza en el Señor Jesús, y la salvación es tuya.","answer":"gospel","explain":"Suena a mandato, pero Lutero enseñó que la fe no es algo que hacemos con nuestra propia voluntad. El Espíritu Santo crea, por medio de la Palabra, esa misma confianza que se pide. El mensaje que trae la fe es Evangelio, no Ley."},
- {"text":"Dios te salvó solo por gracia, y eso lo recibes por medio de la fe: nada ganado, todo regalado.","answer":"gospel","explain":"Descarta dos veces que se pueda ganar: “por gracia” y “nada ganado”. Todo es regalo, así que es Evangelio."},
- {"text":"Antes estabas lejos de Dios; ahora la sangre de Cristo te ha acercado a él.","answer":"gospel","explain":"Algo hecho por ti y ya terminado, no algo que te queda por hacer."},
- {"text":"Tráeme tu cansancio, dice él, y a cambio te daré descanso.","answer":"gospel","explain":"Una invitación y una promesa, no una tarea que tengas que cumplir primero."},
- {"text":"No hay nada en este mundo, ni fuera de él, que pueda separarte del amor de Dios en Cristo.","answer":"gospel","explain":"Una promesa: nada puede deshacer el amor de Dios. Evangelio puro."},
- {"text":"Cristo tomó sobre sí la maldición de la Ley, para que ya no tuviéramos que cargarla nosotros.","answer":"gospel","explain":"Cristo carga con lo que la Ley exigía, y así lo que nos queda es la promesa de libertad."}
-];
-var lgSet=[],lgIdx=0,lgCorrectCount=0,lgMarks=[];
-function startLawGospel(){
-  /* ten at a time, a fresh mix each set; 26 in a row was too many for one sitting */
-  lgSet=shuffle(LAW_GOSPEL).slice(0,10);lgIdx=0;lgCorrectCount=0;lgMarks=[];
-  document.getElementById("lgDone").classList.remove("show");
-  showLgCard();
-}
-function showLgCard(){
-  document.getElementById("lgFeedback").classList.remove("show","right","wrong");
-  document.getElementById("lgNextWrap").style.display="none";
-  document.getElementById("lgLawBtn").disabled=false;
-  document.getElementById("lgGospelBtn").disabled=false;
-  document.getElementById("lgLawBtn").classList.remove("picked");
-  document.getElementById("lgGospelBtn").classList.remove("picked");
-  document.querySelector(".lg-choices").style.display="";
-  document.getElementById("lgProgress").textContent="Frase "+(lgIdx+1)+" de "+lgSet.length;
-  if(typeof LWGloss!=="undefined"){LWGloss.close();document.getElementById("lgStatement").innerHTML=LWGloss.mark(lgSet[lgIdx].text);}
-  else document.getElementById("lgStatement").textContent=lgSet[lgIdx].text;
-}
-function answerLg(choice){
-  var item=lgSet[lgIdx];
-  var right=choice===item.answer;
-  if(right)lgCorrectCount++;lgMarks.push(right);
-  document.getElementById("lgLawBtn").disabled=true;
-  document.getElementById("lgGospelBtn").disabled=true;
-  document.getElementById(choice==="law"?"lgLawBtn":"lgGospelBtn").classList.add("picked");
-  document.getElementById("lgNextBtn").textContent=lgIdx>=lgSet.length-1?"Ver cómo te fue":"Siguiente frase";
-  var fb=document.getElementById("lgFeedback");
-  fb.classList.add("show",right?"right":"wrong");
-  document.getElementById("lgVerdict").textContent=right?"Así es. Esto es "+(item.answer==="law"?"Ley":"Evangelio")+".":"Esta vez no: esto es "+(item.answer==="law"?"Ley":"Evangelio")+".";
-  document.getElementById("lgExplain").textContent=item.explain;
-  document.getElementById("lgNextWrap").style.display="block";
-}
-document.getElementById("lgLawBtn").addEventListener("click",function(){answerLg("law")});
-document.getElementById("lgGospelBtn").addEventListener("click",function(){answerLg("gospel")});
-document.getElementById("lgNextBtn").addEventListener("click",function(){
-  lgIdx++;
-  if(lgIdx>=lgSet.length){
-    document.getElementById("lgNextWrap").style.display="none";
-    document.querySelector(".lg-choices").style.display="none";
-    document.getElementById("lgProgress").textContent="Grupo terminado";
-    document.getElementById("lgDline").textContent="Acertaste "+lgCorrectCount+" de "+lgSet.length+". La Ley nos muestra lo que debemos; el Evangelio, lo que se nos regala.";
-    document.getElementById("lgDone").classList.add("show");
-    if(typeof fpStamp==="function" && lgCorrectCount>=Math.ceil(lgSet.length*0.67)) fpStamp("catechism","study");
-    if(window.LWShare){var rows=[];for(var r=0;r<lgMarks.length;r+=7)rows.push(lgMarks.slice(r,r+7).map(function(m){return m?LWShare.SQ.yes:LWShare.SQ.no;}).join(""));LWShare.render(document.getElementById("lgDone"),{title:"¿Ley o Evangelio? · "+lgSet.length+" frases",grid:rows.join("\n"),url:"https://luthersworld.com/es/estudiar",note:"Morado: bien clasificada. Blanco: una para volver a pensar.",before:document.getElementById("lgAgainBtn")});}
-  }else{
-    showLgCard();
-  }
-});
-document.getElementById("lgAgainBtn").addEventListener("click",function(){startLawGospel();window.scrollTo({top:0,behavior:"smooth"})});
-
-/* ============================================================
-   EXERCISE ROUTER
-   ============================================================ */
-
-/* ============================================================
-   KEY TERMS BY STOP
-   The eleven stops each carry their own clue set in worlds.js,
-   written for the crossword. A clue and its answer are already a
-   study pair, so this exercise reads them straight from there.
-   No second copy of the content to keep in step, and Study stops
-   being three exercises that are the same for every stop.
-   ============================================================ */
-function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
-var TM_KEYS = (typeof WORLDS !== "undefined") ? Object.keys(WORLDS) : [];
-var tmWorld = TM_KEYS[0] || null;
-var tmPairs = [], tmMatched = {}, tmSelLeft = null, tmSelRight = null, tmLock = false;
-/* one-at-a-time state: which clue is up, which words were tried, whether it's answered */
-var tmOrder = [], tmIdx = 0, tmTried = [], tmHit = false;
-function tmGetMode(){
-  if(typeof LW==="undefined") return "one";
-  var m=LW.getSave("terms","mode");
-  return (m&&m.mode==="all")?"all":"one";
-}
-function tmSetMode(m){
-  if(typeof LW!=="undefined") LW.setSave("terms","mode",{mode:m});
-  tmRender();
-}
-
-function tmLoadDone(){
-  if(typeof LW==="undefined") return {};
-  var s=LW.getSave("terms","progress");
-  return (s&&s.worlds)?s.worlds:{};
-}
-function tmSaveDone(d){
-  if(typeof LW==="undefined") return;
-  LW.setSave("terms","progress",{worlds:d,at:Date.now()});
-}
-var tmDone = tmLoadDone();
-
-function tmBuild(){
-  if(!tmWorld||typeof WORLDS==="undefined") return;
-  var w=WORLDS[tmWorld], clues=w.clues||{};
-  var terms=Object.keys(clues);
-  /* eight at a time keeps a phone screen workable and a class session short */
-  var seed=0; for(var i=0;i<tmWorld.length;i++) seed=(seed*31+tmWorld.charCodeAt(i))>>>0;
-  terms=terms.slice().sort();
-  var picked=[];
-  for(var n=0;n<terms.length&&picked.length<8;n++){
-    picked.push(terms[(n*7+seed)%terms.length]);
-    picked=picked.filter(function(v,ix,a){return a.indexOf(v)===ix;});
-  }
-  if(picked.length<Math.min(8,terms.length)) picked=terms.slice(0,8);
-  tmPairs=picked.map(function(t){return {term:t, clue:clues[t]};});
-  tmMatched={}; tmSelLeft=null; tmSelRight=null; tmLock=false;
-  tmOrder=tmShuffled(tmPairs,7).map(function(p){return p.term;}); tmIdx=0; tmTried=[]; tmHit=false;
-  document.getElementById("termsDone").classList.remove("show");
-  tmRender();
-}
-
-function tmShuffled(arr,salt){
-  var out=arr.slice(), seed=salt;
-  for(var i=out.length-1;i>0;i--){
-    seed=(seed*1103515245+12345)>>>0;
-    var j=seed%(i+1); var t=out[i]; out[i]=out[j]; out[j]=t;
-  }
-  return out;
-}
-
-function tmRender(){
-  var w=WORLDS[tmWorld];
-  /* the stop picker now lives in the chip strip above the exercise */
-  document.getElementById("tmBlurb").textContent =
-    (w.flavor||"") + (tmGetMode()==="one" ? " Elige la palabra que cada pista describe." : " Une cada pista con la palabra que describe.");
-  var got=Object.keys(tmMatched).length;
-  document.getElementById("tmProgress").textContent = got+" de "+tmPairs.length+" unidas";
-
-  var mode=tmGetMode();
-  var mOne=document.getElementById("tmModeOne"), mAll=document.getElementById("tmModeAll");
-  mOne.classList.toggle("on",mode==="one"); mOne.setAttribute("aria-pressed",mode==="one"?"true":"false");
-  mAll.classList.toggle("on",mode==="all"); mAll.setAttribute("aria-pressed",mode==="all"?"true":"false");
-  document.getElementById("tmOne").style.display = mode==="one" ? "" : "none";
-  document.getElementById("tmAll").style.display = mode==="all" ? "" : "none";
-  if(mode==="one"){ tmRenderOne(); return; }
-
-  var L=document.getElementById("tmLeft"), R=document.getElementById("tmRight");
-  L.innerHTML=""; R.innerHTML="";
-  tmShuffled(tmPairs,7).forEach(function(p){
-    var b=document.createElement("button");
-    b.className="tm-item"+(tmMatched[p.term]?" done":"")+(tmSelLeft===p.term?" sel":"");
-    b.type="button"; b.textContent=p.clue;
-    if(!tmMatched[p.term]) b.onclick=function(){ tmPickLeft(p.term,b); };
-    L.appendChild(b);
-  });
-  tmShuffled(tmPairs,23).forEach(function(p){
-    var b=document.createElement("button");
-    b.className="tm-item"+(tmMatched[p.term]?" done":"")+(tmSelRight===p.term?" sel":"");
-    b.type="button"; b.innerHTML='<span class="tm-word">'+esc(p.term)+'</span>';
-    if(!tmMatched[p.term]) b.onclick=function(){ tmPickRight(p.term,b); };
-    R.appendChild(b);
-  });
-}
-
-function tmPickLeft(term,el){ if(tmLock)return; tmSelLeft=term; tmRender(); tmTry(); }
-function tmPickRight(term,el){ if(tmLock)return; tmSelRight=term; tmRender(); tmTry(); }
-
-function tmTry(){
-  if(!tmSelLeft||!tmSelRight) return;
-  var a=tmSelLeft, b=tmSelRight;
-  if(a===b){
-    tmMatched[a]=1; tmSelLeft=null; tmSelRight=null;
-    if(typeof fpSoundFound==="function") fpSoundFound();
-    tmRender();
-    if(Object.keys(tmMatched).length===tmPairs.length) tmFinish();
-  }else{
-    tmLock=true;
-    var items=document.querySelectorAll(".tm-item.sel");
-    for(var i=0;i<items.length;i++) items[i].classList.add("wrong");
-    if(typeof fpSoundOops==="function") fpSoundOops();
-    setTimeout(function(){ tmSelLeft=null; tmSelRight=null; tmLock=false; tmRender(); },420);
-  }
-}
-
-/* ---------- one at a time ---------- */
-function tmSpeak(text){
-  try{
-    return; /* read-aloud removed */
-    if(!("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
-    var u=new SpeechSynthesisUtterance(text); u.rate=0.92;
-    window.speechSynthesis.speak(u);
-  }catch(e){}
-}
-function tmChoicesFor(term){
-  /* the answer plus three other words from this same stop, so every
-     wrong choice is still something worth learning */
-  var w=WORLDS[tmWorld], clues=w.clues||{};
-  var pool=Object.keys(clues).filter(function(t){return t!==term;});
-  (w.pool||[]).forEach(function(t){ if(t!==term&&pool.indexOf(t)<0) pool.push(t); });
-  var salt=0; for(var i=0;i<term.length;i++) salt=(salt*31+term.charCodeAt(i))>>>0;
-  var pick=tmShuffled(pool,salt).slice(0,3);
-  pick.push(term);
-  return tmShuffled(pick,salt+13);
-}
-function tmCurrent(){
-  while(tmIdx<tmOrder.length && tmMatched[tmOrder[tmIdx]] && !tmHit) tmIdx++;
-  return tmIdx<tmOrder.length ? tmOrder[tmIdx] : null;
-}
-/* church words in a clue are tappable, unless the meaning would give the answer away */
-function tmClueHtml(clue,term){
-  return esc(clue||""); /* the tap-to-explain glossary is English; Spanish clues stay plain */
-  var ans=String(term||"").toLowerCase();
-  return LWGloss.mark(clue,{skip:function(e){var all=(e.t+" "+e.m+" "+(e.n||"")+" "+(e.k||[]).join(" ")).toLowerCase();return ans.length>2&&all.indexOf(ans)>-1;}});
-}
-function tmRenderOne(){
-  if(typeof LWGloss!=="undefined")LWGloss.close();
-  var box=document.getElementById("tmOne"); box.innerHTML="";
-  var got=Object.keys(tmMatched).length, total=tmPairs.length;
-  var term=tmCurrent();
-  var bar=document.createElement("div"); bar.className="tm-bar";
-  bar.innerHTML='<div class="tm-track"><div class="tm-fill" style="width:'+(total?Math.round(got/total*100):0)+'%"></div></div>'+
-    '<span class="tm-count">'+got+' de '+total+'</span>';
-  box.appendChild(bar);
-  if(!term) return; /* finished: the done panel below takes over */
-  var w=WORLDS[tmWorld], clues=w.clues||{}, clue=clues[term];
-
-  var card=document.createElement("div"); card.className="tm-card";
-  var canSpeak=false;/* Read-aloud removed in part 49: device voices sound robotic. */
-  card.innerHTML='<div class="tm-cardhead"><span class="tm-label">Palabra clave · '+esc(w.name)+'</span>'+
-    (canSpeak?'<button type="button" class="tm-say" id="tmSay" aria-label="Read the clue aloud"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg></button>':'')+
-    '</div><p class="tm-clue">'+tmClueHtml(clue,term)+'</p>';
-  box.appendChild(card);
-  var say=document.getElementById("tmSay"); if(say) say.onclick=function(){ tmSpeak(clue); };
-
-  var grid=document.createElement("div"); grid.className="tm-choices"; grid.setAttribute("role","group"); grid.setAttribute("aria-label","Opciones");
-  tmChoicesFor(term).forEach(function(opt){
-    var b=document.createElement("button"); b.type="button"; b.textContent=opt;
-    var out=tmTried.indexOf(opt)>-1, right=tmHit&&opt===term;
-    b.className="tm-choice"+(out?" out":"")+(right?" right":"");
-    if(out||tmHit){ b.disabled=true; if(out) b.setAttribute("aria-label",opt+", no es esta"); }
-    else b.onclick=function(){ tmChoose(term,opt); };
-    grid.appendChild(b);
-  });
-  box.appendChild(grid);
-
-  var live=document.createElement("div"); live.setAttribute("aria-live","polite");
-  if(tmHit){
-    live.className="tm-note hit";
-    live.innerHTML='<strong>Sí: '+esc(term)+'</strong>'+esc(clue);
-  }else if(tmTried.length){
-    var last=tmTried[tmTried.length-1], lc=clues[last];
-    live.className="tm-note miss";
-    live.innerHTML='<strong>Casi. Prueba otra.</strong>'+
-      (lc ? esc(last)+' va con otra pista: “'+esc(lc)+'”.' : '');
-  }
-  if(live.className) box.appendChild(live);
-
-  if(tmHit){
-    var acts=document.createElement("div"); acts.className="tm-actions";
-    var nx=document.createElement("button"); nx.type="button"; nx.className="rev-btn primary";
-    var remaining=tmPairs.length-Object.keys(tmMatched).length;
-    nx.textContent= remaining ? "Siguiente palabra \u203a" : "Ver mi sello";
-    nx.onclick=function(){
-      tmHit=false; tmTried=[]; tmIdx++;
-      if(!remaining){ tmFinish(); return; }
-      tmRender(); var c=document.querySelector(".tm-choice:not([disabled])"); if(c) c.focus();
-    };
-    acts.appendChild(nx); box.appendChild(acts);
-    nx.focus();
-  }
-}
-function tmChoose(term,opt){
-  if(opt===term){
-    tmMatched[term]=1; tmHit=true;
-    if(typeof fpSoundFound==="function") fpSoundFound();
-  }else{
-    tmTried.push(opt);
-    if(typeof fpSoundOops==="function") fpSoundOops();
-  }
-  tmRender();
-}
-
-function tmFinish(){
-  var w=WORLDS[tmWorld];
-  tmDone[tmWorld]=Date.now(); tmSaveDone(tmDone);
-  /* this stop's own terms, so this stop's own stamp */
-  if(typeof fpStamp==="function") fpStamp(tmWorld,"study");
-  if(typeof fpSoundDone==="function") fpSoundDone();
-  /* every pair enters the review schedule on its own card */
-  if(typeof LWReview!=="undefined"){
-    tmPairs.forEach(function(p){
-      LWReview.start("term-es:"+tmWorld+":"+p.term,{
-        kind:"catechism", name:p.clue, answer:p.term, part:w.name
-      });
-    });
-  }
-  document.getElementById("termsDname").textContent=w.name;
-  document.getElementById("termsDline").textContent=
-    "Uniste las "+tmPairs.length+" palabras. Te las volveremos a mostrar en las próximas semanas para que no se te olviden.";
-  var play=document.getElementById("termsPlay");
-  if(play) play.href="sopa-de-letras.html?world="+tmWorld;
-  document.getElementById("termsDone").classList.add("show");
-  tmRender();
-  renderChips("terms");
-  updateForwardBar();
-}
-
-/* ============================================================
-   REVIEW
-   Cards that have been learned, brought back on review.js's
-   schedule. Question first, answer on request, two buttons.
-   ============================================================ */
-var revQueue=[],revItem=null;
-
-function renderCatDueBanner(){
-  var host=document.getElementById("catDueBanner"); if(!host) return;
-  if(typeof LWReview==="undefined"){host.innerHTML="";return;}
-  var due=LWReview.dueList("catechism").filter(function(x){return x.id.indexOf("term-es:")===0;});
-  if(!due.length){host.innerHTML="";host.style.display="none";return;}
-  host.style.display="";
-  host.innerHTML='<div class="due-card"><div class="due-body">'+
-    '<span class="due-kicker">Para repasar</span>'+
-    '<span class="due-line">'+(due.length===1?"Una tarjeta está lista para repasar.":due.length+" tarjetas están listas para repasar.")+'</span>'+
-    '</div><button class="due-btn" id="catStartReview" type="button">Repasar ahora</button></div>';
-  document.getElementById("catStartReview").onclick=startCatReview;
-}
-
-function startCatReview(){
-  revQueue=LWReview.dueList("catechism").filter(function(x){return x.id.indexOf("term-es:")===0;}).slice();
-  if(!revQueue.length) return;
-  ["match","order","lawgospel","terms"].forEach(function(ex){
-    var v=document.getElementById("view-"+ex); if(v) v.style.display="none";
-  });
-  document.getElementById("matchPartsSection").style.display="none";
-  document.getElementById("exTabs").style.display="none";
-  document.getElementById("catDueBanner").style.display="none";
-  document.getElementById("revView").style.display="";
-  document.getElementById("pageBadge").textContent="Repaso";
-  document.getElementById("paMeta").textContent="Lo que ya aprendiste";
-  var rb=document.getElementById("retBar"); if(rb) rb.classList.remove("show");
-  nextCatCard();
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-
-function exitCatReview(){
-  document.getElementById("revView").style.display="none";
-  document.getElementById("exTabs").style.display="";
-  renderCatDueBanner();
-  showExercise("terms");
-}
-
-function nextCatCard(){
-  var c=document.getElementById("revControls");
-  if(!revQueue.length){
-    document.getElementById("revPart").textContent="";
-    if(typeof LWGloss!=="undefined")LWGloss.close();
-    document.getElementById("revQ").textContent="Eso es todo por hoy.";
-    document.getElementById("revA").className="rev-a";
-    document.getElementById("revCount").textContent="";
-    document.getElementById("revNext").textContent="";
-    c.innerHTML='<button class="rev-btn primary" id="revDone" type="button">Volver a estudiar</button>';
-    document.getElementById("revDone").onclick=exitCatReview;
-    if(typeof fpSoundDone==="function") fpSoundDone();
-    return;
-  }
-  revItem=revQueue.shift();
-  document.getElementById("revCount").textContent=(revQueue.length+1)+" por repasar";
-  document.getElementById("revPart").textContent=revItem.part||"";
-  var a=document.getElementById("revA");
-  if(typeof LWGloss!=="undefined"){LWGloss.close();var seenG={};
-    document.getElementById("revQ").innerHTML=LWGloss.mark(revItem.name,{seen:seenG});
-    a.innerHTML=LWGloss.mark(revItem.answer||"",{seen:seenG});
-  }else{document.getElementById("revQ").textContent=revItem.name;a.textContent=revItem.answer||"";}
-  a.className="rev-a";
-  document.getElementById("revNext").textContent="";
-  c.innerHTML='<button class="rev-btn primary" id="revShow" type="button">Ver la respuesta</button>';
-  document.getElementById("revShow").onclick=revealCatCard;
-}
-
-function revealCatCard(){
-  document.getElementById("revA").className="rev-a show";
-  var c=document.getElementById("revControls");
-  c.innerHTML='<button class="rev-btn primary" id="revKnew" type="button">Me la sabía</button>'+
-              '<button class="rev-btn" id="revNot" type="button">Todavía no</button>';
-  document.getElementById("revKnew").onclick=function(){gradeCat(true)};
-  document.getElementById("revNot").onclick=function(){gradeCat(false)};
-}
-
-function gradeCat(good){
-  if(revItem){
-    LWReview.grade(revItem.id,good);
-    document.getElementById("revNext").textContent=good
-      ? LWReview.nextLabel(revItem.id)+"."
-      : "No pasa nada. Esta vuelve mañana.";
-  }
-  if(good&&typeof fpSoundFound==="function") fpSoundFound();
-  setTimeout(nextCatCard,620);
-}
-document.getElementById("revExit").addEventListener("click",exitCatReview);
-document.getElementById("tmModeOne").addEventListener("click",function(){ tmSetMode("one"); });
-document.getElementById("tmModeAll").addEventListener("click",function(){ tmSetMode("all"); });
-document.getElementById("termsNext").addEventListener("click",function(){
-  var i=TM_KEYS.indexOf(tmWorld);
-  tmWorld=TM_KEYS[(i+1)%TM_KEYS.length];
-  safeReplaceState("estudiar.html?exercise=terms&world="+tmWorld);
-  tmBuild(); window.scrollTo({top:0,behavior:"smooth"});
-});
-
-
-/* ============================================================
-   CHIP STRIP
-   The selection lives above the exercise now. Match shows its
-   seven parts, Key Terms shows the eleven stops, and the two
-   exercises with nothing to pick simply hide the strip. One
-   idiom instead of two, and a first-time visitor can see what
-   else is in here without scrolling past work they just did.
-   ============================================================ */
-function renderChips(name){
-  var wrap=document.getElementById("chipWrap"), strip=document.getElementById("chipStrip");
-  if(!wrap||!strip) return;
-  strip.innerHTML="";
-  if(name!=="match"&&name!=="terms"){ wrap.style.display="none"; return; }
-  wrap.style.display="";
-
-  if(name==="match"){
-    PARTS.forEach(function(p,i){
-      var got=!!mastered[p.key], on=(i===currentIdx);
-      var a=document.createElement("a");
-      a.className="chip"+(on?" on":"");
-      a.href="estudiar.html?part="+p.key;
-      a.setAttribute("role","tab");
-      a.setAttribute("aria-selected",on?"true":"false");
-      a.innerHTML=esc(p.name)+(got?' <span class="tick">\u2713</span>':'');
-      strip.appendChild(a);
-    });
-  }else{
-    TM_KEYS.forEach(function(k){
-      var on=(k===tmWorld), got=!!tmDone[k];
-      var b=document.createElement("button");
-      b.className="chip"+(on?" on":""); b.type="button";
-      b.setAttribute("role","tab");
-      b.setAttribute("aria-selected",on?"true":"false");
-      b.innerHTML=(WORLDS[k].motif||"")+" "+esc(WORLDS[k].name)+(got?' <span class="tick">\u2713</span>':"");
-      b.onclick=function(){
-        tmWorld=k; safeReplaceState("estudiar.html?exercise=terms&world="+k);
-        tmBuild(); renderChips("terms"); updateForwardBar();
-      };
-      strip.appendChild(b);
-    });
-  }
-  /* keep the active chip in view without yanking the page */
-  var act=strip.querySelector(".chip.on");
-  if(act&&strip.scrollWidth>strip.clientWidth){
-    strip.scrollLeft=Math.max(0, act.offsetLeft-strip.clientWidth/2+act.offsetWidth/2);
-  }
-}
-
-/* ============================================================
-   FORWARD BAR
-   Finishing something is the moment with the most momentum, so
-   the sticky bar points at the next thing rather than back at
-   the one just done.
-   ============================================================ */
-var _curEx="match";
-function forwardTarget(){
-  if(_curEx==="match"&&false){
-    /* prefer the next part still unfinished, else simply the next one */
-    for(var step=1;step<=PARTS.length;step++){
-      var p=PARTS[(currentIdx+step)%PARTS.length];
-      if(!mastered[p.key]) return {label:"Siguiente: "+p.name, go:function(){location.href="estudiar.html?part="+p.key;}};
-    }
-    var nx=PARTS[(currentIdx+1)%PARTS.length];
-    return {label:"Siguiente: "+nx.name, go:function(){location.href="estudiar.html?part="+nx.key;}};
-  }
-  if(_curEx==="terms"){
-    var i=TM_KEYS.indexOf(tmWorld);
-    for(var st=1;st<=TM_KEYS.length;st++){
-      var k=TM_KEYS[(i+st)%TM_KEYS.length];
-      if(!tmDone[k]) return {label:"Siguiente: "+WORLDS[k].name, go:function(){
-        tmWorld=k; safeReplaceState("estudiar.html?exercise=terms&world="+k);
-        tmBuild(); renderChips("terms"); updateForwardBar();
-        document.querySelector(".puzzle-area").scrollIntoView({behavior:reducedMotion()?"auto":"smooth",block:"start"});
-      }};
-    }
-    var nk=TM_KEYS[(i+1)%TM_KEYS.length];
-    return {label:"Siguiente: "+WORLDS[nk].name, go:function(){
-      tmWorld=nk; safeReplaceState("estudiar.html?exercise=terms&world="+nk);
-      tmBuild(); renderChips("terms"); updateForwardBar();
-      document.querySelector(".puzzle-area").scrollIntoView({behavior:reducedMotion()?"auto":"smooth",block:"start"});
-    }};
-  }
-  return null;
-}
-function updateForwardBar(){
-  var bar=document.getElementById("retBar"), nameEl=document.getElementById("retName");
-  if(!bar||!nameEl) return;
-  var t=forwardTarget();
-  if(!t){ bar.dataset.enabled="0"; bar.classList.remove("show"); return; }
-  bar.dataset.enabled=(_curEx==="match"||_curEx==="terms")?"1":"0";
-  nameEl.textContent=t.label;
-}
-
-var EXLABEL={match:["¿Qué significa esto?","El Catecismo Menor, parte por parte"],order:["Ordenar los hechos","La vida de Lutero, en orden"],lawgospel:["¿Ley o Evangelio?","La distinción central luterana"],terms:["Palabras clave","Las personas y los lugares, parada por parada"]};
-var EXAGE={match:"",order:"Pon en orden momentos de la vida de Lutero, del más antiguo al más reciente.",lawgospel:"Lee cada frase y decide: ¿es un mandato o un regalo? Cada respuesta trae una razón corta.",terms:"Las palabras clave de cada parada del Camino de Lutero, una pista a la vez."};
-if(typeof LWGloss!=="undefined")LWGloss.wire(document.querySelector(".puzzle-area"));
-function showExercise(name){
-  if(typeof LWGloss!=="undefined")LWGloss.close();
-  ["match","order","lawgospel","terms"].forEach(function(ex){
-    var v=document.getElementById("view-"+ex); if(v) v.style.display=(ex===name)?"":"none";
-  });
-  var rv=document.getElementById("revView"); if(rv) rv.style.display="none";
-  document.getElementById("matchPartsSection").style.display=(name==="match")?"":"none";
-  document.querySelectorAll(".ex-tab").forEach(function(t){t.classList.toggle("on",t.dataset.ex===name)});
-  document.getElementById("pageBadge").textContent=EXLABEL[name][0];
-  document.getElementById("paMeta").textContent=EXLABEL[name][1];
-  var ageEl=document.getElementById("exAge");if(ageEl)ageEl.textContent=EXAGE[name]||"";
-  document.title=EXLABEL[name][0]+" | Luther's World";
-  if(name==="order"&&orderCurrent.length===0)shuffleOrder();
-  if(name==="lawgospel"&&lgSet.length===0)startLawGospel();
-  if(name==="terms"&&tmPairs.length===0)tmBuild();
-  /* the return bar only earns its place under the match exercise, where the
-     six part cards push the exercise off a phone screen */
-  _curEx=name;
-  renderChips(name);
-  updateForwardBar();
-  var rb=document.getElementById("retBar");
-  if(rb&&name!=="match"&&name!=="terms"){rb.dataset.enabled="0";rb.classList.remove("show");}
-}
-document.querySelectorAll(".ex-tab").forEach(function(t){
-  t.addEventListener("click",function(){
-    var ex=t.dataset.ex;
-    safeReplaceState("estudiar.html?exercise="+ex);
-    showExercise(ex);
-    window.scrollTo({top:0,behavior:"smooth"});
-  });
-});
-
-updateTracker();
-loadPart();
-initReturnBar();
-renderCatDueBanner();
-var startWorld=params.get("world");
-if(startWorld&&typeof WORLDS!=="undefined"&&WORLDS[startWorld]) tmWorld=startWorld;
-var startEx=params.get("exercise");
-if(!startEx||!EXLABEL[startEx]||startEx==="match")startEx="terms";
-showExercise(startEx);
-
-if(typeof LWMastery!=="undefined"){LWMastery.render(document.getElementById("mastBox"),{practiceHref:"estudiar.html?exercise=terms"});var _md=LWMastery.build();if(_md&&_md.total){var _ms=document.getElementById("mastSub");if(_ms)_ms.textContent=_md.total+" en repaso, "+_md.tot[2]+" de memoria"+(_md.due?", "+_md.due+" listas para repasar":"")+".";}}
 </script>
+<script src="../study.js?v=2026100662"></script>
 <script>if(typeof LWShell!=="undefined")LWShell.mount({page:"study",base:"../"});</script>
 <script>/* first render is done: show the content */(function(){var m=document.querySelector("main.lw-building");if(m)m.classList.remove("lw-building");})();</script>
 <noscript><style>.lw-building{visibility:visible}</style></noscript>

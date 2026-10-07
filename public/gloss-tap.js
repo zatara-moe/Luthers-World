@@ -17,6 +17,12 @@
    ============================================================ */
 var LWGloss = (function () {
   var forms = null, byTerm = {}, open = null, uid = 0, wired = [];
+  /* Spanish pages (html lang="es") get Spanish labels and link to the Spanish word list. */
+  var ES = (document.documentElement.getAttribute("lang") || "").indexOf("es") === 0;
+  var TXT = ES
+    ? { know: "Palabras para conocer", good: "Bueno saber:", close: "Cerrar", all: "Todas las palabras de la iglesia", page: (location.pathname.indexOf("/es/") > -1 ? "palabras.html" : "es/palabras.html") }
+    : { know: "Words to know", good: "Good to know:", close: "Close", all: "All church words", page: "words.html" };
+  function termSlug(t) { return (ES && typeof lwSlug === "function") ? lwSlug(t) : slug(t); }
 
   function esc(s) {
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -86,7 +92,7 @@ var LWGloss = (function () {
       find(t, { seen: seen, skip: opts && opts.skip }).forEach(function (h) { found.push(h.entry); });
     });
     if (!found.length) return "";
-    return '<div class="lwg-chips" data-lwg-host><span class="lwg-chips-label">Words to know</span>' +
+    return '<div class="lwg-chips" data-lwg-host><span class="lwg-chips-label">' + TXT.know + '</span>' +
       found.map(function (e) {
         return '<button type="button" class="lwg-chip" data-lwg="' + esc(e.t) + '" aria-expanded="false">' + esc(e.t) + '</button>';
       }).join("") + '</div>';
@@ -124,12 +130,12 @@ var LWGloss = (function () {
     note.innerHTML =
       '<b class="lwg-t">' + esc(e.t) + '</b>' +
       '<span>' + esc(e.m) + '</span>' +
-      (e.n ? '<span><b>Good to know:</b> ' + esc(e.n) + '</span>' : '') +
+      (e.n ? '<span><b>' + TXT.good + '</b> ' + esc(e.n) + '</span>' : '') +
       '<div class="lwg-row">' +
         (canSpeak ? '<button type="button" class="lwg-btn" data-lwg-act="listen" aria-pressed="false">' +
           '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>Listen</button>' : '') +
-        '<button type="button" class="lwg-btn" data-lwg-act="close">Close</button>' +
-        '<a class="lwg-btn" href="words.html#' + slug(e.t) + '">All church words</a>' +
+        '<button type="button" class="lwg-btn" data-lwg-act="close">' + TXT.close + '</button>' +
+        '<a class="lwg-btn" href="' + TXT.page + '#' + termSlug(e.t) + '">' + TXT.all + '</a>' +
       '</div>';
     host.insertAdjacentElement("afterend", note);
     btn.setAttribute("aria-expanded", "true");

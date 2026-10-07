@@ -22,8 +22,8 @@
 <meta name="twitter:description" content="Word search puzzles that follow Martin Luther's life and faith. Free, unlimited, accessible.">
 <meta name="twitter:image" content="https://luthersworld.com/og/word-search.jpg">
 <meta name="twitter:image:alt" content="Word Search Find the names and words from Luther's life, the catechism, and Bible stories.">
-<link rel="icon" href="favicon.svg?v=2026100561" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026100561">
+<link rel="icon" href="favicon.svg?v=2026100662" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026100662">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#5b2a54">
 <link rel="canonical" href="https://luthersworld.com/word-search">
@@ -32,8 +32,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2026100561">
-<link rel="stylesheet" href="shell.css?v=2026100561">
+<link rel="stylesheet" href="styles.css?v=2026100662">
+<link rel="stylesheet" href="shell.css?v=2026100662">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Game","name":"Luther's World Word Search","url":"https://luthersworld.com/word-search","genre":"Word Search Puzzle","isAccessibleForFree":true,"description":"Free word search puzzles that follow Martin Luther's life, the Small Catechism, the church year, and Bible stories, across eleven puzzle worlds and three difficulty levels.","about":{"@type":"Person","name":"Martin Luther"},"isPartOf":{"@type":"WebSite","name":"Luther's World","url":"https://luthersworld.com/"}}
 </script>
@@ -98,15 +98,15 @@
 @media(max-width:600px){.col{padding-bottom:calc(var(--ws-bank-h,140px) + 20px)}.bank.sticky{position:fixed;bottom:var(--lw-tabbar-h,0px);left:0;right:0;z-index:40;margin:0;padding:8px 14px 10px;background:var(--paper);border-top:1px solid var(--rule);border-bottom:none;box-shadow:0 -6px 16px rgba(40,30,10,.12);max-height:30vh;overflow-y:auto;overscroll-behavior:contain}.bank.sticky .words{gap:4px 10px}}
 @media(prefers-reduced-motion:reduce){.cell{transition:background .01s}.cell.sealing{animation:none;background:var(--found);color:var(--found-ink);box-shadow:inset 0 0 0 1.5px var(--acc)}.word-flash.show{animation:none}.prog .fill{transition:none}}
 </style>
-<link rel="stylesheet" href="buttons.css?v=2026100561">
+<link rel="stylesheet" href="buttons.css?v=2026100662">
 </head>
 <body>
-<script src="state.js?v=2026100561"></script>
-<script src="learn-modes.js?v=2026100561"></script>
-<script src="site-nav.js?v=2026100561"></script>
-<script src="shell.js?v=2026100561"></script>
+<script src="state.js?v=2026100662"></script>
+<script src="learn-modes.js?v=2026100662"></script>
+<script src="site-nav.js?v=2026100662"></script>
+<script src="shell.js?v=2026100662"></script>
 <script>if(typeof LWShell!=="undefined")LWShell.mount({page:"wordsearch"});</script>
-<script src="bottom-nav.js?v=2026100561"></script>
+<script src="bottom-nav.js?v=2026100662"></script>
 <main class="col lw-main">
   <h1 class="sr-only">Free Word Search Puzzles About Martin Luther's Life</h1>
   <div class="puzzle-area">
@@ -166,8 +166,8 @@
   </footer>
 </main>
 
-<script src="worlds.js?v=2026100561"></script>
-<script src="engine.js?v=2026100561"></script>
+<script src="worlds.js?v=2026100662"></script>
+<script src="engine.js?v=2026100662"></script>
 <script>if(typeof LW!=="undefined"){var _t=LW.get("theme");if(_t==="dark")document.documentElement.setAttribute("data-theme","dark");}</script>
 <script>
 var DIFF={gentle:{size:9,count:6,dirs:[[1,0],[0,1]],fill:"uniform",maxLen:7},classic:{size:12,count:10,dirs:[[1,0],[0,1],[1,1],[1,-1]],fill:"smart",maxLen:9},challenge:{size:15,count:16,dirs:[[1,0],[0,1],[1,1],[1,-1],[-1,0],[0,-1],[-1,-1],[-1,1]],fill:"smart",maxLen:99}};
@@ -277,8 +277,8 @@ function buildWorldCards(){var el=document.getElementById("worldGrid");el.innerH
 setActive("diffSeg","diff",diff);setActive("sizeSeg","size",fm.toFixed(2));showDiffAge();
 skin();buildWorldCards();build();
 </script>
-<script src="share-card.js?v=2026100561"></script>
-<script src="stamp-moment.js?v=2026100561"></script>
+<script src="share-card.js?v=2026100662"></script>
+<script src="stamp-moment.js?v=2026100662"></script>
 <script>if(typeof LWShell!=="undefined")LWShell.mount({page:"wordsearch"});</script>
 </body>
 </html>

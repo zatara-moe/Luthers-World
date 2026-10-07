@@ -1,6 +1,7 @@
-// Learn the Faith lessons, read straight from the app's own files at build
-// time. The app (public/confirmation.html) stays the one place lessons are
-// written; these pages are built from the same words, so they never drift.
+// Learn the Faith lessons, read straight from the site's own files at build
+// time. The lesson content lives in public/books.js (English) and
+// public/es/books-es.js (Spanish); the app (public/confirmation.html) reads
+// the same files, so these pages are built from the same words and never drift.
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import vm from "node:vm";
@@ -37,7 +38,7 @@ function terms(t: Record<string, any>): Term[] {
 function load(lang: "en" | "es") {
   const page = read("public/confirmation.html");
   const sc = [...page.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
-  const content = sc.find((s) => s.includes("var STOPS"))!;
+  const content = read("public/books.js");
   const app = sc.find((s) => s.includes("var BOOKS="))!;
   const ctx: any = { LW_LANG: lang };
   ctx.window = ctx;

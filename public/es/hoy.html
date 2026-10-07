@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script src="../lang.js?v=2026100561"></script>
+<script src="../lang.js?v=2026100662"></script>
 <script>/* apply saved text size and theme before the first paint */(function(){try{var s=JSON.parse(localStorage.getItem("lw_v2")||"null"),p=s&&s.activePlayer,c=(p&&s.settings&&s.settings[p])||{},d=document.documentElement;d.style.fontSize={small:"100%",medium:"112.5%",large:"128%"}[c.textSize]||"112.5%";if(c.theme==="dark")d.setAttribute("data-theme","dark");["focus","easy","together"].forEach(function(k){if(c[k])d.classList.add("lw-"+k);});}catch(e){}})();</script>
 <style>html{background:#faf8f5}html[data-theme="dark"]{background:#1b1519}</style>
 <title>Las Cuatro de Hoy: un rompecabezas diario de palabras de la iglesia | Luther&#x27;s World</title>
@@ -23,8 +23,8 @@
 <meta name="twitter:description" content="Dieciséis palabras de la iglesia. Cuatro grupos escondidos. Uno nuevo cada día.">
 <meta name="twitter:image" content="https://luthersworld.com/og/today.jpg">
 <meta name="twitter:image:alt" content="Las Cuatro de Hoy. Dieciséis palabras, cuatro grupos, uno nuevo cada día.">
-<link rel="icon" href="../favicon.svg?v=2026100561" type="image/svg+xml">
-<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2026100561">
+<link rel="icon" href="../favicon.svg?v=2026100662" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2026100662">
 <link rel="manifest" href="../manifest.json">
 <meta name="theme-color" content="#5b2a54">
 <link rel="canonical" href="https://luthersworld.com/es/hoy">
@@ -33,9 +33,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css?v=2026100561">
-<link rel="stylesheet" href="../shell.css?v=2026100561">
-<link rel="stylesheet" href="../buttons.css?v=2026100561">
+<link rel="stylesheet" href="../styles.css?v=2026100662">
+<link rel="stylesheet" href="../shell.css?v=2026100662">
+<link rel="stylesheet" href="../buttons.css?v=2026100662">
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": ["WebPage", "LearningResource"], "name": "Las Cuatro de Hoy: un rompecabezas diario de palabras de la iglesia", "url": "https://luthersworld.com/es/hoy", "inLanguage": "es", "isAccessibleForFree": true, "learningResourceType": "Game", "description": "Dieciséis palabras de la iglesia, cuatro grupos escondidos de cuatro. Agrúpalas en cuatro intentos. Un rompecabezas nuevo cada día sobre la Biblia, el Catecismo Menor, el culto y la vida de Martín Lutero. Sin puntaje, sin reloj.", "about": [{"@type": "Person", "name": "Martin Luther"}, {"@type": "Thing", "name": "Small Catechism"}, {"@type": "Thing", "name": "Bible"}], "isPartOf": {"@type": "WebSite", "name": "Luther's World", "url": "https://luthersworld.com/"}}
 </script>
@@ -43,7 +43,8 @@
 .tf-wrap{max-width:560px;margin:0 auto}
 .tf-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 14px;font-size:.9rem;color:var(--ink3);font-weight:700}
 .tf-meta a{color:var(--site-acc);font-weight:700;text-decoration:none}
-.tf-board{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tf-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tf-tile{min-width:0;overflow-wrap:anywhere}
 .tf-tile{min-height:68px;border:none;border-radius:12px;background:var(--paper);box-shadow:var(--shadow-btn);color:var(--ink);font-family:var(--body-btn);font-weight:700;font-size:.98rem;line-height:1.15;padding:8px 4px;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;overflow-wrap:normal;word-break:keep-all;transition:transform .12s ease,background .15s,color .15s,box-shadow .15s;user-select:none;-webkit-user-select:none}
 .tf-tile:hover{box-shadow:var(--shadow-btn-hover)}
 .tf-tile:focus-visible{outline:3px solid var(--site-acc);outline-offset:2px}
@@ -82,12 +83,12 @@ html.lw-focus .tf-tile,html.lw-focus .tf-group{animation:none!important}
 </style>
 </head>
 <body>
-<script src="../state.js?v=2026100561"></script>
-<script src="../learn-modes.js?v=2026100561"></script>
-<script src="../site-nav.js?v=2026100561"></script>
-<script src="../shell.js?v=2026100561"></script>
+<script src="../state.js?v=2026100662"></script>
+<script src="../learn-modes.js?v=2026100662"></script>
+<script src="../site-nav.js?v=2026100662"></script>
+<script src="../shell.js?v=2026100662"></script>
 <script>if(typeof LWShell!=="undefined")LWShell.mount({page:"today",base:"../"});</script>
-<script src="../bottom-nav.js?v=2026100561"></script>
+<script src="../bottom-nav.js?v=2026100662"></script>
 <main class="lw-main">
   <section class="lw-head">
     <p class="lw-eyebrow">Jugar · Uno al día</p>
@@ -122,11 +123,11 @@ html.lw-focus .tf-tile,html.lw-focus .tf-group{animation:none!important}
     <p>Un proyecto de <a href="https://hopeforamericans.net" target="_blank" rel="noopener">Hope for Americans</a>, hecho con cariño por voluntarios.</p>
   </footer>
 </main>
-<script src="../worlds.js?v=2026100561"></script>
-<script src="../engine.js?v=2026100561"></script>
-<script src="../share-card.js?v=2026100561"></script>
-<script src="today-es.js?v=2026100561"></script>
+<script src="../worlds.js?v=2026100662"></script>
+<script src="../engine.js?v=2026100662"></script>
+<script src="../share-card.js?v=2026100662"></script>
+<script src="today-es.js?v=2026100662"></script>
 <script>window.LW_TODAY_TXT={puzzle:"Rompecabezas n.º ",today:" · Hoy",archive:" · Del archivo",title:"Las Cuatro de Hoy",missesLeft:"Errores que quedan ",oneAway:"Te falta una.",notGroup:"No es un grupo. Prueba otras cuatro.",tried:"Esa ya la probaste.",found:["Sí. Un grupo encontrado.","Van dos.","Falta uno."],perfect:"Orden perfecto. Sin errores.",allFound:"Los cuatro, encontrados.",howFit:"Así van juntos.",wonLine:"Cada grupo tiene una nota corta arriba, con un enlace por si quieres ir más a fondo.",lostLine:"Cuatro fallos terminan el rompecabezas, pero no el aprendizaje. Cada grupo de arriba se explica solo. Mañana empiezas de nuevo.",thisWeek:"Esta semana",playToday:"Jugar el de hoy ›",more:"Más juegos",passport:"Tu pasaporte",learnMore:"Saber más ›",shareNote:"Solo los colores. Nadie ve las respuestas.",archToday:" Hoy",hash:"n.º ",url:"https://luthersworld.com/es/hoy",playHref:"../play.html",passHref:"../passport.html",self:"hoy.html"};</script>
-<script src="../today.js?v=2026100561"></script>
+<script src="../today.js?v=2026100662"></script>
 </body>
 </html>

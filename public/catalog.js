@@ -58,7 +58,7 @@ var LW_CATALOG = {
       items: [
         { title: "Word Search", count: "Three levels", line: "Find hidden words from Luther's life, the catechism, the church year, and Bible stories.", href: "word-search.html", icon: "search" },
         { title: "Crossword", count: "Check and reveal help", line: "Every clue teaches a piece of Luther's story.", href: "crossword.html", icon: "grid" },
-        { title: "Verse Fade", count: "Memory game", line: "Say a passage again and again as the words fade, until it's yours.", href: "verse-fade.html", icon: "fade" },
+        { title: "Memorize", count: "Words fade as you learn", line: "Say a passage again and again as the words fade, until it's yours.", href: "verse-fade.html", icon: "fade" },
         { title: "Story or History?", count: "Myth or fact", line: "Did Luther really hammer the theses to the door? Tap Story or History, then see what historians know.", href: "story-or-history.html", icon: "split" },
         { title: "Timeline Sort", count: "Before or after?", line: "Place each event in the right gap and watch the timeline grow: Luther's life, the church through time, or the Bible's story.", href: "timeline-sort.html", icon: "line" },
         { title: "Who Said It?", count: "Famous quotes", line: "Here I stand. We are beggars. A wild boar in the vineyard. Guess who said it, then see the source.", href: "who-said-it.html", icon: "quote" },

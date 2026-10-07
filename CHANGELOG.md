@@ -2,6 +2,122 @@
 
 Newest first.
 
+WHAT'S NEW (October 6, 2026, part 62): CHURCH WORDS, NOW COMPLETE
+================================================================
+Church Words / Palabras de la iglesia
+- English grows from 138 to 235 words. Spanish grows from 129 to 206.
+  Every church word the site uses often now has a plain meaning:
+  promise, holy, forgiveness, Ten Commandments, the creeds, Wartburg,
+  Augsburg Confession, Katharina von Bora, Melanchthon, Passover, manna,
+  angels, the devil, and more.
+- New group: The church today / La iglesia hoy. Pastor, congregation,
+  call, ordination, bishop, synod, deacon, church council, acolyte,
+  mission, stewardship, denomination, ecumenical.
+- More worship words (host, chalice, vestments, liturgical colors,
+  Paschal candle, hymnal, prayers of intercession), more church year
+  days (Palm Sunday, Ascension, Transfiguration, Trinity Sunday, Christ
+  the King, Easter Vigil, Time after Pentecost), and three new picture
+  words that are tappable in lessons (fruit of the Spirit, vine and
+  branches, armor of God).
+- The Forgiveness entry says forgiving never means staying where you
+  aren't safe, and points to a pastor, leader, or other trusted adult.
+- English now has the entries Spanish already had (Martin Luther, Bible,
+  The Freedom of a Christian, Joint Declaration, Council of Nicaea, and
+  others).
+- Every new entry was checked by an independent reviewer for Lutheran
+  teaching, history, fairness to other churches, reading level, and
+  Spanish. Fixes from that review are in.
+- Under the hood: the English lesson content (all nine books, creeds,
+  readings, reading checks, memory lines) moved out of the lesson app
+  into books.js, next to the Spanish es/books-es.js. The app and the
+  static /learn/ pages read the same file. confirmation.html went from
+  622 KB to 202 KB. Every other built page is byte for byte unchanged.
+  Edit lessons in books.js from now on, never inside confirmation.html.
+- Under the hood: the lesson app (confirmation.html) no longer carries
+  pasted-in copies of state.js, review.js and memorize-data.js. It loads
+  the shared files, so they can't go stale again (the review copy already
+  lacked the Spanish "ready to review" labels). The page shrank by 37 KB.
+- Under the hood: Study now runs on one shared file, study.js, for both
+  languages (the English and Spanish pages each carried a 62 KB copy of
+  the same code, 89 percent identical). Each page sets its words in a
+  small dictionary (LW_STUDY_TXT) and loads its data file (study-parts.js
+  or es/study-parts-es.js, which now also holds the Spanish timeline and
+  Law or Gospel sets). The unused English fallback data on the Spanish
+  page is gone. Two quiet fixes came with it: Spanish catechism match
+  cards now use their own review ids (cat-es:) so they come back on the
+  Spanish page, and the Spanish "Next" bar and tappable words in Key
+  Terms now behave like English. Pages shrank from 98 KB to about 40 KB.
+- Study, Match Meanings: pick a part first. Opening the Match tab now
+  shows the seven parts as a chooser ("Pick a part to start") instead of
+  dumping all ten commandment cards on the page. Tap a part and the board
+  appears, scrolled into view; the list stays below as your progress.
+  Links with ?part= still open the board directly. English and Spanish.
+- English new-visitor walkthrough (43 pages plus 69 lesson pages crawled:
+  no errors, no broken links, no em dashes, nothing dated; one independent
+  reader on the main journey). Fixes, mirrored in Spanish where the
+  string is shared: the name prompt says a nickname or blank is fine;
+  Start's outside FAQ link no longer promises "six questions" beside a
+  seven-item list, and "Some of the words are confusing" is now a
+  question; Keep step offers from Talk are labeled "from Talk", not
+  "your idea"; the Bible hint reads "Find Exodus 20:1-3 in your Bible,
+  then tap I found it to see one question about it"; "Taking it
+  literally" has a clearer subtitle; the Play card is "Memorize" (one
+  name everywhere); Play's intro says "most" puzzles follow a Trail stop;
+  Passport notes that paths aren't counted in the stamp total; Study's
+  title says "five ways to practice" and Match Meanings carries the 1921
+  translation note; What to Expect's communion line welcomes the
+  unbaptized reader to come up for a blessing and points to a pastor,
+  leader, or other trusted adult.
+- Spanish new-visitor walkthrough (44 pages crawled: no errors, no broken
+  links; one independent reader walked the main journey). Fixes:
+  Today's Four and Sunday Spotter boards no longer overflow narrow phones
+  (long words like Melanchthon pushed the grid wider; now the grid holds
+  and the text fits). "Tu bolsillo está vacío todavía" instead of "0
+  frases" (English too). Clearer Bible-finding hint in Read. The creed
+  quiz clue about "iglesia cristiana" now says other versions say
+  "católica" and it means the same. What to Expect: spells out ELCA on
+  first use, fixes an ambiguous first line, and "en silencio durante el
+  culto" instead of "en la banca". Passport: "Ver las rutas" for reading
+  paths (English: "Show the paths"). Quién lo dijo source line, the
+  helper role ("madrina o padrino" instead of "mentor"), "Asistir" as
+  the glossary word, and two English-link labels made consistent.
+- Spanish Study: Unir significados (the catechism match) is now the
+  first tab and the default, as in English, instead of being skipped. Its
+  last English bits are gone: "Todo unido", the finish line, "x de y",
+  and the retry hint. Tapped words show "Palabras para conocer", "Bueno
+  saber" and "Cerrar", and link to the Spanish word list. The Memorize
+  card no longer says "por ahora en inglés", since Memorizar exists.
+- Spanish About page: the note about what is still in English now says
+  only some leader guides remain.
+- Study: new fifth exercise, Church Words / Palabras de la iglesia. Pick
+  the glossary group, read a plain meaning, and choose the word it
+  describes (or match them all at once). Groups come in sets of six to
+  eight words, so a whole group gets covered over a few sittings. The
+  word is hidden inside its own meaning. Finished sets go into review
+  like key terms do. English and Spanish; Spanish uses the Spanish list.
+- Words in this lesson: every lesson's Read step (all 120, English and
+  Spanish) now ends with a folded "Words in this lesson" card. It shows
+  up to six church words from that lesson, the most specific first, each
+  with its plain meaning and "Good to know" note, plus a link to the
+  full list. Very common words (Lord, Bible, prayer, Luther) are left out.
+- 19 rarer new words are now tappable when they appear in lesson text
+  (manna, Passover, Augsburg Confession, synod, ordination, means of
+  grace, and others), in both languages. Common words stay untapped so
+  pages don't fill with links.
+- Fix: "council" in He Is Risen now explains the Jerusalem council
+  (it had no meaning before). It no longer matches the new "church
+  council" entry.
+- Hidden Words: the Church Words deck now includes the new group.
+- The original 138 English and 129 Spanish entries got the same
+  independent review. Fixes include: God the Father names the first
+  person of the Trinity; "descended to the dead" now says Jesus won over
+  death and isn't being punished; Saints and Confirmation no longer
+  assume the reader is baptized; Reformation is described without
+  blaming another church; the Spanish Lord's Supper entry states real
+  presence clearly; clearer Spanish for Engendrado, Hijo de Dios,
+  Perdido y condenado, Hágase tu voluntad, Misa, and Nuevo Testamento.
+- Asset version 2026100662.
+
 WHAT'S NEW (October 5, 2026, part 61b): PUZZLE CARDS, ONE TEXT STANDARD
 ================================================================
 - Today's Four: every tile on the board now uses the same text size. The

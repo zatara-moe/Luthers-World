@@ -22,8 +22,8 @@
 <meta name="twitter:description" content="Guess letters to reveal church words, the Commandments, and lines from Luther's life. Play alone, or spin the wheel as teams.">
 <meta name="twitter:image" content="https://luthersworld.com/og/hidden-words.jpg">
 <meta name="twitter:image:alt" content="Guess the letters. Find the words. Church words, the Commandments, and lines from Luther's life. Teams can spin the wheel.">
-<link rel="icon" href="favicon.svg?v=2026100561" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026100561">
+<link rel="icon" href="favicon.svg?v=2026100662" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026100662">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#5b2a54">
 <link rel="canonical" href="https://luthersworld.com/hidden-words">
@@ -32,8 +32,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2026100561">
-<link rel="stylesheet" href="shell.css?v=2026100561">
+<link rel="stylesheet" href="styles.css?v=2026100662">
+<link rel="stylesheet" href="shell.css?v=2026100662">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Game","name":"Luther's World Hidden Words","url":"https://luthersworld.com/hidden-words","genre":"Word puzzle","isAccessibleForFree":true,"numberOfPlayers":{"@type":"QuantitativeValue","minValue":1,"maxValue":4},"description":"A free letter-guessing puzzle on church words, the Ten Commandments, the Creed, and Martin Luther's life. Play alone, or spin the wheel as teams.","about":[{"@type":"Person","name":"Martin Luther"},{"@type":"Thing","name":"Small Catechism"}],"isPartOf":{"@type":"WebSite","name":"Luther's World","url":"https://luthersworld.com/"}}
 </script>
@@ -111,15 +111,15 @@
 .hide{display:none!important}
 @media(prefers-reduced-motion:reduce){.hw-t.on{animation:none}.hw-wheel svg.w{transition:none}}
 </style>
-<link rel="stylesheet" href="buttons.css?v=2026100561">
+<link rel="stylesheet" href="buttons.css?v=2026100662">
 </head>
 <body>
-<script src="state.js?v=2026100561"></script>
-<script src="learn-modes.js?v=2026100561"></script>
-<script src="site-nav.js?v=2026100561"></script>
-<script src="shell.js?v=2026100561"></script>
+<script src="state.js?v=2026100662"></script>
+<script src="learn-modes.js?v=2026100662"></script>
+<script src="site-nav.js?v=2026100662"></script>
+<script src="shell.js?v=2026100662"></script>
 <script>if(typeof LWShell!=="undefined")LWShell.mount({page:"hidden-words"});</script>
-<script src="bottom-nav.js?v=2026100561"></script>
+<script src="bottom-nav.js?v=2026100662"></script>
 
 <main class="lw-main">
   <!-- ======== PICK ======== -->
@@ -206,11 +206,11 @@
 <div class="hw-toast" id="toast" role="status" aria-live="polite"></div>
 <canvas class="hw-fx" id="fx" aria-hidden="true"></canvas>
 
-<script src="worlds.js?v=2026100561"></script>
-<script src="engine.js?v=2026100561"></script>
-<script src="glossary-data.js?v=2026100561"></script>
-<script src="memorize-data.js?v=2026100561"></script>
-<script src="answer-board-data.js?v=2026100561"></script>
+<script src="worlds.js?v=2026100662"></script>
+<script src="engine.js?v=2026100662"></script>
+<script src="glossary-data.js?v=2026100662"></script>
+<script src="memorize-data.js?v=2026100662"></script>
+<script src="answer-board-data.js?v=2026100662"></script>
 <script>
 /* ============================================================
    HIDDEN WORDS
@@ -290,7 +290,7 @@
     return out;
   }
   var DECKS = [
-    { id: "words", name: "Church Words", line: "God, Jesus, worship, and the big ideas, in plain words.", color: "#5b2a54", soft: "#f3ecf2", items: glossDeck(["god", "picture", "worship", "gifts", "year"]) },
+    { id: "words", name: "Church Words", line: "God, Jesus, worship, and the big ideas, in plain words.", color: "#5b2a54", soft: "#f3ecf2", items: glossDeck(["god", "picture", "worship", "church", "gifts", "year"]) },
     { id: "old", name: "Old Words", line: "Thee, trespasses, hallowed: the older words in prayers and hymns.", color: "#8a4f14", soft: "#fbf1e0", items: glossDeck(["old"]) },
     { id: "heart", name: "Say It by Heart", line: "The Commandments, the Creed, and lines from Luther's life.", color: "#1c4f6d", soft: "#eaf3f9", items: heartDeck() },
     { id: "trail", name: "Luther's Trail", line: "People, places, and things from every stop on the trail.", color: "#7e141c", soft: "#f5d9d9", items: trailDeck() },
@@ -642,7 +642,7 @@
   $("hint").addEventListener("click", function (e) { var b = e.target.closest("[data-act='showhint']"); if (b) { st.hintShown = true; persist(); $("hint").textContent = cur().h; } });
 })();
 </script>
-<script src="share-card.js?v=2026100561"></script>
-<script src="stamp-moment.js?v=2026100561"></script>
+<script src="share-card.js?v=2026100662"></script>
+<script src="stamp-moment.js?v=2026100662"></script>
 </body>
 </html>

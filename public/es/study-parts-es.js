@@ -208,3 +208,45 @@ window.LW_STUDY_PARTS_ES = [
     ]
   }
 ];
+window.LW_STUDY_PARTS = window.LW_STUDY_PARTS_ES;
+window.LW_STUDY_ORDER = [
+ {"key":"eisleben","year":1483,"name":"Eisleben","tag":"Nace en una familia de mineros","motif":"⛏️"},
+ {"key":"erfurt","year":1505,"name":"Erfurt","tag":"La tormenta y el voto","motif":"⛈️"},
+ {"key":"wittenberg","year":1517,"name":"Wittenberg","tag":"Las noventa y cinco tesis","motif":"🚪"},
+ {"key":"worms","year":1521,"name":"Worms","tag":"Le piden que retire lo que escribió","motif":"⚖️"},
+ {"key":"wartburg","year":1521,"name":"Wartburg","tag":"Escondido, traduce el Nuevo Testamento","motif":"🏰"},
+ {"key":"peasantswar","year":1525,"name":"La Guerra de los Campesinos","tag":"Los campesinos se rebelan. Lutero apoya con dureza a los príncipes","motif":"⚔️"},
+ {"key":"katharina","year":1525,"name":"La casa de Catalina","tag":"Se casa con Catalina de Bora","motif":"🌿"},
+ {"key":"speyer","year":1529,"name":"La Dieta de Espira","tag":"Los príncipes protestan, y nace la palabra “protestante”","motif":"✋"},
+ {"key":"coburg","year":1530,"name":"Coburgo","tag":"Espera el final de la Dieta de Augsburgo escribiendo cartas e himnos","motif":"🎼"},
+ {"key":"augsburg","year":1530,"name":"Augsburgo","tag":"Se lee en voz alta la Confesión","motif":"📜"},
+ {"key":"eisleben-death","year":1546,"name":"Eisleben","tag":"De vuelta en casa, por última vez","motif":"🕯️"}
+];;
+window.LW_STUDY_LG = [
+ {"text":"No tendrás otros dioses. No confíes en nada por encima del único Dios verdadero.","answer":"law","explain":"Un mandato que Dios nos da para que lo cumplamos."},
+ {"text":"Ama a Dios con todo tu corazón, y a tu prójimo como a ti mismo.","answer":"law","explain":"Un mandato, y uno tan alto que nadie lo alcanza: eso es parte de lo que hace la Ley."},
+ {"text":"Sé perfecto, así como tu Padre del cielo es perfecto.","answer":"law","explain":"Una exigencia que nadie puede cumplir del todo por su cuenta."},
+ {"text":"Honra a tu padre y a tu madre.","answer":"law","explain":"Uno de los Diez Mandamientos: un mandato, no una promesa."},
+ {"text":"No robarás, no mentirás y no codiciarás nada de lo que es de tu prójimo.","answer":"law","explain":"La Ley nos dice qué hacer y qué no hacer."},
+ {"text":"Lo que el pecado paga al final es la muerte: nada menos.","answer":"law","explain":"La Ley también trae la sentencia: esto es lo que el pecado nos ha ganado."},
+ {"text":"Quien no ama no conoce a Dios.","answer":"law","explain":"Una frase que deja al descubierto dónde fallamos, y ese es el trabajo de la Ley."},
+ {"text":"Dios amó tanto al mundo que dio a su único Hijo.","answer":"gospel","explain":"Un regalo, no una exigencia: eso es el Evangelio."},
+ {"text":"Tus pecados están perdonados, por amor de Cristo.","answer":"gospel","explain":"Una promesa dada gratis, no algo que se gana."},
+ {"text":"Cristo no esperó a que nos arregláramos primero: murió por nosotros cuando estábamos en lo peor.","answer":"gospel","explain":"Cristo actuó por nosotros antes de que hiciéramos nada para merecerlo: Evangelio puro."},
+ {"text":"Dios te salva por gracia, por medio de la fe, no por nada que hayas hecho.","answer":"gospel","explain":"Deja claro que no se puede ganar: esa es la definición del Evangelio."},
+ {"text":"Él prometió no irse nunca: ni por un momento, hasta el fin de los tiempos.","answer":"gospel","explain":"Una promesa de estar contigo, no un mandato que obedecer."},
+ {"text":"Los que pertenecen a Cristo Jesús ya no están condenados.","answer":"gospel","explain":"Lo opuesto a una sentencia en contra nuestra: el Evangelio quita la condena que la Ley deja ver."},
+ {"text":"Dado y derramado por ti, para el perdón de los pecados.","answer":"gospel","explain":"Las palabras de la Santa Cena: un regalo que se da, no una tarea que se asigna."},
+ {"text":"Vive una vida santa, porque el Dios al que perteneces es santo.","answer":"law","explain":"Un mandato de imitar la santidad de Dios mismo. Es altísimo, y por nuestra cuenta no podemos escapar de él."},
+ {"text":"Trata a los demás como quieres que te traten a ti.","answer":"law","explain":"La regla de oro sigue siendo un mandato que cumplir, no una promesa que te regalan."},
+ {"text":"Si cumples toda la Ley pero fallas en un solo punto, la has roto entera.","answer":"law","explain":"La Ley exige todo o nada, y en parte por eso no puede salvar a nadie."},
+ {"text":"Todas las personas, sin excepción, han pecado y no alcanzan la gloria de Dios.","answer":"law","explain":"Una sentencia, no un regalo. El trabajo de la Ley es mostrarnos exactamente dónde estamos."},
+ {"text":"Trátense unos a otros con bondad y con un corazón tierno, y perdónense.","answer":"law","explain":"Esta suena cálida, pero sigue siendo una instrucción sobre cómo actuar. La Ley puede sonar suave y seguir siendo Ley."},
+ {"text":"Díganse unos a otros en qué han fallado, y sosténganse en oración.","answer":"law","explain":"Una instrucción que seguir, aunque sea buena y sana. Eso la sigue haciendo Ley."},
+ {"text":"Pon tu confianza en el Señor Jesús, y la salvación es tuya.","answer":"gospel","explain":"Suena a mandato, pero Lutero enseñó que la fe no es algo que hacemos con nuestra propia voluntad. El Espíritu Santo crea, por medio de la Palabra, esa misma confianza que se pide. El mensaje que trae la fe es Evangelio, no Ley."},
+ {"text":"Dios te salvó solo por gracia, y eso lo recibes por medio de la fe: nada ganado, todo regalado.","answer":"gospel","explain":"Descarta dos veces que se pueda ganar: “por gracia” y “nada ganado”. Todo es regalo, así que es Evangelio."},
+ {"text":"Antes estabas lejos de Dios; ahora la sangre de Cristo te ha acercado a él.","answer":"gospel","explain":"Algo hecho por ti y ya terminado, no algo que te queda por hacer."},
+ {"text":"Tráeme tu cansancio, dice él, y a cambio te daré descanso.","answer":"gospel","explain":"Una invitación y una promesa, no una tarea que tengas que cumplir primero."},
+ {"text":"No hay nada en este mundo, ni fuera de él, que pueda separarte del amor de Dios en Cristo.","answer":"gospel","explain":"Una promesa: nada puede deshacer el amor de Dios. Evangelio puro."},
+ {"text":"Cristo tomó sobre sí la maldición de la Ley, para que ya no tuviéramos que cargarla nosotros.","answer":"gospel","explain":"Cristo carga con lo que la Ley exigía, y así lo que nos queda es la promesa de libertad."}
+];;
