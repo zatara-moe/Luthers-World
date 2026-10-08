@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, user-scalable=yes" name="viewport"/>
-<script src="../lang.js?v=2026100662"></script>
+<script src="../lang.js?v=2026100865"></script>
 <script>/* apply saved text size and theme before the first paint */(function(){try{var s=JSON.parse(localStorage.getItem("lw_v2")||"null"),p=s&&s.activePlayer,c=(p&&s.settings&&s.settings[p])||{},d=document.documentElement;d.style.fontSize={small:"100%",medium:"112.5%",large:"128%"}[c.textSize]||"112.5%";if(c.theme==="dark")d.setAttribute("data-theme","dark");["focus","easy","together"].forEach(function(k){if(c[k])d.classList.add("lw-"+k);});}catch(e){}})();</script>
 <style>html{background:#faf8f5}html[data-theme="dark"]{background:#1b1519}</style>
 <title>Mi Pasaporte: un sello por cada parada | Luther's World</title>
@@ -24,8 +24,8 @@
 <meta content="Consigue un sello por cada parada del Camino de Lutero y por cada lección que termines. 71 sellos, gratis, sin cuenta." name="twitter:description"/>
 <meta content="https://luthersworld.com/og/passport.jpg" name="twitter:image"/>
 <meta content="Junta todos los sellos. Un sello por cada parada del Camino de Lutero y por cada lección que termines." name="twitter:image:alt"/>
-<link href="../favicon.svg?v=2026100662" rel="icon" type="image/svg+xml"/>
-<link href="../apple-touch-icon.png?v=2026100662" rel="apple-touch-icon"/>
+<link href="../favicon.svg?v=2026100865" rel="icon" type="image/svg+xml"/>
+<link href="../apple-touch-icon.png?v=2026100865" rel="apple-touch-icon"/>
 <link href="../manifest.json" rel="manifest"/>
 <meta content="#5b2a54" name="theme-color"/>
 <link href="https://luthersworld.com/es/pasaporte" rel="canonical"/>
@@ -34,8 +34,8 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Source+Serif+4:wght@600&amp;display=swap" rel="stylesheet"/>
-<link href="../styles.css?v=2026100662" rel="stylesheet"/>
-<link href="../shell.css?v=2026100662" rel="stylesheet"/>
+<link href="../styles.css?v=2026100865" rel="stylesheet"/>
+<link href="../shell.css?v=2026100865" rel="stylesheet"/>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebPage","name":"Mi Pasaporte de Luther's World","inLanguage":"es","url":"https://luthersworld.com/es/pasaporte","description":"Consigue un sello por cada parada del Camino de Lutero que termines. Es gratis y tu avance se guarda en tu propio dispositivo.","isPartOf":{"@type":"WebSite","name":"Luther's World","url":"https://luthersworld.com/"}}
 </script>
@@ -47,6 +47,9 @@
 .pp-count{display:inline-block;margin-top:14px;font-size:.95rem;font-weight:700;color:var(--ink);background:var(--paper);border:none;box-shadow:var(--shadow-btn);padding:9px 18px;border-radius:20px}
 
 /* the passport book */
+.pp-split{margin-top:6px;font-size:.92rem;font-weight:700;color:var(--ink2)}
+.pp-group{margin:34px 0 -14px;padding-top:14px;border-top:2px solid rgba(91,42,84,.18);font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--site-acc,#5b2a54)}
+.pp-group span{display:block;margin-top:2px;font-size:.92rem;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink2)}
 .pp-book{margin:24px 0 0}
 .pp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .pp-pathnote{font-size:.9rem;color:var(--ink2);margin:-4px 0 12px}.pp-pathnote a{color:var(--site-acc);font-weight:700}html[data-theme="dark"] .pp-pathnote a{color:#e3bddb}
@@ -118,23 +121,23 @@
 .pp-stamp.locked .pp-seal .ic{opacity:.35;filter:grayscale(1)}
 .pp-hero .av{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;color:#fff;font-size:1.6rem;font-weight:700}
 </style>
-<link href="../buttons.css?v=2026100662" rel="stylesheet"/>
+<link href="../buttons.css?v=2026100865" rel="stylesheet"/>
 <style>#ppMast{display:none!important}</style>
 </head>
 <body>
-<script src="../state.js?v=2026100662"></script>
-<script src="../learn-modes.js?v=2026100662"></script>
-<script src="../site-nav.js?v=2026100662"></script>
-<script src="../shell.js?v=2026100662"></script>
+<script src="../state.js?v=2026100865"></script>
+<script src="../learn-modes.js?v=2026100865"></script>
+<script src="../site-nav.js?v=2026100865"></script>
+<script src="../shell.js?v=2026100865"></script>
 <script>if(typeof LWShell!=="undefined")LWShell.mount({page:"passport",base:"../"});</script>
-<script src="../bottom-nav.js?v=2026100662"></script>
+<script src="../bottom-nav.js?v=2026100865"></script>
 <main class="col lw-main">
 <section class="pp-hero">
 <div class="av" id="ppAv" style="background:#5b2a54">?</div>
 <p class="lw-eyebrow">Tus sellos</p>
 <h1 id="ppTitle">Tu Pasaporte</h1>
-<p class="sub">Cada parada que terminas suma un sello aquí: el Camino de Lutero y cada libro de Aprende la fe.</p>
-<div class="pp-count" id="ppCount"></div>
+<p class="sub">Hay dos clases de sellos. Los <b>sellos de lección</b> vienen de terminar una parada de un libro de Aprende la fe. Los <b>sellos de rompecabezas</b> vienen de los juegos del Camino de Lutero.</p>
+<div class="pp-count" id="ppCount"></div><p class="pp-split" id="ppSplit"></p>
 </section>
 <section class="lw-week-card" id="ppWeek" style="margin:0 0 18px">
 <h2>Esta semana</h2>
@@ -148,8 +151,7 @@
 <p style="margin-top:10px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a href="certificado.html?book=all" style="font-weight:700">Recibe tu certificado ›</a><button class="pp-share" data-finished="1" data-name="Los 71 sellos" data-slug="finished-all" type="button">Compartir</button></p>
 </div>
 <section class="pp-book">
-<div class="pp-section"><div class="pp-sechead"><h2>El Camino de Lutero</h2><span id="cntTrail"></span></div><div class="pp-grid" id="ppGrid"></div></div>
-<div class="pp-section" id="paths"><div class="pp-sechead"><h2>Rutas de lectura</h2><span id="cntPaths"></span></div><p class="pp-pathnote">Una ruta se termina cuando todas sus paradas tienen sello. Las rutas no se cuentan en el total de sellos de arriba. <a href="rutas.html">Ver todas las rutas</a></p><div class="pp-grid" id="ppPaths"></div></div>
+<h2 class="pp-group">Lecciones <span>Aprende la fe: la enseñanza de la confirmación</span></h2>
 <div class="pp-section"><div class="pp-sechead"><h2>El Camino del Credo</h2><span id="cntCreed"></span></div><div class="pp-grid" id="ppCreed"></div></div>
 <div class="pp-section"><div class="pp-sechead"><h2>La Gran Historia</h2><span id="cntStory"></span></div><div class="pp-grid" id="ppStory"></div></div>
 <div class="pp-section"><div class="pp-sechead"><h2>Diez Palabras</h2><span id="cntTen"></span></div><div class="pp-grid" id="ppTen"></div></div>
@@ -159,7 +161,11 @@
 <div class="pp-section"><div class="pp-sechead"><h2>Cuando Nos Reunimos</h2><span id="cntWorship"></span></div><div class="pp-grid" id="ppWorship"></div></div>
 <div class="pp-section"><div class="pp-sechead"><h2>Llamados y Enviados</h2><span id="cntSent"></span></div><div class="pp-grid" id="ppSent"></div></div>
 <div class="pp-section"><div class="pp-sechead"><h2>Cómo llegó aquí la iglesia</h2><span id="cntChurch"></span></div><div class="pp-grid" id="ppChurch"></div></div>
-<p class="pp-note" id="ppNote"></p>
+<h2 class="pp-group">Rompecabezas <span>El Camino de Lutero: juegos sobre la vida de Lutero</span></h2>
+<div class="pp-section"><div class="pp-sechead"><h2>El Camino de Lutero</h2><span id="cntTrail"></span></div><div class="pp-grid" id="ppGrid"></div></div>
+<h2 class="pp-group">Extra <span>Rutas de lectura que mezclan lecciones y paradas del Camino</span></h2>
+    <div class="pp-section" id="paths"><div class="pp-sechead"><h2>Rutas de lectura</h2><span id="cntPaths"></span></div><p class="pp-pathnote">Una ruta se termina cuando todas sus paradas tienen sello. Las rutas no se cuentan en el total de sellos de arriba. <a href="rutas.html">Ver todas las rutas</a></p><div class="pp-grid" id="ppPaths"></div></div>
+    <p class="pp-note" id="ppNote"></p>
 </section>
 <section class="pp-backup">
 <h2>Tu avance vive en este dispositivo</h2>
@@ -172,8 +178,8 @@
 <p class="pp-backup-msg" id="backupMsg"></p>
 </section>
 <section class="pp-explore">
-<div class="ws-title">Sigue juntando sellos</div>
-<div class="ws-sub">Elige una parada que todavía no hayas terminado. Todos los rompecabezas son gratis.</div>
+<div class="ws-title">Más rompecabezas para probar</div>
+<div class="ws-sub">Paradas del Camino que todavía no terminas. Para la próxima lección, mira Aprende la fe más arriba.</div>
 <div class="lw-trail" id="exploreGrid"></div>
 </section>
 <footer class="foot">
@@ -183,14 +189,14 @@
 <p><a href="../passport.html" hreflang="en" lang="en">Read this page in English</a></p>
 </footer>
 </main>
-<script src="../worlds.js?v=2026100662"></script>
-<script src="worlds-es.js?v=2026100662"></script>
+<script src="../worlds.js?v=2026100865"></script>
+<script src="worlds-es.js?v=2026100865"></script>
 <script>if(typeof LW!=="undefined"){var _t=LW.get("theme");if(_t==="dark")document.documentElement.setAttribute("data-theme","dark");}</script>
-<script src="../engine.js?v=2026100662"></script>
-<script src="../paths-data.js?v=2026100662"></script>
-<script src="paths-es.js?v=2026100662"></script>
-<script src="../review.js?v=2026100662"></script>
-<script src="../mastery.js?v=2026100662"></script>
+<script src="../engine.js?v=2026100865"></script>
+<script src="../paths-data.js?v=2026100865"></script>
+<script src="paths-es.js?v=2026100865"></script>
+<script src="../review.js?v=2026100865"></script>
+<script src="../mastery.js?v=2026100865"></script>
 <script>if(typeof LWMastery!=="undefined"){var _md=LWMastery.build();if(_md&&_md.total){LWMastery.render(document.getElementById("mastBox"),{});document.getElementById("cntMast").textContent=_md.tot[2]+" de "+_md.total+" ya de memoria";}else{document.getElementById("ppMast").style.display="none";}}</script>
 <script>if(typeof LWPractice!=="undefined")LWPractice.render(document.getElementById("ppWeekRing"));</script>
 <script>
@@ -261,6 +267,7 @@ var CH=[["Dos mil años","La larga historia","M3 21h18M5 21V10l7-5 7 5v11M10 21v
   var bs=book(BS,"story","ppStory","cntStory","story"),cp=book(CP,"stops","ppCreed","cntCreed","stop"),tw=book(TW,"ten","ppTen","cntTen","ten"),pr=book(PR,"prayer","ppPrayer","cntPrayer","prayer"),ws=book(WS,"washed","ppWashed","cntWashed","washed"),rs=book(RS,"risen","ppRisen","cntRisen","risen"),wg=book(WG,"worship","ppWorship","cntWorship","worship"),cs=book(SN,"sent","ppSent","cntSent","sent"),ch=book(CH,"church","ppChurch","cntChurch","church");
   var total=keys.length+CP.length+TW.length+PR.length+WS.length+RS.length+BS.length+WG.length+SN.length+CH.length,earned=trail+cp+tw+pr+ws+rs+bs+wg+cs+ch;
   document.getElementById("ppCount").textContent=earned+" de "+total+" sellos";
+  document.getElementById("ppSplit").textContent="Lecciones: "+(earned-trail)+" de "+(total-keys.length)+" · Rompecabezas: "+trail+" de "+keys.length;
 
   /* Your latest stamp, first thing on the page. Trail stamps carry the time
      they were earned; lesson stamps carry stampedAt (older ones don't, so
@@ -272,8 +279,8 @@ var CH=[["Dos mil años","La larga historia","M3 21h18M5 21V10l7-5 7 5v11M10 21v
     Object.keys(MAP).forEach(function(store){var b=pg[store]||{};Object.keys(b).forEach(function(n){var x=b[n];if(x&&x.stamped){var t=x.stampedAt||1;if(!best||t>best.t)best={t:t,kind:"lesson",store:store,n:+n};}});});
     if(!best)return;
     var html,href;
-    if(best.kind==="trail"){var w=WORLDS[best.k];href="camino/"+best.k+".html";html=seal(w.name,w.archetype||"",w.acc,w.accSoft,w.icon||"",true)+'<div class="pp-latest-t"><span>Tu sello más reciente</span><b>'+esc(w.name)+'</b><a href="'+href+'">Visitar otra vez &rsaquo;</a></div>';}
-    else{var m=MAP[best.store],it=m[0][best.n-1];if(!it)return;href="../confirmation.html?lang=es#/"+m[1]+"/"+best.n;html=seal(it[0],it[1],it[3],it[4],pathIcon(it[2],it[3]),true)+'<div class="pp-latest-t"><span>Tu sello más reciente</span><b>'+esc(it[0])+'</b><a href="'+href+'">Visitar otra vez &rsaquo;</a></div>';}
+    if(best.kind==="trail"){var w=WORLDS[best.k];href="camino/"+best.k+".html";html=seal(w.name,w.archetype||"",w.acc,w.accSoft,w.icon||"",true)+'<div class="pp-latest-t"><span>Tu sello de rompecabezas más reciente</span><b>'+esc(w.name)+'</b><a href="'+href+'">Visitar otra vez &rsaquo;</a></div>';}
+    else{var m=MAP[best.store],it=m[0][best.n-1];if(!it)return;href="../confirmation.html?lang=es#/"+m[1]+"/"+best.n;html=seal(it[0],it[1],it[3],it[4],pathIcon(it[2],it[3]),true)+'<div class="pp-latest-t"><span>Tu sello de lección más reciente</span><b>'+esc(it[0])+'</b><a href="'+href+'">Visitar otra vez &rsaquo;</a></div>';}
     var box=document.createElement("section");box.className="pp-latest";box.innerHTML=html;
     var hero=document.querySelector(".pp-hero");hero.parentNode.insertBefore(box,hero.nextSibling);
   })();

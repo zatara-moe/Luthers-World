@@ -37,7 +37,7 @@ var LESSON_INSIGHTS = {
 },
 "caesarea-philippi": {
   mean: [
-    ["God's only Son, our Lord", "Jesus is God's Son in a way no one else is, and he is the one in charge of our lives."],
+    ["God's only Son, our Lord", "Jesus is God's Son in a way no one else is: truly God and truly human. Calling him Lord means he is the one who rescued us and claims us as his own."],
     ["conceived by the Holy Spirit, born of the virgin Mary", "Jesus became human by God's own power. He was born as a real human baby."],
     ["suffered under Pontius Pilate", "Pilate was a real Roman governor. Jesus' death happened at a real time and place."],
     ["he will come to judge the living and the dead", "Jesus, who died for us, gets the last word on everything."]

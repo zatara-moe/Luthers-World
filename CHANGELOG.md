@@ -2,6 +2,178 @@
 
 Newest first.
 
+WHAT'S NEW (October 8, 2026, part 65): FINAL POLISH
+===================================================
+From two fresh-eyes reviews (English and Spanish) of part 64.
+
+Lessons
+- The last "Play" labels are gone: "Next: Practice ›", "You'll see it
+  again in Practice", "Practice again". Spanish matches (Practica).
+- Every Luther's words or creed box now has the note "Your church's
+  book may word this a little differently." (It was missing from He Is
+  Risen, When We Gather, Called and Sent, and The Big Story.)
+- "Tap any line to save it to your pocket" is small plain text again.
+  The phrase box under it is now "Phrases in plain words", so "What does
+  this mean?" isn't shown twice in a row.
+- Wrong guesses in Practice: names keep their capital letters ("Luther's
+  third word..."), and fill-in-the-blank clues show the word's meaning
+  instead of a blank.
+- Finish screen: "Lesson complete · Lesson stamp added". The name box
+  is in Spanish on Spanish lessons. Go step: "check this off later this
+  week" (no longer assumes Sunday).
+- Kitchen Table stop buttons use the full stop names ("4. Bodies and
+  Belongings", not "4. Respect"). The Trail tab note now says "below".
+- Settings: the erase button says what it does ("Erase lesson progress
+  on this device"). The language note says all nine books are in
+  Spanish.
+
+Puzzles
+- Dark mode: the "That was a puzzle" lesson card and its label are
+  readable. The lesson app's bottom bar turns dark too.
+- Word search: the word tray hides once every word is found, so it no
+  longer covers the lesson link.
+- Spanish finish screens: "Ver tu pasaporte" opens the Spanish Passport;
+  the all-eleven-stamps card is in Spanish and links to the Spanish
+  certificate; "¿Quieres aprender...?"
+
+Pages
+- About (English and Spanish) now opens with the lessons; Luther's
+  Trail is described as practice. The topics answer leads with the nine
+  books.
+- Passport: Reading paths moved below the puzzles under "Bonus", since
+  they aren't in the lesson count. "Keep collecting" is now "More
+  puzzles to try" and points to Learn the Faith for the next lesson.
+- Certificate: "collect all 71 stamps" (no more "for Every book");
+  Spanish "Todavía no has empezado".
+- Home and Learn: the Communion button opens the Lord's Table stop.
+  Today's stop uses its short tagline, so it doesn't repeat the card
+  below it. Learn's intro lists the books first.
+- What to Expect, body and blood: "It is a gift, not something scary."
+  Spanish: "Es un regalo, no algo que dé miedo." and "Muchas iglesias
+  ofrecen".
+- Spanish pages: the logo goes to the Spanish home. Leader page no
+  longer says many lessons are still in English. Send a link card
+  wording fixed. Bible links have a Spanish screen-reader label.
+
+Asset version 2026100865 (the home share image keeps ?v=2026100864).
+
+WHAT'S NEW (October 8, 2026, part 64): READY TO SEND
+====================================================
+Share preview
+- New home share image (og-home.jpg): "For confirmation and beyond.
+  Learn the faith, one short step at a time. Free lessons on the Creed,
+  the Commandments, prayer, Baptism, and Communion." with the Luther
+  rose, in the site's colors and fonts. The old one led with puzzles.
+- Home share title and description match: "Luther's World: Learn the
+  faith, one short step at a time" and a line naming the lessons. The
+  image address carries ?v=2026100864 so apps that saved the old
+  preview fetch the new one.
+
+Contact
+- hello@luthersworld.com on About ("Get in touch", plus a FAQ answer)
+  and on the leader page, in English and Spanish.
+
+The Creed Path teaches Luther's explanations
+- Stops 2, 3, and 4 now include Luther's explanation of the First,
+  Second, and Third Articles (the 1921 translation the other books use;
+  Spanish uses the site's fixed Spanish text from Luther's German). The
+  box is open by default and titled "Read the creed and Luther's
+  explanation", with the note that your church's book may word it
+  differently. "What does this mean?" is set as a small heading, the
+  same way Teach Us to Pray shows it.
+
+Parents
+- A Parent profile can now open and do any lesson. The Kitchen Table
+  guide has "Take this stop yourself" under each stop.
+- The Kitchen Table's Luther's Trail tab now shows each sharing
+  student's puzzle stamps (it showed nothing before), with a note that
+  puzzle stamps are practice.
+- Ten Words, stop 4 (Bodies and Belongings): a heads-up for parents that
+  it covers the Sixth and Seventh Commandments, on screen and in print.
+
+Small things
+- "Read the whole passage" is now "Read the whole passage online", and
+  screen readers hear that it opens another website.
+
+Asset version 2026100864.
+
+WHAT'S NEW (October 8, 2026, part 63): LESSONS AND PUZZLES, TOLD APART
+=====================================================================
+Ready for a congregation launch. Built from a first-time walkthrough by
+a pastor, a parent, and a 9th grader. Their biggest finding: a word
+search, a Hidden Words round, and a lesson all ended the same way, so a
+teen could think a puzzle stamp meant "I did the Baptism lesson."
+
+Spanish home fixed on the live site
+- luthersworld.com/es: 33 links (every game, Trail stop, Guías,
+  Palabras, Qué esperar) pointed to pages that don't exist, because
+  the page is served at /es without a slash. They now use full
+  addresses (/es/hoy.html and so on).
+
+Lessons and puzzles, told apart
+- Passport: two groups, "Lessons" (Learn the Faith, listed first) and
+  "Puzzles" (Luther's Trail), with a count line under the total:
+  "Lessons: 1 of 60 · Puzzles: 1 of 11". "Your latest stamp" now says
+  lesson stamp or puzzle stamp.
+- Puzzle finish (every Trail game): a "Puzzle stamp · Luther's Trail"
+  label over the stamp, and a card: "That was a puzzle. The teaching is
+  in the lessons. Ready to learn the Ten Commandments? Start Ten Words".
+  Each Trail stop points to the book that teaches the same ground.
+- The Catechism stop's finish lines no longer say "the whole catechism,
+  complete". They say the lessons teach what the words mean.
+- Every Trail stop page has "The lesson that goes with this stop" card
+  above its puzzles.
+- Lesson finish: "Lesson complete · lesson stamp" over the stamp.
+- New "Show your leader" card at the end of every lesson stop: name,
+  book, stop, date finished, and which steps were done (✓) or skipped
+  (○), plus the last saved line. Made to be screenshotted and sent.
+- The lesson step "Play" is now "Practice", so it can't be confused with
+  the Play tab. Leader scripts and Spanish (Practica) match.
+- Home: the Learn the Faith card says "The lessons", with topic buttons
+  under it (The Creed, Ten Commandments, Lord's Prayer, Baptism,
+  Communion, The Bible, Worship) that open the right book. The Trail
+  section says it's puzzles and stories, for practice and fun.
+- Learn: Learn the Faith is now first, with the same topic buttons.
+  Luther's Trail is labeled "Extra, for fun".
+- Spanish home: topic buttons under Aprende la fe; Para jugar says
+  "Práctica, no lecciones".
+- Leader page (English and Spanish): opens with "Learn the Faith is the
+  teaching" and a Learn the Faith session outline (Pray, Open, Read,
+  Talk, Practice, Close). The Trail session is now "Extra". The Trail
+  short course no longer claims to cover "the whole Small Catechism".
+  The leader tools card says how to open them.
+- About: "Learning, hidden inside the fun" is now "Lessons teach.
+  Puzzles help it stick."
+
+Fixes
+- Name screen: leaving the name blank now works, as the screen says.
+- After the Practice step, "you'll start at Write" now names the real
+  next step (Talk in most books).
+- Send a link: lesson cards give the right time (15 minutes, 10 for
+  church history) and the right steps for each book.
+- Certificate on a new device: "Not started yet" instead of "Almost
+  there. 0 of 71".
+- About: one answer on age (lessons 10 and up, puzzles every age). New
+  "What do you keep about me?" answer: nothing personal; the lesson
+  pages count visits with no names and no cookies. The sister-site line
+  now says "nothing you type or save leaves your device".
+- What to Expect: families practice the motions (open hands, "Amen")
+  rather than the words of institution at home, and ask about a practice
+  time. Confirmation day: "The pastor puts a hand on your head",
+  matching the baptism section.
+- Ten Words, Washed and Fed, Teach Us to Pray: Luther's words are open
+  by default in the Read step, with "Your church's book may word this a
+  little differently. Learn the version your church uses."
+- Creed insight for "God's only Son, our Lord": truly God and truly
+  human; Lord means the one who rescued us and claims us as his own.
+- Seven quiz answers ending in a quote now end with a period, so the
+  reason after them reads as its own sentence.
+- "Show a friend" scrolls its panel into view on phones.
+- New players without a name are numbered correctly (Player 2, not
+  Player 11).
+
+Asset version 2026100863.
+
 WHAT'S NEW (October 6, 2026, part 62): CHURCH WORDS, NOW COMPLETE
 ================================================================
 Church Words / Palabras de la iglesia

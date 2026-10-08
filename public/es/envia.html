@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<script src="../lang.js?v=2026100662"></script>
+<script src="../lang.js?v=2026100865"></script>
 <script>/* apply saved text size and theme before the first paint */(function(){try{var s=JSON.parse(localStorage.getItem("lw_v2")||"null"),p=s&&s.activePlayer,c=(p&&s.settings&&s.settings[p])||{},d=document.documentElement;d.style.fontSize={small:"100%",medium:"112.5%",large:"128%"}[c.textSize]||"112.5%";if(c.theme==="dark")d.setAttribute("data-theme","dark");["focus","easy","together"].forEach(function(k){if(c[k])d.classList.add("lw-"+k);});}catch(e){}})();</script>
 <style>html{background:#faf8f5}html[data-theme="dark"]{background:#1b1519}</style>
 <title>Enviar un enlace: lleva a tu grupo a una lección o un juego | Luther's World</title>
@@ -22,8 +22,8 @@
 <meta content="Enviar un enlace" name="twitter:title"/>
 <meta content="Elige una lección o un juego. Recibe un enlace y un código QR que abren directo ahí." name="twitter:description"/>
 <meta content="https://luthersworld.com/og/leader.jpg" name="twitter:image"/>
-<link href="../favicon.svg?v=2026100662" rel="icon" type="image/svg+xml"/>
-<link href="../apple-touch-icon.png?v=2026100662" rel="apple-touch-icon"/>
+<link href="../favicon.svg?v=2026100865" rel="icon" type="image/svg+xml"/>
+<link href="../apple-touch-icon.png?v=2026100865" rel="apple-touch-icon"/>
 <link href="../manifest.json" rel="manifest"/>
 <meta content="#5b2a54" name="theme-color"/>
 <link href="https://luthersworld.com/es/envia" rel="canonical"/>
@@ -32,9 +32,9 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Source+Serif+4:wght@600&amp;display=swap" rel="stylesheet"/>
-<link href="../styles.css?v=2026100662" rel="stylesheet"/>
-<link href="../shell.css?v=2026100662" rel="stylesheet"/>
-<link href="../buttons.css?v=2026100662" rel="stylesheet"/>
+<link href="../styles.css?v=2026100865" rel="stylesheet"/>
+<link href="../shell.css?v=2026100865" rel="stylesheet"/>
+<link href="../buttons.css?v=2026100865" rel="stylesheet"/>
 <style>
 .as-wrap{max-width:640px;margin:0 auto}
 .as-card{background:var(--paper);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:18px 16px;margin:14px 0}
@@ -64,12 +64,12 @@
 </style>
 </head>
 <body>
-<script src="../state.js?v=2026100662"></script>
-<script src="../learn-modes.js?v=2026100662"></script>
-<script src="../site-nav.js?v=2026100662"></script>
-<script src="../shell.js?v=2026100662"></script>
+<script src="../state.js?v=2026100865"></script>
+<script src="../learn-modes.js?v=2026100865"></script>
+<script src="../site-nav.js?v=2026100865"></script>
+<script src="../shell.js?v=2026100865"></script>
 <script>if(typeof LWShell!=="undefined")LWShell.mount({page:"assign",base:"../"});</script>
-<script src="../bottom-nav.js?v=2026100662"></script>
+<script src="../bottom-nav.js?v=2026100865"></script>
 <main class="lw-main">
 <section class="lw-head">
 <p class="lw-eyebrow">Guías · Para líderes y familias</p>
@@ -107,8 +107,8 @@
 </main>
 <div aria-hidden="true" class="as-print" id="asPrintArea"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="../worlds.js?v=2026100662"></script>
-<script src="worlds-es.js?v=2026100662"></script>
+<script src="../worlds.js?v=2026100865"></script>
+<script src="worlds-es.js?v=2026100865"></script>
 <script>
 (function(){
   var SITE="https://luthersworld.com/";
@@ -131,7 +131,7 @@
   var KINDS=[
     {id:"lesson",t:"Una parada de lección (Aprende la fe)",opts:[{k:"book",l:"Libro",o:BOOKS.map(function(b){return {v:b.id,t:b.title};})},{k:"stop",l:"Parada",o:[]}],
       url:function(o){var b=BOOKS.filter(function(x){return x.id===o.book;})[0];return "confirmation.html?lang=es#/"+b.route+"/"+o.stop;},
-      what:function(o){var b=BOOKS.filter(function(x){return x.id===o.book;})[0],s=b.stops.filter(function(x){return String(x[0])===String(o.stop);})[0];return "<b>"+es(b.title)+", parada "+o.stop+": "+es(s?s[1]:"")+".</b> Unos 20 minutos: Entra, Lee, Juega, Habla, Ve y haz, Guarda. Su avance se guarda en su propio dispositivo, y te pueden mostrar el sello.";}},
+      what:function(o){var b=BOOKS.filter(function(x){return x.id===o.book;})[0],s=b.stops.filter(function(x){return String(x[0])===String(o.stop);})[0];return "<b>"+es(b.title)+", parada "+o.stop+": "+es(s?s[1]:"")+".</b> "+(b.id==="church"?"Unos 10 minutos: Entra, Lee, Practica, Habla, Ve y haz, Guarda.":b.id==="creed"&&+o.stop===5?"Unos 10 minutos: Entra, Lee, Escribe, Ve y haz, Guarda.":b.id==="prayer"&&+o.stop===7?"Unos 15 minutos: Entra, Lee, Escribe, Ve y haz, Guarda.":b.id==="creed"?"Unos 15 minutos: Entra, Lee, Practica, Escribe, Piensa, Ve y haz, Guarda.":"Unos 15 minutos: Entra, Lee, Practica, Habla, Ve y haz, Guarda.")+" Su avance se guarda en su propio dispositivo. Al terminar, una tarjeta para el líder muestra su nombre, la fecha y los pasos que hizo.";}},
     {id:"today",t:"Las Cuatro de Hoy (el rompecabezas del día)",opts:[],url:function(){return "es/hoy.html";},what:function(){return "<b>Las Cuatro de Hoy.</b> Las mismas dieciséis palabras para todos ese día. Sirve para empezar en la pantalla grande: deja que todos digan los grupos en voz alta.";}},
     {id:"ws",t:"Sopa de letras",opts:[{k:"world",l:"Parada",o:worldOpts},{k:"level",l:"Nivel",o:[{v:"gentle",t:"Suave (9 por 9, 6 palabras)"},{v:"classic",t:"Clásico (12 por 12, 10 palabras)"},{v:"challenge",t:"Reto (15 por 15, 16 palabras)"}]}],url:function(o){return "es/sopa-de-letras.html?world="+o.world+"&level="+o.level;},what:function(o){return "<b>Sopa de letras, "+es(wn(o.world))+", "+(LV_ES[o.level]||o.level)+".</b> Terminar un rompecabezas da el sello de la parada.";}},
     {id:"xw",t:"Crucigrama",opts:[{k:"world",l:"Parada",o:worldOpts}],url:function(o){return "es/crucigrama.html?world="+o.world;},what:function(o){return "<b>Crucigrama, "+es(wn(o.world))+".</b> Cada pista enseña una parte de la historia. Si se atoran, pueden usar Revisar o Mostrar una letra.";}},

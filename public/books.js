@@ -116,7 +116,7 @@ var STOPS = [
     { ref:"Genesis 1:27", sum:"God creates human beings, male and female, in God's own image.", gloss:[] },
     { ref:"Genesis 1:31", sum:"God looks at everything God has made and calls it very good.", gloss:[] }
   ],
-  creed:{ name:"The first part of both creeds", lines:[APOSTLES[0], NICENE[0]] },
+  creed:{ name:"The First Article, with Luther's explanation", lines:[APOSTLES[0], NICENE[0], "What does this mean? I believe that God has made me and all creatures; that He has given me my body and soul, eyes, ears, and all my limbs, my reason, and all my senses, and still preserves them; in addition thereto, clothing and shoes, meat and drink, house and homestead, wife and children, fields, cattle, and all my goods; that He provides me richly and daily with all that I need to support this body and life, protects me from all danger, and guards me and preserves me from all evil; and all this out of pure, fatherly, divine goodness and mercy, without any merit or worthiness in me; for all which I owe it to Him to thank, praise, serve, and obey Him. This is most certainly true."] },
   terms:{
     CREATOR:{type:"person",clue:"What the first part of every creed calls God",why:"Before anything else, the creeds say who made everything, and that it matters."},
     SABBATH:{type:"idea",clue:"The seventh day, when God rested and blessed rest",why:"Rest isn't laziness. It's a gift God built into creation."},
@@ -167,14 +167,14 @@ var STOPS = [
     { ref:"Matthew 16:15–16", sum:"Jesus asks his disciples who they say he is. Peter answers that Jesus is the Messiah, the Son of the living God.", gloss:["Messiah"] },
     { ref:"John 14:6", sum:"Jesus tells Thomas that he himself is the way, the truth, and the life, and the one who brings us to the Father.", gloss:[] }
   ],
-  creed:{ name:"The second part of the Apostles' Creed", lines:[APOSTLES[1]] },
+  creed:{ name:"The Second Article, with Luther's explanation", lines:[APOSTLES[1], "What does this mean? I believe that Jesus Christ, true God, begotten of the Father from eternity, and also true man, born of the Virgin Mary, is my Lord, who has redeemed me, a lost and condemned creature, purchased and won me from all sins, from death, and from the power of the devil, not with gold or silver, but with His holy, precious blood and with His innocent suffering and death, in order that I may be His own, and live under Him in His kingdom, and serve Him in everlasting righteousness, innocence, and blessedness, even as He is risen from the dead, lives and reigns to all eternity. This is most certainly true."] },
   terms:{
     MESSIAH:{type:"person",clue:"The anointed one God promised. In Greek, the Christ.",why:"Peter's answer, “You are the Messiah,” is the heart of every creed's second part."},
-    PETER:{type:"person",clue:"The disciple who answered, “You are the Messiah, the Son of the living God”",why:"A few verses later he got it wrong, and Jesus kept him anyway. There's room for us too."},
+    PETER:{type:"person",clue:"The disciple who answered, “You are the Messiah, the Son of the living God.”",why:"A few verses later he got it wrong, and Jesus kept him anyway. There's room for us too."},
     KEYS:{type:"thing",clue:"What Jesus promised to give Peter, a sign of the kingdom",why:"Lutherans have long tied the keys to forgiveness. The church opens the door by forgiving sins."},
     SALVATION:{type:"idea",clue:"Being rescued from sin and death, as a free gift",why:"We don't earn it. Christ gives it. That's grace."},
     CROSS:{type:"thing",clue:"What Jesus said his followers would take up",why:"Luther taught that God is found where we least expect: in the cross, in suffering, and in love."},
-    WAY:{type:"idea",clue:"Jesus said, “I am the ___, the truth, and the life”",why:"Jesus is more than a guide who points the way. He is the path."}
+    WAY:{type:"idea",clue:"Jesus said, “I am the ___, the truth, and the life.”",why:"Jesus is more than a guide who points the way. He is the path."}
   },
   gospel:"SALVATION",
   prompts:[
@@ -219,7 +219,7 @@ var STOPS = [
     { ref:"John 14:26", sum:"Jesus promises that the Father will send the Holy Spirit, the Advocate, to teach the disciples and remind them of everything Jesus said.", gloss:["Advocate"] },
     { ref:"Acts 2:2–4", sum:"On Pentecost, a sound like a rushing wind fills the house. Something like tongues of fire rests on each disciple. They are filled with the Holy Spirit and begin speaking in other languages.", gloss:[] }
   ],
-  creed:{ name:"The third part of the Apostles' Creed", lines:[APOSTLES[2]] },
+  creed:{ name:"The Third Article, with Luther's explanation", lines:[APOSTLES[2], "What does this mean? I believe that I cannot by my own reason or strength believe in Jesus Christ, my Lord, or come to Him; but the Holy Ghost has called me by the Gospel, enlightened me with His gifts, sanctified and kept me in the true faith; even as He calls, gathers, enlightens, and sanctifies the whole Christian Church on earth, and keeps it with Jesus Christ in the one true faith; in which Christian Church He forgives daily and richly all sins to me and all believers, and at the last day will raise up me and all the dead, and will give to me and to all believers in Christ everlasting life. This is most certainly true."] },
   terms:{
     PENTECOST:{type:"event",clue:"The day the Holy Spirit came, fifty days after Easter",why:"Some call it the church's birthday. It's why many churches use red that Sunday."},
     ADVOCATE:{type:"person",clue:"Jesus' name for the Holy Spirit in John 14: one who stands beside you",why:"The Spirit isn't far away. The Spirit stands with you, teaching and reminding."},
@@ -302,7 +302,7 @@ var HARD = [
   {q:"Are Lutherans and Catholics enemies?",a:"No. In 1999, Lutheran and Roman Catholic church leaders signed a joint statement. They agreed on basic truths about how God saves us: by grace, through faith in Christ, and not because of anything we earn. Some differences remain."}
 ];
 
-var STEPS = [["hook","Hook"],["read","Read"],["play","Play"],["write","Write"],["reflect","Reflect"],["go","Go"],["keep","Keep"]];
+var STEPS = [["hook","Hook"],["read","Read"],["play","Practice"],["write","Write"],["reflect","Reflect"],["go","Go"],["keep","Keep"]];
 var STEPS5 = [["hook","Hook"],["read","Read"],["write","Write"],["go","Go"],["keep","Keep"]];
 var DEFAULT_DATES = []; /* evergreen: no built-in class dates */
 
@@ -625,7 +625,7 @@ var CHAPTERS=[
   readings:[{ ref:"Luke 2:10–11", sum:"An angel tells shepherds not to be afraid. There is good news of great joy for all people: a Savior, the Messiah, has been born in the city of David.",gloss:[]}],
   terms:{
     NATIVITY:{type:"event",clue:"The birth of Jesus, told in Luke and Matthew",why:"Francis of Assisi set up a famous live manger scene in 1223, to help people picture that night."},
-    INCARNATION:{type:"idea",clue:"God becoming human in Jesus: God “in the flesh”",why:"Christmas is the Incarnation: God came close enough to touch."},
+    INCARNATION:{type:"idea",clue:"God becoming human in Jesus: God “in the flesh.”",why:"Christmas is the Incarnation: God came close enough to touch."},
     NICHOLAS:{type:"person",clue:"A bishop in the 300s remembered for secret gifts to the poor, celebrated December 6",why:"The real Nicholas gave in secret. That's the heart of Christmas giving."},
     WICHERN:{type:"person",clue:"The Lutheran pastor who made the first Advent wreath in 1839",why:"He made it for children who had very little. Our wreaths still count down with them."},
     EPIPHANY:{type:"event",clue:"January 6, when the church remembers the Magi visiting Jesus",why:"The Magi came from far away. Jesus is good news for the whole world."}
@@ -649,7 +649,7 @@ var CHAPTERS=[
   }
 }
 ];
-var CSTEPS=[["hook","Hook"],["read","Read"],["play","Play"],["talk","Talk"],["go","Go"],["keep","Keep"]];
+var CSTEPS=[["hook","Hook"],["read","Read"],["play","Practice"],["talk","Talk"],["go","Go"],["keep","Keep"]];
 
 /* ================================================================
    BIBLE-IN-HAND COMPANION
@@ -708,7 +708,7 @@ ICON.mend="M4 12a8 8 0 0 1 14-5l2-2v6h-6l2-2a5 5 0 0 0-9 3M20 12a8 8 0 0 1-14 5l
 ICON.shield="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z";
 ICON.amen="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12l3 3 5-6";
 
-var PSTEPS=[["hook","Hook"],["read","Read"],["play","Play"],["talk","Talk"],["go","Go"],["keep","Keep"]];
+var PSTEPS=[["hook","Hook"],["read","Read"],["play","Practice"],["talk","Talk"],["go","Go"],["keep","Keep"]];
 var PSTEPS7=[["hook","Hook"],["read","Read"],["write","Write"],["go","Go"],["keep","Keep"]];
 
 var PRAYER=[
@@ -922,7 +922,7 @@ var PRAYER=[
   {ref:"2 Corinthians 1:20",sum:"Every promise God has made finds its yes in Jesus. That's why we say Amen through him, to God's glory.",gloss:[]},
   {ref:"Philippians 4:6–7",sum:"Don't worry about anything. Bring every request to God with prayer and thanks. God's peace, bigger than anything we understand, will guard your heart and mind in Christ Jesus.",gloss:[]}],
  terms:{
-  AMEN:{type:"word",clue:"A Hebrew word meaning “yes, it's true” or “so be it”",why:"Say it like you mean it. You're agreeing with the whole prayer."},
+  AMEN:{type:"word",clue:"A Hebrew word meaning “yes, it's true” or “so be it.”",why:"Say it like you mean it. You're agreeing with the whole prayer."},
   DOXOLOGY:{type:"word",clue:"A short burst of praise, like the prayer's closing line about the kingdom, the power, and the glory",why:"It hands the whole prayer back to God with praise."},
   PETITION:{type:"word",clue:"A request. The Lord's Prayer has seven of them",why:"Each one is something Jesus says you're allowed to ask for."}},
  gospel:"AMEN",quiz:[],
@@ -989,7 +989,7 @@ ICON.wave="M3 16c2 0 2-2 4.5-2s2.5 2 4.5 2 2-2 4.5-2 2.5 2 4.5 2M12 3v8M8.5 6.5L
 ICON.cup="M7 3h10v4a5 5 0 0 1-10 0zM12 12v6M8 21h8";
 ICON.send="M4 12h13M13 6l6 6-6 6";
 
-var WSTEPS=[["hook","Hook"],["read","Read"],["play","Play"],["talk","Talk"],["go","Go"],["keep","Keep"]];
+var WSTEPS=[["hook","Hook"],["read","Read"],["play","Practice"],["talk","Talk"],["go","Go"],["keep","Keep"]];
 
 var WASHED=[
 {n:1,slug:"water-and-word",share:"What Baptism is, and why it's more than water.",key:"water",place:"The Water and the Word",short:"Water and Word",arch:"The Claim",icon:"drop",acc:"#2a6f97",deep:"#1c4f6d",soft:"#dbeaf3",
@@ -1137,10 +1137,10 @@ var WASHED=[
   {ref:"Mark 2:15–17",sum:"Jesus eats at Levi's house with tax collectors and people known as sinners. When religious leaders complain, Jesus says sick people are the ones who need a doctor. He came for sinners.",gloss:[]},
   {ref:"John 6:35",sum:"Jesus says he is the bread of life. Anyone who comes to him will never be hungry, and anyone who believes in him will never be thirsty.",gloss:[]}],
  terms:{
-  WORTHY:{type:"idea",clue:"What Luther said a person is when they trust the words “given for you”",why:"You don't earn a seat at this table. Trusting Jesus' words is enough."},
+  WORTHY:{type:"idea",clue:"What Luther said a person is when they trust the words “given for you.”",why:"You don't earn a seat at this table. Trusting Jesus' words is enough."},
   WELCOME:{type:"idea",clue:"What the ELCA says baptized people are at the Lord's table",why:"Jesus ate with people others left out. His table is still like that."},
   BLESSING:{type:"thing",clue:"What many churches give at the table to people who aren't baptized yet, often by crossing their arms",why:"No one is sent away empty-handed."},
-  AMEN:{type:"word",clue:"What you say after you hear “the body of Christ, given for you”",why:"It means yes, it's true. It's your whole answer."},
+  AMEN:{type:"word",clue:"What you say after you hear “the body of Christ, given for you.”",why:"It means yes, it's true. It's your whole answer."},
   GRACE:{type:"idea",clue:"God's love given freely, as a gift and not a reward",why:"The whole meal is grace. So is the whole faith."}},
  gospel:"GRACE",quiz:[],
  talk:{q:"What would help you feel ready for communion?",pick:["knowing what to do","a friend next to me","asking questions","practicing first","knowing I'm welcome","I already feel ready"]},
@@ -1222,7 +1222,7 @@ ICON.tablets="M4 20V7a3 3 0 0 1 6 0v13zM14 20V7a3 3 0 0 1 6 0v13zM6 11h2M6 14h2M
 ICON.house="M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5";
 ICON.open="M5 11h14v10H5zM8 11V7a4 4 0 0 1 7.5-2";
 
-var TSTEPS=[["hook","Hook"],["read","Read"],["play","Play"],["talk","Talk"],["go","Go"],["keep","Keep"]];
+var TSTEPS=[["hook","Hook"],["read","Read"],["play","Practice"],["talk","Talk"],["go","Go"],["keep","Keep"]];
 
 var TEN=[
 {n:1,slug:"no-other-gods",share:"Why the Ten Commandments start with freedom, and what the first one asks.",key:"first",place:"No Other Gods",short:"No other gods",arch:"The First Word",icon:"tablets",acc:"#4a5a6a",deep:"#33404c",soft:"#e3e8ec",
@@ -1350,7 +1350,7 @@ var TEN=[
  talk:{q:"What's a way people take from each other without taking things?",pick:["taking credit","copying work","wasting someone's time","breaking trust","sharing private photos","spreading secrets"]},
  go:{title:"Give something away this week.",body:"Your time, a snack, a skill, or something you own that someone else needs more. Save what you gave to your pocket."},
  stampLine:"You found out these commandments put a fence around people, promises, and what people work for.",
- parent:{open:"God, thank you for our bodies, our home, and everything you give us. Amen.",qs:[
+ parent:{note:"A heads-up: this stop covers the Sixth Commandment (keeping the promise of marriage, and self-control) and the Seventh (not stealing). The lesson keeps it plain and gentle. If questions come up, it is fine to say, “Let's talk about that.”",open:"God, thank you for our bodies, our home, and everything you give us. Amen.",qs:[
   {ask:"“Where do you see people treated like objects, on screens or at school?”",help:"Listen for",text:"Listen more than you talk. This question tells you what they're seeing."},
   {ask:"“Is copying someone's homework stealing?”",help:"If they say “no”",text:"Luther said cheating and tricks are stealing too. Ask who loses when it happens."},
   {ask:"“What does this mean for us this week?”",help:"Why this question",text:"Maybe: give something away together, or name one family rule about respecting each other's things."}],
@@ -1464,7 +1464,7 @@ ICON.cross="M12 3v18M7 8h10";
 ICON.moon="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z";
 ICON.sunrise="M3 18h18M6 18a6 6 0 0 1 12 0M12 5v3M4.5 10.5l2 1.2M19.5 10.5l-2 1.2";
 
-var RSTEPS=[["hook","Hook"],["read","Read"],["play","Play"],["talk","Talk"],["go","Go"],["keep","Keep"]];
+var RSTEPS=[["hook","Hook"],["read","Read"],["play","Practice"],["talk","Talk"],["go","Go"],["keep","Keep"]];
 
 var RISEN=[
 {n:1,slug:"hosanna",share:"Why a king rode into town on a donkey, and what the crowd shouted.",key:"palms",place:"Hosanna",short:"Hosanna",arch:"Palm Sunday",icon:"palm",acc:"#5a7a2e",deep:"#3f5620",soft:"#e8f0da",
@@ -1700,7 +1700,7 @@ ICON.harp="M6 20V4c6 2 10 8 12 16zM9 8v10M12 11v8M15 15v4";
 ICON.manger="M4 10h16l-2 8H6zM8 10l-2-5M16 10l2-5M9 14h6";
 ICON.newcity="M4 20V10l4-3 4 3v10M12 20V6l4-3 4 3v14M3 20h18";
 
-var BSTEPS=[["hook","Hook"],["read","Read"],["play","Play"],["talk","Talk"],["go","Go"],["keep","Keep"]];
+var BSTEPS=[["hook","Hook"],["read","Read"],["play","Practice"],["talk","Talk"],["go","Go"],["keep","Keep"]];
 
 var STORY=[
 {n:1,slug:"in-the-beginning",share:"How the Bible's story starts: a good world, a broken trust, and a God who comes looking.",key:"beginning",place:"In the Beginning",short:"Beginning",arch:"Creation and the Fall",icon:"globe",acc:"#3e6b3f",deep:"#274a28",soft:"#dceedc",
@@ -1819,7 +1819,7 @@ var STORY=[
   PROPHET:{type:"person",clue:"Someone God sends to speak God's word, often to people in power",why:"Prophets told hard truths and brought real hope."},
   EXILE:{type:"event",clue:"When many of God's people were carried away to Babylon",why:"Even far from home, God didn't leave them."},
   PSALMS:{type:"thing",clue:"The Bible's book of 150 songs and prayers, many of them credited to David",why:"Every feeling is in there, from joy to anger. You can pray them too."},
-  COMFORT:{type:"word",clue:"What God told Isaiah to bring God's people: “___, O ___ my people”",why:"After the worst happened, God's first word was comfort."}},
+  COMFORT:{type:"word",clue:"What God told Isaiah to bring God's people: “___, O ___ my people.”",why:"After the worst happened, God's first word was comfort."}},
  gospel:"COMFORT",quiz:[],
  talk:{q:"If a prophet spoke up today, what would they talk about?",pick:["how we treat the poor","caring for creation","honesty","refugees and strangers","loneliness","how we treat each other online"]},
  go:{title:"Read one psalm this week.",body:"Psalm 23, 46, or 139 are good places to start. Save one line to your pocket."},
@@ -1937,7 +1937,7 @@ ICON.seedling="M12 22V11M12 11c-3-2.5-7-7-3-10 2-2 6-1 3 10zM12 11c3-2.5 7-7 3-1
 ICON.globe2="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 0c-3 0-5 4.5-5 10s2 10 5 10 5-4.5 5-10-2-10-5-10zM2 12h20";
 ICON.dawn="M12 2v3M4.22 6.22l2.12 2.12M1 13h3M4.22 19.78l2.12-2.12M12 21v-3M17.66 17.66l2.12 2.12M21 13h-3M17.66 6.22l2.12-2.12M12 8a5 5 0 1 0 0 10A5 5 0 0 0 12 8zM3 21h18";
 
-var SSTEPS=[["hook","Hook"],["read","Read"],["play","Play"],["talk","Talk"],["go","Go"],["keep","Keep"]];
+var SSTEPS=[["hook","Hook"],["read","Read"],["play","Practice"],["talk","Talk"],["go","Go"],["keep","Keep"]];
 
 var SENT=[
 
@@ -2183,7 +2183,7 @@ ICON.cup2="M6 3h12l-2 9H8zM8 12a4 4 0 0 0 8 0M12 16v4M9 20h6";
 ICON.arrow2="M5 12h14M12 5l7 7-7 7";
 ICON.seasons="M19 4H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zM16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01";
 
-var LSTEPS=[["hook","Hook"],["read","Read"],["play","Play"],["talk","Talk"],["go","Go"],["keep","Keep"]];
+var LSTEPS=[["hook","Hook"],["read","Read"],["play","Practice"],["talk","Talk"],["go","Go"],["keep","Keep"]];
 
 var WORSHIP=[
 

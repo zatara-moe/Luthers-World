@@ -207,7 +207,7 @@ var LWShell = (function () {
 
     var top = el("div", "tb-top");
     var brand = el("a", "tb-brand");
-    brand.href = href("index.html");
+    brand.href = href(document.documentElement.lang === "es" ? "es/index.html" : "index.html");
     brand.innerHTML = MARK + '<span class="tb-name"><span class="tb-nm">Luther\'s World</span><span class="tb-tag">Walk the story. Learn the faith.</span></span>';
     top.appendChild(brand);
 

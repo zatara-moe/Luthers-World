@@ -156,6 +156,11 @@ body.lw-shelled { background: var(--page); }
 .hub-jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--paper);box-shadow:var(--shadow-sm);color:var(--ink);font-weight:700;text-decoration:none;font-size:.92rem}
 .hub-jump a:hover{box-shadow:var(--shadow-lg)}
 .hub-shelf{scroll-margin-top:96px}
+/* Lesson topic chips: straight to the book that teaches it (Home and Learn) */
+.lw-topics{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px}
+.lw-topics a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;background:var(--site-acc-soft,#f3ecf2);color:var(--site-acc,#5b2a54);font-weight:700;font-size:.9rem;text-decoration:none;border:1.5px solid transparent}
+.lw-topics a:hover{border-color:var(--site-acc,#5b2a54)}
+.lw-topics-lab{flex-basis:100%;margin:0;font-size:.85rem;font-weight:700;color:var(--ink2)}
 .hub-group{font-size:.85rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--ink3);margin:20px 0 10px}
 .hub-shelf .lw-sec{margin-top:34px}
 .hub-shelf .lw-stopline{display:block;-webkit-line-clamp:unset;overflow:visible}

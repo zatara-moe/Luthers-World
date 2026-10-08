@@ -22,8 +22,8 @@
 <meta name="twitter:description" content="Collect a stamp for every stop on Luther's Trail and every lesson you finish. 71 stamps, free, no account.">
 <meta name="twitter:image" content="https://luthersworld.com/og/passport.jpg">
 <meta name="twitter:image:alt" content="Collect every stamp. A stamp for every stop on Luther's Trail and every lesson you finish.">
-<link rel="icon" href="favicon.svg?v=2026100662" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026100662">
+<link rel="icon" href="favicon.svg?v=2026100865" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026100865">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#5b2a54">
 <link rel="canonical" href="https://luthersworld.com/passport">
@@ -32,8 +32,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2026100662">
-<link rel="stylesheet" href="shell.css?v=2026100662">
+<link rel="stylesheet" href="styles.css?v=2026100865">
+<link rel="stylesheet" href="shell.css?v=2026100865">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebPage","name":"My Luther's World Passport","url":"https://luthersworld.com/passport","description":"Collect a stamp for every stop on the Luther trail you complete. Given freely, with your progress saved right on your own device.","isPartOf":{"@type":"WebSite","name":"Luther's World","url":"https://luthersworld.com/"}}
 </script>
@@ -45,6 +45,9 @@
 .pp-count{display:inline-block;margin-top:14px;font-size:.95rem;font-weight:700;color:var(--ink);background:var(--paper);border:none;box-shadow:var(--shadow-btn);padding:9px 18px;border-radius:20px}
 
 /* the passport book */
+.pp-split{margin-top:6px;font-size:.92rem;font-weight:700;color:var(--ink2)}
+.pp-group{margin:34px 0 -14px;padding-top:14px;border-top:2px solid rgba(91,42,84,.18);font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--site-acc,#5b2a54)}
+.pp-group span{display:block;margin-top:2px;font-size:.92rem;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink2)}
 .pp-book{margin:24px 0 0}
 .pp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .pp-pathnote{font-size:.9rem;color:var(--ink2);margin:-4px 0 12px}.pp-pathnote a{color:var(--site-acc);font-weight:700}html[data-theme="dark"] .pp-pathnote a{color:#e3bddb}
@@ -116,22 +119,22 @@
 .pp-stamp.locked .pp-seal .ic{opacity:.35;filter:grayscale(1)}
 .pp-hero .av{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;color:#fff;font-size:1.6rem;font-weight:700}
 </style>
-<link rel="stylesheet" href="buttons.css?v=2026100662">
+<link rel="stylesheet" href="buttons.css?v=2026100865">
 </head>
 <body>
-<script src="state.js?v=2026100662"></script>
-<script src="learn-modes.js?v=2026100662"></script>
-<script src="site-nav.js?v=2026100662"></script>
-<script src="shell.js?v=2026100662"></script>
+<script src="state.js?v=2026100865"></script>
+<script src="learn-modes.js?v=2026100865"></script>
+<script src="site-nav.js?v=2026100865"></script>
+<script src="shell.js?v=2026100865"></script>
 <script>if(typeof LWShell!=="undefined")LWShell.mount({page:"passport"});</script>
-<script src="bottom-nav.js?v=2026100662"></script>
+<script src="bottom-nav.js?v=2026100865"></script>
 <main class="col lw-main">
   <section class="pp-hero">
     <div class="av" id="ppAv" style="background:#5b2a54">?</div>
     <p class="lw-eyebrow">Your stamps</p>
     <h1 id="ppTitle">Your Passport</h1>
-    <p class="sub">Every stop you finish adds a stamp here: Luther's Trail and every Learn the Faith book.</p>
-    <div class="pp-count" id="ppCount"></div>
+    <p class="sub">Two kinds of stamps. <b>Lesson stamps</b> come from finishing a stop in a Learn the Faith book. <b>Puzzle stamps</b> come from the puzzles on Luther's Trail.</p>
+    <div class="pp-count" id="ppCount"></div><p class="pp-split" id="ppSplit"></p>
   </section>
 
   <section class="lw-week-card" id="ppWeek" style="margin:0 0 18px">
@@ -149,8 +152,7 @@
   </div>
 
   <section class="pp-book">
-    <div class="pp-section"><div class="pp-sechead"><h2>Luther's Trail</h2><span id="cntTrail"></span></div><div class="pp-grid" id="ppGrid"></div></div>
-    <div class="pp-section" id="paths"><div class="pp-sechead"><h2>Reading paths</h2><span id="cntPaths"></span></div><p class="pp-pathnote">A path is finished when every stop on it is stamped. Paths are not counted in the stamp total above. <a href="paths.html">See all paths</a></p><div class="pp-grid" id="ppPaths"></div></div>
+    <h2 class="pp-group">Lessons <span>Learn the Faith: the confirmation teaching</span></h2>
     <div class="pp-section"><div class="pp-sechead"><h2>The Creed Path</h2><span id="cntCreed"></span></div><div class="pp-grid" id="ppCreed"></div></div>
     <div class="pp-section"><div class="pp-sechead"><h2>The Big Story</h2><span id="cntStory"></span></div><div class="pp-grid" id="ppStory"></div></div>
     <div class="pp-section"><div class="pp-sechead"><h2>Ten Words</h2><span id="cntTen"></span></div><div class="pp-grid" id="ppTen"></div></div>
@@ -160,6 +162,10 @@
     <div class="pp-section"><div class="pp-sechead"><h2>When We Gather</h2><span id="cntWorship"></span></div><div class="pp-grid" id="ppWorship"></div></div>
     <div class="pp-section"><div class="pp-sechead"><h2>Called and Sent</h2><span id="cntSent"></span></div><div class="pp-grid" id="ppSent"></div></div>
     <div class="pp-section"><div class="pp-sechead"><h2>How the Church Got Here</h2><span id="cntChurch"></span></div><div class="pp-grid" id="ppChurch"></div></div>
+    <h2 class="pp-group">Puzzles <span>Luther's Trail: games that follow Luther's life</span></h2>
+    <div class="pp-section"><div class="pp-sechead"><h2>Luther's Trail</h2><span id="cntTrail"></span></div><div class="pp-grid" id="ppGrid"></div></div>
+    <h2 class="pp-group">Bonus <span>Reading paths that mix lessons and Trail stops</span></h2>
+    <div class="pp-section" id="paths"><div class="pp-sechead"><h2>Reading paths</h2><span id="cntPaths"></span></div><p class="pp-pathnote">A path is finished when every stop on it is stamped. Paths are not counted in the stamp total above. <a href="paths.html">See all paths</a></p><div class="pp-grid" id="ppPaths"></div></div>
     <p class="pp-note" id="ppNote"></p>
   </section>
 
@@ -175,8 +181,8 @@
   </section>
 
   <section class="pp-explore">
-    <div class="ws-title">Keep collecting</div>
-    <div class="ws-sub">Pick a stop you haven't finished yet. Every puzzle is free.</div>
+    <div class="ws-title">More puzzles to try</div>
+    <div class="ws-sub">Trail stops you haven't finished yet. For the next lesson, see Learn the Faith above.</div>
     <div class="lw-trail" id="exploreGrid"></div>
   </section>
 
@@ -187,13 +193,13 @@
   </footer>
 </main>
 
-<script src="worlds.js?v=2026100662"></script>
+<script src="worlds.js?v=2026100865"></script>
 <script>if(typeof LW!=="undefined"){var _t=LW.get("theme");if(_t==="dark")document.documentElement.setAttribute("data-theme","dark");}</script>
-<script src="engine.js?v=2026100662"></script>
-<script src="paths-data.js?v=2026100662"></script>
-<script src="review.js?v=2026100662"></script>
-<script src="memorize-data.js?v=2026100662"></script>
-<script src="mastery.js?v=2026100662"></script>
+<script src="engine.js?v=2026100865"></script>
+<script src="paths-data.js?v=2026100865"></script>
+<script src="review.js?v=2026100865"></script>
+<script src="memorize-data.js?v=2026100865"></script>
+<script src="mastery.js?v=2026100865"></script>
 <script>if(typeof LWMastery!=="undefined"){var _md=LWMastery.build();if(_md&&_md.total){LWMastery.render(document.getElementById("mastBox"),{});document.getElementById("cntMast").textContent=_md.tot[2]+" of "+_md.total+" by heart";}else{document.getElementById("ppMast").style.display="none";}}</script>
 <script>if(typeof LWPractice!=="undefined")LWPractice.render(document.getElementById("ppWeekRing"));</script>
 <script>
@@ -264,6 +270,7 @@ var CH=[["Two thousand years","The long story","M3 21h18M5 21V10l7-5 7 5v11M10 2
   var bs=book(BS,"story","ppStory","cntStory","story"),cp=book(CP,"stops","ppCreed","cntCreed","stop"),tw=book(TW,"ten","ppTen","cntTen","ten"),pr=book(PR,"prayer","ppPrayer","cntPrayer","prayer"),ws=book(WS,"washed","ppWashed","cntWashed","washed"),rs=book(RS,"risen","ppRisen","cntRisen","risen"),wg=book(WG,"worship","ppWorship","cntWorship","worship"),cs=book(SN,"sent","ppSent","cntSent","sent"),ch=book(CH,"church","ppChurch","cntChurch","church");
   var total=keys.length+CP.length+TW.length+PR.length+WS.length+RS.length+BS.length+WG.length+SN.length+CH.length,earned=trail+cp+tw+pr+ws+rs+bs+wg+cs+ch;
   document.getElementById("ppCount").textContent=earned+" of "+total+" stamps";
+  document.getElementById("ppSplit").textContent="Lessons: "+(earned-trail)+" of "+(total-keys.length)+" · Puzzles: "+trail+" of "+keys.length;
 
   /* Your latest stamp, first thing on the page. Trail stamps carry the time
      they were earned; lesson stamps carry stampedAt (older ones don't, so
@@ -275,8 +282,8 @@ var CH=[["Two thousand years","The long story","M3 21h18M5 21V10l7-5 7 5v11M10 2
     Object.keys(MAP).forEach(function(store){var b=pg[store]||{};Object.keys(b).forEach(function(n){var x=b[n];if(x&&x.stamped){var t=x.stampedAt||1;if(!best||t>best.t)best={t:t,kind:"lesson",store:store,n:+n};}});});
     if(!best)return;
     var html,href;
-    if(best.kind==="trail"){var w=WORLDS[best.k];href="worlds/"+best.k+".html";html=seal(w.name,w.archetype||"",w.acc,w.accSoft,w.icon||"",true)+'<div class="pp-latest-t"><span>Your latest stamp</span><b>'+esc(w.name)+'</b><a href="'+href+'">Visit again &rsaquo;</a></div>';}
-    else{var m=MAP[best.store],it=m[0][best.n-1];if(!it)return;href="confirmation.html#/"+m[1]+"/"+best.n;html=seal(it[0],it[1],it[3],it[4],pathIcon(it[2],it[3]),true)+'<div class="pp-latest-t"><span>Your latest stamp</span><b>'+esc(it[0])+'</b><a href="'+href+'">Visit again &rsaquo;</a></div>';}
+    if(best.kind==="trail"){var w=WORLDS[best.k];href="worlds/"+best.k+".html";html=seal(w.name,w.archetype||"",w.acc,w.accSoft,w.icon||"",true)+'<div class="pp-latest-t"><span>Your latest puzzle stamp</span><b>'+esc(w.name)+'</b><a href="'+href+'">Visit again &rsaquo;</a></div>';}
+    else{var m=MAP[best.store],it=m[0][best.n-1];if(!it)return;href="confirmation.html#/"+m[1]+"/"+best.n;html=seal(it[0],it[1],it[3],it[4],pathIcon(it[2],it[3]),true)+'<div class="pp-latest-t"><span>Your latest lesson stamp</span><b>'+esc(it[0])+'</b><a href="'+href+'">Visit again &rsaquo;</a></div>';}
     var box=document.createElement("section");box.className="pp-latest";box.innerHTML=html;
     var hero=document.querySelector(".pp-hero");hero.parentNode.insertBefore(box,hero.nextSibling);
   })();

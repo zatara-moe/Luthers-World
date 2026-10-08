@@ -23,10 +23,10 @@
 <meta name="twitter:description" content="Finish a Luther's World book, or the whole Passport, and print a certificate with your name on it. Free.">
 <meta name="twitter:image" content="https://luthersworld.com/og/certificate.jpg">
 <meta name="twitter:image:alt" content="Finish a book. Print your certificate. Every book and the whole Passport comes with a certificate to print.">
-<link rel="icon" href="favicon.svg?v=2026100662" type="image/svg+xml">
+<link rel="icon" href="favicon.svg?v=2026100865" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:wght@600&display=swap">
-<link rel="stylesheet" href="styles.css?v=2026100662">
-<link rel="stylesheet" href="shell.css?v=2026100662">
+<link rel="stylesheet" href="styles.css?v=2026100865">
+<link rel="stylesheet" href="shell.css?v=2026100865">
 <style>
 *{box-sizing:border-box;margin:0}
 body{font-family:'Atkinson Hyperlegible',system-ui,sans-serif;background:var(--page);color:var(--ink)}
@@ -72,17 +72,17 @@ main.lw-main{padding-top:28px}
   .sign{font-size:11pt}
 }
 </style>
-<link rel="stylesheet" href="buttons.css?v=2026100662">
+<link rel="stylesheet" href="buttons.css?v=2026100865">
 <link rel="alternate" hreflang="en" href="https://luthersworld.com/certificate">
 <link rel="alternate" hreflang="es" href="https://luthersworld.com/es/certificado">
 </head>
 <body>
-<script src="state.js?v=2026100662"></script>
-<script src="learn-modes.js?v=2026100662"></script>
-<script src="site-nav.js?v=2026100662"></script>
-<script src="shell.js?v=2026100662"></script>
+<script src="state.js?v=2026100865"></script>
+<script src="learn-modes.js?v=2026100865"></script>
+<script src="site-nav.js?v=2026100865"></script>
+<script src="shell.js?v=2026100865"></script>
 <script>if(typeof LWShell!=="undefined")LWShell.mount({page:"passport"});</script>
-<script src="bottom-nav.js?v=2026100662"></script>
+<script src="bottom-nav.js?v=2026100865"></script>
 <main class="lw-main">
 <div class="tools" id="tools">
   <a class="back" href="passport.html">‹ Your Passport</a>
@@ -110,7 +110,7 @@ main.lw-main{padding-top:28px}
     <p>A <a href="https://hopeforamericans.net" target="_blank" rel="noopener">Hope for Americans</a> project, made with care by volunteers.</p>
   </footer>
 </main>
-<script src="worlds.js?v=2026100662"></script>
+<script src="worlds.js?v=2026100865"></script>
 <script>if(typeof LW!=="undefined"){var _t=LW.get("theme");if(_t==="dark")document.documentElement.setAttribute("data-theme","dark");}</script>
 <script>
 (function(){
@@ -154,7 +154,7 @@ var PR=[["Our Father","The Invitation","M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0
   var list=lists[q],got=list.filter(function(x){return x.got;}).length;
   var st=document.getElementById("status");
   if(got<list.length){
-    st.innerHTML='<div class="note"><b>Almost there.</b> '+got+' of '+list.length+' stamps collected for '+BOOKS[q].title+'. Finish the rest to unlock this certificate.</div>';
+    st.innerHTML=got?'<div class="note"><b>'+(got*2>=list.length?'Almost there.':'On your way.')+'</b> '+got+' of '+list.length+' stamps collected'+(q==="all"?'':' for '+BOOKS[q].title)+'. Finish the rest to unlock this certificate.</div>':'<div class="note"><b>Not started yet.</b> This certificate unlocks when you collect all '+list.length+' stamps'+(q==="all"?'':' for '+BOOKS[q].title)+'.</div>';
     document.getElementById("fields").hidden=true;document.getElementById("acts").hidden=true;return;
   }
   st.innerHTML='<div class="note"><b>Congratulations.</b> Check the name, add your church or group if you like, then print. It prints on one landscape page.</div>';

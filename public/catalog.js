@@ -8,19 +8,8 @@
 var LW_CATALOG = {
 
   learn: [
-    { id: "start", title: "New here?", sub: "For anyone new to faith, coming back, or never baptized.",
-      items: [
-        { title: "Start here", count: "8 short steps", line: "Who God is, who Jesus is, Easter, prayer, and what happens at church. No background needed.", href: "start.html", icon: "compass" },
-        { title: "En español", count: "El Camino del Credo y más", line: "The Creed Path, the Start here steps, and Words to Know in Spanish, with the Creed and catechism translated from Luther's German.", href: "es/index.html", icon: "book" }
-      ] },
-    { id: "ways", title: "Other ways in", sub: "See the whole story at a glance, follow a short themed path, start from how you feel today, or look up a word.",
-      items: [
-        { title: "The timeline", count: "Drawn to scale", line: "Luther's life, two thousand years of the church, and the Bible's big story. Tap any part to go deeper.", href: "timeline.html", icon: "timeline" },
-        { title: "Reading paths", count: "6 themed paths", line: "Who is Jesus? Getting ready for communion. When life is hard. A few stops at a time, across books and the trail.", href: "paths.html", icon: "path" },
-        { title: "How are you feeling?", count: "Start where you are", line: "Anxious, lonely, guilty, thankful? Pick a feeling and find lessons, prayers, and stories that speak to it.", href: "feelings.html", icon: "heart" },
-        { title: "Words to Know", count: "The glossary", line: "Hallowed, trespasses, Lamb of God, Wartburg: church words, Bible words, and Luther's world, and what they don't mean.", href: "words.html", icon: "info" }
-      ] },
-    { id: "faith", title: "Learn the Faith", sub: "Short, step-by-step books for confirmation and beyond. Keep a Bible nearby.",
+    { id: "faith", title: "Learn the Faith", sub: "The lessons: short, step-by-step books for confirmation and beyond. Keep a Bible nearby.",
+      topics: [["The Creed", "confirmation.html#/creed-path"], ["Ten Commandments", "confirmation.html#/ten-words"], ["Lord's Prayer", "confirmation.html#/teach-us-to-pray"], ["Baptism", "confirmation.html#/washed-and-fed"], ["Communion", "confirmation.html#/washed/4"], ["The Bible", "confirmation.html#/the-big-story"], ["Easter", "confirmation.html#/he-is-risen"], ["Worship", "confirmation.html#/when-we-gather"]],
       groups: [
         { title: "The basics of the faith", items: [
           { id: "creed", title: "The Creed Path", count: "5 stops", line: "What Christians believe, ending with a statement of faith in your own words.", href: "confirmation.html#/creed-path", color: ["#8a4f14", "#fff8ec"] },
@@ -38,7 +27,19 @@ var LW_CATALOG = {
           { id: "church", title: "How the Church Got Here", count: "12 chapters", line: "Two thousand years of the church's story and traditions, one chapter at a time.", href: "confirmation.html#/church-book", color: ["#2e4c74", "#eef3fa"] }
         ] }
       ] },
-    { id: "trail", title: "Luther's Trail", sub: "Eleven stops through Martin Luther's life. Each has puzzles to play and a stamp to collect.", trail: true },
+    { id: "start", title: "New here?", sub: "For anyone new to faith, coming back, or never baptized.",
+      items: [
+        { title: "Start here", count: "8 short steps", line: "Who God is, who Jesus is, Easter, prayer, and what happens at church. No background needed.", href: "start.html", icon: "compass" },
+        { title: "En español", count: "El Camino del Credo y más", line: "The Creed Path, the Start here steps, and Words to Know in Spanish, with the Creed and catechism translated from Luther's German.", href: "es/index.html", icon: "book" }
+      ] },
+    { id: "ways", title: "Other ways in", sub: "See the whole story at a glance, follow a short themed path, start from how you feel today, or look up a word.",
+      items: [
+        { title: "The timeline", count: "Drawn to scale", line: "Luther's life, two thousand years of the church, and the Bible's big story. Tap any part to go deeper.", href: "timeline.html", icon: "timeline" },
+        { title: "Reading paths", count: "6 themed paths", line: "Who is Jesus? Getting ready for communion. When life is hard. A few stops at a time, across books and the trail.", href: "paths.html", icon: "path" },
+        { title: "How are you feeling?", count: "Start where you are", line: "Anxious, lonely, guilty, thankful? Pick a feeling and find lessons, prayers, and stories that speak to it.", href: "feelings.html", icon: "heart" },
+        { title: "Words to Know", count: "The glossary", line: "Hallowed, trespasses, Lamb of God, Wartburg: church words, Bible words, and Luther's world, and what they don't mean.", href: "words.html", icon: "info" }
+      ] },
+    { id: "trail", title: "Luther's Trail", sub: "Extra, for fun: eleven stops through Martin Luther's life, each with a story and puzzles. The puzzles help you practice. The lessons above are where the teaching is.", trail: true },
     { id: "practice", title: "Study and practice", sub: "Short sessions for learning the catechism and Bible words by heart.",
       items: [
         { title: "Study the Catechism", count: "Match, order, sort", line: "Match each part of the Small Catechism to Luther's explanation, put his life in order, and sort Law and Gospel.", href: "study.html", icon: "study" },
@@ -151,6 +152,7 @@ function lwRenderHub(which) {
         return card({ href: "worlds/" + k + ".html", count: w.archetype, title: w.name, line: w.flavor }, w.accSoft, w.accDeep, w.icon);
       }).join("") + '</div>';
     }
+    if (s.topics) html += '<nav class="lw-topics" aria-label="Lesson topics">' + s.topics.map(function (t) { return '<a href="' + esc(t[1]) + '">' + esc(t[0]) + '</a>'; }).join("") + '</nav>';
     if (s.groups) s.groups.forEach(function (g) {
       html += '<h3 class="hub-group">' + esc(g.title) + '</h3><div class="lw-trail">' + g.items.map(function (it) {
         return card(it, it.color[1], it.color[0], ico(LW_ICONS.book, it.color[0]));

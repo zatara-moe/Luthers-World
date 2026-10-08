@@ -174,7 +174,7 @@ var LW = (function () {
       var id = "p" + n;
       var used = state.players.map(function (p) { return p.avatar; });
       if (typeof avatar !== "number") { avatar = 0; while (used.indexOf(avatar) > -1 && avatar < AVATARS.length - 1) avatar++; }
-      state.players.push({ id: id, name: name || "Player " + state.players.length + 1, avatar: avatar });
+      state.players.push({ id: id, name: name || "Player " + (state.players.length + 1), avatar: avatar });
       ensure(id);
       state.activePlayer = id;
       save();

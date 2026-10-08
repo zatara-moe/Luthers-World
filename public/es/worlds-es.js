@@ -455,9 +455,9 @@
    "REINO": "Lo que pedimos que venga, en el Padrenuestro"
   },
   "lines": [
-   "Encontraste cada explicación, sencilla como Lutero la quería.",
-   "Todo el Catecismo, aprendido en la mesa y completo.",
-   "Todo encontrado. La fe explicada, una palabra sencilla a la vez."
+   "Encontraste cada palabra del catecismo. Las lecciones enseñan lo que significan.",
+   "Todas las palabras del catecismo, encontradas. ¿Listo para la lección?",
+   "Todo encontrado. Cada palabra recibe su significado en las lecciones."
   ]
  },
  "churchyear": {
