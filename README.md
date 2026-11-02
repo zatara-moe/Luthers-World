@@ -6,11 +6,11 @@ Live at **https://luthersworld.com**
 ## How updates work
 
 1. Claude sends each update to its own branch and opens a pull request.
-2. Vercel posts a **Preview** link on the pull request. Check it on your phone.
+2. Cloudflare posts a **Preview** link on the pull request. Check it on your phone.
 3. If it looks right, click **Merge pull request**. The live site updates in about two minutes.
 
-Nothing reaches the live site until you click Merge. To undo a release, open Vercel, go to
-Deployments, pick the previous one, and choose **Promote to Production**.
+Nothing reaches the live site until you click Merge. To undo a release, open Cloudflare,
+go to Workers & Pages → luthers-world → Deployments, and roll back to the previous one.
 
 ## What's where
 
@@ -22,6 +22,7 @@ Deployments, pick the previous one, and choose **Promote to Production**.
 | `src/lib/` | Build helpers that read lessons and words straight from the app's own files |
 | `public/sw.js` | Lets the site work offline. Its `VERSION` line must match the release's `?v=` number |
 | `CHANGELOG.md` | Release notes, newest first |
-| `package.json`, `astro.config.mjs`, `vercel.json` | Build settings for Vercel (leave as they are) |
+| `package.json`, `astro.config.mjs`, `wrangler.jsonc` | Build settings for Cloudflare (leave as they are; without `wrangler.jsonc` the deploy breaks) |
+| `public/_headers` | Security and caching headers Cloudflare sends with each file |
 
 Lessons are written in `public/confirmation.html`; their public pages at `/learn/...` rebuild from it automatically.
