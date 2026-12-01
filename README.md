@@ -1,5 +1,17 @@
 # Luther's World
 
+**What it is:** Short lessons, puzzles, stamps and an escape game that follow Martin Luther's life, in English and Spanish.
+
+**Who it's for:** Families, students and new believers who want an easy, engaging way into the Lutheran faith without a thick book or a classroom.
+
+**Live:** [luthersworld.com](https://luthersworld.com)
+
+Built by [David Zatara](https://davidzatara.com).
+
+---
+
+*The notes below are for maintaining the project.*
+
 Free, short lessons on the Lutheran faith, plus puzzles and stamps that follow Martin Luther's life.
 Live at **https://luthersworld.com**
 
