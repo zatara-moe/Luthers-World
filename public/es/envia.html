@@ -8,7 +8,7 @@
 <script>/* apply saved text size and theme before the first paint */(function(){try{var s=JSON.parse(localStorage.getItem("lw_v2")||"null"),p=s&&s.activePlayer,c=(p&&s.settings&&s.settings[p])||{},d=document.documentElement;d.style.fontSize={small:"100%",medium:"112.5%",large:"128%"}[c.textSize]||"112.5%";if(c.theme==="dark")d.setAttribute("data-theme","dark");["focus","easy","together"].forEach(function(k){if(c[k])d.classList.add("lw-"+k);});}catch(e){}})();</script>
 <style>html{background:#faf8f5}html[data-theme="dark"]{background:#1b1519}</style>
 <title>Enviar un enlace: lleva a tu grupo a una lección o un juego | Luther's World</title>
-<meta content="Para líderes, familias y mentores. Elige una lección, un juego o un rompecabezas y recibe un enlace y un código QR que abren directo ahí. Sin cuentas, nada que configurar." name="description"/>
+<meta content="Para líderes, familias y mentores. Elige una lección, un juego o un rompecabezas y recibe un enlace y un código QR que abren directo ahí. Tu grupo solo abre el enlace." name="description"/>
 <meta content="Luther's World" property="og:site_name"/>
 <meta content="website" property="og:type"/>
 <meta content="es_419" property="og:locale"/>
@@ -74,7 +74,7 @@
 <section class="lw-head">
 <p class="lw-eyebrow">Guías · Para líderes y familias</p>
 <h1 class="lw-title">Enviar un enlace</h1>
-<p class="lw-sub">Elige una lección, un juego o un rompecabezas. Recibes un enlace y un código QR que abren directo ahí en cualquier teléfono. Sin cuentas, nada que configurar para quienes aprenden. Pon el QR en una diapositiva, manda el enlace por mensaje o imprime la tarjeta.</p>
+<p class="lw-sub">Elige una lección, un juego o un rompecabezas. Recibes un enlace y un código QR que abren directo ahí en cualquier teléfono. Quienes aprenden solo lo abren. Pon el QR en una diapositiva, manda el enlace por mensaje o imprime la tarjeta.</p>
 </section>
 <div class="as-wrap">
 <div class="as-card">
@@ -183,7 +183,7 @@
   document.getElementById("asShare").onclick=function(){if(navigator.share)navigator.share({title:"Luther's World",text:(noteEl.value.trim()||"Ábrelo en Luther's World:"),url:state.url}).catch(function(){});else document.getElementById("asCopy").click();};
   document.getElementById("asPrint").onclick=function(){
     var k=kind(),area=document.getElementById("asPrintArea");
-    area.innerHTML='<h1>Luther\'s World</h1><p>'+document.getElementById("asWhat").textContent.split(".")[0]+'.</p><div class="q" id="asPq"></div><p class="u">'+es(state.url)+'</p>'+(noteEl.value.trim()?'<p class="note">'+es(noteEl.value.trim())+'</p>':'')+'<p class="note">Apunta la cámara de tu teléfono al código. No necesitas cuenta. Gratis y sin anuncios.</p>';
+    area.innerHTML='<h1>Luther\'s World</h1><p>'+document.getElementById("asWhat").textContent.split(".")[0]+'.</p><div class="q" id="asPq"></div><p class="u">'+es(state.url)+'</p>'+(noteEl.value.trim()?'<p class="note">'+es(noteEl.value.trim())+'</p>':'')+'<p class="note">Apunta la cámara de tu teléfono al código. Se abre enseguida, gratis.</p>';
     try{new QRCode(document.getElementById("asPq"),{text:state.url,width:320,height:320,colorDark:"#000000",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});}catch(e){}
     setTimeout(function(){window.print();},300);
   };

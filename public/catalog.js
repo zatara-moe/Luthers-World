@@ -85,7 +85,7 @@ var LW_CATALOG = {
     { id: "church", title: "At church", sub: "For group leaders, mentors, and teachers.",
       items: [
         { title: "For group leaders", count: "Session plans", line: "What each unit teaches, a plan for class time, and answer keys.", href: "leader.html", icon: "people" },
-        { title: "Send a link", count: "Link and QR code", line: "Point your group to one lesson stop, game, or puzzle set. No accounts, nothing to set up.", href: "assign.html", icon: "compass" },
+        { title: "Send a link", count: "Link and QR code", line: "Point your group to one lesson stop, game, or puzzle set. They just open the link.", href: "assign.html", icon: "compass" },
         { title: "Using this with a group", count: "Setup and sharing", line: "Set up a group, share a link, and help learners at every level.", href: "confirmation.html#/kit", icon: "book" },
         { title: "Printable handouts", count: "One page per stop", line: "A word search, key terms, and a memory passage, with an answer key.", href: "printable.html", icon: "print" },
         { title: "Sketch the Word", count: "A group game", line: "Draw-and-guess for a class or youth group. Every word comes with its meaning.", href: "sketch.html", icon: "pen" },
@@ -93,7 +93,7 @@ var LW_CATALOG = {
       ] },
     { id: "about", title: "About", sub: "",
       items: [
-        { title: "About Luther's World", count: "Free, no ads", line: "Why this was made, who it's for, and how your progress stays on your own device.", href: "about.html", icon: "info" }
+        { title: "About Luther's World", count: "Free for everyone", line: "Why this was made, who it's for, and how your progress stays on your own device.", href: "about.html", icon: "info" }
       ] }
   ]
 };

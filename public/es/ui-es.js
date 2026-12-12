@@ -312,7 +312,7 @@ var LW_ES_UI = {
     "For confirmation, for anyone new to faith, and for anyone curious.": "Para la confirmación, para quien empieza en la fe y para quien tiene curiosidad.",
     "What should we call you?": "¿Cómo te llamamos?",
     "First name or a nickname": "Tu nombre o un apodo",
-    "A first name or a nickname is fine, or leave it blank. No account and no email. Your progress stays on this device.": "Puedes poner tu nombre o un apodo, o dejarlo en blanco. Sin cuenta y sin correo. Tu avance se queda en este dispositivo.",
+    "A first name or a nickname is fine, or leave it blank. Your progress stays on this device.": "Puedes poner tu nombre o un apodo, o dejarlo en blanco. Tu avance se queda en este dispositivo.",
     "I'm a parent, mentor, or group leader": "Acompaño a alguien: soy de su familia, su madrina o padrino, o líder de grupo",
 
     /* ---------- home, after the name ---------- */
@@ -395,7 +395,7 @@ var LW_ES_UI = {
     "Plain answers you can say out loud. Tap a question to open it. If a question isn't here, try: “Great question. Let's find out together.”": "Respuestas sencillas que puedes decir en voz alta. Toca una pregunta para abrirla. Si una pregunta no está aquí, prueba con: “Muy buena pregunta. Vamos a averiguarlo juntos.”",
     "For congregations": "Para congregaciones",
     "Equip your leaders and volunteers.": "Prepara a tus líderes y voluntarios.",
-    "Free. No accounts. Works on a phone, a tablet, or a printed page.": "Gratis. Sin cuentas. Funciona en un teléfono, una tableta o en papel.",
+    "Free. Works on a phone, a tablet, or a printed page.": "Gratis. Funciona en un teléfono, una tableta o en papel.",
     "Confirmation or affirmation classes": "Clases de confirmación o de afirmación",
     "Follow The Creed Path at your own schedule. Any volunteer can lead: add a Leader player, open a session, and follow the steps. About 40 minutes, prayers included.": "Sigue El Camino del Credo con tu propio horario. Cualquier persona voluntaria puede guiar: agrega un perfil de Líder, abre una sesión y sigue los pasos. Unos 40 minutos, con oraciones incluidas.",
     "New members, young adults, and anyone new to faith": "Miembros nuevos, adultos jóvenes y cualquier persona que empieza en la fe",

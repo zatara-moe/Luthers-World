@@ -6,7 +6,7 @@
 <script>/* apply saved text size and theme before the first paint */(function(){try{var s=JSON.parse(localStorage.getItem("lw_v2")||"null"),p=s&&s.activePlayer,c=(p&&s.settings&&s.settings[p])||{},d=document.documentElement;d.style.fontSize={small:"100%",medium:"112.5%",large:"128%"}[c.textSize]||"112.5%";if(c.theme==="dark")d.setAttribute("data-theme","dark");["focus","easy","together"].forEach(function(k){if(c[k])d.classList.add("lw-"+k);});}catch(e){}})();</script>
 <style>html{background:#faf8f5}html[data-theme="dark"]{background:#1b1519}</style>
 <title>Send a Link: Point Your Group to One Lesson or Game | Luther&#x27;s World</title>
-<meta name="description" content="For leaders, parents, and mentors. Pick a lesson, a game, or a puzzle set and get one link and a QR code that opens straight to it. No accounts, nothing to set up.">
+<meta name="description" content="For leaders, parents, and mentors. Pick a lesson, a game, or a puzzle set and get one link and a QR code that opens straight to it. Your group just opens the link.">
 <meta property="og:site_name" content="Luther's World">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
@@ -72,7 +72,7 @@
   <section class="lw-head">
     <p class="lw-eyebrow">Guides · For leaders and parents</p>
     <h1 class="lw-title">Send a link</h1>
-    <p class="lw-sub">Pick one lesson, game, or puzzle set. You get a link and a QR code that opens straight to it on any phone. No accounts, nothing for learners to set up. Put the QR on a slide, text the link, or print the card.</p>
+    <p class="lw-sub">Pick one lesson, game, or puzzle set. You get a link and a QR code that opens straight to it on any phone. Learners just open it. Put the QR on a slide, text the link, or print the card.</p>
   </section>
   <div class="as-wrap">
     <div class="as-card">
@@ -179,7 +179,7 @@
   document.getElementById("asShare").onclick=function(){if(navigator.share)navigator.share({title:"Luther's World",text:(noteEl.value.trim()||"Open this on Luther's World:"),url:state.url}).catch(function(){});else document.getElementById("asCopy").click();};
   document.getElementById("asPrint").onclick=function(){
     var k=kind(),area=document.getElementById("asPrintArea");
-    area.innerHTML='<h1>Luther\'s World</h1><p>'+document.getElementById("asWhat").textContent.split(".")[0]+'.</p><div class="q" id="asPq"></div><p class="u">'+es(state.url)+'</p>'+(noteEl.value.trim()?'<p class="note">'+es(noteEl.value.trim())+'</p>':'')+'<p class="note">Point your phone camera at the code. No account needed. Free, no ads.</p>';
+    area.innerHTML='<h1>Luther\'s World</h1><p>'+document.getElementById("asWhat").textContent.split(".")[0]+'.</p><div class="q" id="asPq"></div><p class="u">'+es(state.url)+'</p>'+(noteEl.value.trim()?'<p class="note">'+es(noteEl.value.trim())+'</p>':'')+'<p class="note">Point your phone camera at the code. It opens right away, free.</p>';
     try{new QRCode(document.getElementById("asPq"),{text:state.url,width:320,height:320,colorDark:"#000000",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});}catch(e){}
     setTimeout(function(){window.print();},300);
   };

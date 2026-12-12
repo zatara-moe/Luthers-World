@@ -12,12 +12,12 @@
 <script>/* apply saved text size and theme before the first paint */(function(){try{var s=JSON.parse(localStorage.getItem("lw_v2")||"null"),p=s&&s.activePlayer,c=(p&&s.settings&&s.settings[p])||{},d=document.documentElement;d.style.fontSize={small:"16px",medium:"18px",large:"20.5px"}[c.textSize]||"18px";if(c.theme==="dark")d.setAttribute("data-theme","dark");["focus","easy","together"].forEach(function(k){if(c[k])d.classList.add("lw-"+k);});}catch(e){}})();</script>
 <style>html{background:#faf8f5}html[data-theme="dark"]{background:#1b1519}html[data-theme="dark"] .tabbar{background:rgba(27,21,25,.97);border-top-color:rgba(255,255,255,.08)}html[data-theme="dark"] .tabbar a{color:#cbbfc8}html[data-theme="dark"] .tabbar a.on{color:#e3bddb}@view-transition{navigation:auto}</style>
 <title>Learn the Faith · Luther's World</title>
-<meta name="description" content="A free companion for learning the Christian faith: the creeds, the Commandments, the Lord's Prayer, Baptism and Communion, Easter, the Bible, and the church's story. For confirmation, new members, young adults, and anyone curious. Guides for parents and group leaders. No accounts.">
+<meta name="description" content="A free companion for learning the Christian faith: the creeds, the Commandments, the Lord's Prayer, Baptism and Communion, Easter, the Bible, and the church's story. For confirmation, new members, young adults, and anyone curious. Guides for parents and group leaders.">
 <meta property="og:site_name" content="Luther's World">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Learn the Faith">
-<meta property="og:description" content="Short, step-by-step lessons on the creeds, the Commandments, the Lord's Prayer, Baptism, and Communion. Free, no account.">
+<meta property="og:description" content="Short, step-by-step lessons on the creeds, the Commandments, the Lord's Prayer, Baptism, and Communion. Free to use.">
 <meta property="og:url" content="https://luthersworld.com/confirmation">
 <meta property="og:image" content="https://luthersworld.com/og-learn.jpg">
 <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
 <meta property="og:image:alt" content="Learn the Faith on Luther's World.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Learn the Faith">
-<meta name="twitter:description" content="Short, step-by-step lessons on the creeds, the Commandments, the Lord's Prayer, Baptism, and Communion. Free, no account.">
+<meta name="twitter:description" content="Short, step-by-step lessons on the creeds, the Commandments, the Lord's Prayer, Baptism, and Communion. Free to use.">
 <meta name="twitter:image" content="https://luthersworld.com/og-learn.jpg">
 <meta name="twitter:image:alt" content="Learn the Faith on Luther's World.">
 <link rel="canonical" href="https://luthersworld.com/confirmation">
@@ -455,7 +455,7 @@ var NRSV_NOTICE="Scripture quotations are from the New Revised Standard Version 
 /* ---------- views ---------- */
 function vWelcome(){
   setAcc(null);
-  var cong=S.cong.name?'<div class="note gold stack"><span class="kick" style="color:var(--gold-deep)">Opened from your group\'s link</span><h1>Welcome, '+esc(S.cong.name)+'.</h1><p class="sub">Your group\'s notes are saved on this device. No account needed.</p></div>'
+  var cong=S.cong.name?'<div class="note gold stack"><span class="kick" style="color:var(--gold-deep)">Opened from your group\'s link</span><h1>Welcome, '+esc(S.cong.name)+'.</h1><p class="sub">Your group\'s notes are saved on this device.</p></div>'
     :'<div class="stack"><h1>Learn the faith, one short step at a time.</h1><p class="sub">For confirmation, for anyone new to faith, and for anyone curious.</p></div>';
   return topbar("Welcome")+'<main>'+cong+vPlayersForm(true)+'</main>';
 }
@@ -472,7 +472,7 @@ function vPlayersForm(first){
   }
   if(first&&setup&&!UI.showRoles){var il0=intendedLabel();
     return '<section class="stack"><div class="card stack"><label class="fld">What should we call you?<input type="text" id="pname" maxlength="18" value="'+esc(UI.nameDraft||pre)+'" placeholder="First name or a nickname" autocomplete="off"></label><p class="small" id="perr" style="color:#a52a33"></p><button class="glass" data-a="addplayer">'+(il0?"Start: "+esc(il0)+" ›":"Start ›")+'</button></div>'+
-      '<p class="small">A first name or a nickname is fine, or leave it blank. No account and no email. Your progress stays on this device.</p><button class="back" data-a="showroles" style="align-self:flex-start">I\'m a parent, mentor, or group leader</button></section>';}
+      '<p class="small">A first name or a nickname is fine, or leave it blank. Your progress stays on this device.</p><button class="back" data-a="showroles" style="align-self:flex-start">I\'m a parent, mentor, or group leader</button></section>';}
   return '<section class="stack"><h2>'+(first?"Who's using this device?":"Players on this device")+'</h2><p class="small">Each person keeps their own progress. Add everyone who will use it.</p>'+list+
    (role===null&&intendedLabel()?'<div class="note gold stack" style="gap:8px"><b>You\'re here for '+esc(intendedLabel())+'.</b><span class="small">Jump right in. You can add your name later.</span><button class="glass" data-a="jumpin">Start now</button></div>':'')+
    (role===null?'<div class="stack"><b>'+(intendedLabel()?"Or tell us who you are":"Who are you?")+'</b>'+[["student","I'm here to learn","Preparing for confirmation, new to faith, or just curious"],["parent","I'm a parent or mentor","A 10-minute conversation guide for each topic"],["leader","I'm leading a group","Scripts, prayers, and answer keys"]].map(function(x){return '<button class="qopt" data-a="role" data-r="'+x[0]+'" style="flex-direction:row;align-items:center;gap:12px"><span style="flex:1;display:flex;flex-direction:column;gap:2px;text-align:left"><b style="font-size:1.05rem">'+x[1]+'</b><span class="small">'+x[2]+'</span></span><span style="color:var(--ink3);font-size:1.2rem;flex:none">›</span></button>';}).join("")+'</div>':
@@ -1060,7 +1060,7 @@ function vSettings(){setAcc(null);var s=S.settings;
    '<div class="card stack" data-no-tr><b>'+(isEs()?'Idioma':'Language')+'</b><p class="small">'+(isEs()?'Los nueve libros de Aprende la fe, Empieza aquí y los botones están en español. Algunas herramientas para líderes siguen en inglés.':'Spanish covers all nine Learn the Faith books, the Start here steps, and the buttons. Some leader tools are still in English.')+'</p><div class="seg" style="grid-template-columns:1fr 1fr"><a class="'+(isEs()?'':'on')+'" href="confirmation.html?lang=en#/settings" lang="en" aria-current="'+(!isEs())+'" style="text-align:center;text-decoration:none">English</a><a class="'+(isEs()?'on':'')+'" href="confirmation.html?lang=es#/settings" lang="es" aria-current="'+isEs()+'" style="text-align:center;text-decoration:none">Español</a></div></div>'+
    '<div class="card stack"><b>Your information</b><p class="small">Everything here lives only on this device. Clearing it erases Learn the Faith progress on this device. Your name and Luther\'s Trail stamps stay.</p><button class="btn" data-a="wipe">Erase lesson progress on this device</button></div></main>';}
 function vKit(){setAcc(null);
-  return topbar("How to use it")+'<main>'+backLink("#/","Home")+'<div class="stack" style="gap:6px"><span class="kick">For congregations</span><h1>Equip your leaders and volunteers.</h1><p class="sub">Free. No accounts. Works on a phone, a tablet, or a printed page.</p></div>'+
+  return topbar("How to use it")+'<main>'+backLink("#/","Home")+'<div class="stack" style="gap:6px"><span class="kick">For congregations</span><h1>Equip your leaders and volunteers.</h1><p class="sub">Free. Works on a phone, a tablet, or a printed page.</p></div>'+
    [["1","Confirmation or affirmation classes","Follow The Creed Path at your own schedule. Any volunteer can lead: add a Leader player, open a session, and follow the steps. About 40 minutes, prayers included."],["2","New members, young adults, and anyone new to faith","Every stop and chapter stands on its own. Browse by topic, go in any order, and practice a few minutes a day with a Bible open."],["3","Sunday school and small groups","How the Church Got Here has twelve chapters on the church's history and traditions. Each one adds a moment to a printable timeline."],["4","Parents and mentors","Add a Parent player. Each topic has a ten-minute conversation guide: three questions, one story, one prayer. No answers needed."],["5","Group leaders","Open Group setup in Leader tools to leave a note for each session, then share one link or QR code. Learners can print their statement of faith to talk it over with a leader, mentor, or parent."]].map(function(x){return '<div class="card row" style="align-items:flex-start"><span class="av" style="background:var(--plum);color:#fff">'+x[0]+'</span><span class="stack" style="gap:4px"><b>'+x[1]+'</b><span class="sub">'+x[2]+'</span></span></div>';}).join("")+
    '<div class="note plum small" style="color:var(--plum-deep)">Built for every kind of learner: no timers, larger text, calm mode, easy reading, and answers by typing, tapping, drawing, or saying it out loud.</div><button class="glass" data-a="print">'+svg(I.print,18)+'Print this page</button><p class="small" style="font-size:.74rem">'+(SCRIPTURE.mode==="quote"?esc(NRSV_NOTICE)+' ':'')+'Scripture is retold in our own words. Read the full text in your NRSV Bible. Creeds: English Language Liturgical Consultation texts.</p></main>';}
 
