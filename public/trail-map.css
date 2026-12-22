@@ -1,0 +1,41 @@
+/* Luther's Trail as an illustrated map (home page, English and Spanish).
+   The painting is decoration; the stops are real links laid over the road. */
+.tm-map { position: relative; display: block; width: 100%; max-width: 440px; margin: 0 auto 14px; aspect-ratio: 887 / 1774; border-radius: var(--radius-md); overflow: hidden; background: #a9a552 url("img/trail-map.webp") center / 100% 100% no-repeat; box-shadow: var(--shadow-sm); list-style: none; padding: 0; }
+.tm-map li { margin: 0; padding: 0; }
+.tm-stop { position: absolute; display: flex; align-items: center; gap: 6px; text-decoration: none; color: #241a22; }
+.tm-dot { position: relative; flex: none; display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 50%; background: #fffdf8; border: 3px solid #5b2a54; box-shadow: 0 2px 6px rgba(36, 26, 34, .35); }
+.tm-dot svg { width: 22px; height: 22px; }
+.tm-name { padding: 4px 10px; border-radius: 10px; background: #fffdf8; font-size: .86rem; font-weight: 700; line-height: 1.25; white-space: nowrap; box-shadow: 0 1px 4px rgba(36, 26, 34, .3); }
+/* where the label sits: beside a bend, or under a stop in the middle of the road */
+.tm-right { transform: translate(-23px, -50%); }
+.tm-left { flex-direction: row-reverse; transform: translate(calc(-100% + 23px), -50%); }
+.tm-under { flex-direction: column; gap: 4px; transform: translate(-50%, -23px); }
+.tm-stop.is-next .tm-dot { box-shadow: 0 0 0 5px #f3c65a, 0 2px 6px rgba(36, 26, 34, .35); }
+.tm-stop.is-earned .tm-dot { background: #5b2a54; }
+.tm-stop.is-earned .tm-dot svg { stroke: #fff; }
+.tm-tick { position: absolute; right: -7px; top: -7px; width: 21px; height: 21px; border-radius: 50%; background: #f3c65a; color: #241a22; font-size: 13px; font-weight: 700; line-height: 21px; text-align: center; }
+.tm-stop:hover .tm-name, .tm-stop:focus-visible .tm-name { background: #5b2a54; color: #fff; }
+.tm-stop:focus-visible { outline: 3px solid #241a22; outline-offset: 3px; border-radius: 14px; }
+.tm-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.tm-more { display: none; width: 100%; min-height: 48px; margin-bottom: 12px; border: 0; border-radius: var(--radius-md); background: var(--paper); color: var(--ink); box-shadow: var(--shadow-sm); font: inherit; font-weight: 700; cursor: pointer; }
+html[data-theme="dark"] .tm-map { filter: brightness(.82); }
+
+/* phones: the map leads, and the descriptions open with one tap */
+@media (max-width: 619px) {
+  .tm-more { display: block; }
+  .tm-wrap.is-folded .lw-trail { display: none; }
+}
+/* computers: the map beside the descriptions */
+@media (min-width: 900px) {
+  .tm-wrap { display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 16px; align-items: start; }
+  .tm-wrap .tm-map { margin: 0; }
+  .tm-wrap .lw-trail { grid-template-columns: 1fr 1fr; }
+}
+/* very small phones: smaller stops, so names never touch */
+@media (max-width: 374px) {
+  .tm-dot { width: 40px; height: 40px; }
+  .tm-name { padding: 2px 8px; font-size: .78rem; }
+  .tm-right { transform: translate(-20px, -50%); }
+  .tm-left { transform: translate(calc(-100% + 20px), -50%); }
+  .tm-under { gap: 2px; transform: translate(-50%, -20px); }
+}
