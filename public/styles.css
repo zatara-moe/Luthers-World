@@ -486,9 +486,12 @@ html[data-theme="dark"] .scene { --scene-img: url("/img/scene-evening.webp"); -w
   html[data-theme="dark"] .scene { --scene-img: url("/img/scene-evening-phone.webp"); }
   .foot { --foot-h: 55vw; --foot-img: url("/img/scene-evening-phone.webp"); }
 }
-html[data-theme="dark"] .scene { margin-top: calc(var(--scene-h) * -.4); }
+html[data-theme="dark"] .scene { margin-top: calc(var(--scene-h) * -.26); }
 /* run the footer color down behind the fixed tab bar */
 @media (max-width: 899.98px) { body.lw-has-tabbar .foot { margin-bottom: -136px; padding-bottom: 116px; } }
+/* dark mode: plum on plum was unreadable */
+html[data-theme="dark"] .lw-topics a, html[data-theme="dark"] .lw-tab.on { color: var(--site-acc-text); }
+html[data-theme="dark"] .lw-ctamotif svg { stroke: var(--site-acc-text); }
 @media print { .scene, .foot::before { display: none; } }
 .lw-head { position: relative; z-index: 1; }
 .scene + .lw-cta { position: relative; z-index: 1; }
