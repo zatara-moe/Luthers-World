@@ -2,6 +2,14 @@
 
 Newest first.
 
+WHAT'S NEW (December 23, 2026, part 66): TRAIL MAP, MORNING AND EVENING
+=======================================================================
+- Home pages (English and Spanish): the trail is a painted map with a
+  tappable stop for each place, and a morning painting under the heading.
+- Every page footer: the walled town at dusk. Dark mode uses the dusk
+  painting in the header too. Neither painting prints.
+- Pictures: public/img/scene-*.webp and trail-map.webp.
+
 WHAT'S NEW (October 8, 2026, part 65): FINAL POLISH
 ===================================================
 From two fresh-eyes reviews (English and Spanish) of part 64.

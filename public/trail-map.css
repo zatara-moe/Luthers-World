@@ -5,7 +5,7 @@
 .tm-stop { position: absolute; display: flex; align-items: center; gap: 6px; text-decoration: none; color: #241a22; }
 .tm-dot { position: relative; flex: none; display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 50%; background: #fffdf8; border: 3px solid #5b2a54; box-shadow: 0 2px 6px rgba(36, 26, 34, .35); }
 .tm-dot svg { width: 22px; height: 22px; }
-.tm-name { padding: 4px 10px; border-radius: 10px; background: #fffdf8; font-size: .86rem; font-weight: 700; line-height: 1.25; white-space: nowrap; box-shadow: 0 1px 4px rgba(36, 26, 34, .3); }
+.tm-name { color: #241a22; padding: 4px 10px; border-radius: 10px; background: #fffdf8; font-size: .86rem; font-weight: 700; line-height: 1.25; white-space: nowrap; box-shadow: 0 1px 4px rgba(36, 26, 34, .3); }
 /* where the label sits: beside a bend, or under a stop in the middle of the road */
 .tm-right { transform: translate(-23px, -50%); }
 .tm-left { flex-direction: row-reverse; transform: translate(calc(-100% + 23px), -50%); }
